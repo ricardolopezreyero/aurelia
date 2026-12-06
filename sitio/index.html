@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<!-- RLR · AURELIA-300 · Ricardo López Reyero -->
+<html lang="es-MX" data-rev="181218">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AURELIA-300 · La aeronave interplanetaria Tierra–Marte</title>
+<meta name="description" content="Ala volante de 120 m para 300 pasajeros: de la Tierra a Marte en 2 a 5 días, acelerando a 1 g todo el trayecto. Renders fotorrealistas, modelo 3D interactivo y el diseño completo.">
+<meta name="author" content="Ricardo López Reyero">
+<meta name="rev" content="181218">
+<meta name="theme-color" content="#050607">
+<link rel="canonical" href="https://aurelia.capitaltorreon.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AURELIA-300">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://aurelia.capitaltorreon.com/">
+<meta property="og:title" content="AURELIA-300 · La aeronave interplanetaria Tierra–Marte">
+<meta property="og:description" content="Ala volante de 120 m para 300 pasajeros: de la Tierra a Marte en 2 a 5 días, a 1 g todo el trayecto. Renders fotorrealistas y modelo 3D interactivo.">
+<meta property="og:image" content="https://aurelia.capitaltorreon.com/img/tarjeta.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="La nave AURELIA-300 en órbita baja sobre la Tierra">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AURELIA-300 · La aeronave interplanetaria Tierra–Marte">
+<meta name="twitter:description" content="Ala volante de 120 m para 300 pasajeros: de la Tierra a Marte en 2 a 5 días, a 1 g todo el trayecto.">
+<meta name="twitter:image" content="https://aurelia.capitaltorreon.com/img/tarjeta.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fuentes/Jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" imagesrcset="/img/portada-960.webp 960w, /img/portada-1600.webp 1600w, /img/portada-2560.webp 2560w" imagesizes="100vw">
+<link rel="stylesheet" href="/estilos.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"AURELIA-300 · La aeronave interplanetaria Tierra–Marte","author":{"@type":"Person","name":"Ricardo López Reyero"},"dateCreated":"2026-12-06","inLanguage":"es-MX","image":"https://aurelia.capitaltorreon.com/img/tarjeta.jpg"}</script>
+</head>
+<body>
+
+<header class="barra" data-barra>
+  <a class="marca" href="#inicio" aria-label="AURELIA-300, inicio">
+    <img src="/emblema.svg" alt="" width="28" height="28"><span>AURELIA-300</span>
+  </a>
+  <nav class="menu" aria-label="Secciones">
+    <a href="#concepto">Concepto</a>
+    <a href="#visor">Visor 3D</a>
+    <a href="#mision">Misión</a>
+    <a href="#forma">Forma</a>
+    <a href="#interior">Interior</a>
+    <a href="#detalles">Detalles</a>
+    <a href="#galeria">Galería</a>
+    <a href="#imprimir">Imprímela</a>
+    <a href="#prompts">Prompts</a>
+  </nav>
+  <div class="tam" role="group" aria-label="Tamaño del texto">
+    <button type="button" data-tam="-1" aria-label="Texto más chico">A−</button>
+    <button type="button" data-tam="1" aria-label="Texto más grande">A+</button>
+  </div>
+</header>
+
+<main id="inicio">
+
+<!-- RLR · portada -->
+<section class="portada">
+  <picture>
+    <source type="image/webp" srcset="/img/portada-960.webp 960w, /img/portada-1600.webp 1600w, /img/portada-2560.webp 2560w" sizes="100vw">
+    <img width="1600" height="900" src="/img/portada-1600.webp" alt="AURELIA-300 en órbita baja: ala volante blanca sobre el limbo azul de la Tierra, con Marte como un punto rojo" fetchpriority="high">
+  </picture>
+  <div class="portada-texto">
+    <p class="ceja">Ala volante interplanetaria · 300 pasajeros</p>
+    <h1>AURELIA-300</h1>
+    <p class="entrada">De la Tierra a Marte en 2 a 5 días, acelerando todo el trayecto a 1&nbsp;g.</p>
+    <div class="acciones">
+      <a class="boton" href="#visor">Explorar en 3D</a>
+      <a class="boton sec" href="#imprimir">Imprímela en 3D</a>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · concepto -->
+<section id="concepto" class="seccion">
+  <div class="ancho">
+    <p class="ceja">Concepto y tesis de diseño</p>
+    <h2 class="grande">En el espacio no hay aire, así que «aerodinámico» significa otra cosa.</h2>
+    <div class="dos">
+      <p class="lede">AURELIA-300 es un ala volante en forma de flecha ojival, de <b>120 m</b> de largo, que lleva <b>300 pasajeros</b> y <b>41 tripulantes</b> de la Tierra a Marte en 2 a 5 días, acelerando todo el trayecto a 1&nbsp;g.</p>
+      <p>Lleva nombre de mujer: Aurelia viene del latín <i>aurum</i>, oro, el color de los detalles que la distinguen. Es un nombre corto, luminoso y que suena bien en cualquier idioma. La forma de avión se justifica por cuatro razones reales, no por estética.</p>
+    </div>
+    <ol class="razones">
+      <li><h3>Polvo interplanetario</h3><p>A 875 km/s, un grano de polvo de 1 miligramo golpea con unos 380 kJ, como 90 g de TNT. Una nariz afilada y un área frontal mínima reducen cuántos granos encuentras. En el vacío, la forma de aguja es blindaje.</p></li>
+      <li><h3>Atmósfera en ambos extremos</h3><p>La Tierra tiene atmósfera densa y Marte una delgada (cerca de 1% de la terrestre). Un cuerpo sustentador puede despegar de pista, planear y usar el aire para frenar sin gastar energía.</p></li>
+      <li><h3>Plan B que planea</h3><p>Si el impulsor falla al regresar, la nave puede planear y aterrizar como avión en la Tierra. Una nave tipo cohete no puede.</p></li>
+      <li><h3>Las alas trabajan en el espacio</h3><p>La superficie superior de las alas es el radiador que expulsa el calor del reactor. Más área de ala = más enfriamiento. Forma y función son la misma pieza.</p></li>
+    </ol>
+    <aside class="nota">
+      <h3>Por qué 300 y no 6</h3>
+      <p>Con un viaje de días en lugar de meses, el costo dominante es la nave, no los víveres. Llevar 300 personas divide ese costo entre 50 veces más asientos. Seis personas es una expedición; 300 es una ruta comercial.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- RLR · visor 3D -->
+<section id="visor" class="seccion visor-sec">
+  <div class="ancho">
+    <p class="ceja">Modelo 3D interactivo</p>
+    <h2>Gírala, acércate, enciéndela</h2>
+    <p class="lede chico">El mismo modelo de los renders, con sus materiales: la línea aurora, las juntas en abanico, las escamas del vientre y la ranura del impulsor. Arrastra para girar, rueda o pellizca para acercarte.</p>
+  </div>
+  <div class="visor" data-visor data-base="/modelo/" data-draco="/vendor/draco/">
+    <canvas aria-label="Modelo 3D de AURELIA-300"></canvas>
+    <div class="cotas" data-cotas aria-hidden="true"></div>
+    <div class="carga"><span data-estado>Cargando la nave…</span><i><b data-progreso></b></i></div>
+    <div class="vistas" role="group" aria-label="Vistas">
+      <button type="button" data-vista="heroe" aria-pressed="true">Tres cuartos</button>
+      <button type="button" data-vista="planta">Planta</button>
+      <button type="button" data-vista="perfil">Perfil</button>
+      <button type="button" data-vista="vientre">Vientre</button>
+      <button type="button" data-vista="nariz">Nariz</button>
+      <button type="button" data-vista="domo">Domo</button>
+      <button type="button" data-vista="cola">Cola</button>
+    </div>
+    <div class="mandos" role="group" aria-label="Acciones">
+      <button type="button" data-accion="ima" aria-pressed="false"><span>Encender el IMA</span></button>
+      <button type="button" data-accion="atmosfera" aria-pressed="false"><span>Winglets a 25°</span></button>
+      <button type="button" data-accion="saludo"><span>El saludo</span></button>
+      <button type="button" data-accion="cotas" aria-pressed="false"><span>Cotas</span></button>
+      <button type="button" data-accion="sonido" aria-pressed="true" aria-label="Silenciar" class="icono"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+  <div class="ancho">
+    <ul class="pistas">
+      <li><b>Encender el IMA.</b> La luz nace en el centro de la ranura y corre hacia los extremos en 3 segundos, con un solo acorde en La. En reposo, la ranura late a 12 respiraciones por minuto.</li>
+      <li><b>Winglets a 25°.</b> Se levantan para la atmósfera y se aplanan en el espacio para sumar radiador, en 8 segundos exactos y con un clic suave al terminar.</li>
+      <li><b>El saludo.</b> Cuando empieza el abordaje, la línea aurora recorre una vez toda la nave, de la nariz a las puntas de las alas.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- RLR · misión -->
+<section id="mision" class="seccion">
+  <div class="ancho">
+    <p class="ceja">Perfil de misión</p>
+    <h2>Acelerar a 1&nbsp;g la mitad del camino y frenar la otra mitad</h2>
+    <p class="lede chico">Así el viaje dura días en vez de los ~7 meses de una misión actual, y los pasajeros sienten peso normal todo el trayecto: la aceleración es la gravedad artificial.</p>
+
+    <div class="calc">
+      <div class="calc-entrada">
+        <label for="dist">Distancia Tierra–Marte <output id="dist-o">78</output><span class="u">millones de km</span></label>
+        <input id="dist" type="range" min="55" max="400" step="1" value="78">
+        <div class="marcas-r"><span>55</span><span>225</span><span>400</span></div>
+      </div>
+      <div class="calc-salida">
+        <div><span class="u">Duración</span><b id="c-dias">2.1</b><span class="u">días</span><small id="c-horas">50 horas</small></div>
+        <div><span class="u">Velocidad máxima</span><b id="c-vel">875</b><span class="u">km/s</span><small id="c-luz">0.29 % de la velocidad de la luz</small></div>
+      </div>
+      <p class="formula">tiempo = 2 × √(distancia ÷ 9.81 m/s²) · velocidad máxima = √(distancia × 9.81 m/s²), a mitad de camino.</p>
+    </div>
+
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>Posición de los planetas</th><th>Distancia</th><th>Duración</th><th>Velocidad máxima (a mitad de camino)</th></tr></thead>
+      <tbody>
+        <tr><td>Máximo acercamiento (raro)</td><td>55 millones de km</td><td>1.7 días</td><td>735 km/s</td></tr>
+        <tr><td>Ventana favorable</td><td>78 millones de km</td><td>2.1 días</td><td>875 km/s</td></tr>
+        <tr><td>Distancia promedio</td><td>225 millones de km</td><td>3.5 días</td><td>1,485 km/s</td></tr>
+        <tr><td>Lados opuestos del Sol (rodeándolo)</td><td>~400 millones de km</td><td>4.7 días</td><td>1,980 km/s</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="chico">Incluso a 1,980 km/s la nave va a menos de 0.7% de la velocidad de la luz, así que no hay efectos relativistas que diseñar.</p>
+
+    <h3 class="sub">Fases del vuelo</h3>
+    <ol class="fases">
+      <li><b>Despegue horizontal</b> desde pista (aeropuerto espacial), ascenso suave con el impulsor a baja potencia. Sin calentamiento extremo: sube despacio, no a 28,000 km/h como un cohete.</li>
+      <li><b>Salida de órbita</b> y orientación de la nariz hacia el punto de encuentro con Marte.</li>
+      <li><b>Crucero de aceleración a 1&nbsp;g.</b> El «abajo» apunta hacia la cola: la nave es un edificio de 22 pisos volando de punta.</li>
+      <li><b>El Volteo</b> a mitad de camino: el impulsor se apaga 10 minutos y la nave gira 180°. Diez minutos de ingravidez programada, convertidos en el momento estelar del viaje.</li>
+      <li><b>Crucero de frenado a 1&nbsp;g,</b> con la cola por delante.</li>
+      <li><b>Rampa marciana</b> (opcional): las últimas 12 horas el frenado baja a 0.38&nbsp;g, la gravedad de Marte, para que el cuerpo llegue ya adaptado. Añade unas horas al trayecto.</li>
+      <li><b>Entrada y aterrizaje en Marte:</b> descenso vertical con el impulsor, usando el aire marciano solo como freno auxiliar.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- RLR · propulsión y energía -->
+<section id="propulsion" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">Propulsión</p>
+    <h2>Impulsor Métrico Aurelia (IMA)</h2>
+    <div class="dos">
+      <p class="lede chico">Empuja contra el propio tejido del espacio-tiempo, sin combustible que expulsar y sin chorro de fuego. Es el único elemento de ciencia ficción del diseño; todo lo demás se apoya en tecnología real o en desarrollo.</p>
+      <p><b>Por qué tiene que ser así.</b> Un cohete necesita cargar su propia masa de reacción. Para llegar a 875 km/s con química haría falta un tanque varios órdenes de magnitud más grande que la nave. Solo un impulsor sin propelente permite la forma esbelta de avión.</p>
+    </div>
+    <figure class="foto ancha">
+      <picture><source type="image/webp" srcset="/img/cola-960.webp 960w, /img/cola-1600.webp 1600w, /img/cola-2400.webp 2400w" sizes="(min-width: 1200px) 1140px, 100vw"><img width="1600" height="900" src="/img/cola-1600.webp" alt="La ranura del IMA en el borde de salida: una línea de luz blanco-cian de 40 m" loading="lazy"></picture>
+      <figcaption>La ranura del IMA: cuatro emisores en una línea de luz blanco-cian de 40 m en el borde de salida.</figcaption>
+    </figure>
+    <ul class="tarjetas">
+      <li><h3>Cuatro emisores</h3><p>Alineados en una ranura horizontal a lo largo del borde de salida. Encendidos, dibujan una línea de luz blanco-cian de 40 m. Con tres de los cuatro se completa la misión.</p></li>
+      <li><h3>Empuje vectorial</h3><p>El campo se puede inclinar unos grados para maniobrar sin timones.</p></li>
+      <li><h3>Silencio total</h3><p>Sin turbinas ni combustión, la cabina no vibra ni ruge. Es la diferencia de comodidad más grande frente a cualquier avión actual.</p></li>
+      <li><h3>Propulsores de actitud</h3><p>Pequeños, en nariz y puntas de ala, para giros finos y para El Volteo.</p></li>
+    </ul>
+
+    <h3 class="sub">Energía: el verdadero corazón</h3>
+    <div class="cifras">
+      <div><b>~1,350</b><span class="u">toneladas</span><small>masa al despegue</small></div>
+      <div><b>5.2 × 10¹⁷</b><span class="u">joules</span><small>en cada mitad del viaje</small></div>
+      <div><b>~6</b><span class="u">teravatios</span><small>potencia media</small></div>
+    </div>
+    <p>Llevar ~1,350 toneladas a 875 km/s exige del orden de 5.2 × 10¹⁷ joules en cada mitad del viaje, una potencia media cercana a 6 teravatios: más que toda la electricidad que genera el mundo en promedio (cifra aproximada). La fuente:</p>
+    <ul class="lista">
+      <li><b>Dos reactores de fusión aneutrónica protón-boro (p-B11),</b> en el centro de la nave, separados entre sí. Esta fusión libera partículas cargadas y casi no produce neutrones, así que casi no irradia a los pasajeros y su energía se puede convertir directo en electricidad.</li>
+      <li><b>Banco de supercapacitores</b> para aterrizar con los reactores en mínimo y para picos de demanda.</li>
+      <li><b>Redundancia:</b> cada reactor por sí solo mantiene la nave a 0.5&nbsp;g y todos los sistemas de vida.</li>
+    </ul>
+    <ol class="escalera" aria-label="La escalera de lo real a lo imaginado">
+      <li><b>Fusión para cohetes</b><span>Direct Fusion Drive, en investigación</span></li>
+      <li><b>Antimateria</b><span>Física conocida, producción inviable hoy</span></li>
+      <li><b>Métrica de Alcubierre</b><span>Matemáticamente válida, requiere energía negativa</span></li>
+      <li><b>IMA</b><span>Lo que imaginamos</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- RLR · forma y dimensiones -->
+<section id="forma" class="seccion">
+  <div class="ancho">
+    <p class="ceja">Forma y dimensiones</p>
+    <h2>Una sola pieza continua</h2>
+    <p class="lede chico">Un ala volante en flecha ojival (como el ala del Concorde, pero fundida con el fuselaje), sin cola vertical ni fuselaje tubular. Vista desde arriba es un triángulo alargado de bordes curvos; vista de lado, una hoja delgada con un lomo suave donde vive la cabina.</p>
+  </div>
+  <div class="planos">
+    <figure class="plano plano-planta">
+      <div class="plano-lienzo"><div class="plano-img">
+        <img width="1600" height="896" src="/img/planta-1600.webp" srcset="/img/planta-960.webp 960w, /img/planta-1600.webp 1600w, /img/planta-2560.webp 2560w" sizes="(min-width: 1200px) 1140px, 100vw" alt="Planta superior ortográfica de AURELIA-300" loading="lazy">
+        <svg class="cotas-svg" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">
+          <line x1="24" y1="530" x2="976" y2="530"/><line x1="24" y1="520" x2="24" y2="540"/><line x1="976" y1="520" x2="976" y2="540"/>
+          <line x1="985" y1="42" x2="985" y2="518"/><line x1="975" y1="42" x2="995" y2="42"/><line x1="975" y1="518" x2="995" y2="518"/>
+        </svg>
+        <span class="et et-largo">120 m</span><span class="et et-env">60 m</span>
+      </div></div>
+      <figcaption>Planta superior. El Domo Estelar al 30% del largo, el óculo del Santuario justo detrás, el nombre AURELIA y el emblema cerca de la cola, junto al puerto de acoplamiento.</figcaption>
+    </figure>
+    <figure class="plano plano-perfil">
+      <div class="plano-lienzo">
+        <img width="1600" height="448" src="/img/perfil-1600.webp" srcset="/img/perfil-960.webp 960w, /img/perfil-1600.webp 1600w, /img/perfil-2560.webp 2560w" sizes="(min-width: 1200px) 1140px, 100vw" alt="Perfil lateral ortográfico de AURELIA-300" loading="lazy">
+      </div>
+      <figcaption>Perfil lateral. Espesor máximo de 12 m al 60% del largo; las puntas de las alas bajan a 30 cm.</figcaption>
+    </figure>
+    <figure class="plano plano-vientre">
+      <div class="plano-lienzo">
+        <img width="1600" height="896" src="/img/vientre-1600.webp" srcset="/img/vientre-960.webp 960w, /img/vientre-1600.webp 1600w, /img/vientre-2560.webp 2560w" sizes="(min-width: 1200px) 1140px, 100vw" alt="Vientre de AURELIA-300 en cerámica negra con la matrícula AUR-300-01" loading="lazy">
+      </div>
+      <figcaption>Vientre plano y ligeramente cóncavo, tipo waverider, todo en cerámica negra. Matrícula AUR-300-01 en gris grafito, apenas visible.</figcaption>
+    </figure>
+  </div>
+  <div class="ancho">
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>Medida</th><th>Valor</th><th>Referencia</th></tr></thead>
+      <tbody>
+        <tr><td>Largo</td><td>120 m</td><td>Airbus A380: 73 m</td></tr>
+        <tr><td>Envergadura</td><td>60 m</td><td>La mitad del largo: proporción de flecha</td></tr>
+        <tr><td>Espesor máximo</td><td>12 m, al 60% del largo</td><td>Ahí caben las 22 cubiertas</td></tr>
+        <tr><td>Flecha del borde de ataque</td><td>74° en la raíz, 58° hacia las puntas</td><td>Curva ojival continua</td></tr>
+        <tr><td>Masa al despegue</td><td>~1,350 t, de las cuales ~200 t son agua y ~110 t comida</td><td>A380 lleno: 575 t</td></tr>
+        <tr><td>Superficie de radiador (lomo de las alas)</td><td>~2,400 m²</td><td>Expulsa el calor de los reactores</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 class="sub">Pieza por pieza</h3>
+    <dl class="piezas">
+      <div><dt>Nariz «aguja estelar»</dt><dd>Punta de aguja de 5 m, ligeramente aplanada, en cerámica de ultra-alta temperatura. Es el primer escudo contra el polvo.</dd></div>
+      <div><dt>Lomo o «espina dorsal»</dt><dd>Una cresta suave que corre de la nariz a la cola. A 30% del largo se abre el Domo Estelar, una burbuja transparente en forma de gota de 18 m, casi a ras del casco, que es el mirador de pasajeros. Justo detrás, un óculo de 3 m da luz de estrellas al Santuario.</dd></div>
+      <div><dt>Vientre</dt><dd>Plano y ligeramente cóncavo, tipo waverider (la nave «surfea» su propia onda de choque al entrar en atmósfera). Todo en cerámica negra.</dd></div>
+      <div><dt>Alas</dt><dd>Se adelgazan hasta 30 cm en las puntas. Las puntas tienen winglets plegables que se levantan 25° en atmósfera para estabilidad y se aplanan en el espacio para sumar radiador.</dd></div>
+      <div><dt>Cola</dt><dd>Borde de salida casi recto con la ranura del IMA de 40 m al centro, que brilla blanco-cian al encenderse. Flanqueada por dos aletas de control móviles (elevones) para el planeo.</dd></div>
+      <div><dt>Puente de mando</dt><dd>Sin parabrisas tradicional. Una ranura de visión de ALON (cristal de aluminio) integrada en la base de la nariz, y todo lo demás por cámaras.</dd></div>
+      <div><dt>Accesos</dt><dd>Una escalinata ventral que se despliega del vientre al 60% del largo, dos puertas laterales en la raíz de las alas y un puerto de acoplamiento dorsal cerca de la cola para conectar con estaciones orbitales.</dd></div>
+      <div><dt>Tren de aterrizaje</dt><dd>Triciclo retráctil para pistas en la Tierra, más cuatro patas telescópicas para aterrizaje vertical en Marte, donde no hay pistas.</dd></div>
+      <div><dt>Luces</dt><dd>Línea continua verde aurora en todo el borde de ataque, luces de navegación en las puntas y la ranura del impulsor como «firma» luminosa trasera.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- RLR · materiales -->
+<section id="materiales" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">Materiales</p>
+    <h2>Cada zona, el material que resuelve su problema</h2>
+    <p class="lede chico">Calor en el vientre y la nariz, polvo al frente, radiación alrededor de la gente, y ligereza en todo.</p>
+    <div class="tabla-env">
+    <table class="mat">
+      <thead><tr><th>Zona</th><th>Material</th><th>Por qué</th></tr></thead>
+      <tbody>
+        <tr><td>Estructura primaria (costillas y largueros)</td><td>Compuesto de nanotubos de carbono; uniones en aluminuro de titanio</td><td>Más resistente que el acero a una fracción del peso</td></tr>
+        <tr><td>Nariz y bordes de ataque</td><td>Cerámicas de ultra-alta temperatura (carburo de hafnio, diboruro de zirconio)</td><td>Aguantan más de 2,500 °C al entrar en atmósfera</td></tr>
+        <tr><td>Vientre</td><td>Carbono-carbono reforzado bajo losetas cerámicas negras</td><td>Escudo térmico reutilizable para cada entrada</td></tr>
+        <tr><td>Lomo y alas (radiadores)</td><td>Paneles radiadores con capa reflectora solar óptica</td><td>Rebotan la luz del Sol y emiten el calor del reactor en infrarrojo</td></tr>
+        <tr><td>Escudo anti-polvo (nariz y cola)</td><td>Escudo Whipple multicapa: láminas separadas por vacío</td><td>La primera capa pulveriza el grano y las siguientes absorben la nube</td></tr>
+        <tr><td>Piel exterior</td><td>Polímero autorreparable sobre el compuesto</td><td>Sella solo los micro-impactos</td></tr>
+        <tr><td>Blindaje de radiación</td><td>Tanques de agua alrededor de las cubiertas + polietileno con boro</td><td>El hidrógeno frena partículas; el agua es blindaje y reserva a la vez</td></tr>
+        <tr><td>Domo Estelar, óculo y ventanas</td><td>ALON (cristal de aluminio) en tres capas, con película de oro</td><td>Transparente, tres veces más duro que el vidrio; el oro bloquea infrarrojo</td></tr>
+        <tr><td>Paneles interiores</td><td>Compuesto de bambú y micelio</td><td>Ligero, cálido al tacto, de aspecto natural</td></tr>
+        <tr><td>Tapicería y alfombras</td><td>Lana merino y lana técnica</td><td>La lana es retardante de fuego por naturaleza; ya se usa en asientos de avión</td></tr>
+        <tr><td>Superficies de contacto</td><td>Aluminio anodizado champagne y cerámica mate</td><td>Premium, fácil de limpiar, sin brillos que cansen la vista</td></tr>
+        <tr><td>Termas</td><td>Láminas delgadas de basalto, cedro y cerámica antiderrapante</td><td>La piedra guarda calor y la madera resiste el vapor</td></tr>
+        <tr><td>Santuario</td><td>Fieltro de lana y madera clara</td><td>Absorben el sonido hasta dejar la sala en silencio</td></tr>
+        <tr><td>Clínica</td><td>Cerámica sin juntas y aleación de cobre en manijas y barandales</td><td>El cobre elimina microbios por contacto; sin juntas no hay dónde se escondan</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · colores -->
+<section id="colores" class="seccion">
+  <div class="ancho">
+    <p class="ceja">Colores y acabados</p>
+    <h2>Blanca arriba, negra abajo, una sola línea iridiscente entre ambos mundos</h2>
+    <p class="lede chico">Cada color tiene una razón térmica, no solo de imagen: el blanco refleja el Sol, el negro es el escudo térmico y el oro bloquea infrarrojo.</p>
+    <h3 class="sub">Exterior</h3>
+    <ul class="paleta">
+      <li><i style="background:#F2F0EA"></i><b>Blanco perla cerámico, satinado</b><code>#F2F0EA</code><span>Todo el lomo y la cara superior de las alas. Refleja la luz solar; es la capa reflectora de los radiadores.</span></li>
+      <li><i style="background:#121315;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)"></i><b>Negro obsidiana mate</b><code>#121315</code><span>Vientre, nariz y bordes de ataque. Color natural de la cerámica térmica.</span></li>
+      <li><i style="background:linear-gradient(90deg,#0E7C61,#1FB5A8,#3A6FD8)"></i><b>Aurora iridiscente</b><code>#0E7C61 → #1FB5A8 → #3A6FD8</code><span>Línea de 15 cm donde se encuentran blanco y negro, de la nariz a las puntas. Color estructural (nanoestructura, como un ala de mariposa): no se decolora con la radiación UV.</span></li>
+      <li><i style="background:#C9A24A"></i><b>Oro champagne</b><code>#C9A24A</code><span>Película del Domo y de las ventanas, filete fino alrededor del Domo. Bloquea el infrarrojo del Sol.</span></li>
+      <li><i style="background:#CFF6FF;box-shadow:0 0 18px #CFF6FF88"></i><b>Brillo del impulsor</b><code>#CFF6FF</code><span>Ranura de la cola al encenderse. Firma luminosa de la nave.</span></li>
+    </ul>
+    <div class="identidad">
+      <img src="/emblema.svg" alt="Emblema de AURELIA: una A formada por la silueta de la nave dentro de un anillo" width="120" height="120" loading="lazy">
+      <p><b>Identidad.</b> El nombre AURELIA en letras finas y muy espaciadas de titanio color champagne, embutidas a ras del casco sobre el lomo, cerca de la cola. Al lado va el emblema: una A formada por la silueta de la nave vista desde arriba, dentro de un anillo fino. Matrícula AUR-300-01 en el vientre, en gris grafito, apenas visible.</p>
+    </div>
+    <h3 class="sub">Interior</h3>
+    <ul class="paleta">
+      <li><i style="background:#EDE6D8"></i><b>Marfil lana</b><code>#EDE6D8</code><span>Paredes, tapicería de cabinas.</span></li>
+      <li><i style="background:#6B4A33"></i><b>Nogal (tono del bambú)</b><code>#6B4A33</code><span>Paneles, mesas, pasamanos.</span></li>
+      <li><i style="background:#2B2D31;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)"></i><b>Grafito</b><code>#2B2D31</code><span>Pisos, marcos, controles.</span></li>
+      <li><i style="background:#1FB5A8"></i><b>Aurora</b><code>#1FB5A8</code><span>Acentos mínimos: cojines, líneas de luz de piso, señalética.</span></li>
+      <li><i style="background:#C9A24A"></i><b>Champagne</b><code>#C9A24A</code><span>Detalles metálicos, numeración de suites.</span></li>
+    </ul>
+    <p class="nota-luz"><b>Luz:</b> LED circadiano que imita un día terrestre: blanco frío de 5,000 K en la «mañana», cálido de 2,700 K en la «tarde» y ámbar tenue de noche. En un viaje sin amaneceres, la luz es el reloj del cuerpo.</p>
+  </div>
+</section>
+
+<!-- RLR · interior -->
+<section id="interior" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">Configuración interior para 300 personas</p>
+    <h2>Un edificio de 22 pisos acostado dentro del ala</h2>
+    <div class="cifras">
+      <div><b>~6,100</b><span class="u">m² habitables</span><small>cerca de 18 m² por persona</small></div>
+      <div><b>692</b><span class="u">lugares comunes</span><small>2.3 por pasajero: nadie hace fila</small></div>
+      <div><b>~280</b><span class="u">m² por piso</span><small>rebanadas de ~40 m de ancho</small></div>
+    </div>
+    <p>Como el 99% del viaje se vuela acelerando, el «abajo» apunta a la cola y los pisos van perpendiculares al largo de la nave. Cada pasajero duerme en cabina privada con baño propio.</p>
+    <p><b>El truco de la doble gravedad.</b> En atmósfera (unos 40 minutos al salir y 40 al llegar) el «abajo» es el vientre y los pisos quedan como paredes. Por eso cada cabina tiene asientos-cuna que giran 90° solos, como la canastilla de una rueda de la fortuna. Durante esas fases todos van sentados, las áreas comunes cierran y el agua de las Termas baja a sus tanques.</p>
+
+    <div class="corte" data-corte>
+      <div class="corte-svg" data-corte-svg aria-live="polite"></div>
+      <div class="corte-info" data-corte-info>
+        <span class="n">Cubierta</span>
+        <b>Toca una cubierta</b>
+        <p>Distribución de la nariz a la cola. En crucero, la nariz es «arriba». Corte a escala: 120 m de largo, 12 m de espesor.</p>
+      </div>
+    </div>
+    <p class="chico">El núcleo central atraviesa todas las cubiertas con tres elevadores, escalera y el refugio contra tormentas solares. A proa van el puente de mando y el escudo frontal; a popa, los dos reactores y los emisores del IMA; en las raíces de las alas, ~100 t de carga para Marte, la reserva de comida y las cápsulas de escape.</p>
+
+    <div class="tabla-env">
+    <table class="cubiertas">
+      <thead><tr><th>Cubierta</th><th>Espacio</th><th>Qué hay</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Ejecutiva</td><td>Cabina Principal, Cabina Secundaria y la Sala de Decisiones entre ambas, con acceso directo al puente de mando</td></tr>
+        <tr><td>2</td><td>Mirador</td><td>El Domo Estelar como ventanal panorámico, bar y sala de estar para 90, y 6 miradores privados para dos</td></tr>
+        <tr><td>3</td><td>Santuario y Biblioteca</td><td>Sala de silencio para 40 bajo un óculo de estrellas; biblioteca y salón de trabajo para 50</td></tr>
+        <tr><td>4</td><td>Comedor</td><td>Restaurante de 150 lugares con cocina abierta, dos turnos por comida</td></tr>
+        <tr><td>5</td><td>Auditorio y Café</td><td>Cine, charlas y música en vivo para 110; café para 40, abierto las 24 horas</td></tr>
+        <tr><td>6</td><td>Jardín</td><td>Plantas vivas, sendero circular, casa de té y huerto de hierbas, para 60</td></tr>
+        <tr><td>7–8</td><td>Suites</td><td>18 suites de 20 m² con tina para dos</td></tr>
+        <tr><td>9–15</td><td>Cabinas</td><td>110 cabinas dobles de 11 m² y 40 individuales de 7 m², todas con baño propio</td></tr>
+        <tr><td>16</td><td>Termas</td><td>Alberca caliente, poza fría, vapor, sauna y regaderas de lluvia, para 60</td></tr>
+        <tr><td>17</td><td>Movimiento y Club infantil</td><td>Gimnasio, estudio de yoga y danza, 4 salas de masaje y 2 mesas de ping pong, para 50; club infantil para 30</td></tr>
+        <tr><td>18</td><td>Clínica y Farmacia</td><td>6 camas, quirófano, sala de aislamiento, sillón dental y farmacia</td></tr>
+        <tr><td>19–20</td><td>Granja</td><td>Cultivo vertical aeropónico, cuarto de hongos y biorreactor de proteína</td></tr>
+        <tr><td>21</td><td>Tripulación</td><td>41 camarotes y sala de descanso</td></tr>
+        <tr><td>22</td><td>Servicios</td><td>Cocina central, cámaras frías, despensa, lavandería y planta de agua</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 class="sub">Dónde se duerme</h3>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>Tipo</th><th>Cantidad</th><th>Pasajeros</th><th>Tamaño</th><th>Qué incluye</th></tr></thead>
+      <tbody>
+        <tr><td>Cabina Principal</td><td>1</td><td>2</td><td>85 m²</td><td>Recámara, oficina privada, baño con tina y vapor, vestidor y comedor para 6</td></tr>
+        <tr><td>Cabina Secundaria</td><td>1</td><td>2</td><td>55 m²</td><td>Recámara, oficina para dos y baño con regadera doble</td></tr>
+        <tr><td>Suite</td><td>18</td><td>36</td><td>20 m²</td><td>Cama king, tina para dos, sala y pared completa de ventana virtual</td></tr>
+        <tr><td>Cabina doble</td><td>110</td><td>220</td><td>11 m²</td><td>Cama matrimonial o dos individuales, baño con regadera de lluvia, sala para dos</td></tr>
+        <tr><td>Cabina individual</td><td>40</td><td>40</td><td>7 m²</td><td>Cama individual, baño con regadera de lluvia, escritorio plegable</td></tr>
+      </tbody>
+      <tfoot><tr><td>Total</td><td>170</td><td>300</td><td colspan="2"></td></tr></tfoot>
+    </table>
+    </div>
+    <p>Todas llevan asientos-cuna, ventana virtual OLED con las cámaras exteriores en vivo, aislamiento acústico de 55 dB y control propio de luz y temperatura. Treinta cabinas dobles se comunican por pares para familias.</p>
+    <p><b>Tripulación (41):</b> 3 pilotos-comandantes, 3 ingenieros de reactor e impulsor, 1 jefe de comunicaciones y sistemas, 3 médicos, 2 enfermeros, 1 farmacéutico, 1 jefe de cabina, 14 sobrecargos, 6 chefs, 2 agrónomos, 3 terapeutas e instructores de bienestar y 2 guías infantiles.</p>
+  </div>
+</section>
+
+<!-- RLR · cubierta ejecutiva -->
+<section id="ejecutiva" class="seccion">
+  <div class="ancho">
+    <p class="ceja">Cubierta Ejecutiva</p>
+    <h2>El centro de decisiones de la nave</h2>
+    <p class="lede chico">La cubierta 1, justo detrás del puente de mando. La Cabina Principal y la Cabina Secundaria comparten una Sala de Decisiones entre ambas, y cada oficina tiene puerta directa a ella. Un corredor privado lleva al puente en 15 segundos.</p>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>Espacio</th><th>Superficie</th><th>Conecta con</th></tr></thead>
+      <tbody>
+        <tr><td>Cabina Principal</td><td>85 m²</td><td>Sala de Decisiones (desde su oficina) y corredor privado</td></tr>
+        <tr><td>Sala de Decisiones</td><td>45 m²</td><td>Ambas oficinas y el puente de mando</td></tr>
+        <tr><td>Cabina Secundaria</td><td>55 m²</td><td>Sala de Decisiones (desde su oficina)</td></tr>
+        <tr><td>Vestíbulo y corredor privado</td><td>15 m²</td><td>Elevador del núcleo y puente de mando</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="tres">
+      <div>
+        <h3>Cabina Principal <small>85 m², para 2</small></h3>
+        <ul class="lista">
+          <li><b>Oficina privada:</b> escritorio de nogal, sillón-cuna ergonómico y pantalla curva de 49" con la cámara detrás del panel, para mirar a los ojos en cada videollamada. Consola con el estado de la nave en tiempo real y puerta directa a la Sala de Decisiones.</li>
+          <li><b>Recámara:</b> cama king sobre una plataforma-cuna que gira 90° en las fases atmosféricas. En ingravidez, un edredón de sujeción suave te mantiene en la cama.</li>
+          <li><b>Ventana real:</b> un ojo de buey de ALON de 1.2 m, la única ventana privada de la nave, más una pared completa de ventana virtual.</li>
+          <li><b>Baño:</b> regadera de lluvia doble, tina de inmersión para dos, cabina de vapor y lavabos dobles en basalto.</li>
+          <li><b>Vestidor y comedor privado para 6,</b> con chef asignado y cocina de servicio propia.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Cabina Secundaria <small>55 m², para 2</small></h3>
+        <p>Recámara con cama king-cuna, baño con regadera doble y una oficina para dos con su propia puerta a la Sala de Decisiones. Es para un socio, un director o el equipo de confianza.</p>
+      </div>
+      <div>
+        <h3>Sala de Decisiones <small>45 m²</small></h3>
+        <ul class="lista">
+          <li>Mesa ovalada para 10 en nogal y basalto, con sillas-cuna.</li>
+          <li>Muro de video envolvente de 8 m con cámaras detrás de la pantalla: quien llama ve a cada persona de frente.</li>
+          <li>Aislamiento acústico total, audio dirigido y cancelación de eco. Lo que se dice ahí no sale de ahí.</li>
+          <li>Panel con los datos del puente: posición, energía, reservas de agua y comida, y salud de la nave.</li>
+          <li>Pizarrón digital y mesa táctil para trabajar documentos entre varios.</li>
+          <li>Una secretaria de IA que levanta el acta, registra cada acuerdo con responsable y fecha y le da seguimiento.</li>
+        </ul>
+      </div>
+    </div>
+    <h3 class="sub">Decidir rápido aunque la Tierra esté lejos</h3>
+    <p>La física pone un límite que ningún motor quita: la luz tarda de 3 a 22 minutos de Marte a la Tierra, y lo mismo de regreso. Una videollamada en vivo con la Tierra solo funciona cerca de ella (a la distancia de la Luna el retraso es de 1.3 segundos). La nave lo resuelve en cinco capas:</p>
+    <ol class="capas">
+      <li><b>Enlace láser</b> de gigabits por segundo, con satélites relé en órbita alrededor del Sol. Así no se pierde la señal cuando el Sol queda entre la nave y la Tierra, un apagón que hoy dura unas dos semanas.</li>
+      <li><b>Juntas por rondas:</b> cada intervención se graba, y la IA la transcribe, resume y traduce. La otra parte responde con todo el contexto. Una decisión que tomaría una hora de llamada se cierra en pocas rondas, sin silencios de espera.</li>
+      <li><b>Delegados de IA:</b> antes del viaje, cada equipo en la Tierra deja un agente de IA entrenado con sus criterios, que contesta al instante en la Sala. La persona real confirma o corrige en la siguiente ronda.</li>
+      <li><b>Centro de datos a bordo:</b> copia cifrada de la información de las empresas y modelos de IA que funcionan sin conexión. El trabajo no se detiene si se pierde la señal.</li>
+      <li><b>En vivo a bordo:</b> videollamada instantánea entre la Sala, cualquier cabina, el puente y la tripulación.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- RLR · alimentación -->
+<section id="alimentacion" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">Alimentación y autonomía</p>
+    <h2>Se come fresco, y la nave aguanta más de dos años</h2>
+    <p class="lede chico">Si la nave queda detenida puede alimentar a sus 341 personas más de dos años. Lo logra con cuatro capas: comida fresca, una reserva de 12 meses y dos fuentes que producen a bordo sin parar.</p>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>Capa</th><th>Qué es</th><th>Cantidad</th><th>Alcanza para</th></tr></thead>
+      <tbody>
+        <tr><td>Fresca</td><td>Ingredientes frescos en cámaras frías, cocinados a diario</td><td>~6 t</td><td>10 días, el doble del viaje más largo</td></tr>
+        <tr><td>Reserva estratégica</td><td>Comida liofilizada y termoestabilizada, empacada por platillo</td><td>~100 t</td><td>12 meses</td></tr>
+        <tr><td>Granja vertical</td><td>Cultivo aeropónico en las cubiertas 19 y 20</td><td>~40 t de verdura y fruta al año</td><td>Indefinido</td></tr>
+        <tr><td>Biorreactor de proteína</td><td>Microbios que convierten CO₂ e hidrógeno en proteína, con la energía del reactor</td><td>~9 t de proteína al año: toda la que necesita la nave</td><td>Indefinido</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="chico">Base del cálculo: 2,500 kcal y 70 g de proteína por persona al día. Las 341 personas comen ~600 kg diarios de comida fresca, o ~270 kg en seco. Las cifras de la granja y el biorreactor son metas de diseño.</p>
+    <div class="tres">
+      <div><h3>La reserva <small>raíces de las alas</small></h3><p>Está empacada por platillo y rota un menú de 21 días, así que en tres semanas no se repite una comida. Ocupa las raíces de las alas, y como la comida es rica en hidrógeno, también funciona como blindaje extra contra la radiación.</p></div>
+      <div><h3>La granja <small>cubiertas 19 y 20</small></h3><p>Tiene ~560 m² de piso con estantes de 6 niveles, unos 3,000 m² de cultivo bajo luz LED: lechuga, espinaca, hierbas, jitomate, chile, pepino, fresas y germinados. Un cuarto de hongos crece sobre los residuos de la propia granja. Unos 320 g de verdura y fruta fresca por persona al día. Se riega con el agua reciclada y respira el CO₂ de la cabina.</p></div>
+      <div><h3>El biorreactor de proteína</h3><p>Usa microbios que, con electricidad, convierten CO₂ e hidrógeno en una harina de proteína neutra. No es ficción: hoy ya se produce así en Finlandia (Solein, de Solar Foods). Con la energía de fusión de la nave, cubre la proteína de todos. Un módulo de fermentación de precisión hace leche, quesos y huevo sin animales, y las algas espirulina quedan de respaldo.</p></div>
+    </div>
+    <p><b>Ciclo cerrado.</b> El CO₂ que exhalan los pasajeros alimenta el biorreactor y la granja. Los residuos orgánicos van a un biodigestor que devuelve fertilizante a la granja. Nada se tira.</p>
+    <h3 class="sub">Cocinas</h3>
+    <ul class="lista">
+      <li><b>Cocina central (cubierta 22):</b> cámaras frías, despensa y producción de las 1,000 comidas diarias.</li>
+      <li><b>Cocina abierta del Comedor (cubierta 4):</b> donde se termina y se sirve, a la vista.</li>
+      <li><b>Cocina de servicio de la Cabina Principal:</b> con chef asignado y comedor para 6.</li>
+      <li><b>Café 24 horas (cubierta 5):</b> café, té, pan del día y fruta de la granja.</li>
+    </ul>
+    <p><b>Menú:</b> tres comidas y el Café, con cocina mexicana, mediterránea y japonesa que rotan. Al abordar se registran alergias y dietas: vegetariana, vegana, kosher, halal o sin gluten.</p>
+    <h3 class="sub">Si la nave queda detenida en el espacio</h3>
+    <ol class="capas">
+      <li><b>Con gravedad:</b> el impulsor sigue a 1&nbsp;g en vaivén, acelerando y frenando en ida y vuelta, sin alejarse más de unos 5 millones de km. La vida a bordo sigue igual.</li>
+      <li><b>En ahorro de energía:</b> el impulsor se apaga y se vive en ingravidez, con camas y asientos de sujeción, gimnasio diario y comida empacada para gravedad cero.</li>
+    </ol>
+    <p>En ambos casos, aire y agua siguen en circuito cerrado, los reactores tienen combustible para años y la comida dura más de dos años entre reserva y producción.</p>
+  </div>
+</section>
+
+<!-- RLR · cuerpo y espíritu -->
+<section id="cuidado" class="seccion">
+  <div class="ancho">
+    <p class="ceja">Cuidado del cuerpo y del espíritu</p>
+    <h2>Llegar a Marte mejor de como se salió de la Tierra</h2>
+    <p class="lede chico">El cuerpo es el pasajero principal: la nave lo cuida con agua, sueño, movimiento, comida, contacto y silencio.</p>
+    <div class="dos">
+      <div>
+        <h3>Agua sin escasez</h3>
+        <p>La nave carga ~200 t de agua porque es su blindaje contra la radiación. Bañarse no la gasta: la hace circular, y el 98% vuelve limpia al tanque. Por eso cada cabina tiene regadera de lluvia real, y las suites, tina.</p>
+        <h3>Las Termas <small>cubierta 16</small></h3>
+        <ul class="lista">
+          <li>Una casa de baños para 60 personas a la vez: alberca caliente a 38 °C, poza fría a 12 °C, vapor y sauna de cedro.</li>
+          <li>12 regaderas de lluvia en cabinas cerradas de piso a techo.</li>
+          <li>Es mixta. Horario familiar por la mañana; solo adultos por la tarde y la noche.</li>
+          <li>El agua baja a sus tanques 20 minutos antes de El Volteo y de cada fase atmosférica.</li>
+        </ul>
+        <h3>Baños mixtos</h3>
+        <ul class="lista">
+          <li>Todos los baños comunes son mixtos, y la privacidad la da la puerta, no la separación por género: 24 cabinas individuales cerradas de piso a techo, cada una con inodoro y lavabo, repartidas en las cubiertas comunes.</li>
+          <li>La única división es por edad: junto al Club infantil hay un baño familiar a escala de niño, para menores con su acompañante.</li>
+          <li>Todos los inodoros son de vacío, así que funcionan con cualquier gravedad, incluso durante El Volteo.</li>
+          <li>Sumados a los 170 baños privados de las cabinas, hay un baño por cada 1.5 pasajeros.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>La Clínica <small>cubierta 18</small></h3>
+        <p>La Tierra queda a entre 3 y 22 minutos-luz, así que no hay consulta en vivo: la clínica resuelve sola. 6 camas, 2 de ellas de terapia intensiva; quirófano, sala de aislamiento con aire independiente, laboratorio, ultrasonido, rayos X digitales y sillón dental; 3 médicos (urgencias, cirugía y medicina interna) y 2 enfermeros, con diagnóstico asistido por IA.</p>
+        <h3>La Farmacia</h3>
+        <p>Un farmacéutico la atiende, con inventario para 341 personas durante 12 meses. Los medicamentos personales se registran al abordar, y antes de El Volteo se ofrece el remedio contra el mareo espacial, común en quien flota por primera vez.</p>
+        <h3>El Santuario <small>cubierta 3</small></h3>
+        <p>Una sala circular de silencio para 40 personas, sin símbolos de ninguna tradición y abierta a todas. Cojines en anillos concéntricos bajo un óculo de 3 m que deja ver las estrellas reales. Hay respiración y meditación guiadas al amanecer y al atardecer de a bordo.</p>
+        <h3>Sueño</h3>
+        <p>El impulsor no hace ruido, las cabinas aíslan 55 dB, la luz sigue un ciclo de día terrestre y la temperatura baja a 19 °C por la noche.</p>
+        <h3>Movimiento y tacto <small>cubierta 17</small></h3>
+        <p>Gimnasio, estudio de yoga y danza, 4 salas de masaje y dos mesas de ping pong. A 1&nbsp;g el cuerpo se entrena igual que en la Tierra, sin las máquinas especiales de una estación espacial.</p>
+        <h3>Comida</h3>
+        <p>Cocina fresca hecha a bordo, con hierbas del Jardín, tres comidas al día y el Café abierto las 24 horas.</p>
+      </div>
+    </div>
+    <figure class="foto ancha">
+      <picture><source type="image/webp" srcset="/img/domo-960.webp 960w, /img/domo-1600.webp 1600w, /img/domo-2400.webp 2400w" sizes="(min-width: 1200px) 1140px, 100vw"><img width="1600" height="900" src="/img/domo-1600.webp" alt="El Domo Estelar: vidrio dorado con el aro de titanio champagne y el Mirador iluminado en cálido" loading="lazy"></picture>
+      <figcaption>El Domo Estelar, una gota de 18 m de ALON con película de oro y un solo aro de titanio champagne. Debajo, el Mirador con luz cálida indirecta; detrás, el óculo del Santuario.</figcaption>
+    </figure>
+    <h3 class="sub">Romance</h3>
+    <p>La nave da a las parejas vista, privacidad y tiempo:</p>
+    <ul class="lista">
+      <li>Seis miradores para dos bajo el Domo Estelar: alcobas privadas con sillón doble y vista real al espacio, reservables por hora, con servicio de cena.</li>
+      <li>Suites con tina para dos y pared completa de ventana virtual.</li>
+      <li>Cena privada en la casa de té del Jardín.</li>
+      <li>El Volteo en privado: quien lo prefiera vive los diez minutos de ingravidez en su cabina.</li>
+      <li>Privacidad real: aislamiento acústico entre cabinas y modo «no molestar», que también pausa el servicio.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- RLR · ritmo del viaje -->
+<section id="ritmo" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">Ritmo del viaje</p>
+    <h2>84 horas, 43 de ellas libres</h2>
+    <p class="lede chico">Un viaje promedio dura 84 horas (3.5 días) y, después de dormir y comer, a cada pasajero le quedan unas 43 horas libres. Los espacios comunes se dimensionaron para llenar ese tiempo sin filas.</p>
+    <div class="barra-tiempo" role="img" aria-label="Uso del tiempo en un viaje de 84 horas: 43 libres, 26 de sueño, 10 de comidas, 3 de seguridad, 1.5 de despegue y aterrizaje, 0.5 de El Volteo">
+      <span style="flex:43" class="t-libre"><b>43 h</b> Tiempo libre</span>
+      <span style="flex:26" class="t-sueno"><b>26 h</b> Sueño</span>
+      <span style="flex:10" class="t-comida"><b>10 h</b> Comidas</span>
+      <span style="flex:3" class="t-seg" title="Sesión de seguridad y preparación para Marte: 3 h"></span>
+      <span style="flex:1.5" class="t-desp" title="Despegue y aterrizaje, sentado: 1.5 h"></span>
+      <span style="flex:0.5" class="t-volteo" title="El Volteo, con su preparación: 0.5 h"></span>
+    </div>
+    <div class="tabla-env">
+    <table class="compacta">
+      <thead><tr><th>Uso del tiempo en un viaje de 84 horas</th><th>Horas</th></tr></thead>
+      <tbody>
+        <tr><td>Tiempo libre</td><td>43</td></tr>
+        <tr><td>Sueño (3 noches y una siesta larga)</td><td>26</td></tr>
+        <tr><td>Comidas (10 servicios)</td><td>10</td></tr>
+        <tr><td>Sesión de seguridad y preparación para Marte</td><td>3</td></tr>
+        <tr><td>Despegue y aterrizaje, sentado</td><td>1.5</td></tr>
+        <tr><td>El Volteo, con su preparación</td><td>0.5</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="chico">En el viaje más corto (41 horas) quedan unas 19 horas libres; en el más largo (113 horas), unas 60.</p>
+    <h3 class="sub">Con qué se llenan las horas libres</h3>
+    <ul class="tarjetas seis">
+      <li><h3>Aprender</h3><p>Charlas diarias en el Auditorio sobre Marte: su geología, la vida en la colonia y cómo moverse a 0.38&nbsp;g.</p></li>
+      <li><h3>Trabajar</h3><p>Biblioteca y salón de trabajo con enlace láser. Los mensajes tardan de 3 a 22 minutos, así que se trabaja con correo y video grabado, no con llamadas en vivo.</p></li>
+      <li><h3>Cuidarse</h3><p>Termas, gimnasio, masaje y Santuario, abiertos de 6:00 a 24:00, hora de a bordo.</p></li>
+      <li><h3>Convivir</h3><p>Bar del Mirador, cenas largas en el Comedor, cine y música en vivo cada noche, y un torneo de ping pong en la cubierta 17.</p></li>
+      <li><h3>Niños</h3><p>Club infantil con guías, taller de astronomía y su preparación para flotar en El Volteo.</p></li>
+      <li><h3>El Volteo</h3><p>El único evento que reúne a toda la nave, a mitad de camino.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- RLR · sistemas -->
+<section id="sistemas" class="seccion">
+  <div class="ancho">
+    <p class="ceja">Sistemas internos</p>
+    <h2>Si algo falla, el pasajero no se entera</h2>
+    <p class="lede chico">La nave puede vivir sola en el espacio más de dos años: recicla su aire y su agua, produce parte de su comida y carga 12 meses de reserva. Cada sistema crítico está duplicado.</p>
+    <div class="dos">
+      <div>
+        <h3>Soporte vital (circuito cerrado)</h3>
+        <ul class="lista">
+          <li>Cabina a presión de nivel del mar (1 atm), 21% de oxígeno, 21–23 °C y 40–50% de humedad. Sin la presión de 2,400 m de altura de un avión comercial, así que no hay oídos tapados ni resequedad.</li>
+          <li>Oxígeno por electrólisis de agua. El CO₂ se captura con materiales porosos (MOF) y se convierte de nuevo en agua.</li>
+          <li>Reciclaje de agua del 98%, el nivel que la Estación Espacial Internacional ya alcanza hoy. Con ~200 t de agua a bordo, las regaderas y las Termas no la gastan: la recirculan.</li>
+          <li>Aire filtrado HEPA con recambio completo cada 3 minutos.</li>
+        </ul>
+        <h3>Radiación</h3>
+        <ul class="lista">
+          <li>El viaje corto es la mejor protección: 3 días en lugar de 7 meses reduce la dosis a una fracción mínima.</li>
+          <li>Las cubiertas viven dentro de una camisa de agua; el agua de beber es también el blindaje.</li>
+          <li>Escudo magnético activo con imanes superconductores, una magnetosfera portátil que desvía partículas cargadas.</li>
+          <li>Ante una tormenta solar, con aviso de horas desde satélites de vigilancia, todos bajan al refugio del núcleo central, el punto más blindado de la nave.</li>
+        </ul>
+        <h3>Calor</h3>
+        <p>Un circuito de metal líquido lleva el calor de los reactores a los radiadores de las alas.</p>
+      </div>
+      <div>
+        <h3>Protección contra impactos</h3>
+        <ul class="lista">
+          <li>Radar y lídar de largo alcance detectan objetos de más de 1 cm a miles de kilómetros; la IA corrige el rumbo con anticipación.</li>
+          <li>Campo de plasma frontal que carga y desvía el polvo fino antes de que toque el casco.</li>
+          <li>Escudo Whipple en ambos extremos, porque después de El Volteo la cola viaja por delante.</li>
+        </ul>
+        <h3>Navegación y comunicación</h3>
+        <ul class="lista">
+          <li>Piloto de IA con tres pilotos humanos al mando.</li>
+          <li>Posición calculada con púlsares, estrellas que parpadean con precisión de reloj atómico; la NASA ya probó esta técnica en la estación espacial.</li>
+          <li>Comunicación por láser con la Tierra. El mensaje tarda de 3 a 22 minutos en llegar, según la distancia.</li>
+        </ul>
+        <h3>Seguridad</h3>
+        <ul class="lista">
+          <li>Casco dividido en 6 compartimentos estancos que se sellan solos.</li>
+          <li>12 cápsulas de escape de 30 plazas (360 lugares), cada una con escudo térmico propio y 7 días de soporte vital.</li>
+          <li>Si el impulsor falla cerca de la Tierra, la nave planea a una pista como cualquier avión.</li>
+          <li>Supresión de incendios por niebla de agua, sin químicos.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · experiencia -->
+<section id="experiencia" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">Experiencia del pasajero</p>
+    <h2>Un hotel con balneario, en silencio total</h2>
+    <p class="lede chico">Un viaje típico de 3.5 días, con un solo momento de ingravidez y la Tierra encogiéndose en la pared.</p>
+    <ol class="viaje">
+      <li><b>Abordaje</b><p>Escalinata ventral iluminada en verde aurora. Cada pasajero llega a su cabina en menos de 5 minutos por los elevadores del núcleo.</p></li>
+      <li><b>Despegue <small>40 min</small></b><p>Sentado en el asiento-cuna de su cabina. Sin rugido de motores; solo una presión suave en la espalda. La ventana virtual muestra el cielo azul volviéndose negro.</p></li>
+      <li><b>El giro de la cabina</b><p>Al salir de la atmósfera, los asientos-cuna rotan lentamente 90° y el «abajo» pasa a ser la cola. Abren las áreas comunes y se llenan las Termas.</p></li>
+      <li><b>Día 1</b><p>Brindis en el Mirador viendo la Tierra completa a través del Domo Estelar. Cena en el Comedor y primera noche en cama real, en silencio.</p></li>
+      <li><b>Día 2 — El Volteo</b><p>A mitad de camino se anuncia con música y cuenta regresiva. Diez minutos flotando en el Mirador, o en privado en la cabina. Es la foto del viaje.</p></li>
+      <li><b>Día 3</b><p>Marte crece en la ventana. Mañana en las Termas, charla de llegada en el Auditorio y atardecer de a bordo en el Santuario.</p></li>
+      <li><b>Rampa marciana</b><p>Las últimas 12 horas el peso baja poco a poco a 38%. Caminar se vuelve ligero.</p></li>
+      <li><b>Llegada <small>40 min</small></b><p>Asientos-cuna de nuevo en posición de vuelo, descenso vertical, cuatro patas sobre suelo rojo.</p></li>
+    </ol>
+    <figure class="foto ancha">
+      <picture><source type="image/webp" srcset="/img/marte-960.webp 960w, /img/marte-1600.webp 1600w, /img/marte-2560.webp 2560w" sizes="(min-width: 1200px) 1140px, 100vw"><img width="1600" height="900" src="/img/marte-1600.webp" alt="AURELIA-300 llegando a Marte, con Valles Marineris a la vista" loading="lazy"></picture>
+      <figcaption>Día 3: Marte crece en la ventana. Valles Marineris y los volcanes de Tharsis en la cara iluminada.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- RLR · detalles -->
+<section id="detalles" class="seccion">
+  <div class="ancho">
+    <p class="ceja">Detalles exteriores</p>
+    <h2>Nada está ahí sin una razón</h2>
+    <p class="lede chico">Tres reglas guían cada detalle, como en un Ferrari: nada está ahí sin una razón, todo lo que se ve está alineado con algo, y lo que no se ve está terminado igual que lo visible. Cada pieza cumple una función y, además, se ve bien haciéndolo.</p>
+    <figure class="foto ancha">
+      <picture><source type="image/webp" srcset="/img/nariz-960.webp 960w, /img/nariz-1600.webp 1600w, /img/nariz-2400.webp 2400w" sizes="(min-width: 1200px) 1140px, 100vw"><img width="1600" height="900" src="/img/nariz-1600.webp" alt="La nariz de AURELIA-300: aguja de cerámica negra con la punta tallada que destella con el Sol" loading="lazy"></picture>
+      <figcaption>La nariz tallada como gema: 24 facetas pulidas que atrapan la luz del Sol antes que cualquier otra parte.</figcaption>
+    </figure>
+    <div class="tres">
+      <div>
+        <h3>Las alas</h3>
+        <dl class="piezas compactas">
+          <div><dt>La línea aurora como pincelada</dt><dd>Nace en la nariz como un hilo de 2 mm, se abre a 15 cm en la raíz de las alas y vuelve a afinarse a 2 mm en cada punta. Vista desde arriba parece un solo trazo de pincel.</dd></div>
+          <div><dt>Venas de hoja</dt><dd>Los conductos de calor bajo los radiadores se ramifican como las venas de una hoja, la forma más eficiente de repartir un fluido. En la sombra del espacio, cuando los reactores trabajan, esas venas brillan apenas en dorado sobre el blanco.</dd></div>
+          <div><dt>Piel de tiburón</dt><dd>Micro-surcos de 0.1 mm alineados con el flujo de aire, que reducen la fricción en atmósfera. De lejos no se notan; con luz rasante aparece un satinado fino que es la firma de la nave.</dd></div>
+          <div><dt>Borde de salida sin rendijas</dt><dd>Los elevones no tienen bisagras ni huecos: son piel flexible que se curva («ala adaptable», que la NASA ya voló en pruebas). El ala se ve de una sola pieza aunque se esté moviendo.</dd></div>
+          <div><dt>Winglets de pluma de búho</dt><dd>El borde trasero de cada winglet tiene un aserrado de 3 mm, copiado de las plumas del búho, que vuela en silencio. En atmósfera reduce el silbido del aire en las puntas.</dd></div>
+          <div><dt>El pliegue de los winglets</dt><dd>Se levantan y se aplanan en 8 segundos exactos, sincronizados, con el mecanismo oculto. Al terminar se oye un clic suave y amortiguado, afinado a propósito.</dd></div>
+          <div><dt>Las puntas de cristal</dt><dd>Cada ala termina en una gota de cristal de aluminio de 40 cm donde muere la línea aurora. Dentro van las luces de navegación: roja a la izquierda y verde a la derecha, sin ningún foco visible.</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3>El casco</h3>
+        <dl class="piezas compactas">
+          <div><dt>Juntas alineadas a un solo punto</dt><dd>Todas las uniones entre paneles siguen líneas que salen de la punta de la nariz, como las varillas de un abanico. La separación entre paneles es de 0.8 mm en toda la nave.</dd></div>
+          <div><dt>Escamas que se hacen pequeñas</dt><dd>Las losetas negras del vientre son hexagonales y bajan de 30 cm en la cola a 5 cm en la nariz, donde el calor es mayor. La función dibuja un degradado, como escamas de reptil.</dd></div>
+          <div><dt>Nariz tallada como gema</dt><dd>La punta de cerámica tiene 24 facetas pulidas, como un diamante en corte de brillante.</dd></div>
+          <div><dt>El aro del Domo</dt><dd>Una sola pieza de titanio maquinada de un bloque, sin soldaduras, con acabado champagne. Por dentro, invisible desde afuera, lleva grabadas la fecha y las coordenadas del primer despegue.</dd></div>
+          <div><dt>Letras embutidas</dt><dd>El nombre AURELIA va en titanio incrustado a ras del casco, no pintado. La tipografía, Aurelia Sans, se diseñó solo para esta nave y se usa también en toda la señalética interior.</dd></div>
+          <div><dt>El puerto de acoplamiento como reloj</dt><dd>El anillo del puerto dorsal tiene 12 marcas grabadas, como el bisel de un reloj de lujo, que la tripulación usa para alinear el acople.</dd></div>
+          <div><dt>Tren de aterrizaje</dt><dd>Rines de titanio forjado y amortiguadores pulidos a espejo. Por dentro de las compuertas va el emblema en relieve: solo se ve cuando la nave está en tierra.</dd></div>
+          <div><dt>Pátina de vuelo</dt><dd>Con cada entrada a la atmósfera, el calor tiñe el filo de los bordes de ataque con un tornasol bronce, igual que el titanio cuando se calienta. Está calculado para que la nave envejezca bonito.</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3>Luz y sonido</h3>
+        <dl class="piezas compactas">
+          <div><dt>La respiración</dt><dd>En reposo, la ranura del impulsor late muy despacio, a 12 respiraciones por minuto, el ritmo de una persona tranquila.</dd></div>
+          <div><dt>El encendido</dt><dd>La luz del impulsor nace en el centro de la ranura y corre hacia los extremos en 3 segundos. Por dentro suena un solo acorde suave en La (A de Aurelia).</dd></div>
+          <div><dt>El saludo</dt><dd>Cuando empieza el abordaje, la línea aurora recorre una vez toda la nave, de la nariz a las puntas de las alas.</dd></div>
+          <div><dt>La escalinata</dt><dd>Cada escalón se ilumina en verde aurora justo al pisarlo, y el pasamanos de nogal se mantiene a 32 °C, la temperatura de la piel.</dd></div>
+          <div><dt>Una firma por motor</dt><dd>Cada uno de los cuatro emisores del IMA lleva una placa con la firma de la ingeniera o el ingeniero que lo calibró, como hacen los grandes fabricantes con sus motores.</dd></div>
+        </dl>
+      </div>
+    </div>
+    <figure class="foto ancha">
+      <picture><source type="image/webp" srcset="/img/puerto-960.webp 960w, /img/puerto-1600.webp 1600w, /img/puerto-2400.webp 2400w" sizes="(min-width: 1200px) 1140px, 100vw"><img width="1600" height="900" src="/img/puerto-1600.webp" alt="Cerca de la cola: el nombre AURELIA en titanio incrustado, el emblema y el puerto de acoplamiento con su bisel de 12 marcas" loading="lazy"></picture>
+      <figcaption>Cerca de la cola: el nombre en titanio incrustado a ras del casco, el emblema y el puerto de acoplamiento con su bisel de 12 marcas, como el de un reloj. Atrás, las venas de hoja bajo los radiadores.</figcaption>
+    </figure>
+    <figure class="foto ancha">
+      <picture><source type="image/webp" srcset="/img/noche-960.webp 960w, /img/noche-1600.webp 1600w, /img/noche-2560.webp 2560w" sizes="(min-width: 1200px) 1140px, 100vw"><img width="1600" height="900" src="/img/noche-1600.webp" alt="AURELIA-300 en la sombra de la Tierra: las venas de hoja brillan en dorado y la línea aurora en verde, sobre las luces de las ciudades" loading="lazy"></picture>
+      <figcaption>En la sombra de la Tierra, con el amanecer orbital en el horizonte: las venas de hoja brillan apenas en dorado y la línea aurora dibuja el borde de ataque.</figcaption>
+    </figure>
+
+    <p class="ceja separada">Detalles interiores</p>
+    <h2>Todo lo que se toca está tibio</h2>
+    <p class="lede chico">Todo lo que se mueve lo hace en silencio y cada cosa tiene su lugar. Esto último es más que orden: dos veces por viaje el piso se vuelve pared, y en El Volteo todo flota.</p>
+    <div class="tres">
+      <div>
+        <h3>Tacto</h3>
+        <ul class="lista">
+          <li><b>Nada frío bajo la mano.</b> Pasamanos, manijas y brazos de asiento son de nogal, lana o metal templado a 32 °C. Las superficies frías (piedra, cerámica) solo están donde no se tocan.</li>
+          <li><b>Manijas para la palma.</b> Cada manija está maquinada en aluminio champagne con la forma de una mano cerrada y una pequeña muesca para el pulgar. No hay un solo plástico al alcance de la mano en toda la nave.</li>
+          <li><b>Costuras contadas.</b> La tapicería de lana lleva costura de contraste en hilo aurora, con puntadas cada 4 mm exactos, iguales en los 2,000 asientos y cabeceras.</li>
+          <li><b>Madera espejada.</b> Los paneles de nogal se cortan en pares, así que la veta de un lado refleja la del otro, como en los interiores de los autos de lujo.</li>
+        </ul>
+        <h3>Cada cosa en su lugar</h3>
+        <ul class="lista">
+          <li>Cada objeto tiene un hueco, un imán o un nicho propio. Al voltearse el piso o en ingravidez nada se cae y nada vuela.</li>
+          <li>Las alfombras y acabados están pensados para verse bien en dos orientaciones: como piso en crucero y como pared en atmósfera.</li>
+          <li>Los asientos-cuna giran en 12 segundos, sin ruido. Una línea de luz avisa 5 segundos antes de que empiecen a moverse.</li>
+          <li>La vajilla tiene base magnética y los vasos llevan estrías internas para beber en gravedad cero, como la taza de espresso que ya se usó en la Estación Espacial.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Luz, sonido y aroma</h3>
+        <ul class="lista">
+          <li><b>Luz sin focos.</b> Toda la iluminación es indirecta: ningún pasajero ve una fuente de luz, solo superficies iluminadas. En una emergencia, las líneas de piso cambian de aurora a blanco y marcan el camino a la cápsula de escape más cercana.</li>
+          <li><b>Acústica por espacio.</b> Cada sala tiene su propia afinación. En el Comedor oyes tu mesa pero no la de al lado, el Santuario apaga el eco casi por completo y en el Auditorio la música suena como en sala de conciertos.</li>
+          <li><b>Puertas que no azotan.</b> Todas cierran solas con amortiguador magnético y un sonido sordo y profundo, afinado como el cierre de puerta de un auto de lujo.</li>
+          <li><b>El aroma de Aurelia.</b> Una fragancia propia de cedro, bergamota y té blanco, muy tenue, en las áreas comunes. Las Termas huelen a eucalipto, y las cabinas no huelen a nada salvo que el pasajero lo elija.</li>
+        </ul>
+        <h3>Escondidos <small>solo para quien los busca</small></h3>
+        <ul class="lista">
+          <li>La escalera del núcleo tiene un pasamanos de nogal continuo que recorre las 22 cubiertas sin una sola unión visible.</li>
+          <li>Bajo cada asiento del Auditorio hay grabada una estrella distinta del catálogo, con su nombre.</li>
+          <li>El acorde en La del encendido se repite, casi inaudible, cuando la nave toca suelo marciano.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Objetos y rituales</h3>
+        <ul class="lista">
+          <li><b>La llave de basalto.</b> Cada pasajero recibe una piedra de basalto pulido, del tamaño de un guijarro, con su número de cabina grabado. Abre su puerta y sus servicios, y al final del viaje se la lleva de recuerdo.</li>
+          <li><b>Dos relojes.</b> Cada cabina tiene dos carátulas: la hora de la Tierra y la hora de Marte, donde el día dura 24 horas y 39 minutos. A mitad del viaje, la carátula de Marte pasa a ser la principal.</li>
+          <li><b>Tu cielo en la ventana.</b> Al entrar por primera vez, la ventana virtual muestra el cielo sobre la ciudad de cada pasajero en ese momento. Luego cambia a la vista en vivo de la nave.</li>
+          <li><b>Un pedazo de Marte.</b> La barra del Mirador tiene incrustada una lámina de meteorito marciano real: lo primero de Marte que tocas va contigo en el viaje.</li>
+          <li><b>Sábanas y toallas.</b> Algodón orgánico y bambú. Las toallas siempre están tibias y el agua sale caliente desde el primer segundo.</li>
+          <li><b>Pensado también para niños.</b> Pasamanos y apagadores a su altura en todas las áreas comunes, además de los de adulto.</li>
+        </ul>
+        <h3>Cubierta Ejecutiva</h3>
+        <ul class="lista">
+          <li><b>La mesa que es mapa.</b> La mesa de la Sala de Decisiones tiene incrustada en basalto la trayectoria Tierra–Marte, grabada en oro. Un punto de luz se mueve sobre ella y muestra en tiempo real dónde va la nave.</li>
+          <li><b>Escritorio de un solo árbol.</b> Las cubiertas de las dos oficinas salen del mismo tronco de nogal, cortado en espejo: la veta continúa de una oficina a la otra a través de la Sala.</li>
+          <li><b>Cero cables.</b> Carga inalámbrica bajo la madera y conexiones ocultas en cajones que se abren con un toque.</li>
+          <li><b>Un botón físico de privacidad</b> en cada oficina: con un toque apaga cámaras y micrófonos, y una luz ámbar confirma que nadie escucha.</li>
+          <li><b>El ojo de buey.</b> La única ventana real privada está enmarcada en el mismo titanio champagne del Domo, con la fecha de primer despegue grabada por dentro.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · galería -->
+<section id="galeria" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">Galería</p>
+    <h2>Renders fotorrealistas</h2>
+    <p class="lede chico">Trazado de rutas físico, con la Tierra, Marte y el Sol a escala. Toca una imagen para verla grande y descargarla en alta resolución.</p>
+    <div class="galeria" data-galeria>
+      <button type="button" data-foto="heroe" class="g-ancha"><img width="960" height="540" src="/img/heroe-960.webp" alt="Órbita baja sobre el golfo de California" loading="lazy"><span>Órbita baja sobre el golfo de California</span></button>
+      <button type="button" data-foto="noche"><img width="960" height="540" src="/img/noche-960.webp" alt="Amanecer orbital" loading="lazy"><span>Amanecer orbital</span></button>
+      <button type="button" data-foto="marte"><img width="960" height="540" src="/img/marte-960.webp" alt="Llegada a Marte" loading="lazy"><span>Llegada a Marte</span></button>
+      <button type="button" data-foto="nariz"><img width="960" height="540" src="/img/nariz-960.webp" alt="Nariz tallada como gema" loading="lazy"><span>Nariz tallada como gema</span></button>
+      <button type="button" data-foto="domo"><img width="960" height="540" src="/img/domo-960.webp" alt="Domo Estelar" loading="lazy"><span>Domo Estelar</span></button>
+      <button type="button" data-foto="cola"><img width="960" height="540" src="/img/cola-960.webp" alt="Ranura del IMA" loading="lazy"><span>Ranura del IMA</span></button>
+      <button type="button" data-foto="puerto"><img width="960" height="540" src="/img/puerto-960.webp" alt="El nombre, el emblema y el puerto" loading="lazy"><span>El nombre, el emblema y el puerto</span></button>
+      <button type="button" data-foto="maqueta"><img width="960" height="595" src="/img/maqueta-960.webp" alt="La maqueta impresa a escala 1:500" loading="lazy"><span>La maqueta impresa a escala 1:500</span></button>
+      <button type="button" data-foto="maqueta-cerca"><img width="960" height="595" src="/img/maqueta-cerca-960.webp" alt="Maqueta: nombre, emblema y puerto grabados" loading="lazy"><span>Maqueta: nombre, emblema y puerto grabados</span></button>
+      <button type="button" data-foto="planta" class="g-plano"><img width="960" height="538" src="/img/planta-960.webp" alt="Planta superior" loading="lazy"><span>Planta superior</span></button>
+      <button type="button" data-foto="perfil" class="g-plano"><img width="960" height="269" src="/img/perfil-960.webp" alt="Perfil lateral" loading="lazy"><span>Perfil lateral</span></button>
+      <button type="button" data-foto="vientre" class="g-plano"><img width="960" height="538" src="/img/vientre-960.webp" alt="Vientre" loading="lazy"><span>Vientre</span></button>
+    </div>
+  </div>
+  <dialog class="caja" data-caja aria-label="Imagen ampliada">
+    <img data-caja-img alt="">
+    <div class="caja-pie"><span data-caja-titulo></span><a class="boton chico" data-caja-descarga href="#" download>Descargar en alta resolución</a><button type="button" class="boton sec chico" data-caja-cerrar>Cerrar</button></div>
+  </dialog>
+</section>
+
+<!-- RLR · maqueta para imprimir -->
+<section id="imprimir" class="seccion">
+  <div class="ancho">
+    <p class="ceja">Imprímela en 3D</p>
+    <h2 class="grande">La nave en tu escritorio, a escala 1:500</h2>
+    <p class="lede chico">El mismo modelo de los renders, convertido en un sólido cerrado y revisado para que una impresora lo haga a la primera: 24 cm de largo y 12 de envergadura, con las juntas, el Domo, el nombre y la ranura del IMA grabados. Va sobre una base con perno, con la nariz levantada 10°.</p>
+    <figure class="foto">
+      <picture><source type="image/webp" srcset="/img/maqueta-960.webp 960w, /img/maqueta-1600.webp 1600w, /img/maqueta-2400.webp 2400w" sizes="(min-width: 1200px) 1140px, 100vw"><img width="1600" height="992" src="/img/maqueta-1600.webp" alt="La maqueta de AURELIA-300 impresa en blanco, sobre su base negra con el nombre grabado" loading="lazy"></picture>
+      <figcaption>Render de estudio de la maqueta tal como sale de los archivos, en plástico blanco sin pintar, sobre su base grafito.</figcaption>
+    </figure>
+    <div class="imprimir-fotos">
+      <figure><picture><source type="image/webp" srcset="/img/maqueta-cerca-960.webp 960w, /img/maqueta-cerca-1600.webp 1600w" sizes="(min-width: 700px) 560px, 100vw"><img width="960" height="595" src="/img/maqueta-cerca-960.webp" alt="Detalle de la maqueta: el nombre AURELIA, el emblema y el puerto de acoplamiento grabados" loading="lazy"></picture><figcaption>El nombre, el emblema y el puerto con sus 12 marcas, grabados en el casco.</figcaption></figure>
+      <figure><picture><source type="image/webp" srcset="/img/maqueta-ima-960.webp 960w, /img/maqueta-ima-1600.webp 1600w" sizes="(min-width: 700px) 560px, 100vw"><img width="960" height="595" src="/img/maqueta-ima-960.webp" alt="Detalle de la maqueta: la ranura del IMA en el borde de salida, dividida en cuatro emisores" loading="lazy"></picture><figcaption>La ranura del IMA en el borde de salida, con sus cuatro emisores.</figcaption></figure>
+    </div>
+
+    <div class="descargas">
+      <a class="boton" href="/imprimir/aurelia-300-1-500.3mf" download="AURELIA-300 · maqueta 1-500 · 2026-12-06 13h51.3mf">⬇ Descargar 3MF <small>nave y base acomodadas · 6.7 MB</small></a>
+      <a class="boton sec" href="/imprimir/aurelia-300-stl.zip" download="AURELIA-300 · maqueta 1-500 STL · 2026-12-06 13h51.zip">⬇ Descargar STL <small>ZIP con las dos piezas y la guía · 15.4 MB</small></a>
+    </div>
+    <p class="chico">El 3MF abre directo en PrusaSlicer, Bambu Studio, OrcaSlicer y Cura, con las dos piezas ya en la cama y en milímetros. El ZIP trae los dos STL sueltos y una guía de impresión en texto.</p>
+
+    <h3 class="sub">Revisada pieza por pieza</h3>
+    <p class="lede chico">Un archivo puede verse perfecto en pantalla y fallar en la impresora. Antes de publicarla, un programa revisó la malla completa, triángulo por triángulo:</p>
+    <ul class="verif">
+      <li><span><b data-v="nave.aristas_abiertas">0</b> huecos: la piel está cerrada</span></li>
+      <li><span><b data-v="nave.autointersecciones">0</b> caras que se cruzan</span></li>
+      <li><span><b data-v="nave.aristas_no_variedad">0</b> aristas ambiguas</span></li>
+      <li><span><b data-v="nave.normales_invertidas">0</b> caras al revés</span></li>
+      <li><span><b data-v="nave.piezas">1</b> sola pieza sólida</span></li>
+      <li><span>Puntas de las alas de <b data-v="nave.espesor_alas_mm.mediana">1.2</b> mm</span></li>
+    </ul>
+    <div class="tabla-env">
+      <table class="compacta">
+        <thead><tr><th>Pieza</th><th>Medidas <span class="u">mm</span></th><th>Volumen <span class="u">cm³</span></th><th>Triángulos</th></tr></thead>
+        <tbody>
+          <tr><td>Nave</td><td data-v="nave.medidas_mm">240 × 120 × 25.6</td><td data-v="nave.volumen_cm3">129.42</td><td data-v="nave.triangulos">573,596</td></tr>
+          <tr><td>Base con perno</td><td data-v="base.medidas_mm">110 × 68 × 77</td><td data-v="base.volumen_cm3">41.34</td><td data-v="base.triangulos">9,964</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="dos">
+      <div>
+        <h3>Lo que trae grabado</h3>
+        <ul class="lista">
+          <li>Las juntas de los paneles en abanico desde la punta de la nariz.</li>
+          <li>La línea aurora, que separa el blanco de arriba del negro del filo: sirve de guía para pintar.</li>
+          <li>El Domo Estelar en relieve con su aro, el óculo del Santuario y el puerto de acoplamiento con sus 12 marcas.</li>
+          <li>El nombre AURELIA y el emblema cerca de la cola.</li>
+          <li>La ranura del IMA en el borde de salida, con sus cuatro emisores.</li>
+          <li>Abajo, las compuertas del tren y de la escalinata y la matrícula AUR-300-01.</li>
+          <li>El encaje para la base, en el centro de masa: la nave queda en equilibrio.</li>
+        </ul>
+        <h3>Armado</h3>
+        <p>El perno de la base entra a presión en el encaje del vientre. Si queda flojo, una gota de pegamento; si queda justo, lija el perno con lija 400.</p>
+      </div>
+      <div>
+        <h3>En filamento <small>FDM</small></h3>
+        <ul class="lista">
+          <li>PLA o PLA mate, boquilla de 0.4 mm.</li>
+          <li>Capa de 0.12 mm (con 0.16 mm también sale; las juntas se leen mejor en 0.12).</li>
+          <li>3 perímetros y 15 % de relleno giroide.</li>
+          <li>La nave va con el vientre hacia la cama, como viene en el archivo, con soportes tipo árbol que solo toquen la cama. La base no necesita soportes.</li>
+          <li>No la escales por debajo del 85 %: las puntas de las alas quedarían más delgadas que dos pasadas de boquilla.</li>
+        </ul>
+        <h3>En resina</h3>
+        <ul class="lista">
+          <li>Inclínala unos 30° con la nariz hacia arriba y soportes ligeros en el vientre.</li>
+          <li>En resina se leen hasta las marcas del puerto y las letras de la matrícula.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sub">Para pintarla</h3>
+    <ul class="paleta">
+      <li><i style="background:#F2F0EA"></i><b>Blanco perla</b><code>#F2F0EA</code><span>Todo lo de arriba, hasta la línea aurora.</span></li>
+      <li><i style="background:#121315"></i><b>Negro obsidiana</b><code>#121315</code><span>El vientre y la franja del filo, de la línea aurora hacia afuera.</span></li>
+      <li><i style="background:linear-gradient(90deg,#0E7C61,#1FB5A8,#3A6FD8)"></i><b>Aurora</b><code>#0E7C61 → #1FB5A8 → #3A6FD8</code><span>La línea grabada: verde en la nariz, azul hacia las puntas.</span></li>
+      <li><i style="background:#C9A24A"></i><b>Oro champagne</b><code>#C9A24A</code><span>Las letras, el emblema y el aro del Domo.</span></li>
+      <li><i style="background:#CFF6FF;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)"></i><b>Blanco cian</b><code>#CFF6FF</code><span>Dentro de la ranura del IMA.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- RLR · prompts -->
+<section id="prompts" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">Prompts</p>
+    <h2>Para modelar y para pedir imágenes</h2>
+    <p class="lede chico">Van en inglés porque las herramientas de 3D e imagen responden mejor así. El maestro está ordenado por prioridad: forma, proporciones, materiales, color, detalles y ambiente.</p>
+    <article class="prompt">
+      <header><h3>Prompt maestro para modelar en 3D</h3><button type="button" class="boton chico" data-copiar="p-maestro">Copiar</button></header>
+      <pre id="p-maestro">AURELIA-300 — interplanetary passenger spacecraft for 300 guests, hero 3D model. Ferrari-level attention to detail: every line aligned, every surface finished.
+
+FORM: a single seamless blended-wing body in an ogival delta planform (Concorde-like ogee curve fused into the hull). No tubular fuselage, no vertical tail. Top view: elongated triangle with continuously curved leading edges, 74° sweep at the root easing to 58° toward the tips. Side view: razor-thin blade with a gentle dorsal hump where the cabin sits, maximum thickness at 60% of length.
+
+PROPORTIONS: length 120 m, wingspan 60 m (2:1), max thickness 12 m, wingtips thinning to 30 cm.
+
+NOSE: sharp 5 m needle tip in matte black ceramic, ending in a 24-facet polished point cut like a brilliant diamond that catches the sunlight. Thin horizontal vision slit of transparent armor at the nose base (no conventional cockpit windshield).
+
+DORSAL: a soft spine ridge running nose to tail. At 30% of length, a flush, frameless teardrop-shaped transparent observation dome, 18 m long, gold-tinted glass held by a single machined titanium rim in champagne finish; through it, a hint of a warm lit lounge. Just aft of the dome, a flush 3 m circular skylight with the same rim.
+
+WINGS: upper surface pearl-white with a faint leaf-vein pattern of heat pipes glowing softly gold beneath the skin; a fine satin micro-riblet texture visible only in grazing light. Seamless morphing trailing edge with no visible hinges or gaps. Folding winglets raised 25°, their rear edges finely serrated like owl feathers. Each wingtip ends in a 40 cm clear crystal teardrop with an inner red (left) or green (right) glow.
+
+THE AURORA LINE: where white meets black, one continuous iridescent stripe drawn like a single brushstroke — a 2 mm hairline at the nose, widening to 15 cm at the wing roots, tapering back to 2 mm at each crystal wingtip. Structural color shifting green to turquoise to blue with viewing angle (#0E7C61 → #1FB5A8 → #3A6FD8), faintly self-illuminated.
+
+HULL: upper surface pearl-white satin ceramic (#F2F0EA). All panel seams radiate from the nose tip like the ribs of a fan, with uniform 0.8 mm gaps. Underside, nose and leading edges matte obsidian black (#121315); the belly is covered in hexagonal ceramic tiles that shrink smoothly from 30 cm at the tail to 5 cm at the nose, like reptile scales. A faint bronze heat patina along the leading edges. Champagne gold (#C9A24A) only on glass films, the dome rim and the lettering.
+
+TAIL: nearly straight trailing edge with a 40 m horizontal slot at the center that glows soft cyan-white (#CFF6FF), brightest at the center and fading toward the ends — the propulsion emitter. No nozzles.
+
+BRANDING: the name "AURELIA" in thin, widely spaced letters of inlaid champagne titanium, flush with the hull, on the upper surface near the tail, next to an emblem: a letter A formed by the ship's own top-view silhouette inside a fine ring. Registration AUR-300-01 on the belly in barely visible graphite.
+
+DETAILS: retracted landing gear doors flush with the belly; a flush dorsal docking port near the tail ringed with 12 engraved index marks like a luxury watch bezel; no visible rivets, antennas or greebles. Clean, monolithic, aerospace-grade surfaces.
+
+STYLE &amp; SCENE: photorealistic, premium industrial design, the elegance of a Ferrari crossed with a stealth aircraft. Shown in low Earth orbit, three-quarter front view from slightly above, Earth's blue limb and Mars as a small red dot in the background, hard sunlight with deep shadows, PBR materials, 8K render.
+
+AVOID: rocket nozzles, flames, exhaust plumes, tubular fuselage, vertical tail fin, visible thrusters, visible hinges, sci-fi greebles, weapons, glossy plastic look, cartoon style.</pre>
+    </article>
+    <article class="prompt">
+      <header><h3>Prompts de interiores</h3><button type="button" class="boton chico" data-copiar="p-interiores">Copiar</button></header>
+      <p class="chico">El primer párrafo fija el lenguaje de diseño común; después se pide una escena a la vez.</p>
+      <pre id="p-interiores">AURELIA-300 — interior scenes of a 300-guest interplanetary spacecraft.
+
+SHARED DESIGN LANGUAGE: warm minimalism, closer to a Japanese onsen hotel than to a sci-fi set, with Ferrari-level craftsmanship. Book-matched walnut panels whose grain mirrors side to side (#6B4A33), ivory wool upholstery with fine aurora-teal contrast stitching (#EDE6D8), graphite floors (#2B2D31), thin aurora-teal light lines at floor level (#1FB5A8), champagne-gold machined aluminum handles shaped for the palm (#C9A24A). Only indirect light: no visible light sources. Gently curved walls following a lens-shaped floor plan 40 m wide, ceilings 2.4 m. Every object sits in its own recess. Photorealistic architectural photography, 8K. No visible screws, no plastic, no clutter, no neon, no holograms.
+
+1. PRINCIPAL CABIN — OFFICE: private executive office, book-matched walnut desk with no visible cables, ergonomic pivoting cradle chair, 49-inch curved screen with the camera hidden behind the panel, a slim console showing live ship status, a 1.2 m round real porthole framed in champagne titanium with stars outside, a small physical privacy button glowing amber, a walnut door open to the adjoining boardroom.
+2. PRINCIPAL CABIN — BEDROOM AND BATH: king bed on a pivoting cradle platform, full wall showing a live view of Earth, two clock faces on the wall (Earth time and Mars time), basalt double vanity, freestanding soaking tub for two, glass steam room.
+3. DECISION ROOM: boardroom for 10, oval walnut table with a basalt inlay engraved in gold with the Earth–Mars trajectory and a small point of light marking the ship's position, pivoting cradle chairs, an 8 m wraparound video wall showing remote participants life-size at eye level, total acoustic calm, doors on both ends to two private offices.
+4. MIRADOR: lounge under an 18 m teardrop glass dome with Earth filling the view, low sofas, a curved bar inlaid with a polished slice of Martian meteorite, six private two-seat alcoves along the edge.
+5. SANCTUARY: circular silent room for 40, pale wood and wool felt, floor cushions in concentric rings, a single 3 m skylight showing real stars, no religious symbols.
+6. THERMAL BATHS: bathhouse for 60, hot pool with rising steam, cold plunge, cedar sauna, thin basalt slabs, rain showers in full-height private stalls, warm amber light.
+7. VERTICAL FARM: two-level grow deck, six-tier aeroponic racks of lettuce, tomatoes, strawberries and herbs under warm-white and pink LED light, a walkway between racks, a glass-walled bioreactor room glowing softly in the background.
+8. GARDEN: living garden deck, circular walking path, herb beds, a small tea house set for a dinner for two, daylight-like ceiling.
+9. SUITE: 20 m² cabin, king bed, bathtub for two, one full wall showing a live view of space, pivoting cradle seats folded flush into the wall, a polished basalt pebble key on the nightstand.
+10. DOUBLE CABIN: 11 m² cabin, convertible bed, compact bathroom with rain shower, wall-size virtual window, two pivoting cradle seats.
+11. DINING ROOM: 150-seat restaurant with an open kitchen, long shared tables and tables for two, ridged zero-g glasses and magnetic-base plates, fresh greens from the farm on the pass.
+12. CLINIC: calm medical bay with six beds, seamless ceramic surfaces, copper-alloy handles, soft daylight, nothing cluttered.
+13. CORE STAIRCASE: a spiral stair through a light well, one continuous walnut handrail with no visible joints rising out of view.</pre>
+    </article>
+    <article class="prompt">
+      <header><h3>Prompt corto para imágenes rápidas</h3><button type="button" class="boton chico" data-copiar="p-corto">Copiar</button></header>
+      <pre id="p-corto">Photorealistic interplanetary spacecraft AURELIA-300, seamless ogival delta blended-wing body, pearl-white top, matte black ceramic belly, iridescent green-to-blue pinstripe along the leading edge, gold-tinted teardrop observation dome with a warm lit lounge inside, glowing cyan-white slot at the trailing edge, no rocket nozzles, orbiting Earth, cinematic hard sunlight, 8K.</pre>
+    </article>
+    <p class="chico">Vistas adicionales para pedir después: planta superior ortográfica, perfil lateral con cotas, vista inferior, y un corte longitudinal que muestre las 22 cubiertas, el núcleo central y los reactores. Las primeras tres ya están en la galería y el corte está en la sección de interior.</p>
+  </div>
+</section>
+
+<!-- RLR · notas del diseño -->
+<section id="notas" class="seccion">
+  <div class="ancho">
+    <p class="ceja">Notas del diseño</p>
+    <h2>Cifras verificadas y cuatro ajustes</h2>
+    <p>Se revisó cada número físico del documento: los tiempos y velocidades de la tabla de misión (t = 2√(d/a)), la energía de 5.2 × 10¹⁷ J y los ~6 TW, el impacto de 380 kJ del grano de polvo, la velocidad bajo 0.7% de la luz, los retrasos de luz, las cuentas de pasajeros, cabinas, tripulación, baños, comida y horas. Todos cuadran.</p>
+    <ul class="lista">
+      <li><b>Numeración de cubiertas.</b> La tabla de distribución pone el Santuario en la cubierta 3, las Termas en la 16, Movimiento en la 17 y la Clínica en la 18; algunos párrafos decían 2, 15, 16 y 17. Esta página usa la numeración de la tabla en todos lados.</li>
+      <li><b>Winglets en órbita.</b> El prompt maestro los describe levantados 25°, pero el diseño dice que en el espacio se aplanan para sumar radiador. Los renders en órbita los muestran planos; el visor 3D los levanta con «Winglets a 25°».</li>
+      <li><b>Flecha de 58° en las puntas.</b> Con 120 m de largo, 60 m de envergadura y 74° en la raíz, la curva ojival que cierra en las puntas llega a unos 64° en su tramo más abierto. El modelo respeta las medidas y conserva la curva continua; los 58° serían posibles solo con más envergadura o menos largo.</li>
+      <li><b>La maqueta.</b> A escala 1:500, las puntas reales de 30 cm medirían 0.6 mm, menos de lo que una impresora casera sostiene. En la maqueta engrosamos las puntas a 1.2 mm y redondeamos los filos; la forma y las medidas son las mismas. Las letras se grabaron en Futura, que a ese tamaño se imprime más limpia, y la matrícula se movió un poco hacia la nariz, delante de la compuerta de la escalinata, igual que en los renders.</li>
+      <li><b>Ping pong a bordo.</b> La cubierta 17 suma dos mesas de ping pong. A 1&nbsp;g se juega igual que en la Tierra.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie">
+  <div class="ancho">
+    <div class="pie-marca"><img src="/emblema.svg" alt="" width="40" height="40"><div><b>AURELIA-300</b><span>La aeronave interplanetaria Tierra–Marte · diseño conceptual, diciembre de 2026</span></div></div>
+    <p>Un proyecto de Ricardo López Reyero. Texturas de la Tierra y Marte: NASA. Tipografía Jost (SIL Open Font License).</p>
+    <p><a href="/AURELIA-300.pdf" download="AURELIA-300 · La aeronave interplanetaria Tierra–Marte · 2026-12-06 11h44.pdf">⬇ Descargar el documento original (PDF · 0.6 MB)</a> · <a href="https://capitaltorreon.com">capitaltorreon.com</a></p>
+  </div>
+</footer>
+
+<script src="/sitio.js" defer></script>
+<script type="module" src="/js/visor.js"></script>
+<div data-login-ct style="position:fixed;top:12px;right:12px;z-index:9999"></div>
+<script src="https://login.capitaltorreon.com/login.js" defer></script>
+</body>
+</html>
+<!-- RLR · Ricardo López Reyero -->

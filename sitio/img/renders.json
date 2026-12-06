@@ -1,0 +1,184 @@
+{
+ "portada": {
+  "titulo": "AURELIA-300 en órbita baja",
+  "w": 3200,
+  "h": 1800,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.4,
+  "fecha": "2026-12-06 14h33",
+  "foto": true
+ },
+ "heroe": {
+  "titulo": "Órbita baja sobre el golfo de California",
+  "w": 3200,
+  "h": 1800,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.4,
+  "fecha": "2026-12-06 13h58",
+  "foto": true
+ },
+ "noche": {
+  "titulo": "Amanecer orbital",
+  "w": 3200,
+  "h": 1800,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.3,
+  "fecha": "2026-12-06 14h12",
+  "foto": true
+ },
+ "marte": {
+  "titulo": "Llegada a Marte",
+  "w": 3200,
+  "h": 1800,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.4,
+  "fecha": "2026-12-06 14h14",
+  "foto": true
+ },
+ "nariz": {
+  "titulo": "Nariz tallada como gema",
+  "w": 2400,
+  "h": 1350,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.2,
+  "fecha": "2026-12-06 14h01",
+  "foto": true
+ },
+ "domo": {
+  "titulo": "Domo Estelar",
+  "w": 2400,
+  "h": 1350,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.3,
+  "fecha": "2026-12-06 14h02",
+  "foto": true
+ },
+ "cola": {
+  "titulo": "Ranura del IMA",
+  "w": 2400,
+  "h": 1350,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.3,
+  "fecha": "2026-12-06 14h05",
+  "foto": true
+ },
+ "puerto": {
+  "titulo": "El nombre, el emblema y el puerto",
+  "w": 2400,
+  "h": 1350,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.3,
+  "fecha": "2026-12-06 14h06",
+  "foto": true
+ },
+ "maqueta": {
+  "titulo": "La maqueta impresa a escala 1:500",
+  "w": 2400,
+  "h": 1488,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.3,
+  "fecha": "2026-12-06 14h33",
+  "foto": true
+ },
+ "maqueta-cerca": {
+  "titulo": "Maqueta: nombre, emblema y puerto grabados",
+  "w": 2400,
+  "h": 1488,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.4,
+  "fecha": "2026-12-06 14h08",
+  "foto": true
+ },
+ "maqueta-ima": {
+  "titulo": "Maqueta: la ranura del IMA",
+  "w": 2400,
+  "h": 1488,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.4,
+  "fecha": "2026-12-06 14h09",
+  "foto": true
+ },
+ "planta": {
+  "titulo": "Planta superior",
+  "w": 3200,
+  "h": 1792,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.9,
+  "fecha": "2026-12-06 14h07",
+  "foto": false
+ },
+ "perfil": {
+  "titulo": "Perfil lateral",
+  "w": 3200,
+  "h": 896,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.2,
+  "fecha": "2026-12-06 14h07",
+  "foto": false
+ },
+ "vientre": {
+  "titulo": "Vientre",
+  "w": 3200,
+  "h": 1792,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 2.1,
+  "fecha": "2026-12-06 14h07",
+  "foto": false
+ }
+}

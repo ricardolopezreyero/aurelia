@@ -1,0 +1,10 @@
+# RLR · AURELIA-300
+.DS_Store
+__pycache__/
+*.blend
+*.blend1
+blender/tex/
+blender/salida_stl/
+renders/
+web/node_modules/
+.wrangler/

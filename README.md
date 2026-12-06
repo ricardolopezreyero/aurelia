@@ -1,0 +1,54 @@
+# AURELIA-300 · La aeronave interplanetaria Tierra–Marte
+
+**Ver en vivo: [aurelia.capitaltorreon.com](https://aurelia.capitaltorreon.com)**
+
+<!-- RLR · Ricardo López Reyero · rev 181218 -->
+
+Ala volante de 120 m para 300 pasajeros que va de la Tierra a Marte en 2 a 5 días, acelerando a 1 g todo el trayecto. Este repositorio tiene el modelo 3D completo, los renders fotorrealistas, el visor interactivo, la maqueta para imprimir en 3D y la página.
+
+## Qué hay aquí
+
+| Carpeta | Qué es |
+| --- | --- |
+| `sitio/` | La página publicada tal cual: HTML, estilos, imágenes, visor 3D, documento original y archivos de impresión. |
+| `sitio/imprimir/` | Maqueta 1:500 lista para la impresora: `aurelia-300-1-500.3mf` (nave y base acomodadas en la cama) y `aurelia-300-stl.zip` (STL sueltos + guía). `verificacion.json` trae la revisión de la malla. |
+| `blender/` | El modelo paramétrico en Python para Blender: forma del casco (`forma.py`), malla (`malla.py`), construcción de piezas (`construir.py`), materiales, escenas y cámaras, exportación al visor y la maqueta imprimible (`imprimir.py`). |
+| `herramientas/` | Texturas de letras, matrícula y venas (`texturas.py`), corte de cubiertas (`corte.py`) y el revelado de renders para la web (`revelado.py`). |
+| `web/` | Código fuente del visor 3D (three.js). Se compila a `sitio/js/visor.js`. |
+| `docs/` | El documento de diseño original en PDF. |
+
+## Rehacer todo
+
+Necesita Blender 5.2 o más nuevo, Python 3 con Pillow y NumPy, y Node.
+
+```bash
+python3 herramientas/texturas.py
+```
+
+```bash
+zsh blender/renders_finales.sh
+```
+
+```bash
+python3 herramientas/revelado.py
+```
+
+```bash
+blender -b --python blender/imprimir.py
+```
+
+```bash
+cd web && npm install && npm run build
+```
+
+Las texturas de la Tierra, la Luna, Marte y la Vía Láctea son de la NASA (dominio público) y van en `blender/tex/`; no se suben al repositorio por su tamaño.
+
+## Publicar
+
+```bash
+env -u CLOUDFLARE_API_TOKEN -u CLOUDFLARE_ACCOUNT_ID npx wrangler deploy
+```
+
+---
+
+Diseño conceptual · diciembre de 2026 · Ricardo López Reyero

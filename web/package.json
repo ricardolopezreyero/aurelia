@@ -1,0 +1,15 @@
+{
+  "name": "aurelia-visor",
+  "private": true,
+  "version": "1.0.0",
+  "description": "AURELIA-300 · visor 3D (Ricardo López Reyero)",
+  "author": "Ricardo López Reyero",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/visor.js --bundle --minify --format=esm --target=es2020 --legal-comments=none --banner:js=\"/* AURELIA-300 · Ricardo López Reyero · rev 181218 */\" --outfile=../sitio/js/visor.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "three": "^0.187.0"
+  }
+}
