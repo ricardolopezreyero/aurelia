@@ -3,8 +3,10 @@
 # Sale de las mismas ecuaciones de forma.py. Produce un sólido cerrado (sin huecos,
 # normales hacia afuera, sin auto-intersecciones), con pared mínima de 1.2 mm y los
 # detalles grabados: juntas en abanico, línea aurora, domo en relieve, óculo, puerto
-# de acoplamiento con sus 12 marcas, nombre y emblema, ranura del IMA con sus cuatro
-# emisores, compuertas del vientre, matrícula y el encaje para la base.
+# de acoplamiento con sus 12 marcas, nombre y emblema, ranura de los láseres en el borde
+# de salida, compuertas del vientre, matrícula y el encaje para la base. Y los seis
+# motores: dos góndolas con sus tomas y cuatro toberas, y los dos anillos de fusión con
+# sus pilones y el cañón de perlas.
 import sys, os, math, json, zipfile, struct, datetime
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
@@ -461,8 +463,8 @@ def rect_redondo(cs, cy, hs, hy, r=0.35, n=10):
 
 def vientre_detalles():
     partes, malos = [], 0
-    puertas = [(23.0, 0.0, 2.4, 0.75), (72.0, 0.0, 4.2, 1.25), (83.0, 7.6, 3.0, 1.1), (83.0, -7.6, 3.0, 1.1),
-               (45.0, 10.5, 1.6, 0.9), (45.0, -10.5, 1.6, 0.9), (99.0, 13.0, 1.6, 0.9), (99.0, -13.0, 1.6, 0.9)]
+    # tren de nariz, escalinata y escotillas de servicio; las del tren principal quedan bajo las góndolas
+    puertas = [(23.0, 0.0, 2.4, 0.75), (72.0, 0.0, 4.2, 1.25), (45.0, 10.5, 1.6, 0.9), (45.0, -10.5, 1.6, 0.9)]
     for p in puertas:
         partes.append(cinta(rect_redondo(*p), 0.12, 0.08, arriba=False, cerrada=True))
     # matrícula AUR-300-01: se lee desde abajo con la nariz a la derecha
@@ -511,7 +513,161 @@ def ima_cortes():
         an = np.stack([xyz(so, ys, zc + alto / 2), xyz(si, ys, zc + alto / 2),
                        xyz(si, ys, zc - alto / 2), xyz(so, ys, zc - alto / 2)], 1)
         partes.append(tubo(an))
-        log(f"IMA {y0:+.1f}…{y1:+.1f} m: ranura {alto.min() * MM:.2f}–{alto.max() * MM:.2f} mm, labios ≥ {((h - alto) / 2).min() * MM:.2f} mm")
+        log(f"láseres {y0:+.1f}…{y1:+.1f} m: ranura {alto.min() * MM:.2f}–{alto.max() * MM:.2f} mm, labios ≥ {((h - alto) / 2).min() * MM:.2f} mm")
+    return juntar(partes)
+
+
+# =============================================================== motores
+GD, TB, FU = F.GONDOLA, F.TOBERA, F.FUSION
+
+
+def orientar(V, Fc):
+    """Normales hacia afuera: si el volumen con signo sale negativo, voltea todas las caras."""
+    V = np.asarray(V, float)
+    vol = 0.0
+    for c in Fc:
+        a = V[c[0]]
+        for i in range(1, len(c) - 1):
+            vol += np.dot(a, np.cross(V[c[i]], V[c[i + 1]]))
+    return V, (Fc if vol > 0 else [list(c)[::-1] for c in Fc])
+
+
+def z_abajo(s, y):
+    return float(F.superficie(np.array([s]), np.array([y]), False)[0])
+
+
+def g_prof(s):
+    u = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(min(max((x - a) / (b - a), 0.0), 1.0))
+    return GD["prof"] - 0.22 * (1 - u(GD["s0"], GD["s0"] + 9, s)) - 0.10 * u(GD["s1"] - 6, GD["s1"], s)
+
+
+def techo_dentro(s, y):
+    """Altura dentro del casco imprimible donde se funde la góndola: 0.45 m o el 40 % del espesor."""
+    zt, zb = superficies(np.array([s]), np.array([y]))
+    return float(zb[0] + min(0.45, 0.4 * (zt[0] - zb[0])))
+
+
+def gondolas_solidas():
+    """Las dos góndolas: sección de caja redondeada (radio 0.72 m) que sube y se funde en el vientre."""
+    partes = []
+    for sg in (1, -1):
+        yc, W, rc = sg * (GD["y0"] + GD["y1"]) / 2, (GD["y1"] - GD["y0"]) / 2, 0.72
+        anillos = []
+        for s_ in np.linspace(GD["s0"], GD["s1"], 64):
+            zbot = z_abajo(s_, yc) - g_prof(s_)
+            yl, yr = yc - W, yc + W
+            P = [(yl, techo_dentro(s_, yl))]
+            P += [(yl + rc + rc * math.cos(a), zbot + rc + rc * math.sin(a)) for a in np.linspace(math.pi, 1.5 * math.pi, 10)]
+            P += [(y, zbot) for y in np.linspace(yl + rc, yr - rc, 16)[1:-1]]
+            P += [(yr - rc + rc * math.cos(a), zbot + rc + rc * math.sin(a)) for a in np.linspace(1.5 * math.pi, 2 * math.pi, 10)]
+            P += [(y, techo_dentro(s_, y)) for y in np.linspace(yr, yl, 16)[:-1]]
+            Y, Z = np.array(P).T
+            anillos.append(xyz(np.full(len(Y), s_), Y, Z))
+        partes.append(orientar(*solido_rev(anillos)))
+        log(f"góndola {'izq' if sg > 0 else 'der'}: {(GD['s1'] - GD['s0']) * MM:.0f} × {2 * W * MM:.0f} × {g_prof(100) * MM:.1f} mm bajo el vientre")
+    return juntar(partes)
+
+
+def tomas_huecas():
+    """La boca de cada motor: dos bolsas de 7 mm de fondo con pared, piso y divisor de 1.2 mm."""
+    partes = []
+    for sg in (1, -1):
+        yc, W = sg * (GD["y0"] + GD["y1"]) / 2, (GD["y1"] - GD["y0"]) / 2
+        for ya, yb in ((yc - W + TMIN, yc - TMIN / 2), (yc + TMIN / 2, yc + W - TMIN)):
+            anillos = []
+            for s_ in np.linspace(GD["s0"] - 0.6, GD["s0"] + 3.5, 8):
+                zf = z_abajo(s_, yc) - g_prof(max(s_, GD["s0"])) + TMIN
+                ys = np.linspace(ya, yb, 10)
+                zs = np.array([z_abajo(s_, y) - 0.15 for y in ys])
+                Y = np.concatenate([[ya, yb], ys[::-1]]); Z = np.concatenate([[zf, zf], zs[::-1]])
+                anillos.append(xyz(np.full(len(Y), s_), Y, Z))
+            partes.append(orientar(*solido_rev(anillos)))
+    return juntar(partes)
+
+
+def toberas_solidas():
+    partes, copas = [], []
+    s1 = GD["s1"]
+    for sg in (1, -1):
+        yc = sg * (GD["y0"] + GD["y1"]) / 2
+        for dy in (-2.25, 2.25):
+            yn = yc + dy
+            zn = (z_abajo(s1, yn) + (z_abajo(s1, yc) - g_prof(s1))) / 2
+            a = np.linspace(0, 2 * np.pi, 72, endpoint=False)
+            ss = np.linspace(s1 - 0.35, s1 + TB["largo"], 10)
+            r = lambda s_: TB["r0"] + (TB["r"] - TB["r0"]) * (1 - (1 - (s_ - ss[0]) / (ss[-1] - ss[0])) ** 2)
+            anillos = [xyz(np.full(72, s_), yn + r(s_) * np.cos(a), zn + r(s_) * np.sin(a)) for s_ in ss]
+            partes.append(orientar(*solido_rev(anillos)))
+            rc = TB["r"] - TMIN - 0.02
+            copas.append(orientar(*solido_rev([xyz(np.full(72, s_), yn + rc * np.cos(a), zn + rc * np.sin(a))
+                                               for s_ in (s1 + 0.55, s1 + TB["largo"] + 0.3)])))
+    log(f"toberas: Ø {2 * TB['r'] * MM:.1f} mm, copa de {(TB['largo'] - 0.55) * MM:.1f} mm de fondo, pared {(TB['r'] - (TB['r'] - TMIN - 0.02)) * MM:.2f} mm")
+    return juntar(partes), juntar(copas)
+
+
+def zc_fusion():
+    st = float(F.s_te(np.array([FU["y"]]))[0])
+    zt, zb = superficies(np.array([st - 0.01]), np.array([FU["y"]]))
+    return 0.5 * float(zt[0] + zb[0]), st
+
+
+def anillos_solidos():
+    """Toroide de 4.6 m (9.2 mm) con tubo elíptico de 1.44 × 1.68 mm."""
+    zc, _ = zc_fusion()
+    xA = 60.0 - FU["s_anillo"]
+    R, rr, ra = FU["R"], max(FU["r_rad"], TMIN / 2 + 0.06), max(FU["r_ax"], TMIN / 2 + 0.06)
+    partes = []
+    for sg in (1, -1):
+        yc = sg * FU["y"]
+        us = np.linspace(0, 2 * np.pi, 160, endpoint=False)
+        vs = np.linspace(0, 2 * np.pi, 28, endpoint=False)
+        anillos = [np.stack([xA - ra * np.sin(vs), yc + (R + rr * np.cos(vs)) * math.cos(u), zc + (R + rr * np.cos(vs)) * math.sin(u)], -1) for u in us]
+        partes.append(orientar(*tubo(anillos, cerrado=True)))
+    log(f"anillos: Ø {2 * (R + rr) * MM:.1f} mm por fuera, tubo {2 * rr * MM:.2f} × {2 * ra * MM:.2f} mm")
+    return juntar(partes)
+
+
+def pilones_solidos():
+    """Tres pilones por anillo (arriba, abajo-izquierda, abajo-derecha), perfilados y engrosados a 1.24 mm."""
+    zc, _ = zc_fusion()
+    xA = 60.0 - FU["s_anillo"]
+    R, ra = FU["R"], FU["r_ax"]
+    s_h = 114.8
+    partes = []
+    for sg in (1, -1):
+        yc = sg * FU["y"]
+        for ang in (90, 212, 328):
+            u = math.radians(ang)
+            A = np.array([xA, yc + R * math.cos(u), zc + R * math.sin(u)])
+            yh = yc + 0.55 * (A[1] - yc)
+            zt, zb = superficies(np.array([s_h]), np.array([yh]))
+            zh = float(zt[0] + zb[0]) / 2
+            B = np.array([60.0 - s_h, yh, zh])
+            d = (B - A) / np.linalg.norm(B - A)
+            px = np.array([1.0, 0, 0]) - d * d[0]
+            largo = (np.array([0, 0, 1.0]) - d * d[2]) if np.linalg.norm(px) < 0.3 else px
+            largo /= np.linalg.norm(largo); fino = np.cross(d, largo); fino /= np.linalg.norm(fino)
+            w = np.linspace(0, 2 * np.pi, 28, endpoint=False)
+            anillos = []
+            for t in np.linspace(0.0, 1.0, 12):
+                q = A + (B - A) * t
+                esp = 0.31 + 0.06 * t
+                anillos.append(q + np.outer(0.42 * np.cos(w), largo) + np.outer(esp * np.sin(w), fino))
+            partes.append(orientar(*solido_rev(anillos)))
+            margen = (float(zt[0] - zb[0]) / 2) * MM
+    log(f"pilones: 6, sección {0.84 * MM:.2f} × {0.62 * MM:.2f} mm, el extremo hundido {margen:.2f} mm dentro del casco")
+    return juntar(partes)
+
+
+def inyectores_solidos():
+    zc, st = zc_fusion()
+    partes = []
+    a = np.linspace(0, 2 * np.pi, 40, endpoint=False)
+    for sg in (1, -1):
+        yc = sg * FU["y"]
+        perfil = [(st - 0.6, 0.36), (st + 0.4, 0.36), (FU["s_anillo"] - 0.4, 0.33), (FU["s_anillo"] + 0.05, 0.31)]
+        partes.append(orientar(*solido_rev([xyz(np.full(40, s_), yc + r * np.cos(a), zc + r * np.sin(a)) for s_, r in perfil])))
+    log(f"cañón de perlas: Ø {0.62 * MM:.2f}–{0.72 * MM:.2f} mm, {(FU['s_anillo'] - st) * MM:.1f} mm fuera del borde")
     return juntar(partes)
 
 
@@ -563,6 +719,37 @@ def limpiar(ob):
         bm.free()
         if not ok:
             break
+
+
+def quitar_cruces(ob, vueltas=8):
+    """Los booleanos dejan a veces una astilla que atraviesa a su vecina: en cada par que
+    se cruza, colapsa la arista más corta del triángulo más chico, sólo si la malla sigue
+    cerrada y sin aristas ambiguas."""
+    me = ob.data
+    for _ in range(vueltas):
+        bm = bmesh.new(); bm.from_mesh(me)
+        bmesh.ops.triangulate(bm, faces=bm.faces)
+        bm.faces.ensure_lookup_table()
+        arbol = BVHTree.FromBMesh(bm, epsilon=0.0)
+        malas = set()
+        for a, b in arbol.overlap(arbol):
+            if a < b:
+                fa, fb = bm.faces[a], bm.faces[b]
+                if {v.index for v in fa.verts} & {v.index for v in fb.verts}:
+                    continue
+                malas.add(fa if fa.calc_area() < fb.calc_area() else fb)
+        if not malas:
+            bm.free(); return
+        log(f"cruces: {len(malas)} astillas por colapsar")
+        cortas = {min(f.edges, key=lambda e: e.calc_length()) for f in malas}
+        bmesh.ops.collapse(bm, edges=list(cortas), uvs=False)
+        bmesh.ops.triangulate(bm, faces=bm.faces)
+        ok = all(e.is_manifold and len(e.link_faces) == 2 for e in bm.edges)
+        if ok:
+            bm.to_mesh(me)
+        bm.free()
+        if not ok:
+            log("cruces: el colapso abriría la malla; se deja como está"); return
 
 
 # =============================================================== verificación
@@ -716,7 +903,7 @@ def escribir_3mf(ruta, piezas, fecha):
            '<model unit="millimeter" xml:lang="es-MX" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02">'
            '<metadata name="Title">AURELIA-300 · maqueta 1:500</metadata>'
            f'<metadata name="Designer">{_RLR}</metadata>'
-           '<metadata name="Description">Ala volante interplanetaria AURELIA-300 a escala 1:500 (24 cm), con su base de exhibición.</metadata>'
+           '<metadata name="Description">Ala volante interplanetaria AURELIA-300 a escala 1:500 (24 cm), con sus seis motores y su base de exhibición.</metadata>'
            f'<metadata name="CreationDate">{fecha}</metadata>'
            '<metadata name="Application">AURELIA-300 · rev 181218</metadata>'
            f'<resources><basematerials id="1">{mats}</basematerials>{"".join(res)}</resources>'
@@ -748,18 +935,28 @@ def main():
     sc.unit_settings.system = "METRIC"
     V, T = casco_solido()
     nave = objeto("AURELIA_Maqueta", V, T.tolist())
-    vol, cen = centroide(nave)
-    s_cg = 60.0 - cen[0]
-    _, zb_cg = superficies(np.array([s_cg]), np.array([0.0]))
-    ENCAJE["s"] = round(float(s_cg + (cen[2] - zb_cg[0]) * math.tan(THETA)), 2)
-    log(f"centro de masa: s = {s_cg:.1f} m, {cen[2] - zb_cg[0]:.1f} m sobre el vientre → encaje en s = {ENCAJE['s']} m")
     booleano(nave, *domo_solido(), "UNION", "domo")
     booleano(nave, *juntas_rayos(), "DIFFERENCE", "juntas_r")
     booleano(nave, *juntas_arcos(), "DIFFERENCE", "juntas_a")
     booleano(nave, *surcos_piezas(), "DIFFERENCE", "piezas")
     booleano(nave, *letras_y_emblema(), "DIFFERENCE", "letras")
     booleano(nave, *vientre_detalles(), "DIFFERENCE", "vientre")
-    booleano(nave, *ima_cortes(), "DIFFERENCE", "ima")
+    booleano(nave, *ima_cortes(), "DIFFERENCE", "laseres")
+    # motores: góndolas, toberas, anillos, pilones y cañones; luego las bocas y las copas
+    booleano(nave, *gondolas_solidas(), "UNION", "gondolas")
+    tob, copas = toberas_solidas()
+    booleano(nave, *tob, "UNION", "toberas")
+    booleano(nave, *inyectores_solidos(), "UNION", "inyectores")
+    booleano(nave, *pilones_solidos(), "UNION", "pilones")
+    booleano(nave, *anillos_solidos(), "UNION", "anillos")
+    booleano(nave, *tomas_huecas(), "DIFFERENCE", "tomas")
+    booleano(nave, *copas, "DIFFERENCE", "copas")
+    # el centro de masa ya con los motores
+    vol, cen = centroide(nave)
+    s_cg = 60.0 - cen[0]
+    _, zb_cg = superficies(np.array([s_cg]), np.array([0.0]))
+    ENCAJE["s"] = round(float(s_cg + (cen[2] - zb_cg[0]) * math.tan(THETA)), 2)
+    log(f"centro de masa: s = {s_cg:.1f} m, {cen[2] - zb_cg[0]:.1f} m sobre el vientre → encaje en s = {ENCAJE['s']} m")
     hueco, pb, ax = encaje()
     booleano(nave, *hueco, "DIFFERENCE", "encaje")
     # a milímetros, boca abajo sobre la cama (el vientre toca z = 0)
@@ -769,6 +966,7 @@ def main():
     nave.data.transform(Matrix.Translation(Vector(off)))
     OFF[:] = off.tolist()
     limpiar(nave)
+    quitar_cruces(nave)
     sc.render.fps = 24
     info_n = verificar(nave, "nave")
     base = base_exhibicion()

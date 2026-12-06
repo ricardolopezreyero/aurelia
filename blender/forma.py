@@ -187,6 +187,15 @@ PUERTO = dict(s=105.5, r=1.55)                # puerto de acoplamiento dorsal
 RANURA = dict(semi=20.0)                      # ranura del IMA: 40 m al centro
 WINGLET_Y = 26.6                              # charnela de los winglets plegables
 
+# --- Motores (versión con física real; ver herramientas/motores.py) ---------------
+# Dos góndolas bajo el vientre, cada una con dos motores de aire (hidrógeno con aire,
+# preenfriados; modo cohete con oxígeno para Marte). Toma a 78 m, toberas bajo la cola.
+GONDOLA = dict(y0=6.6, y1=15.6, s0=78.0, s1=117.2, prof=2.95, embebe=0.25, barrido=1.2)
+TOBERA = dict(r=1.22, r0=1.08, largo=1.6)
+# Dos motores de fusión por pulsos: un anillo superconductor detrás del borde de salida;
+# la perla estalla en el foco, 2.6 m detrás del anillo, y la copa magnética la empuja.
+FUSION = dict(y=4.0, s_anillo=121.6, R=2.3, r_rad=0.36, r_ax=0.42, s_foco=124.2)
+
 
 def domo_semiancho(s):
     u = (np.asarray(s, float) - DOMO["s0"]) / DOMO["largo"]

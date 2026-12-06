@@ -3,7 +3,7 @@ La aeronave interplanetaria Tierra–Marte · Ricardo López Reyero
 https://aurelia.capitaltorreon.com
 
 ARCHIVOS
-  aurelia-300-nave-1-500.stl   La nave a escala 1:500, en milímetros (240 × 120 × 25.6 mm).
+  aurelia-300-nave-1-500.stl   La nave a escala 1:500, en milímetros (244 × 120 × 30.8 mm).
   aurelia-300-base.stl         La base de exhibición con su perno (110 × 68 × 77 mm).
   (El archivo .3mf trae las dos piezas ya acomodadas en la cama, con nombre y color.)
 
@@ -13,17 +13,27 @@ LO QUE TRAE GRABADO
   · El Domo Estelar en relieve (0.9 mm) con su aro, el óculo del Santuario y el puerto de
     acoplamiento con sus 12 marcas.
   · El nombre AURELIA y el emblema cerca de la cola.
-  · La ranura del IMA en el borde de salida, con sus cuatro emisores.
+  · La ranura de los láseres en el borde de salida, en cuatro tramos.
   · Abajo: las compuertas del tren y de la escalinata, y la matrícula AUR-300-01.
   · El encaje de la base (4.2 mm × 8 mm) en el centro de masa, inclinado 10°: en la base,
     la nariz queda levantada.
+
+LOS SEIS MOTORES
+  · Dos góndolas bajo el vientre (78 × 18 × 5.9 mm), cada una con dos bocas de toma de
+    7 mm de fondo y su divisor al centro.
+  · Cuatro toberas de 4.9 mm con su copa de 2.1 mm, en la parte de atrás de las góndolas.
+  · Dos anillos de fusión de 10.6 mm detrás de la cola (tubo de 1.44 × 1.68 mm), cada uno
+    sobre tres pilones, y el cañón de perlas que sale del borde de salida hacia su centro.
 
 IMPRESIÓN EN FILAMENTO (FDM)
   · Material: PLA o PLA mate. Boquilla de 0.4 mm.
   · Capa: 0.12 mm (0.16 mm también funciona; las juntas se ven mejor en 0.12).
   · 3 perímetros, 15 % de relleno giroide.
-  · La nave va con el vientre hacia la cama, como sale del archivo. El vientre no es
-    plano del todo, así que lleva soportes tipo árbol que sólo toquen la cama.
+  · La nave va con el vientre hacia la cama, como sale del archivo: apoya en el fondo plano
+    de las dos góndolas. El resto del vientre y los anillos llevan soportes tipo árbol que
+    sólo toquen la cama.
+  · Los anillos y sus pilones son lo más fino de la pieza (1.2 a 1.7 mm): baja la velocidad
+    en esa zona, o imprímela en resina.
   · La base no necesita soportes.
   · Las puntas de las alas miden 1.2 mm: no la escales por debajo del 85 %.
 
@@ -37,6 +47,7 @@ ARMADO Y PINTURA
   · Blanco perla #F2F0EA arriba; negro obsidiana #121315 en el vientre y en la franja que
     va del filo a la línea aurora. La línea aurora en verde-turquesa-azul
     (#0E7C61 → #1FB5A8 → #3A6FD8). Letras y aro del Domo en oro champagne #C9A24A.
-    La ranura del IMA en blanco-cian #CFF6FF.
+    La ranura de los láseres en blanco-cian #CFF6FF. Góndolas en negro obsidiana, como el
+    vientre; toberas y anillos en titanio #9E9C94.
 
 Diseño conceptual para uso personal. © 2026 Ricardo López Reyero.

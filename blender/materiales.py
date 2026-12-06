@@ -417,6 +417,88 @@ def material_metales():
     return natural, grafito
 
 
+# =========================================================================== motores
+def material_ceramica_gondola():
+    """Cerámica negra de las góndolas: escamas hexagonales de 20 cm como el vientre."""
+    mat = bpy.data.materials.get("Ceramica_Gondola") or bpy.data.materials.new("Ceramica_Gondola")
+    N = Nodos(mat)
+    tc = N.n("ShaderNodeTexCoord")
+    vor = N.n("ShaderNodeTexVoronoi", feature="DISTANCE_TO_EDGE", voronoi_dimensions="3D")
+    vor.inputs["Scale"].default_value = 4.2
+    N.nt.links.new(tc.outputs["Object"], vor.inputs["Vector"])
+    junta = N.m("SUBTRACT", 1.0, N.suave(vor.outputs["Distance"], 0.012, 0.03))
+    rn = N.n("ShaderNodeTexNoise")
+    rn.inputs["Scale"].default_value = 0.8
+    N.nt.links.new(tc.outputs["Object"], rn.inputs["Vector"])
+    var = N.m("MULTIPLY", N.m("SUBTRACT", rn.outputs["Fac"], 0.5), 0.35)
+    b = N.n("ShaderNodeBsdfPrincipled")
+    col = N.mezcla(junta, (0.0105, 0.011, 0.0125, 1), (0.003, 0.003, 0.0035, 1))
+    N.nt.links.new(col, b.inputs["Base Color"])
+    N._in(b.inputs["Roughness"], N.m("ADD", 0.52, var))
+    b.inputs["Specular IOR Level"].default_value = 0.45
+    bump = N.n("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = 0.25
+    bump.inputs["Distance"].default_value = 0.004
+    N.nt.links.new(junta, bump.inputs["Height"])
+    N.nt.links.new(bump.outputs[0], b.inputs["Normal"])
+    out = N.n("ShaderNodeOutputMaterial")
+    N.nt.links.new(b.outputs[0], out.inputs[0])
+    return mat
+
+
+def material_tobera():
+    """C/SiC y niobio: oscuro, con el temple azul y paja que deja el calor cerca de la salida."""
+    mat = bpy.data.materials.get("Tobera") or bpy.data.materials.new("Tobera")
+    N = Nodos(mat)
+    tc = N.n("ShaderNodeTexCoord")
+    sx = N.sep(tc.outputs["Object"])
+    b = N.n("ShaderNodeBsdfPrincipled")
+    b.inputs["Base Color"].default_value = (0.11, 0.105, 0.10, 1)
+    b.inputs["Metallic"].default_value = 0.9
+    b.inputs["Roughness"].default_value = 0.38
+    # x de Blender baja hacia la salida: el temple crece hacia atrás
+    t = N.suave(N.m("MULTIPLY", sx[0], -1.0), 57.0, 58.9)
+    N._in(b.inputs["Thin Film Thickness"], N.m("ADD", 180.0, N.m("MULTIPLY", t, 420.0)))
+    b.inputs["Thin Film IOR"].default_value = 2.2
+    out = N.n("ShaderNodeOutputMaterial")
+    N.nt.links.new(b.outputs[0], out.inputs[0])
+    return mat
+
+
+def material_preenfriador():
+    """Banco de miles de tubos finos (helio adentro): rayado oscuro y metálico."""
+    mat = bpy.data.materials.get("Preenfriador") or bpy.data.materials.new("Preenfriador")
+    N = Nodos(mat)
+    tc = N.n("ShaderNodeTexCoord")
+    w = N.n("ShaderNodeTexWave", wave_type="BANDS", bands_direction="Z")
+    w.inputs["Scale"].default_value = 40.0
+    w.inputs["Distortion"].default_value = 0.0
+    N.nt.links.new(tc.outputs["Object"], w.inputs["Vector"])
+    b = N.n("ShaderNodeBsdfPrincipled")
+    N.nt.links.new(N.mezcla(w.outputs["Fac"], (0.02, 0.02, 0.022, 1), (0.16, 0.15, 0.14, 1)), b.inputs["Base Color"])
+    b.inputs["Metallic"].default_value = 1.0
+    b.inputs["Roughness"].default_value = 0.35
+    bump = N.n("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = 0.6
+    N.nt.links.new(w.outputs["Fac"], bump.inputs["Height"])
+    N.nt.links.new(bump.outputs[0], b.inputs["Normal"])
+    out = N.n("ShaderNodeOutputMaterial")
+    N.nt.links.new(b.outputs[0], out.inputs[0])
+    return mat
+
+
+def materiales_motores():
+    gond = material_ceramica_gondola()
+    tob = material_tobera()
+    pre = material_preenfriador()
+    interior, _, _ = principled("Toma_Interior", **{"Base Color": (0.006, 0.006, 0.007, 1), "Roughness": 0.85})
+    labio, _, _ = principled("Labio_Titanio", **{"Base Color": (0.30, 0.29, 0.28, 1), "Metallic": 1.0, "Roughness": 0.32})
+    coraza, _, _ = principled("Coraza_Tungsteno", **{"Base Color": (0.055, 0.055, 0.06, 1), "Metallic": 1.0, "Roughness": 0.28})
+    lente, _, _ = principled("Lente_Laser", **{"Base Color": (0.02, 0.01, 0.04, 1), "Roughness": 0.02, "Coat Weight": 1.0,
+                                                "Specular Tint": (0.6, 0.5, 1.0, 1), "Specular IOR Level": 0.9})
+    return dict(gond=gond, tob=tob, pre=pre, interior=interior, labio=labio, coraza=coraza, lente=lente)
+
+
 def asignar(brillo_venas=0.35, ima=26.0):
     casco = material_casco(brillo_venas)
     vidrio = material_vidrio_oro()
@@ -428,6 +510,7 @@ def asignar(brillo_venas=0.35, ima=26.0):
     nogal, nogal_osc, lana, luz = materiales_interior()
     clara = material_madera_clara()
     natural, grafito = material_metales()
+    mot = materiales_motores()
     for ob in bpy.data.objects:
         n = ob.name
         if ob.type != "MESH":
@@ -452,6 +535,26 @@ def asignar(brillo_venas=0.35, ima=26.0):
         elif n == "Puerto_Bisel":
             m = natural
         elif n in ("Puerto_Marcas", "IMA_Divisor"):
+            m = grafito
+        elif n.startswith("Gondola_"):
+            m = mot["gond"]
+        elif n.startswith(("Toma_", "Tapon_")):
+            m = mot["interior"]
+        elif n.startswith(("Labio_", "Divisor_")):
+            m = mot["labio"]
+        elif n.startswith("Preenfriador_"):
+            m = mot["pre"]
+        elif n.startswith("Tobera_"):
+            m = mot["tob"]
+        elif n.startswith("Fusion_Anillo"):
+            m = champ
+        elif n.startswith("Fusion_Coraza"):
+            m = mot["coraza"]
+        elif n.startswith("Fusion_Lentes"):
+            m = mot["lente"]
+        elif n.startswith("Fusion_Pilon"):
+            m = natural
+        elif n.startswith("Fusion_Inyector"):
             m = grafito
         elif n == "Oculo_Pozo":
             m = clara

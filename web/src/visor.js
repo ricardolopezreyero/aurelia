@@ -26,7 +26,144 @@ const VISTAS = {
   nariz: { cam: B(66, -7.5, 4.5), obj: B(52.5, 0, 0.8) },
   domo: { cam: B(50, -22, 16), obj: B(24, 0, 3.6) },
   cola: { cam: B(-102, -34, 9), obj: B(-56, 0, 1.2) },
+  aire: { cam: B(-112, -70, -24), obj: B(-62, 0, -1.5) },
+  fusion: { cam: B(-40, -205, 52), obj: B(-80, 0, -3) },
 };
+
+// ---------------------------------------------------------------- chorros de los motores
+// Cada modo dice qué se quema; el color sigue a la física (ver la sección Motores).
+const GR = Math.PI / 180;
+const MODOS = {
+  apagados: { alas: null },
+  pista: { alas: 1, aire: { L: 34, R0: 1.18, R1: 2.2, core: [0.22, 0.36, 1.0], dia: [1.0, 0.66, 0.42], k: 0.42, lam: 3.7, x0: 0.9, Ld: 11, cel: 1.0, Lc: 16 } },
+  hipersonico: { alas: 1, aire: { L: 56, R0: 1.18, R1: 8.5, core: [0.30, 0.42, 1.0], dia: [0.95, 0.75, 0.62], k: 0.15, lam: 11, x0: 2, Ld: 16, cel: 0.35, Lc: 26 } },
+  marte: { alas: 1, aire: { L: 48, R0: 1.18, R1: 9, core: [0.55, 0.62, 1.0], dia: [0.95, 0.88, 1.0], k: 0.3, lam: 7.5, x0: 1.2, Ld: 7, cel: 0.6, Lc: 12 } },
+  salida: { alas: 0, fus: { L: 420, r0: 1.15, tan: Math.tan(9 * GR), nucleo: [1.0, 0.62, 0.78], vaina: [1.0, 0.30, 0.50], foco: [1.0, 0.90, 0.95], k: 1.2, L1: 40, L2: 220, sf: 1.5, luz: 1 } },
+  crucero: { alas: 0, fus: { L: 260, r0: 0.42, tan: Math.tan(1.5 * GR), nucleo: [0.74, 0.68, 1.0], vaina: [0.62, 0.40, 1.0], foco: [0.92, 0.88, 1.0], k: 0.9, L1: 14, L2: 95, sf: 0.85, luz: 1.2 } },
+};
+
+const VERT_CHORRO = `
+uniform float uL;
+varying float vX; varying vec3 vN; varying vec3 vV;
+void main() {
+  vX = -position.x / uL;                      // el cono ya viene girado: su eje es −X
+  vec4 mv = modelViewMatrix * vec4(position, 1.0);
+  vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz);
+  gl_Position = projectionMatrix * mv;
+}`;
+const FRAG_AIRE = `
+uniform vec3 uCore;
+uniform float uL, uK, uLc, uNivel, uT;
+varying float vX; varying vec3 vN; varying vec3 vV;
+void main() {
+  float x = vX * uL;
+  float mu = abs(dot(normalize(vN), normalize(vV)));
+  float core = exp(-x / uLc);
+  float temblor = 0.9 + 0.1 * sin(uT * 37.0 + x * 2.3) * sin(uT * 23.0 - x * 1.1);
+  vec3 c = uCore * core * 0.55 * pow(mu, 1.6);
+  float borde = smoothstep(0.0, 0.025, vX) * (1.0 - smoothstep(0.6, 1.0, vX));
+  gl_FragColor = vec4(c * borde * uK * uNivel * temblor, 1.0);
+}`;
+// Fusión: una cinta sobre el eje que siempre da la cara a la cámara; vB es la distancia al eje en radios del chorro
+const VERT_FUS = `
+uniform float uL, uR0, uTan;
+varying float vX; varying float vB;
+void main() {
+  float x = position.x * uL;
+  float R = 2.4 * (uR0 + x * uTan);
+  vec3 eje = normalize((modelMatrix * vec4(-1.0, 0.0, 0.0, 0.0)).xyz);
+  vec3 p = (modelMatrix * vec4(-x, 0.0, 0.0, 1.0)).xyz;
+  vec3 lado = normalize(cross(eje, normalize(cameraPosition - p)));
+  vX = position.x; vB = position.y * 2.4;
+  gl_Position = projectionMatrix * viewMatrix * vec4(p + lado * position.y * R, 1.0);
+}`;
+const FRAG_FUS = `
+uniform vec3 uNucleo; uniform vec3 uVaina;
+uniform float uL, uK, uL1, uL2, uR0, uTan, uNivel;
+varying float vX; varying float vB;
+void main() {
+  float x = vX * uL;
+  // el plasma se abre en cono y se enfría: el brillo cae con la distancia y con el ancho
+  float largo = (0.5 * exp(-x / uL1) + 0.5 * exp(-x / uL2)) * pow(uR0 / (uR0 + x * uTan), 0.6);
+  float b2 = vB * vB;
+  vec3 c = (mix(uVaina * 0.7, uNucleo * 2.0, exp(-b2 * 2.5)) * exp(-b2) + uVaina * 0.06 * exp(-b2 * 0.3)) * largo;
+  float borde = smoothstep(0.0, 0.012, vX) * (1.0 - smoothstep(0.55, 0.97, vX));
+  gl_FragColor = vec4(c * borde * uK * uNivel, 1.0);
+}`;
+
+function texturaFoco() {
+  const n = 128, cv = document.createElement('canvas'); cv.width = cv.height = n;
+  const g = cv.getContext('2d'), r = g.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2);
+  r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.12, 'rgba(255,255,255,0.85)');
+  r.addColorStop(0.35, 'rgba(255,255,255,0.22)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = r; g.fillRect(0, 0, n, n);
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+
+function chorros(nave) {
+  const nodos = {};
+  nave.traverse((o) => { if (/^(Escape_Aire_|Foco_)/.test(o.name)) nodos[o.name] = o; });
+  const grupos = {};
+  const tex = texturaFoco();
+  const cono = (r0, r1, L) => {
+    const g = new THREE.CylinderGeometry(r0, r1, L, 40, 80, true);
+    g.translate(0, L / 2, 0);
+    g.rotateZ(Math.PI / 2);                      // +Y → −X: hacia atrás de la nave
+    return g;
+  };
+  const aditivo = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: true };
+  for (const [nombre, M] of Object.entries(MODOS)) {
+    const g = new THREE.Group(); g.visible = false; g.userData.nivel = 0;
+    const uNivel = { value: 0 }, uT = { value: 0 };
+    g.userData.u = { uNivel, uT };
+    if (M.aire) {
+      const A = M.aire;
+      // núcleo y capa de mezcla: un cono que se apaga a lo largo y hacia los bordes
+      const mat = new THREE.ShaderMaterial({
+        ...aditivo, vertexShader: VERT_CHORRO, fragmentShader: FRAG_AIRE,
+        uniforms: { uL: { value: A.L }, uCore: { value: new THREE.Vector3(...A.core) }, uK: { value: A.k }, uLc: { value: A.Lc }, uNivel, uT },
+      });
+      const geo = cono(A.R0 * 0.92, A.R1, A.L);
+      // diamantes de choque: discos de Mach sobre el eje, cada uno más débil que el anterior
+      const discos = [];
+      for (let x = A.x0; Math.exp(-(x - A.x0) / A.Ld) > 0.06 && x < A.L * 0.8; x += A.lam) {
+        const w = Math.exp(-(x - A.x0) / A.Ld);
+        const r = A.R0 + (A.R1 - A.R0) * x / A.L;
+        discos.push({ x, esc: r * 1.1 * (0.7 + 0.3 * w), col: new THREE.Color(...A.dia).multiplyScalar(2.2 * A.cel * w * w) });
+      }
+      Object.keys(nodos).filter((k) => k.startsWith('Escape_Aire_')).forEach((k) => {
+        const p = nodos[k].getWorldPosition(new THREE.Vector3());
+        const m = new THREE.Mesh(geo, mat); m.position.copy(p); m.renderOrder = 20; g.add(m);
+        for (const d of discos) {
+          const sm = new THREE.SpriteMaterial({ map: tex, color: d.col.clone(), ...aditivo });
+          const sp = new THREE.Sprite(sm); sp.position.copy(p).add(new THREE.Vector3(-d.x, 0, 0));
+          sp.scale.setScalar(d.esc); sp.renderOrder = 21; g.add(sp);
+          sp.userData.base = d.esc; sp.userData.mat = sm; sp.userData.col = d.col;
+        }
+      });
+    }
+    if (M.fus) {
+      const F = M.fus;
+      const mat = new THREE.ShaderMaterial({
+        ...aditivo, side: THREE.DoubleSide, vertexShader: VERT_FUS, fragmentShader: FRAG_FUS,
+        uniforms: { uL: { value: F.L }, uNucleo: { value: new THREE.Vector3(...F.nucleo) }, uVaina: { value: new THREE.Vector3(...F.vaina) },
+          uK: { value: F.k }, uL1: { value: F.L1 }, uL2: { value: F.L2 }, uR0: { value: F.r0 }, uTan: { value: F.tan }, uNivel },
+      });
+      const geo = new THREE.PlaneGeometry(1, 2, 160, 24); geo.translate(0.5, 0, 0);
+      Object.keys(nodos).filter((k) => k.startsWith('Foco_')).forEach((k) => {
+        const p = nodos[k].getWorldPosition(new THREE.Vector3());
+        const m = new THREE.Mesh(geo, mat); m.position.copy(p); m.renderOrder = 20; m.frustumCulled = false; g.add(m);
+        const sm = new THREE.SpriteMaterial({ map: tex, color: new THREE.Color(...F.foco).multiplyScalar(14), ...aditivo });
+        const sp = new THREE.Sprite(sm); sp.position.copy(p); sp.scale.setScalar(F.sf * 7); sp.renderOrder = 21; g.add(sp);
+        sp.userData.base = F.sf * 7; sp.userData.mat = sm; sp.userData.col = new THREE.Color(...F.foco).multiplyScalar(14);
+        const l = new THREE.PointLight(new THREE.Color(...F.foco), 0, 60, 2); l.position.copy(p); l.userData.max = 9000 * F.luz; g.add(l);
+      });
+    }
+    nave.add(g);
+    grupos[nombre] = g;
+  }
+  return grupos;
+}
 
 // ------------------------------------------------------------------ sombreador del casco (RLR)
 const GLSL_CASCO = /* glsl */`
@@ -316,6 +453,11 @@ export async function iniciarVisor(raiz) {
     lana: new THREE.MeshPhysicalMaterial({ color: new THREE.Color(0.80, 0.74, 0.64), roughness: 0.95, sheen: 0.6, sheenColor: new THREE.Color(1, 0.95, 0.9) }),
     luzPiso: new THREE.MeshBasicMaterial({ color: new THREE.Color(0.0137, 0.4621, 0.3916).multiplyScalar(2.5) }),
     clara: new THREE.MeshStandardMaterial({ color: new THREE.Color(0.42, 0.30, 0.19), roughness: 0.6 }),
+    ceramica: new THREE.MeshPhysicalMaterial({ color: new THREE.Color(0.030, 0.031, 0.034), roughness: 0.62, clearcoat: 0.15, clearcoatRoughness: 0.5 }),
+    tobera: new THREE.MeshPhysicalMaterial({ color: new THREE.Color(0.12, 0.11, 0.105), metalness: 1, roughness: 0.34, iridescence: 0.9, iridescenceIOR: 1.6, iridescenceThicknessRange: [180, 600] }),
+    preenfriador: new THREE.MeshPhysicalMaterial({ color: new THREE.Color(0.55, 0.42, 0.22), metalness: 1, roughness: 0.45 }),
+    tungsteno: new THREE.MeshPhysicalMaterial({ color: new THREE.Color(0.33, 0.33, 0.34), metalness: 1, roughness: 0.5 }),
+    lente: new THREE.MeshStandardMaterial({ color: new THREE.Color(0.05, 0.16, 0.12), roughness: 0.08, metalness: 0.2, emissive: new THREE.Color(0.25, 1.0, 0.7), emissiveIntensity: 0.35 }),
   };
   const winglets = {};
   nave.traverse((o) => {
@@ -340,9 +482,19 @@ export async function iniciarVisor(raiz) {
     else if (nm.startsWith('Oculo_Pozo')) m = mats.clara;
     else if (nm.startsWith('Puerto_Bisel')) m = mats.titanio;
     else if (nm.startsWith('Puerto_Marcas') || nm.startsWith('IMA_Divisor')) m = mats.grafito;
+    else if (nm.startsWith('Gondola_')) m = mats.ceramica;
+    else if (nm.startsWith('Toma_') || nm.startsWith('Tapon_') || nm.startsWith('Fusion_Inyector')) m = mats.grafito;
+    else if (nm.startsWith('Labio_') || nm.startsWith('Divisor_') || nm.startsWith('Fusion_Pilon')) m = mats.titanio;
+    else if (nm.startsWith('Preenfriador_')) m = mats.preenfriador;
+    else if (nm.startsWith('Tobera_')) m = mats.tobera;
+    else if (nm.startsWith('Fusion_Anillo')) m = mats.champagne;
+    else if (nm.startsWith('Fusion_Coraza')) m = mats.tungsteno;
+    else if (nm.startsWith('Fusion_Lentes')) { m = mats.lente; o.castShadow = false; }
     if (m) o.material = m;
   });
   escena.add(nave);
+  nave.updateMatrixWorld(true);
+  const gruposChorro = chorros(nave);
 
   // luz cálida del Mirador y del óculo del Santuario (indirecta)
   [[28.68, 3.325], [24.0, 4.204], [19.32, 5.126]].forEach(([x, z]) => {
@@ -423,25 +575,45 @@ export async function iniciarVisor(raiz) {
     if (winglets.izq) winglets.izq.rotation.x = a;
     if (winglets.der) winglets.der.rotation.x = -a;
   };
-  let imaEncendido = false, imaNivel = 0; // 0 reposo … 1 encendido
+  let ranuraNivel = 0;            // 0 reposo … 1 ventanas de los láseres encendidas
+  let modoActual = 'apagados';
+  const vistos = new Set();
+  const esFusion = (m) => !!MODOS[m].fus;
+  const fundir = (g, a, dur) => {
+    const de = g.userData.nivel;
+    if (a > 0) g.visible = true;
+    animar(dur, (x) => { g.userData.nivel = de + (a - de) * suave(x); }, () => { if (a === 0) g.visible = false; });
+  };
+  const ponerModo = (nombre) => {
+    if (!MODOS[nombre] || nombre === modoActual) return;
+    const antes = modoActual; modoActual = nombre;
+    raiz.querySelectorAll('[data-modo]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.modo === nombre));
+    fundir(gruposChorro[antes], 0, 900);
+    const M = MODOS[nombre];
+    if (esFusion(nombre) && !esFusion(antes)) {
+      // antes de la primera perla, la luz corre por la ranura de los láseres
+      sonido.acordeLa();
+      UI.uFrente.value = 0;
+      animar(1600, (x) => { UI.uFrente.value = 0.02 + 1.04 * suave(x); ranuraNivel = Math.min(1, x * 1.4); });
+      setTimeout(() => { if (modoActual === nombre) fundir(gruposChorro[nombre], 1, 1400); }, 1200);
+    } else {
+      if (!esFusion(nombre)) { const de = ranuraNivel; animar(1500, (x) => { ranuraNivel = de * (1 - suave(x)); }); }
+      if (nombre !== 'apagados') fundir(gruposChorro[nombre], 1, 1200);
+    }
+    if (M.alas !== null && M.alas !== undefined && Math.round(alas) !== M.alas) {
+      const de = alas, a = M.alas;
+      const b = raiz.querySelector('[data-accion="atmosfera"]'); if (b) b.setAttribute('aria-pressed', a === 1);
+      animar(4000, (x) => ponerAlas(de + (a - de) * ease(x)), () => sonido.clic());
+    }
+    const fam = esFusion(nombre) ? 'fusion' : nombre === 'apagados' ? null : 'aire';
+    if (fam && !vistos.has(fam)) { vistos.add(fam); irA(fam); }
+  };
+  raiz.querySelectorAll('[data-modo]').forEach((b) => b.addEventListener('click', () => ponerModo(b.dataset.modo)));
   const acciones = {
     atmosfera(btn) {
       const de = alas, a = de < 0.5 ? 1 : 0;
       btn.setAttribute('aria-pressed', a === 1);
       animar(8000, (x) => ponerAlas(de + (a - de) * ease(x)), () => sonido.clic());
-    },
-    ima(btn) {
-      imaEncendido = !imaEncendido;
-      btn.setAttribute('aria-pressed', imaEncendido);
-      btn.querySelector('span').textContent = imaEncendido ? 'Apagar el IMA' : 'Encender el IMA';
-      if (imaEncendido) {
-        sonido.acordeLa();
-        UI.uFrente.value = 0;
-        animar(3000, (x) => { UI.uFrente.value = 0.02 + 1.04 * suave(x); imaNivel = Math.min(1, x * 1.6); });
-      } else {
-        const de = imaNivel;
-        animar(2200, (x) => { imaNivel = de * (1 - suave(x)); });
-      }
     },
     saludo() { animar(3200, (x) => { U.uSaludo.value = -6 + 124 * x; }, () => { U.uSaludo.value = -50; }); },
     cotas(btn) { cotas.visible = !cotas.visible; raiz.classList.toggle('ver-cotas', cotas.visible); btn.setAttribute('aria-pressed', cotas.visible); },
@@ -450,12 +622,15 @@ export async function iniciarVisor(raiz) {
   raiz.querySelectorAll('[data-accion]').forEach((b) => b.addEventListener('click', () => acciones[b.dataset.accion]?.(b)));
 
   // vistas con transición suave
-  const irA = (nombre) => {
+  function irA(nombre) {
     const v = VISTAS[nombre]; if (!v) return;
     const c0 = camara.position.clone(), t0 = controles.target.clone();
+    // en pantalla vertical los chorros no caben: la cámara se aleja
+    const lejos = (nombre === 'aire' || nombre === 'fusion') && camara.aspect < 1 ? Math.min(2.4, 1.15 / camara.aspect) : 1;
+    const destino = v.obj.clone().add(v.cam.clone().sub(v.obj).multiplyScalar(lejos));
     raiz.querySelectorAll('[data-vista]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.vista === nombre));
-    animar(1600, (x) => { const e = ease(x); camara.position.lerpVectors(c0, v.cam, e); controles.target.lerpVectors(t0, v.obj, e); });
-  };
+    animar(1600, (x) => { const e = ease(x); camara.position.lerpVectors(c0, destino, e); controles.target.lerpVectors(t0, v.obj, e); });
+  }
   raiz.querySelectorAll('[data-vista]').forEach((b) => b.addEventListener('click', () => irA(b.dataset.vista)));
 
   // ---------------------------------------------------------------- ciclo
@@ -473,10 +648,19 @@ export async function iniciarVisor(raiz) {
       a.fn(x);
       if (x >= 1) { anim.splice(i, 1); a.fin && a.fin(); }
     }
-    // respiración del IMA en reposo: 12 por minuto
+    // respiración de la ranura en reposo: 12 por minuto
     const t = (ahora - reloj0) / 1000;
     const resp = 0.78 + 0.22 * Math.sin(2 * Math.PI * 0.2 * t);
-    UI.uFuerza.value = THREE.MathUtils.lerp(1.4 * resp, 12.0, imaNivel);
+    UI.uFuerza.value = THREE.MathUtils.lerp(1.4 * resp, 9.0, ranuraNivel);
+    for (const g of Object.values(gruposChorro)) {
+      if (!g.visible) continue;
+      const n = g.userData.nivel;
+      g.userData.u.uNivel.value = n; g.userData.u.uT.value = t;
+      g.children.forEach((c) => {
+        if (c.isSprite) { const k = n * (0.93 + 0.07 * Math.sin(t * 61.0)); c.userData.mat.color.copy(c.userData.col).multiplyScalar(k); c.scale.setScalar(c.userData.base * (0.75 + 0.25 * n)); }
+        else if (c.isPointLight) c.intensity = c.userData.max * n;
+      });
+    }
     controles.update();
     composer.render();
     if (cotas.visible) {

@@ -36,7 +36,7 @@ s0, s1 = 52.0, 106.0
 paso = (s1 - s0) / len(resto)
 for i, (n, nom, txt) in enumerate(resto):
     CUBIERTAS.append((n, nom, txt, s0 + i * paso, s0 + (i + 1) * paso))
-CUBIERTAS.append(("R", "Reactores e IMA", "Dos reactores de fusión aneutrónica protón-boro, separados entre sí, y los cuatro emisores del Impulsor Métrico Aurelia en la ranura de la cola.", 106.0, 120.0))
+CUBIERTAS.append(("R", "Popa y motores", "Láseres y condensadores, la fábrica y los cañones de perlas, el escudo de sombra, núcleos de combustible e hidrógeno y oxígeno líquidos. Detrás del borde de salida, los dos anillos de fusión.", 106.0, 120.0))
 
 W, H = 1200, 200
 MX, MY = 50, 34
@@ -66,7 +66,7 @@ zc = 0.5 * (F.superficie(np.array([70.0]), np.array([0.0]), True)[0] + F.superfi
 partes.append(f'<rect class="nucleo" x="{X(21):.1f}" y="{Y(zc) - 0.9 * esc:.1f}" width="{(106 - 21) * esc:.1f}" height="{1.8 * esc:.1f}"/>')
 partes.append('</g>')
 partes.append(f'<path d="{casco}" fill="none" class="borde"/>')
-# domo, óculo, ranura del IMA
+# domo, óculo, ranura de los láseres
 d0, d1 = F.DOMO["s0"], F.DOMO["s0"] + F.DOMO["largo"]
 sd = np.linspace(d0, d1, 60)
 zd = F.superficie(sd, np.zeros_like(sd), True) + 0.45 * np.sin(np.pi * (sd - d0) / (d1 - d0)) ** 0.6

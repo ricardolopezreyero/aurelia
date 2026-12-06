@@ -9,7 +9,7 @@
    2560
   ],
   "mb": 0.4,
-  "fecha": "2026-12-06 14h33",
+  "fecha": "2026-12-06 15h49",
   "foto": true
  },
  "heroe": {
@@ -22,7 +22,7 @@
    2560
   ],
   "mb": 0.4,
-  "fecha": "2026-12-06 13h58",
+  "fecha": "2026-12-06 15h59",
   "foto": true
  },
  "noche": {
@@ -35,7 +35,7 @@
    2560
   ],
   "mb": 0.3,
-  "fecha": "2026-12-06 14h12",
+  "fecha": "2026-12-06 16h18",
   "foto": true
  },
  "marte": {
@@ -48,7 +48,7 @@
    2560
   ],
   "mb": 0.4,
-  "fecha": "2026-12-06 14h14",
+  "fecha": "2026-12-06 16h21",
   "foto": true
  },
  "nariz": {
@@ -61,7 +61,7 @@
    2400
   ],
   "mb": 0.2,
-  "fecha": "2026-12-06 14h01",
+  "fecha": "2026-12-06 16h03",
   "foto": true
  },
  "domo": {
@@ -74,11 +74,11 @@
    2400
   ],
   "mb": 0.3,
-  "fecha": "2026-12-06 14h02",
+  "fecha": "2026-12-06 16h05",
   "foto": true
  },
  "cola": {
-  "titulo": "Ranura del IMA",
+  "titulo": "Anillos de fusión y ranura de los láseres",
   "w": 2400,
   "h": 1350,
   "anchos": [
@@ -87,7 +87,7 @@
    2400
   ],
   "mb": 0.3,
-  "fecha": "2026-12-06 14h05",
+  "fecha": "2026-12-06 16h10",
   "foto": true
  },
  "puerto": {
@@ -100,7 +100,7 @@
    2400
   ],
   "mb": 0.3,
-  "fecha": "2026-12-06 14h06",
+  "fecha": "2026-12-06 16h12",
   "foto": true
  },
  "maqueta": {
@@ -113,7 +113,7 @@
    2400
   ],
   "mb": 0.3,
-  "fecha": "2026-12-06 14h33",
+  "fecha": "2026-12-06 16h30",
   "foto": true
  },
  "maqueta-cerca": {
@@ -126,20 +126,7 @@
    2400
   ],
   "mb": 0.4,
-  "fecha": "2026-12-06 14h08",
-  "foto": true
- },
- "maqueta-ima": {
-  "titulo": "Maqueta: la ranura del IMA",
-  "w": 2400,
-  "h": 1488,
-  "anchos": [
-   960,
-   1600,
-   2400
-  ],
-  "mb": 0.4,
-  "fecha": "2026-12-06 14h09",
+  "fecha": "2026-12-06 16h33",
   "foto": true
  },
  "planta": {
@@ -152,7 +139,7 @@
    2560
   ],
   "mb": 0.9,
-  "fecha": "2026-12-06 14h07",
+  "fecha": "2026-12-06 16h12",
   "foto": false
  },
  "perfil": {
@@ -164,8 +151,8 @@
    1600,
    2560
   ],
-  "mb": 0.2,
-  "fecha": "2026-12-06 14h07",
+  "mb": 0.3,
+  "fecha": "2026-12-06 16h12",
   "foto": false
  },
  "vientre": {
@@ -177,8 +164,86 @@
    1600,
    2560
   ],
-  "mb": 2.1,
-  "fecha": "2026-12-06 14h07",
+  "mb": 2.2,
+  "fecha": "2026-12-06 16h13",
   "foto": false
+ },
+ "motor-pista": {
+  "titulo": "Despegue: los cuatro motores de aire sobre el mar",
+  "w": 2400,
+  "h": 1350,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.3,
+  "fecha": "2026-12-06 15h30",
+  "foto": true
+ },
+ "motor-hipersonico": {
+  "titulo": "Mach 5.5 a 26 km",
+  "w": 2400,
+  "h": 1350,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.3,
+  "fecha": "2026-12-06 16h23",
+  "foto": true
+ },
+ "motor-salida": {
+  "titulo": "Salida: la fusión enciende de noche",
+  "w": 2400,
+  "h": 1350,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.2,
+  "fecha": "2026-12-06 16h28",
+  "foto": true
+ },
+ "motor-crucero": {
+  "titulo": "Crucero a 1 g: el hilo violeta",
+  "w": 2400,
+  "h": 1350,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.5,
+  "fecha": "2026-12-06 16h29",
+  "foto": true
+ },
+ "motor-cerca": {
+  "titulo": "La cola de cerca: toberas, pilones y anillos",
+  "w": 2400,
+  "h": 1350,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.2,
+  "fecha": "2026-12-06 16h29",
+  "foto": true
+ },
+ "maqueta-motores": {
+  "titulo": "Maqueta: góndolas, toberas y anillos de fusión",
+  "w": 2400,
+  "h": 1488,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.2,
+  "fecha": "2026-12-06 16h31",
+  "foto": true
  }
 }

@@ -2,7 +2,7 @@
 # Ricardo López Reyero · python3 herramientas/revelado.py
 # Viñeta suave, aberración cromática lateral mínima y grano fino, como una foto real;
 # salidas WebP responsivas, JPG de descarga, panorama del visor y tarjeta para WhatsApp.
-import os, json, shutil, datetime
+import os, sys, json, shutil, datetime
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
@@ -24,11 +24,16 @@ TOMAS = {
     "marte": ("Llegada a Marte", True),
     "nariz": ("Nariz tallada como gema", True),
     "domo": ("Domo Estelar", True),
-    "cola": ("Ranura del IMA", True),
+    "cola": ("Anillos de fusión y ranura de los láseres", True),
+    "motor-pista": ("Despegue: los cuatro motores de aire sobre el mar", True, "motor_pista"),
+    "motor-hipersonico": ("Mach 5.5 a 26 km", True, "motor_hipersonico"),
+    "motor-salida": ("Salida: la fusión enciende de noche", True, "motor_salida"),
+    "motor-crucero": ("Crucero a 1 g: el hilo violeta", True, "motor_crucero"),
+    "motor-cerca": ("La cola de cerca: toberas, pilones y anillos", True, "motor_cerca"),
     "puerto": ("El nombre, el emblema y el puerto", True),
     "maqueta": ("La maqueta impresa a escala 1:500", True, "maqueta_maqueta"),
     "maqueta-cerca": ("Maqueta: nombre, emblema y puerto grabados", True, "maqueta_cerca"),
-    "maqueta-ima": ("Maqueta: la ranura del IMA", True, "maqueta_ima"),
+    "maqueta-motores": ("Maqueta: góndolas, toberas y anillos de fusión", True, "maqueta_motores"),
     "planta": ("Planta superior", False),
     "perfil": ("Perfil lateral", False),
     "vientre": ("Vientre", False),
@@ -107,8 +112,14 @@ def tarjeta(heroe):
 
 
 def main():
+    # con nombres en la línea de comandos, solo esas tomas (el resto del manifiesto se conserva)
+    solo = set(sys.argv[1:])
     manifiesto = {}
+    if solo and os.path.exists(os.path.join(IMG, "renders.json")):
+        manifiesto = json.load(open(os.path.join(IMG, "renders.json")))
     for nombre, t in TOMAS.items():
+        if solo and nombre not in solo:
+            continue
         titulo, foto = t[0], t[1]
         src = os.path.join(REN, f"{t[2] if len(t) > 2 else nombre}.png")
         if not os.path.exists(src):
@@ -136,20 +147,20 @@ def main():
             tarjeta(im)
     # tarjeta para WhatsApp: toma propia con la nave a la derecha y el texto sobre el espacio
     tj = os.path.join(REN, "tarjeta.png")
-    if os.path.exists(tj):
+    if os.path.exists(tj) and (not solo or "tarjeta" in solo):
         tarjeta(revelar(Image.open(tj).convert("RGB")))
         print("tarjeta lista")
     with open(os.path.join(IMG, "renders.json"), "w") as fh:
         json.dump(manifiesto, fh, ensure_ascii=False, indent=1)
     # panorama del visor
     pl = os.path.join(REN, "pano_lineal.png")
-    if os.path.exists(pl):
+    if os.path.exists(pl) and not solo:
         p = Image.open(pl).convert("RGB")
         p.save(os.path.join(MOD, "cielo-8k.jpg"), "JPEG", quality=88, optimize=True, progressive=True)
         p.resize((4096, 2048), Image.LANCZOS).save(os.path.join(MOD, "cielo-4k.jpg"), "JPEG", quality=88, optimize=True, progressive=True)
         print("panorama listo")
     ph = os.path.join(REN, "pano.hdr")
-    if os.path.exists(ph):
+    if os.path.exists(ph) and not solo:
         shutil.copy(ph, os.path.join(MOD, "cielo.hdr"))
         print("cielo hdr listo")
 

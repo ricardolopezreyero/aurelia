@@ -10,27 +10,27 @@
  },
  "nave": {
   "pieza": "nave",
-  "triangulos": 573596,
-  "vertices": 286800,
+  "triangulos": 595930,
+  "vertices": 297951,
   "aristas_abiertas": 0,
   "aristas_no_variedad": 0,
   "normales_invertidas": 0,
   "caras_degeneradas": 0,
   "autointersecciones": 0,
   "piezas": 1,
-  "vecinos_en_un_vertice": 5,
-  "volumen_cm3": 129.42,
+  "vecinos_en_un_vertice": 2,
+  "volumen_cm3": 145.27,
   "normales_hacia_afuera": true,
   "medidas_mm": [
-   240.0,
+   244.0,
    120.0,
-   25.6
+   30.8
   ],
   "espesor_alas_mm": {
-   "minimo": 1.01,
+   "minimo": 0.98,
    "p5": 1.19,
    "mediana": 1.2,
-   "muestras": 2024
+   "muestras": 2012
   }
  },
  "base": {
@@ -53,7 +53,7 @@
   ]
  },
  "archivos_mb": {
-  "aurelia-300-1-500.3mf": 6.73,
-  "aurelia-300-stl.zip": 15.39
+  "aurelia-300-1-500.3mf": 6.99,
+  "aurelia-300-stl.zip": 15.68
  }
 }

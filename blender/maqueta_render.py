@@ -1,6 +1,6 @@
 # RLR · AURELIA-300 — fotos de estudio de la maqueta impresa · Ricardo López Reyero
 # Uso: blender -b aurelia_impresion.blend --python maqueta_render.py -- toma ancho muestras salida.png
-#   toma: maqueta (en su base, tres cuartos) · cerca (cola: nombre, emblema y puerto) · ima (borde de salida)
+#   toma: maqueta (en su base, tres cuartos) · cerca (cola: nombre, emblema y puerto) · motores (góndolas, toberas y anillos)
 import sys, os, math
 import bpy
 from mathutils import Vector, Matrix
@@ -68,11 +68,13 @@ def main():
         mira = tuple(float(v) for v in os.environ.get("MIRA", "22,0,62").split(","))
         lente, alto = float(os.environ.get("LENTE", "70")), 0.62
     elif TOMA == "cerca":
-        p = M4 @ Vector((-75, 0, 16))
-        pos, mira, lente, alto = tuple(M4 @ Vector((-60, -70, 62))), tuple(p), 85, 0.62
+        # con las góndolas la nave apoya 5.6 mm más abajo en la cama y la cola creció 4 mm
+        p = M4 @ Vector((-65, 2, 21.0))
+        pos, mira, lente, alto = tuple(M4 @ Vector((-46, -62, 118))), tuple(p), 70, 0.62
     else:
-        p = M4 @ Vector((-120, 0, 2))
-        pos, mira, lente, alto = tuple(M4 @ Vector((-190, -75, 30))), tuple(p), 90, 0.62
+        # desde atrás y un poco abajo: las bocas de las toberas, los anillos y sus pilones
+        p = M4 @ Vector((-106, 0, 4))
+        pos, mira, lente, alto = tuple(M4 @ Vector((-215, -98, -12))), tuple(p), 66, 0.62
     cam.location = pos
     cam.rotation_euler = (Vector(mira) - Vector(pos)).to_track_quat("-Z", "Y").to_euler()
     cam_d.lens = lente
@@ -82,7 +84,7 @@ def main():
     cam_d.clip_start = 1; cam_d.clip_end = 10000
     r = sc.render
     r.engine = "CYCLES"
-    sc.cycles.device = "GPU"
+    sc.cycles.device = os.environ.get("DISPOSITIVO", "GPU")   # CPU sólo para probar encuadres
     try:
         pr = bpy.context.preferences.addons["cycles"].preferences
         pr.compute_device_type = "METAL"; pr.get_devices()

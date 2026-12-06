@@ -55,6 +55,68 @@
     calc();
   }
 
+  // ------------------------------------------------ datos de los motores (motor real, perilla de la perla)
+  const datosMotores = fetch("/datos/motores.json").then((r) => r.json()).catch(() => null);
+  if (dist) {
+    datosMotores.then((M) => {
+      if (!M || !M.curva) return;
+      const real = () => {
+        const d = +dist.value, C = M.curva;
+        let i = 0;
+        while (i < C.length - 2 && C[i + 1][0] <= d) i++;
+        const [d0, a0, t0] = C[i], [d1, a1, t1] = C[i + 1];
+        const f = Math.max(0, Math.min(1, (d - d0) / (d1 - d0)));
+        $("#c-real").textContent = num(t0 + (t1 - t0) * f, 1);
+        $("#c-real-g").textContent = "a " + num(a0 + (a1 - a0) * f, 2) + " g";
+      };
+      dist.addEventListener("input", real);
+      real();
+    });
+  }
+
+  const dial = $("[data-dial]");
+  if (dial) {
+    datosMotores.then((M) => {
+      if (!M) return;
+      const v = $("#dial-v", dial), bots = $$("[data-p]", dial);
+      const modos = {
+        "2.1": { p: M.perlas.salida, masa: (M.despegue.m_to_t - M.despegue.lh2_t) * 1e3, v: 200 },
+        "60": { p: M.perlas.crucero, masa: M.crucero.m0_t * 1e3, v: 5400 },
+      };
+      let modo = modos["60"];
+      const pinta = () => {
+        const ve = +v.value * 1e3;
+        const P = modo.p.chorro_tw * 1e12;                         // potencia del chorro, los dos motores
+        const Ej = P / 2 / modo.p.hz;                              // energía del chorro por pulso y motor
+        const m = 2 * Ej / (ve * ve);                              // masa por pulso (kg)
+        const nucleo = modo.p.nucleo_mg * 1e-6;
+        const hielo = Math.max(0, m - nucleo);
+        const diam = Math.cbrt((nucleo / 940 + hielo / 917) * 6 / Math.PI) * 1000;
+        const F = 2 * P / ve;
+        $("#dial-vo").textContent = num(+v.value, 0);
+        const hg = hielo * 1000;
+        $("#dial-hielo").textContent = hg < 0.01 ? "0" : num(hg, hg < 1 ? 2 : hg < 10 ? 1 : 0);
+        $("#dial-diam").textContent = "Ø " + num(diam, diam < 10 ? 1 : 0) + " mm · " + num(modo.p.hz, 0) + " por segundo";
+        $("#dial-f").textContent = num(F / 1e6, F / 1e6 < 10 ? 1 : 0);
+        $("#dial-a").textContent = num(F / (modo.masa * 9.81), 2) + " g para " + num(modo.masa / 1e3, 0) + " t";
+        $("#dial-nucleo").textContent = num(modo.p.nucleo_mg, 0) + " mg" + (modo === modos["60"] ? " en crucero" : " cerca de la Tierra");
+      };
+      bots.forEach((b) => b.addEventListener("click", () => {
+        modo = modos[b.dataset.p];
+        bots.forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+        v.value = modo.v;
+        pinta();
+      }));
+      v.addEventListener("input", pinta);
+      pinta();
+    });
+  }
+
+  // ------------------------------------------------ cortes técnicos en línea (así usan la tipografía de la página)
+  $$("[data-svg]").forEach((el) => {
+    fetch(el.dataset.svg).then((r) => r.text()).then((t) => { el.innerHTML = t; }).catch(() => {});
+  });
+
   // ------------------------------------------------ corte de cubiertas
   const corte = $("[data-corte]");
   if (corte) {

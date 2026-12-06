@@ -4,7 +4,7 @@
 
 <!-- RLR · Ricardo López Reyero · rev 181218 -->
 
-Ala volante de 120 m para 300 pasajeros que va de la Tierra a Marte en 2 a 5 días, acelerando a 1 g todo el trayecto. Este repositorio tiene el modelo 3D completo, los renders fotorrealistas, el visor interactivo, la maqueta para imprimir en 3D y la página.
+Ala volante de 120 m para 300 pasajeros que va de la Tierra a Marte en 2 a 10 días: despega de una pista con cuatro motores que respiran aire y cruza con dos motores de fusión de pulsos, a 1 g en la ventana favorable. Este repositorio tiene el modelo 3D completo con sus motores, la física de la propulsión, los renders fotorrealistas, el visor interactivo, la maqueta para imprimir en 3D y la página.
 
 ## Qué hay aquí
 
@@ -12,14 +12,22 @@ Ala volante de 120 m para 300 pasajeros que va de la Tierra a Marte en 2 a 5 dí
 | --- | --- |
 | `sitio/` | La página publicada tal cual: HTML, estilos, imágenes, visor 3D, documento original y archivos de impresión. |
 | `sitio/imprimir/` | Maqueta 1:500 lista para la impresora: `aurelia-300-1-500.3mf` (nave y base acomodadas en la cama) y `aurelia-300-stl.zip` (STL sueltos + guía). `verificacion.json` trae la revisión de la malla. |
-| `blender/` | El modelo paramétrico en Python para Blender: forma del casco (`forma.py`), malla (`malla.py`), construcción de piezas (`construir.py`), materiales, escenas y cámaras, exportación al visor y la maqueta imprimible (`imprimir.py`). |
-| `herramientas/` | Texturas de letras, matrícula y venas (`texturas.py`), corte de cubiertas (`corte.py`) y el revelado de renders para la web (`revelado.py`). |
+| `blender/` | El modelo paramétrico en Python para Blender: forma del casco (`forma.py`), malla (`malla.py`), construcción de piezas (`construir.py`), góndolas, toberas y anillos de fusión (`motores_geo.py`), chorros volumétricos por modo de vuelo (`escapes.py`, `escena_motores.py`), materiales, escenas y cámaras, exportación al visor y la maqueta imprimible (`imprimir.py`). |
+| `herramientas/` | La física de los motores (`motores.py`, escribe `sitio/datos/motores.json`), sus diagramas (`motores_svg.py`), texturas de letras, matrícula y venas (`texturas.py`), corte de cubiertas (`corte.py`) y el revelado de renders para la web (`revelado.py`). |
 | `web/` | Código fuente del visor 3D (three.js). Se compila a `sitio/js/visor.js`. |
 | `docs/` | El documento de diseño original en PDF. |
 
 ## Rehacer todo
 
 Necesita Blender 5.2 o más nuevo, Python 3 con Pillow y NumPy, y Node.
+
+```bash
+python3 herramientas/motores.py
+```
+
+```bash
+python3 herramientas/motores_svg.py
+```
 
 ```bash
 python3 herramientas/texturas.py

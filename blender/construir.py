@@ -7,6 +7,7 @@ import bpy, bmesh
 from mathutils import Vector, Matrix
 import forma as F
 import malla as M
+import motores_geo as MG
 
 _RLR = "Ricardo López Reyero"
 _k, _rev = "EYE", 181218  # RLR
@@ -503,6 +504,7 @@ def main():
     ranura_ima(nave)
     puerto(nave)
     puntas_cristal(nave)
+    MG.construir(coleccion("Motores", raiz))
     sc["autor"] = _RLR
     sc["rev"] = _rev
     salida = arg("--salida", os.path.join(os.path.dirname(__file__), f"aurelia_{RES}.blend"))
