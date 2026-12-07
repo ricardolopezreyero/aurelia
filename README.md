@@ -13,7 +13,7 @@ Ala volante de 120 m para 300 pasajeros que va de la Tierra a Marte en 2 a 10 d�
 | `sitio/` | La página publicada tal cual: HTML, estilos, imágenes, visor 3D, documento original y archivos de impresión. |
 | `sitio/imprimir/` | Maqueta 1:500 lista para la impresora: `aurelia-300-1-500.3mf` (nave y base acomodadas en la cama) y `aurelia-300-stl.zip` (STL sueltos + guía). `verificacion.json` trae la revisión de la malla. |
 | `blender/` | El modelo paramétrico en Python para Blender: forma del casco (`forma.py`), malla (`malla.py`), construcción de piezas (`construir.py`), góndolas, toberas y anillos de fusión (`motores_geo.py`), chorros volumétricos por modo de vuelo (`escapes.py`, `escena_motores.py`), materiales, escenas y cámaras, exportación al visor y la maqueta imprimible (`imprimir.py`). |
-| `herramientas/` | La física de los motores (`motores.py`, escribe `sitio/datos/motores.json`), sus diagramas (`motores_svg.py`), la lógica para construir y operar el motor (`motor_logica.py` → `sitio/datos/motor.json`, diagramas en `motor_logica_svg.py`, página `/motor`), las escenas interiores (`interiores.py`), texturas de letras, matrícula y venas (`texturas.py`), corte de cubiertas (`corte.py`) y el revelado de renders para la web (`revelado.py`). |
+| `herramientas/` | La física de los motores (`motores.py`, escribe `sitio/datos/motores.json`), sus diagramas (`motores_svg.py`), la lógica para construir y operar el motor (`motor_logica.py` → `sitio/datos/motor.json`, diagramas en `motor_logica_svg.py`, página `/motor`), las escenas interiores (`interiores.py`), el tráiler (`trailer.py` arma el video con las tomas animadas de `blender/escena_trailer.py`, que se renderizan con `blender/trailer_render.sh`, y la música sintetizada de `trailer_musica.py`), texturas de letras, matrícula y venas (`texturas.py`), corte de cubiertas (`corte.py`) y el revelado de renders para la web (`revelado.py`). |
 | `web/` | Código fuente del visor 3D (three.js). Se compila a `sitio/js/visor.js`. |
 | `docs/` | El documento de diseño original en PDF. |
 
@@ -29,6 +29,8 @@ python3 herramientas/motores.py
 python3 herramientas/motores_svg.py
 python3 herramientas/motor_logica.py
 python3 herramientas/motor_logica_svg.py
+zsh blender/trailer_render.sh
+python3 herramientas/trailer.py
 ```
 
 ```bash
