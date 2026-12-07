@@ -64,3 +64,15 @@ env -u CLOUDFLARE_API_TOKEN -u CLOUDFLARE_ACCOUNT_ID npx wrangler deploy
 ---
 
 Diseño conceptual · diciembre de 2026 · Ricardo López Reyero
+
+## La proa en capitaltorreon.com
+
+En el viaje por el Sistema Solar del home de capitaltorreon.com se vuela en AURELIA-300: abajo se ve sólo la punta de la nave.
+`blender/proa.py` saca los pases de Cycles desde 1.5 m sobre el casco, delante del Domo (color, reflejo, rugosidad, normales, oclusión y luces propias), y `herramientas/proa.py` los empaca en cuatro PNG que el motor del viaje ilumina con el Sol de verdad:
+
+```bash
+/Applications/Blender.app/Contents/MacOS/Blender -b blender/aurelia_alta.blend --python blender/proa.py -- 3600 128 /tmp/proa.exr
+python3 herramientas/proa.py /tmp/proa.npz /tmp/proa 3600 1800
+```
+
+Las imágenes van a R2 `capitaltorreon-audio/home/proa-*.png`; el motor vive en el repo de CapitalTorreon (`worker-bot/cliente/viaje.js`).
