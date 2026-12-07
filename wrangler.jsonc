@@ -2,8 +2,9 @@
 // Publica sólo la carpeta sitio/. Desplegar: env -u CLOUDFLARE_API_TOKEN -u CLOUDFLARE_ACCOUNT_ID npx wrangler deploy
 {
   "name": "aurelia",
+  "main": "worker.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./sitio", "not_found_handling": "none" },
+  "assets": { "directory": "./sitio", "binding": "ASSETS", "not_found_handling": "none", "run_worker_first": ["/video/*"] },
   "routes": [{ "pattern": "aurelia.capitaltorreon.com", "custom_domain": true }],
   "workers_dev": false,
   "preview_urls": false
