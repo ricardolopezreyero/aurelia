@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" role="img" aria-label="Diagrama del ciclo de cien microsegundos de un pulso de crucero" data-author="RLR" data-rev="181218" font-family="Jost, Futura, Avenir Next, system-ui, sans-serif">
+<title>Cien microsegundos: el ciclo de un pulso de crucero</title>
+<!-- RLR · Ricardo López Reyero -->
+<rect width="1200" height="430" fill="#0a0b0d"/>
+<text x="70" y="44" font-size="17" fill="#ebe8e1" text-anchor="start" font-weight="500" >Un pulso cada 100 µs por motor. Lo que pasa en ese tiempo, en orden</text>
+<path d="M70,210 1130,210" fill="none" stroke="#a9acb2" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M70,205 70,215" fill="none" stroke="#a9acb2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="70" y="234" font-size="11.5" fill="#a9acb2" text-anchor="middle" font-weight="400" >0</text>
+<path d="M176,205 176,215" fill="none" stroke="#a9acb2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="176" y="234" font-size="11.5" fill="#a9acb2" text-anchor="middle" font-weight="400" >10</text>
+<path d="M282,205 282,215" fill="none" stroke="#a9acb2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="282" y="234" font-size="11.5" fill="#a9acb2" text-anchor="middle" font-weight="400" >20</text>
+<path d="M388,205 388,215" fill="none" stroke="#a9acb2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="388" y="234" font-size="11.5" fill="#a9acb2" text-anchor="middle" font-weight="400" >30</text>
+<path d="M494,205 494,215" fill="none" stroke="#a9acb2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="494" y="234" font-size="11.5" fill="#a9acb2" text-anchor="middle" font-weight="400" >40</text>
+<path d="M600,205 600,215" fill="none" stroke="#a9acb2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="600" y="234" font-size="11.5" fill="#a9acb2" text-anchor="middle" font-weight="400" >50</text>
+<path d="M706,205 706,215" fill="none" stroke="#a9acb2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="706" y="234" font-size="11.5" fill="#a9acb2" text-anchor="middle" font-weight="400" >60</text>
+<path d="M812,205 812,215" fill="none" stroke="#a9acb2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="812" y="234" font-size="11.5" fill="#a9acb2" text-anchor="middle" font-weight="400" >70</text>
+<path d="M918,205 918,215" fill="none" stroke="#a9acb2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="918" y="234" font-size="11.5" fill="#a9acb2" text-anchor="middle" font-weight="400" >80</text>
+<path d="M1024,205 1024,215" fill="none" stroke="#a9acb2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="1024" y="234" font-size="11.5" fill="#a9acb2" text-anchor="middle" font-weight="400" >90</text>
+<path d="M1130,205 1130,215" fill="none" stroke="#a9acb2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="1130" y="234" font-size="11.5" fill="#a9acb2" text-anchor="middle" font-weight="400" >100</text>
+<text x="1130" y="254" font-size="11.5" fill="#a9acb2" text-anchor="end" font-weight="400" >µs</text>
+<rect x="70" y="198" width="6.4" height="24" fill="#7cf2c8" opacity=".8" rx="2"/>
+<path d="M73.2,198 73.2,124 150,124" fill="none" stroke="#7cf2c8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="150" y="98" font-size="14" fill="#ebe8e1" text-anchor="middle" font-weight="500" >Láser</text>
+<text x="150" y="116" font-size="12" fill="#a9acb2" text-anchor="middle" font-weight="400" >8 haces llegan juntos al foco</text>
+<rect x="76.4" y="198" width="8.5" height="24" fill="#ffffff" opacity=".8" rx="2"/>
+<path d="M80.6,222 80.6,268 120,268" fill="none" stroke="#ffffff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="120" y="284" font-size="14" fill="#ebe8e1" text-anchor="middle" font-weight="500" >Quemado</text>
+<text x="120" y="302" font-size="12" fill="#a9acb2" text-anchor="middle" font-weight="400" >la perla enciende y quema</text>
+<rect x="84.8" y="198" width="70" height="24" fill="#ff8fb8" opacity=".8" rx="2"/>
+<path d="M119.8,198 119.8,190 300,190" fill="none" stroke="#ff8fb8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="300" y="164" font-size="14" fill="#ebe8e1" text-anchor="middle" font-weight="500" >Empuje</text>
+<text x="300" y="182" font-size="12" fill="#a9acb2" text-anchor="middle" font-weight="400" >el plasma aplasta el campo y rebota</text>
+<rect x="154.8" y="198" width="233.2" height="24" fill="#1fb5a8" opacity=".8" rx="2"/>
+<path d="M271.4,222 271.4,268 340,268" fill="none" stroke="#1fb5a8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="340" y="284" font-size="14" fill="#ebe8e1" text-anchor="middle" font-weight="500" >Recupera</text>
+<text x="340" y="302" font-size="12" fill="#a9acb2" text-anchor="middle" font-weight="400" >la bobina recarga condensadores</text>
+<rect x="388" y="198" width="318" height="24" fill="#c9a24a" opacity=".8" rx="2"/>
+<path d="M547,198 547,190 547,190" fill="none" stroke="#c9a24a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="547" y="164" font-size="14" fill="#ebe8e1" text-anchor="middle" font-weight="500" >Se limpia</text>
+<text x="547" y="182" font-size="12" fill="#a9acb2" text-anchor="middle" font-weight="400" >el campo vuelve; se miden lentes y coraza</text>
+<rect x="706" y="198" width="339.2" height="24" fill="#3a6fd8" opacity=".8" rx="2"/>
+<path d="M875.6,222 875.6,268 875.6,268" fill="none" stroke="#3a6fd8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="875.6" y="284" font-size="14" fill="#ebe8e1" text-anchor="middle" font-weight="500" >Llega la siguiente</text>
+<text x="875.6" y="302" font-size="12" fill="#a9acb2" text-anchor="middle" font-weight="400" >rastreo de la perla y ajuste de los haces</text>
+<rect x="1045.2" y="198" width="84.8" height="24" fill="#7cf2c8" opacity=".8" rx="2"/>
+<path d="M1087.6,198 1087.6,190 1087.6,190" fill="none" stroke="#7cf2c8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="1087.6" y="164" font-size="14" fill="#ebe8e1" text-anchor="middle" font-weight="500" >Disparo</text>
+<text x="1087.6" y="182" font-size="12" fill="#a9acb2" text-anchor="middle" font-weight="400" >los láseres se cargan y apuntan</text>
+<text x="70" y="360" font-size="13.5" fill="#ebe8e1" text-anchor="start" font-weight="400" >La perla siguiente viaja a 2 km/s: cuando estalla la anterior está a 20 cm del foco.</text>
+<text x="70" y="382" font-size="13.5" fill="#a9acb2" text-anchor="start" font-weight="400" >Sólo sobrevive si del foco escapa casi nada de luz: es la misma meta que pide el calor de la nave.</text>
+</svg>

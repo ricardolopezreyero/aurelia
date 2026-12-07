@@ -1,0 +1,270 @@
+{
+ "_autor": "Ricardo López Reyero",
+ "metas": {
+  "ganancia": 1000,
+  "eta_laser": 0.25,
+  "f_rec": 0.01,
+  "eta_rec": 0.9,
+  "hotel_mw": 20.0,
+  "intercepta": 0.15,
+  "flujo_max_mw": 10.0,
+  "iny_v": 2000.0,
+  "radiador_mw": 299.0236510019531
+ },
+ "pulsos": {
+  "salida": {
+   "e_gj": 0.5356812114155963,
+   "hz": 2000,
+   "intervalo_us": 500.0,
+   "fusion_tw_motor": 1.0713624228311927,
+   "chorro_gj": 0.428544969132477,
+   "luz_gj": 0.10124374895754772,
+   "neutrones_mj": 0.5356812114155963,
+   "recuperado_mj": 5.3568121141559635,
+   "laser_mj": 0.5356812114155963,
+   "laser_red_mj": 2.1427248456623853,
+   "laser_gw": 2.1427248456623853,
+   "laser_red_gw": 8.570899382649541,
+   "calor_laser_gw": 6.428174536987156,
+   "sobra_elec_gw": 10.713624228311925,
+   "calor_nave_gw": 69.33714875717816,
+   "veces_radiador": 231.87847691928982,
+   "flujo_anillo_mw_m2": 1337.215195331838,
+   "veces_pared": 133.7215195331838,
+   "luz_max_frac": 0.00046517662095420264,
+   "luz_frac": 0.189,
+   "ganancia_min": 42994.42211643098,
+   "perla_g": 21.42724845662386,
+   "perlas_s": 4000,
+   "kg_s": 85.70899382649544,
+   "sep_m": 1.0,
+   "tnt_kg": 128.03088226950197
+  },
+  "traslado": {
+   "e_gj": 0.4337687576397653,
+   "hz": 3000,
+   "intervalo_us": 333.3333333333333,
+   "fusion_tw_motor": 1.301306272919296,
+   "chorro_gj": 0.3470150061118123,
+   "luz_gj": 0.0819822951939156,
+   "neutrones_mj": 0.43376875763976536,
+   "recuperado_mj": 4.337687576397654,
+   "laser_mj": 0.43376875763976536,
+   "laser_red_mj": 1.7350750305590614,
+   "laser_gw": 2.6026125458385923,
+   "laser_red_gw": 10.410450183354369,
+   "calor_laser_gw": 7.807837637515776,
+   "sobra_elec_gw": 13.01306272919296,
+   "calor_nave_gw": 84.2145158578784,
+   "veces_radiador": 281.6316220328951,
+   "flujo_anillo_mw_m2": 1624.218364248623,
+   "veces_pared": 162.42183642486228,
+   "luz_max_frac": 0.00038297882830603234,
+   "luz_frac": 0.18899999999999992,
+   "ganancia_min": 52222.20791802704,
+   "perla_g": 0.6940300122236245,
+   "perlas_s": 6000,
+   "kg_s": 4.164180073341747,
+   "sep_m": 0.6666666666666666,
+   "tnt_kg": 103.67322123321351
+  },
+  "crucero": {
+   "e_gj": 3.7307934366182236,
+   "hz": 10000,
+   "intervalo_us": 100.0,
+   "fusion_tw_motor": 37.30793436618224,
+   "chorro_gj": 2.984634749294579,
+   "luz_gj": 0.7051199595208443,
+   "neutrones_mj": 3.7307934366182236,
+   "recuperado_mj": 37.30793436618224,
+   "laser_mj": 3.7307934366182236,
+   "laser_red_mj": 14.923173746472894,
+   "laser_gw": 74.61586873236448,
+   "laser_red_gw": 298.4634749294579,
+   "calor_laser_gw": 223.84760619709343,
+   "sobra_elec_gw": 373.0793436618224,
+   "calor_nave_gw": 2413.843353491991,
+   "veces_radiador": 8072.416163082111,
+   "flujo_anillo_mw_m2": 46565.69586327781,
+   "veces_pared": 4656.569586327781,
+   "luz_max_frac": 1.3358358218879889e-05,
+   "luz_frac": 0.18899999999999997,
+   "ganancia_min": 1497189.9744186543,
+   "perla_g": 0.20470745879935381,
+   "perlas_s": 20000,
+   "kg_s": 4.094149175987076,
+   "sep_m": 0.2,
+   "tnt_kg": 891.6810316965161
+  }
+ },
+ "anillo": {
+  "d_foco": 3.471310991541956,
+  "e_mag_gj": 2.62280293961658,
+  "r_05mt": 57.95636829516415,
+  "impulso_ns": {
+   "salida": 4285.449691324771,
+   "traslado": 694.0300122236245,
+   "crucero": 1105.4202775165106
+  },
+  "fluencia_viaje": 9.141457362974916e+21,
+  "viajes": 0.0003281752439332831
+ },
+ "perlas": {
+  "cuenta": {
+   "salida": {
+    "n": 1950805.0909530171,
+    "t": 41.206122318390754,
+    "min": 8.12835454563757
+   },
+   "traslado": {
+    "n": 69246711.35612972,
+    "t": 47.25227934792801,
+    "min": 192.3519759892492
+   },
+   "crucero": {
+    "n": 3046626121.475364,
+    "t": 623.6670912389532,
+    "min": 2972.2924815688116
+   }
+  },
+  "hielo_kg_s": {
+   "salida": 85.64750498680147,
+   "traslado": 4.08949403703589,
+   "crucero": 1.9529301574094082
+  },
+  "frio_mw": {
+   "salida": 57.35984703976068,
+   "traslado": 2.738815946483676,
+   "crucero": 1.3079163850202289
+  }
+ },
+ "falla": {
+  "sin_reserva": {
+   "a_g": 0.6415076090681291,
+   "horas": 38.61077197362271,
+   "pasa_mkm": 21.794290587842653,
+   "m_mid_t": 1916.6246880863107
+  },
+  "con_reserva": {
+   "a_g": 0.9547028611422624,
+   "horas": 25.944306884592574,
+   "pasa_mkm": 1.8504065373158265,
+   "m_mid_t": 2096.6246880863105
+  },
+  "pasa_fijo_mkm": 39.0,
+  "regreso_h": 49.53820802614686
+ },
+ "marte": {
+  "prop_t": 630.0,
+  "v_corte": 582.4836707109133,
+  "h_corte_km": 65.41412523590077,
+  "tw": 1.3348735720703375,
+  "dv": 1574.541540017534
+ },
+ "logistica": {
+  "lh2_tierra_t": 115.85435587431581,
+  "lh2_mwh": 1274.397914617474,
+  "agua_salida_t": 106.15008199958251,
+  "muelle_agua_t": 297.492401549025,
+  "muelle_nucleos_t": 326.1746896899282,
+  "muelle_lox_t": 214.27971911542886,
+  "muelle_lh2_t": 35.713286519238146,
+  "marte_agua_t": 297.492401549025,
+  "marte_nucleos_t": 326.1746896899282,
+  "marte_subida_t": 630.0,
+  "marte_agua_salida_t": 90.0,
+  "boro11_t": 578.228556512201
+ },
+ "brechas": [
+  {
+   "cosa": "Ganancia de una perla protón-boro",
+   "meta": "1,000",
+   "hoy": "Ninguna perla p-¹¹B ha encendido; con deuterio-tritio, NIF llegó a ~4 (2025)",
+   "brecha": "> 250×, y con un combustible mucho más difícil"
+  },
+  {
+   "cosa": "Disparos por segundo",
+   "meta": "10,000 por motor",
+   "hoy": "NIF: unos pocos al día. Láseres de bombeo por diodo: 10 por segundo a ~100 J",
+   "brecha": "~1,000× en ritmo y ~10,000× en energía por disparo"
+  },
+  {
+   "cosa": "Eficiencia del láser (enchufe → luz)",
+   "meta": "25 %",
+   "hoy": "NIF < 1 %; diodos de laboratorio ~10–20 %",
+   "brecha": "2× sobre lo mejor"
+  },
+  {
+   "cosa": "Luz y rayos X que escapan del foco",
+   "meta": "≤ 13 por millón de la energía",
+   "hoy": "El diseño de hoy deja salir ~19 %",
+   "brecha": "~14,148×"
+  },
+  {
+   "cosa": "Fábrica de perlas",
+   "meta": "20,000 por segundo, ±1 % de masa",
+   "hoy": "Las perlas de NIF se hacen a mano, unas pocas al día; los diseños de plantas piden ~10 por segundo",
+   "brecha": "~2,000×"
+  },
+  {
+   "cosa": "Cañón de perlas",
+   "meta": "20,000 por segundo, a 2 km/s, ±20 µm en el foco",
+   "hoy": "Inyectores de prueba: unas por segundo a ~400 m/s",
+   "brecha": "~10,000× en ritmo, 5× en velocidad"
+  },
+  {
+   "cosa": "Anillo superconductor abierto",
+   "meta": "20 T, 4.6 m, 10,000 golpes por segundo, en vacío",
+   "hoy": "CFS–MIT: 20 T en un imán de fusión (2021), cerrado y en tierra",
+   "brecha": "Forma, tamaño y fatiga nuevos"
+  },
+  {
+   "cosa": "Bobina de recuperación",
+   "meta": "1 % de cada pulso a electricidad, 90 % hasta los condensadores",
+   "hoy": "Conversión directa probada en máquinas pulsadas pequeñas",
+   "brecha": "Escala y ritmo"
+  },
+  {
+   "cosa": "Radiadores",
+   "meta": "299 MW a 1,250 K con metal líquido",
+   "hoy": "Estación Espacial: ~0.07 MW a ~300 K",
+   "brecha": "~4,000×"
+  },
+  {
+   "cosa": "Núcleos de decaborano-11",
+   "meta": "652 t por viaje redondo",
+   "hoy": "El boro-11 sobra al enriquecer boro-10 (industria nuclear); el decaborano se hace por kilos",
+   "brecha": "Escala industrial nueva"
+  },
+  {
+   "cosa": "Muelle de agua a 100,000 km",
+   "meta": "~900 t por viaje entre agua, núcleos y propelentes",
+   "hoy": "No existe; nadie ha sacado agua de la Luna",
+   "brecha": "Todo"
+  },
+  {
+   "cosa": "Motor de aire combinado",
+   "meta": "1.8 MN por motor, 100 vuelos entre revisiones",
+   "hoy": "Preenfriador probado en tierra a Mach 5 (2019); motor entero nunca encendido",
+   "brecha": "Integrar y volar"
+  }
+ ],
+ "escudo": {
+  "d_m": 20.0,
+  "decadas": 14.394185003014716,
+  "agua_m": 3.1667207006632374,
+  "mixto_m": 2.0151859004220603,
+  "sv_s": 1389767.6865615884
+ },
+ "radiador_km2": 19.373798791397068,
+ "lento": {
+  "dias": 44.083340896259216,
+  "ve": 375.0,
+  "a_mg": 2.19234602186157
+ },
+ "p_ok_gw": 7.394650347548539,
+ "volteo": {
+  "torque_knm": 110.62628131291603,
+  "rcs_kn": 1.0056934664810548
+ }
+}

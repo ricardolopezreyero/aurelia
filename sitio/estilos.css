@@ -384,3 +384,25 @@ table.compacta td:last-child, table.compacta th:last-child { text-align: right; 
 .seccion.borde { border-top: 1px solid rgba(255, 255, 255, .07); padding-top: clamp(3.5rem, 7vw, 6rem); }
 .mas { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 3rem; }
 @media (max-width: 800px) { .escenas { grid-template-columns: 1fr; gap: 2rem; } }
+
+/* ------------------------------------------------ /motor */
+.indice { list-style: none; padding: 0; margin: 1.6rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.indice a { display: inline-block; padding: .45rem .95rem; border-radius: 999px; border: 1px solid rgba(127, 127, 127, .35); font-size: .9rem; text-decoration: none; color: inherit; }
+.indice a:hover, .indice a:focus-visible { border-color: var(--aurora); }
+.pieza { padding: 2.2rem 0 1.6rem; border-top: 1px solid rgba(255, 255, 255, .12); }
+.pieza:first-of-type { margin-top: 2rem; }
+.pieza h3 { font-size: 1.4rem; margin: 0 0 .5rem; }
+.pieza > p { max-width: 52rem; }
+.pz-n { color: var(--aurora); margin-right: .7rem; font-variant-numeric: tabular-nums; font-weight: 300; }
+.pz-grid { display: grid; grid-template-columns: 1fr 1.25fr 1.25fr; gap: 1.2rem 2.6rem; margin-top: 1.2rem; }
+.pz-grid h4 { font-size: .76rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; color: var(--claro-2); margin: 0 0 .55rem; }
+.pz-grid p, .pz-grid li { font-size: .95rem; }
+.pz-grid p { margin: 0; }
+.pz-trl { display: flex; align-items: center; gap: .9rem; margin: 1.3rem 0 0; font-size: .82rem; color: var(--claro-2); font-variant-numeric: tabular-nums; }
+.pz-trl i { width: 10rem; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--aurora) calc(var(--m) / 9 * 100%), rgba(255, 255, 255, .1) 0); }
+@media (max-width: 900px) { .pz-grid { grid-template-columns: 1fr; } }
+.vuelo.parejo li:nth-child(n) { border-top-color: var(--aurora-3); }
+.seccion:not(.oscura) .vuelo.parejo li { background: rgba(0, 0, 0, .035); }
+.seccion:not(.oscura) .leyenda { color: inherit; }
+.seccion:not(.oscura) .leyenda b { color: inherit; }
+.seccion:not(.oscura) .leyenda li::marker { color: var(--aurora-1); }

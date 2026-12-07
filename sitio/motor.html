@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<!-- RLR · AURELIA-300 · el motor a fondo · Ricardo López Reyero -->
+<html lang="es-MX" data-rev="181218">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El motor de AURELIA-300, a fondo · cómo se construye y se opera</title>
+<meta name="description" content="Todo lo que necesita el motor de AURELIA-300 para funcionar: la cuenta de cada pulso, las doce piezas con sus números, cómo se enciende y se apaga, qué hace si algo falla y la meta exacta de cada cosa que falta inventar.">
+<meta name="author" content="Ricardo López Reyero">
+<meta name="theme-color" content="#050607">
+<link rel="canonical" href="https://aurelia.capitaltorreon.com/motor">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AURELIA-300">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://aurelia.capitaltorreon.com/motor">
+<meta property="og:title" content="El motor de AURELIA-300, a fondo">
+<meta property="og:description" content="La cuenta de cada pulso, las doce piezas, cómo se opera, qué hace si falla y qué falta inventar, con números.">
+<meta property="og:image" content="https://aurelia.capitaltorreon.com/img/tarjeta-motor.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="La cola de AURELIA-300 de cerca: góndolas de los motores de aire y los dos anillos de fusión">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="El motor de AURELIA-300, a fondo">
+<meta name="twitter:description" content="La cuenta de cada pulso, las doce piezas, cómo se opera, qué hace si falla y qué falta inventar, con números.">
+<meta name="twitter:image" content="https://aurelia.capitaltorreon.com/img/tarjeta-motor.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fuentes/Jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" imagesrcset="/img/motor-cerca-960.webp 960w, /img/motor-cerca-1600.webp 1600w, /img/motor-cerca-2400.webp 2400w" imagesizes="100vw">
+<link rel="stylesheet" href="/estilos.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"El motor de AURELIA-300, a fondo","author":{"@type":"Person","name":"Ricardo López Reyero"},"dateCreated":"2026-12-07","inLanguage":"es-MX","image":"https://aurelia.capitaltorreon.com/img/tarjeta-motor.jpg"}</script>
+</head>
+<body>
+
+<header class="barra" data-barra>
+  <a class="marca" href="/" aria-label="AURELIA-300, inicio">
+    <img src="/emblema.svg" alt="" width="28" height="28"><span>AURELIA-300</span>
+  </a>
+  <nav class="menu" aria-label="Secciones">
+    <a href="#cuenta">La cuenta</a>
+    <a href="#modos">Modos</a>
+    <a href="#piezas">Pieza por pieza</a>
+    <a href="#operar">Operarlo</a>
+    <a href="#fallas">Si falla</a>
+    <a href="#aire">Motor de aire</a>
+    <a href="#logistica">Logística</a>
+    <a href="#inventar">Qué inventar</a>
+  </nav>
+  <div class="tam" role="group" aria-label="Tamaño del texto">
+    <button type="button" data-tam="-1" aria-label="Texto más chico">A−</button>
+    <button type="button" data-tam="1" aria-label="Texto más grande">A+</button>
+  </div>
+</header>
+
+<main id="inicio">
+
+<!-- RLR · portada -->
+<section class="portada">
+  <picture>
+    <source type="image/webp" srcset="/img/motor-cerca-960.webp 960w, /img/motor-cerca-1600.webp 1600w, /img/motor-cerca-2400.webp 2400w" sizes="100vw">
+    <img width="1600" height="900" src="/img/motor-cerca-1600.webp" alt="La cola de AURELIA-300 de cerca: dos góndolas con cuatro toberas y los dos anillos de fusión sobre sus pilones" fetchpriority="high">
+  </picture>
+  <div class="portada-texto">
+    <p class="ceja">El motor, a fondo</p>
+    <h1>Cómo se construye y se opera</h1>
+    <p class="entrada">Todo lo que el motor necesita para funcionar: la cuenta de cada pulso, cada pieza con sus números, cómo se enciende, qué hace si algo falla y la meta exacta de lo que falta inventar.</p>
+    <div class="acciones">
+      <a class="boton" href="#cuenta">Empezar por la cuenta</a>
+      <a class="boton sec" href="/#propulsion">Los motores en la página principal</a>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · resumen -->
+<section id="resumen" class="seccion">
+  <div class="ancho">
+    <p class="ceja">En una página</p>
+    <h2>Un motor de explosiones pequeñas, 20,000 por segundo</h2>
+    <div class="dos">
+      <p class="lede chico">AURELIA-300 lleva dos motores distintos. Cuatro motores de aire la sacan de la pista y de la atmósfera; dos motores de fusión de pulsos la llevan a Marte. Esta página es el manual de los dos, con más peso en el de fusión, que es el difícil.</p>
+      <p>Cada motor de fusión dispara perlas de combustible del tamaño de un chícharo a un foco detrás de un anillo superconductor. Unos láseres las encienden; cada una estalla con la energía de casi una tonelada de TNT y el campo del anillo convierte esa explosión en empuje. En crucero lo hace 10,000 veces por segundo cada motor. <b>Funciona en papel con números que cierran en electricidad y empuje, pero no en calor:</b> con la física de hoy, la nave recibiría 8,000 veces más calor del que puede tirar. Abajo está la cuenta completa y la meta exacta que lo resolvería.</p>
+    </div>
+    <div class="cifras">
+      <div><b>3.7 GJ</b><span class="u">por pulso en crucero</span><small>892 kg de TNT, cada 100 microsegundos por motor</small></div>
+      <div><b>3,050</b><span class="u">millones de perlas</span><small>en los 2.1 días de crucero: 624 t</small></div>
+      <div><b>15</b><span class="u">cosas por inventar</span><small>cada una con su meta y lo que hay hoy</small></div>
+    </div>
+    <ul class="indice">
+      <li><a href="#cuenta">La cuenta de un pulso</a></li>
+      <li><a href="#modos">Lo que pide cada modo</a></li>
+      <li><a href="#piezas">Las doce piezas</a></li>
+      <li><a href="#pulso">100 microsegundos</a></li>
+      <li><a href="#operar">Cómo se opera</a></li>
+      <li><a href="#fallas">Si algo falla</a></li>
+      <li><a href="#aire">El motor de aire</a></li>
+      <li><a href="#logistica">Lo que necesita en tierra</a></li>
+      <li><a href="#ruta">La ruta para hacerlo</a></li>
+      <li><a href="#inventar">Qué hay que inventar</a></li>
+      <li><a href="#palancas">Si una meta no se alcanza</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- RLR · la cuenta -->
+<section id="cuenta" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">La cuenta que manda</p>
+    <h2>A dónde va la energía de un pulso</h2>
+    <p class="lede chico">Todo el diseño sale de esta cuenta. Un pulso de crucero libera 3.73 gigajulios. Si cada parte tiene a dónde ir, el motor funciona; si una no lo tiene, no.</p>
+    <div class="corte-svg" data-svg="/img/pulso-energia.svg" aria-live="polite"></div>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>Parte del pulso</th><th>Cuánto</th><th>A dónde va</th></tr></thead>
+      <tbody>
+        <tr><td>Chorro</td><td>2.99 GJ · 80 %</td><td>Núcleos de helio y el hielo vuelto plasma, empujados por el campo del anillo. Es el empuje.</td></tr>
+        <tr><td>Luz y rayos X</td><td>0.71 GJ · 18.9 %</td><td>Salen del foco en todas direcciones. El 15 % pega en los anillos y la popa; el resto se pierde en el espacio.</td></tr>
+        <tr><td>Recuperación</td><td>37 MJ · 1 %</td><td>La bobina la convierte en electricidad para los láseres del pulso siguiente.</td></tr>
+        <tr><td>Neutrones</td><td>3.7 MJ · 0.1 %</td><td>Los frena el escudo de sombra. Es poco porque la reacción es protón-boro.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="dos">
+      <div>
+        <h3>La electricidad sí cierra</h3>
+        <p>Para encender la perla, los láseres ponen 3.73 MJ de luz en el foco. Es la milésima parte del pulso: la meta de ganancia es 1,000. Con láseres que convierten el 25 % de la electricidad en luz, eso pide 14.9 MJ de los condensadores. La bobina devuelve 37 MJ, y 33.6 MJ llegan a los condensadores. Sobra más del doble. En realidad bastaría con tomar el 0.44 % de cada pulso; el resto se deja en el chorro.</p>
+        <p class="chico">Con los dos motores, eso es 75 GW de luz láser, 298 GW de la red interna y 373 GW sobrantes. La nave genera su propia electricidad mientras el motor esté encendido.</p>
+      </div>
+      <div>
+        <h3>El calor no cierra</h3>
+        <p>Cada segundo, con los dos motores en crucero, caen sobre la nave 2,115 GW de luz y rayos X, 224 GW que pierden los láseres y 75 GW de la bobina. Son <b>2,414 GW</b>. Los radiadores tiran 0.3 GW. <b>Sobra 8,072 veces.</b></p>
+        <p>Para que quepa, tienen que pasar dos cosas a la vez: que la luz que escapa del foco hacia la nave sea como mucho <b>13 por millón</b> de la energía del pulso, no el 19 % de hoy, y que la ganancia de la perla sea de <b>1.5 millones</b>, o que los láseres desperdicien mucho menos. Ninguna de las dos está cerca. Es el invento número uno de esta lista.</p>
+      </div>
+    </div>
+    <p class="chico">Metas de diseño usadas: ganancia de la perla 1,000 · láser 25 % de la red a la luz · bobina 1 % del pulso, 90 % hasta los condensadores · la nave ve el 15 % de la luz del foco · cara del anillo hasta 10 MW/m² · radiadores de 299 MW a 1,250 K sobre 2,400 m² del lomo.</p>
+  </div>
+</section>
+
+<!-- RLR · modos -->
+<section id="modos" class="seccion">
+  <div class="ancho">
+    <p class="ceja">Lo que pide cada modo</p>
+    <h2>Un motor, tres maneras de usarlo</h2>
+    <p class="lede chico">La potencia, el ritmo y el tamaño de la perla cambian con el momento del viaje. La perilla es el hielo: más hielo da más empuje y un chorro más lento; menos hielo, un chorro rapidísimo que casi no gasta.</p>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th></th><th>Salida</th><th>Traslado</th><th>Crucero</th></tr></thead>
+      <tbody>
+        <tr><td>Para qué</td><td>De 119 km a órbita, sobre el océano</td><td>De la órbita al muelle a 100,000 km</td><td>Del muelle a Marte</td></tr>
+        <tr><td>Aceleración</td><td>1.2 g</td><td>0.3 g</td><td>1 g</td></tr>
+        <tr><td>Cuánto dura</td><td>8 min</td><td>3.2 h</td><td>2.1 días</td></tr>
+        <tr><td>Velocidad del chorro</td><td>200 km/s</td><td>1,000 km/s</td><td>5,400 km/s</td></tr>
+        <tr><td>Potencia del chorro, los dos</td><td>1.7 TW</td><td>2.1 TW</td><td>60 → 43 TW</td></tr>
+        <tr><td>Empuje, los dos</td><td>17.1 MN</td><td>4.2 MN</td><td>22.1 MN</td></tr>
+        <tr><td>Pulsos por segundo, cada motor</td><td>2,000</td><td>3,000</td><td>10,000</td></tr>
+        <tr><td>Energía de fusión por pulso</td><td>0.54 GJ · 128 kg de TNT</td><td>0.43 GJ · 104 kg de TNT</td><td>3.73 GJ · 892 kg de TNT</td></tr>
+        <tr><td>Núcleo de cada perla</td><td>15 mg</td><td>12 mg</td><td>107 mg</td></tr>
+        <tr><td>Hielo de cada perla</td><td>21.4 g</td><td>0.68 g</td><td>0.10 g</td></tr>
+        <tr><td>Tamaño de la perla</td><td>Ø 35 mm</td><td>Ø 11 mm</td><td>Ø 7.5 mm</td></tr>
+        <tr><td>Perlas por segundo, los dos</td><td>4,000</td><td>6,000</td><td>20,000</td></tr>
+        <tr><td>Masa que sale por segundo</td><td>85.7 kg</td><td>4.2 kg</td><td>4.1 kg</td></tr>
+        <tr><td>Perlas en todo el tramo</td><td>1.95 millones · 41 t</td><td>69 millones · 47 t</td><td>3,050 millones · 624 t</td></tr>
+        <tr><td>Luz láser por pulso</td><td>0.54 MJ</td><td>0.43 MJ</td><td>3.73 MJ</td></tr>
+        <tr><td>Electricidad que regresa por pulso</td><td>5.4 MJ</td><td>4.3 MJ</td><td>37 MJ</td></tr>
+        <tr><td>Golpe en el anillo por pulso</td><td>4,285 N·s</td><td>694 N·s</td><td>1,105 N·s</td></tr>
+        <tr><td>Separación entre perlas en vuelo</td><td>1 m</td><td>67 cm</td><td>20 cm</td></tr>
+        <tr><td>Calor sobre la nave</td><td>69 GW · 232× los radiadores</td><td>84 GW · 282×</td><td>2,414 GW · 8,072×</td></tr>
+        <tr><td>Calor en la cara del anillo</td><td>134× el límite</td><td>162×</td><td>4,657×</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="chico">El núcleo casi no cambia entre salida y traslado; lo que cambia es el hielo, de 21 gramos a menos de uno. En crucero el núcleo es siete veces mayor porque la potencia es treinta veces mayor. La perla de salida pesa más que una pelota de ping pong (2.7 g): es casi toda hielo.</p>
+  </div>
+</section>
+
+<!-- RLR · piezas -->
+<section id="piezas" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">Pieza por pieza</p>
+    <h2>Las doce piezas del motor de fusión</h2>
+    <p class="lede chico">Para cada pieza: qué hace, sus números, cómo se construiría y qué falta inventar. La barra dice qué tan cerca está, de 1 (idea en papel) a 9 (volando).</p>
+    <div class="corte-svg" data-svg="/img/motor-fusion.svg" aria-live="polite"></div>
+
+    <article class="pieza" id="p-perla">
+      <h3><span class="pz-n">01</span>La perla</h3>
+      <p>El combustible, en dosis. Un núcleo de protón-boro rodeado de hielo. El núcleo da la energía; el hielo da la masa que el chorro empuja.</p>
+      <div class="pz-grid">
+        <div><h4>Números</h4><ul class="lista">
+          <li>Núcleo: 107 mg en crucero, 15 mg en salida.</li>
+          <li>Hielo: de 21.4 g a 0.1 g según el modo.</li>
+          <li>Masa exacta a ±1 %: una perla más pesada empuja de lado.</li>
+          <li>Por viaje redondo: unos 6,200 millones.</li></ul></div>
+        <div><h4>Cómo se construye</h4><p>El núcleo es decaborano (B₁₀H₁₄) hecho con boro-11: un sólido estable que ya trae juntos el hidrógeno y el boro. Una cápsula delgada lo envuelve y sostiene el hielo. Se fabrica en tierra en cartuchos sellados de miles de núcleos; el hielo se pone a bordo, justo antes de disparar.</p></div>
+        <div><h4>Qué falta inventar</h4><p>La perla que encienda. Nunca se ha encendido una perla de protón-boro. Hace falta un diseño que llegue a ganancia 1,000, a temperaturas unas diez veces más altas que el combustible de deuterio y tritio.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:1"><i aria-hidden="true"></i>Madurez 1 de 9</p>
+    </article>
+
+    <article class="pieza" id="p-fabrica">
+      <h3><span class="pz-n">02</span>La fábrica de perlas</h3>
+      <p>Toma núcleos de los cartuchos, los cubre con la capa de hielo exacta para el modo de vuelo y los entrega al cañón ya medidos.</p>
+      <div class="pz-grid">
+        <div><h4>Números</h4><ul class="lista">
+          <li>20,000 perlas por segundo en crucero, 10,000 por motor.</li>
+          <li>2 kg de hielo por segundo: pide 1.3 MW de frío.</li>
+          <li>En salida serían 86 kg de hielo por segundo y 57 MW de frío.</li></ul></div>
+        <div><h4>Cómo se construye</h4><p>Moldes giratorios a −40 °C que congelan el agua sobre cada núcleo, una báscula por perla y un rechazo automático de las que salgan fuera de ±1 %. <b>Las perlas de salida y de traslado se hacen en tierra:</b> 71 millones, en cartuchos fríos. Así la fábrica de a bordo sólo trabaja en crucero, con el agua del muelle.</p></div>
+        <div><h4>Qué falta inventar</h4><p>El ritmo. Las perlas de los laboratorios de fusión se hacen a mano, unas pocas al día; los diseños de plantas eléctricas piden unas 10 por segundo. Aquí son 20,000: unas 2,000 veces más.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:2"><i aria-hidden="true"></i>Madurez 2 de 9</p>
+    </article>
+
+    <article class="pieza" id="p-canon">
+      <h3><span class="pz-n">03</span>El cañón de perlas</h3>
+      <p>Un riel electromagnético que lanza cada perla al foco con una puntería de una fracción de milímetro.</p>
+      <div class="pz-grid">
+        <div><h4>Números</h4><ul class="lista">
+          <li>10,000 disparos por segundo por motor, a 2 km/s.</li>
+          <li>Llegada al foco con ±20 micras de error.</li>
+          <li>Cuando una perla estalla, la siguiente está a 20 cm.</li></ul></div>
+        <div><h4>Cómo se construye</h4><p>Bobinas en serie que empujan una funda ligera que se suelta antes de salir. Sensores ópticos siguen cada perla en vuelo y corrigen el disparo del láser, no la perla. La perla que viene detrás viaja dentro de un tubo blindado hasta el último instante, para que no la alcance el destello de la anterior.</p></div>
+        <div><h4>Qué falta inventar</h4><p>Los inyectores de prueba lanzan unas perlas por segundo a unos 400 m/s. Hacen falta 10,000 veces más ritmo y 5 veces más velocidad. Y que la perla aguante pasar a 20 cm de una explosión: otra razón por la que los rayos X tienen que quedarse en el foco.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:2"><i aria-hidden="true"></i>Madurez 2 de 9</p>
+    </article>
+
+    <article class="pieza" id="p-laser">
+      <h3><span class="pz-n">04</span>Los láseres</h3>
+      <p>Encienden la perla. Comprimen y calientan el núcleo en mil millonésimas de segundo.</p>
+      <div class="pz-grid">
+        <div><h4>Números</h4><ul class="lista">
+          <li>3.73 MJ de luz por pulso en crucero; 0.54 MJ en salida.</li>
+          <li>75 GW de luz con los dos motores, 298 GW de la red interna.</li>
+          <li>Eficiencia de la red a la luz: 25 %.</li>
+          <li>Calor que dejan: 224 GW.</li></ul></div>
+        <div><h4>Cómo se construye</h4><p>Láseres de estado sólido bombeados por diodos, en módulos repetidos que se cambian como cartuchos. Ocho haces por anillo. La energía viene de condensadores que recarga la bobina de recuperación; el primer pulso se dispara con un banco de arranque cargado desde la red de la nave.</p></div>
+        <div><h4>Qué falta inventar</h4><p>Tres cosas juntas. Energía: el láser más grande del mundo da unos 2 MJ, pero sólo unos pocos disparos al día. Ritmo: los láseres de diodos llegan a 10 disparos por segundo con unos 100 J. Eficiencia: hoy, de 10 % a 20 % en laboratorio. Faltan unas 1,000 veces en ritmo, 10,000 en energía por disparo y el doble en eficiencia.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:2"><i aria-hidden="true"></i>Madurez 2 de 9</p>
+    </article>
+
+    <article class="pieza" id="p-optica">
+      <h3><span class="pz-n">05</span>Las ópticas finales</h3>
+      <p>Las últimas piezas que tocan la luz antes del foco. Las que más sufren: ven cada explosión de frente.</p>
+      <div class="pz-grid">
+        <div><h4>Números</h4><ul class="lista">
+          <li>Ocho por anillo, apuntadas al foco.</li>
+          <li>Unos 1,500 millones de explosiones por motor en cada crucero.</li></ul></div>
+        <div><h4>Cómo se construye</h4><p>No pueden ser de vidrio: se oscurecería con los neutrones. Son espejos de metal que reciben la luz casi de canto, como se diseñan para las plantas de fusión por láser, con un escudo que se abre sólo cuando pasa el pulso. Se cambian en cada escala, como las balatas de un coche.</p></div>
+        <div><h4>Qué falta inventar</h4><p>Un espejo que mantenga la puntería tras mil millones de golpes de rayos X, neutrones y restos de plasma. Se ha probado en laboratorio por partes, no completo.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:2"><i aria-hidden="true"></i>Madurez 2 de 9</p>
+    </article>
+
+    <article class="pieza" id="p-anillo">
+      <h3><span class="pz-n">06</span>El anillo superconductor</h3>
+      <p>El corazón. Su campo forma la copa magnética que recibe la explosión y la devuelve hacia atrás. Es la tobera, y no se gasta.</p>
+      <div class="pz-grid">
+        <div><h4>Números</h4><ul class="lista">
+          <li>20 teslas, 4.6 m de diámetro, tubo de 0.84 m de grueso.</li>
+          <li>El campo empuja el anillo a abrirse con 159 MPa, unas 1,600 atmósferas.</li>
+          <li>Guarda unos 2.6 GJ de energía magnética.</li>
+          <li>Recibe un golpe de 1,105 N·s, 10,000 veces por segundo.</li>
+          <li>El foco queda a 3.5 m del tubo.</li></ul></div>
+        <div><h4>Cómo se construye</h4><p>Cinta superconductora de óxido de tierras raras, la misma de los imanes que el MIT y CFS probaron a 20 T en 2021, enrollada en un tubo de acero de alta resistencia y enfriada a 20 K con helio. Corre en modo persistente: se carga una vez en tierra y no necesita corriente de afuera. Por fuera, la coraza de tungsteno que ve el foco.</p></div>
+        <div><h4>Qué falta inventar</h4><p>Un anillo abierto de este tamaño que aguante la fatiga de mil millones de golpes por viaje. Y los neutrones: en cada viaje le llegan 9 × 10²¹ por cm²; las cintas de hoy pierden su superconductividad a unos 3 × 10¹⁸. Le falta un escudo propio, unas 3,000 veces de reducción, o un superconductor nuevo.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:3"><i aria-hidden="true"></i>Madurez 3 de 9</p>
+    </article>
+
+    <article class="pieza" id="p-copa">
+      <h3><span class="pz-n">07</span>La copa magnética</h3>
+      <p>No es una pieza, es el campo del anillo. El plasma de la perla lo comprime, rebota y sale por detrás.</p>
+      <div class="pz-grid">
+        <div><h4>Números</h4><ul class="lista">
+          <li>80 % de la energía del pulso termina en el chorro.</li>
+          <li>El plasma sale a 5,400 km/s en crucero.</li></ul></div>
+        <div><h4>Cómo se construye</h4><p>La forma del campo la fija el anillo; las líneas de la página principal están calculadas, no dibujadas. El ajuste fino se hace moviendo el foco unos milímetros: el empuje se puede inclinar para dirigir la nave sin piezas móviles.</p></div>
+        <div><h4>Qué falta inventar</h4><p>Que el plasma se suelte del campo. Las líneas de campo se cierran sobre sí mismas, y un plasma que las siguiera regresaría hacia la nave. El desprendimiento se ha visto en experimentos pequeños de toberas magnéticas; a esta escala no se ha probado.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:2"><i aria-hidden="true"></i>Madurez 2 de 9</p>
+    </article>
+
+    <article class="pieza" id="p-bobina">
+      <h3><span class="pz-n">08</span>La bobina de recuperación</h3>
+      <p>El plasma, al comprimir el campo, induce corriente en una bobina. Esa corriente recarga los láseres para el pulso siguiente.</p>
+      <div class="pz-grid">
+        <div><h4>Números</h4><ul class="lista">
+          <li>Diseñada para 1 % del pulso: 37 MJ.</li>
+          <li>Hacen falta 0.44 % para cerrar la electricidad.</li>
+          <li>90 % de lo que toma llega a los condensadores.</li></ul></div>
+        <div><h4>Cómo se construye</h4><p>Una bobina de cobre enfriado alrededor del anillo, separada de él, con interruptores de estado sólido que la conectan sólo durante la expansión. Su ajuste decide cuánto se toma: cada megajulio de más es un megajulio menos en el chorro y algo más de calor.</p></div>
+        <div><h4>Qué falta inventar</h4><p>Escala y ritmo. La conversión directa de plasma a electricidad se ha probado en máquinas pulsadas pequeñas. Aquí son 37 MJ, 10,000 veces por segundo.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:3"><i aria-hidden="true"></i>Madurez 3 de 9</p>
+    </article>
+
+    <article class="pieza" id="p-escudo">
+      <h3><span class="pz-n">09</span>El escudo de sombra</h3>
+      <p>Una cuña en la popa entre el foco y la gente. Todo lo que está delante queda a su sombra.</p>
+      <div class="pz-grid">
+        <div><h4>Números</h4><ul class="lista">
+          <li>Sin escudo, a 20 m del foco, la dosis sería mortal en microsegundos.</li>
+          <li>Hay que bajarla unas 10¹⁴ veces para quedar en 1 mSv por viaje.</li>
+          <li>Con agua sola: 3.2 m. Con tungsteno, carburo de boro y agua: 2 m.</li></ul></div>
+        <div><h4>Cómo se construye</h4><p>Capas: tungsteno para frenar los neutrones rápidos y los rayos gamma, carburo de boro para atrapar los lentos, y el agua de la nave, que ya rodea las cubiertas. Es física conocida, de los reactores y de los diseños de naves nucleares de los años sesenta.</p></div>
+        <div><h4>Qué falta inventar</h4><p>Nada nuevo; falta construirlo a esta escala y medirlo con un motor real detrás.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:4"><i aria-hidden="true"></i>Madurez 4 de 9</p>
+    </article>
+
+    <article class="pieza" id="p-radiador">
+      <h3><span class="pz-n">10</span>Los radiadores</h3>
+      <p>El lomo de la nave. En el espacio no hay aire: el calor sólo sale como luz infrarroja.</p>
+      <div class="pz-grid">
+        <div><h4>Números</h4><ul class="lista">
+          <li>299 MW a 1,250 K sobre 2,400 m².</li>
+          <li>Para el calor de hoy en crucero harían falta 19 km², unas 2,700 canchas de futbol.</li></ul></div>
+        <div><h4>Cómo se construye</h4><p>Paneles de carbono-carbono con canales de metal líquido que recogen el calor de los láseres, la bobina y la coraza, y lo llevan al lomo. En segmentos independientes: si uno se perfora, se aísla y el motor baja potencia a lo que quede.</p></div>
+        <div><h4>Qué falta inventar</h4><p>La Estación Espacial tira unos 0.07 MW a unos 300 K. Aquí son 4,000 veces más, a más de 1,000 °C. Y aun así no alcanza: el radiador sólo sirve si el foco deja de calentar la nave.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:3"><i aria-hidden="true"></i>Madurez 3 de 9</p>
+    </article>
+
+    <article class="pieza" id="p-pilones">
+      <h3><span class="pz-n">11</span>Pilones y amortiguadores</h3>
+      <p>Llevan el empuje del anillo a la estructura. Tres pilones de titanio por anillo.</p>
+      <div class="pz-grid">
+        <div><h4>Números</h4><ul class="lista">
+          <li>11 MN de empuje medio por motor en crucero.</li>
+          <li>Golpes a 10,000 por segundo; en salida, 2,000 golpes 4 veces más fuertes.</li></ul></div>
+        <div><h4>Cómo se construye</h4><p>A este ritmo los golpes se sienten como un zumbido. La masa del anillo los suaviza y unos amortiguadores sintonizados quitan las frecuencias que harían vibrar el ala. Cuando el ritmo cambia de modo, se cruza rápido por las frecuencias peligrosas.</p></div>
+        <div><h4>Qué falta inventar</h4><p>Nada de física nueva: ingeniería de vibraciones y fatiga, con pruebas largas en tierra.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:4"><i aria-hidden="true"></i>Madurez 4 de 9</p>
+    </article>
+
+    <article class="pieza" id="p-control">
+      <h3><span class="pz-n">12</span>El cerebro del motor</h3>
+      <p>El sistema que decide cada pulso: cuándo disparar, cuánto hielo poner, hacia dónde empujar y cuándo no disparar.</p>
+      <div class="pz-grid">
+        <div><h4>Números</h4><ul class="lista">
+          <li>La perla recorre 20 micras en 10 nanosegundos: ese es el margen del disparo.</li>
+          <li>20,000 decisiones por segundo.</li></ul></div>
+        <div><h4>Cómo se construye</h4><p>Electrónica dedicada junto a cada anillo, con tres canales que votan. Si la perla no llega donde debe, el láser no dispara y la perla sigue de largo. Reparte el empuje entre los dos motores para girar la nave, mide cada pulso y lleva la cuenta de la fatiga del anillo y de las ópticas.</p></div>
+        <div><h4>Qué falta inventar</h4><p>Poco de fondo: sincronizar láseres a nanosegundos ya se hace. Lo nuevo es hacerlo con perlas reales a este ritmo y con la radiación del foco al lado.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:4"><i aria-hidden="true"></i>Madurez 4 de 9</p>
+    </article>
+  </div>
+</section>
+
+<!-- RLR · ciclo del pulso -->
+<section id="pulso" class="seccion">
+  <div class="ancho">
+    <p class="ceja">100 microsegundos</p>
+    <h2>Lo que pasa entre un pulso y el siguiente</h2>
+    <p class="lede chico">En crucero, cada motor repite este ciclo 10,000 veces por segundo, durante dos días.</p>
+    <div class="corte-svg" data-svg="/img/pulso-ciclo.svg" aria-live="polite"></div>
+    <ol class="leyenda">
+      <li><b>La perla llega.</b> Viene del cañón a 2 km/s. Los sensores la ven en los últimos centímetros y calculan dónde estará.</li>
+      <li><b>Disparan los láseres.</b> Ocho haces, en unos pocos nanosegundos, con el margen de 10 ns que da la perla.</li>
+      <li><b>Se enciende.</b> El núcleo se comprime y alcanza la temperatura de fusión protón-boro. Libera 3.73 GJ.</li>
+      <li><b>La copa magnética.</b> El plasma empuja el campo contra el anillo en unos microsegundos; el anillo recibe el golpe y la nave avanza.</li>
+      <li><b>La bobina cobra.</b> El campo comprimido induce corriente; los condensadores se recargan.</li>
+      <li><b>El plasma sale.</b> Se despega del campo y se va hacia atrás a 5,400 km/s.</li>
+      <li><b>El campo regresa.</b> El anillo vuelve a su forma, el foco se limpia y la siguiente perla ya está a 20 cm.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- RLR · operación -->
+<section id="operar" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">Cómo se opera</p>
+    <h2>Del hangar a Marte, paso por paso</h2>
+    <p class="lede chico">El motor tiene estados, y cada cambio tiene condiciones. Ninguno se salta.</p>
+    <div class="corte-svg" data-svg="/img/motor-estados.svg" aria-live="polite"></div>
+
+    <h3 class="sub">En tierra</h3>
+    <ol class="vuelo parejo">
+      <li><span class="vt">Hangar</span><b>Enfriar y cargar los anillos</b><p>Se enfrían a 20 K y se cargan a 20 T una sola vez; luego quedan en modo persistente. Mientras están cargados, nadie se acerca a menos de 58 m: ahí el campo baja a 0.5 mT, el límite para marcapasos.</p></li>
+      <li><span class="vt">Hangar</span><b>Cargar cartuchos</b><p>Entran las perlas de salida (1.95 millones, 41 t) y de traslado (69 millones, 47 t), hechas en tierra, más los núcleos de reserva.</p></li>
+      <li><span class="vt">Plataforma</span><b>Hidrógeno y agua</b><p>116 t de hidrógeno líquido (1,632 m³) y 106 t de agua. Licuar ese hidrógeno pide unos 1,274 MWh por vuelo.</p></li>
+      <li><span class="vt">Pista</span><b>Fusión apagada y segura</b><p>Láseres sin carga, cañón bloqueado, anillos cargados. Despegan los motores de aire.</p></li>
+    </ol>
+
+    <h3 class="sub">Encendido arriba</h3>
+    <ol class="vuelo parejo">
+      <li><span class="vt">119 km</span><b>Condiciones</b><p>Arriba de 100 km, sobre el océano, ninguna estación tripulada sobre el horizonte, el chorro apuntando lejos de la Tierra y los pasajeros sentados en sus cabinas.</p></li>
+      <li><span class="vt">0 → 20 s</span><b>Rampa</b><p>Primero 10 pulsos por segundo con las perlas de salida. Se revisa cada pulso: posición, energía, golpe en el anillo. Luego sube hasta 2,000 por segundo.</p></li>
+      <li><span class="vt">8 min</span><b>Salida a 1.2 g</b><p>Perlas de 21 g, casi toda agua. Mucho empuje, chorro lento: 200 km/s.</p></li>
+      <li><span class="vt">3.2 h</span><b>Traslado a 0.3 g</b><p>Se cambian los cartuchos a las perlas de traslado. La nave sube al muelle de 100,000 km.</p></li>
+    </ol>
+
+    <h3 class="sub">Muelle y crucero</h3>
+    <ol class="vuelo parejo">
+      <li><span class="vt">Muelle</span><b>Cargar y revisar</b><p>297 t de agua, 326 t de núcleos, 214 t de oxígeno y 36 t de hidrógeno líquidos. Se revisan la coraza del anillo y las ópticas; las gastadas se cambian.</p></li>
+      <li><span class="vt">Crucero</span><b>Rampa a 10,000</b><p>La fábrica de a bordo empieza a hacer perlas de 0.1 g de hielo. El motor sube a 10,000 pulsos por segundo cada uno.</p></li>
+      <li><span class="vt">A media ruta</span><b>El Volteo</b><p>Se apagan los dos. La nave gira 180° en 8 minutos con cohetes de maniobra de apenas 1 kN en las puntas de las alas. Unos diez minutos sin peso. Se encienden otra vez, ahora frenando.</p></li>
+      <li><span class="vt">Antes de Marte</span><b>Apagado lejos</b><p>La fusión se apaga lejos del planeta. Láseres descargados, cañón bloqueado. Los anillos siguen cargados para el regreso.</p></li>
+    </ol>
+    <p class="chico">La perilla, en resumen: hielo de 21.4 g en salida, 0.68 g en traslado y 0.1 g en crucero. Con más hielo el chorro va más lento y empuja más; con menos, va más rápido y gasta menos. La misma perilla sirve para emergencias, como se ve abajo.</p>
+
+    <h3 class="sub">Mantenimiento</h3>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>Cada cuánto</th><th>Qué</th></tr></thead>
+      <tbody>
+        <tr><td>Cada pulso</td><td>El cerebro del motor mide posición, energía y golpe. Si algo se sale del margen, el siguiente pulso no se dispara.</td></tr>
+        <tr><td>Cada escala en el muelle</td><td>Cambio de ópticas finales y de las placas de la coraza que más recibieron. Revisión de pilones y amortiguadores.</td></tr>
+        <tr><td>Cada viaje redondo</td><td>Revisión de los láseres por módulos, del cañón y de la fábrica. Medición de la fatiga y de la dosis acumulada en los anillos.</td></tr>
+        <tr><td>Cuando la cuenta lo pida</td><td>Cambio de anillo completo, en tierra, con el anillo descargado.</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · fallas -->
+<section id="fallas" class="seccion">
+  <div class="ancho">
+    <p class="ceja">Si algo falla</p>
+    <h2>Qué hace la nave en cada caso</h2>
+    <p class="lede chico">Dos anillos, cuatro motores de aire y agua de sobra. El diseño está pensado para que ninguna falla sola deje a la nave sin forma de llegar.</p>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>Falla</th><th>Qué pasa</th><th>Qué hace la nave</th></tr></thead>
+      <tbody>
+        <tr><td>Una perla no enciende</td><td>Se pierde un pulso de 10,000.</td><td>La siguiente llega en 100 µs. Si fallan varias seguidas, el cañón se detiene y se revisa.</td></tr>
+        <tr><td>Una perla llega fuera de lugar</td><td>Empujaría de lado.</td><td>El láser no dispara; la perla sigue de largo y sale con el chorro.</td></tr>
+        <tr><td>Falla un haz láser de ocho</td><td>Menos energía en el foco.</td><td>Los otros siete compensan; si faltan más, el motor baja de ritmo.</td></tr>
+        <tr><td>El anillo pierde la superconductividad</td><td>Sus 2.6 GJ magnéticos tienen que salir rápido.</td><td>Se descargan en resistencias en unos segundos. Ese motor se apaga; el otro sigue.</td></tr>
+        <tr><td>Un radiador se perfora</td><td>Menos capacidad para tirar calor.</td><td>Se aísla el segmento y el motor baja potencia a lo que quede.</td></tr>
+        <tr><td>La fusión no enciende a 119 km</td><td>Sin fusión, la nave no llega a órbita.</td><td>Baja planeando, como un avión sin motor, a la pista de regreso.</td></tr>
+        <tr><td>Un motor de aire falla en la pista</td><td>Queda el 75 % del empuje.</td><td>Con tres, empuje entre peso de 0.35: más que un avión de pasajeros con todos sus motores. Antes de la velocidad de decisión, se frena.</td></tr>
+        <tr><td>Un motor de aire falla al aterrizar en Marte</td><td>Quedan tres en modo cohete.</td><td>A empuje forzado, 2.6 MN cada uno, suman 7.8 MN contra 6 MN de peso. Aterriza.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 class="sub">El caso grande: un motor de fusión se apaga a mitad del crucero</h3>
+    <p>La nave va a 875 km/s, justo al voltearse, y sólo queda un motor para frenar. Hay tres formas de manejarlo:</p>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>Cómo frena</th><th>Frenado</th><th>Se pasa de Marte</th><th>Qué cuesta</th></tr></thead>
+      <tbody>
+        <tr><td>Un motor, sin cambiar la perilla</td><td>0.5 g</td><td>39 millones de km</td><td>Unas 50 h para regresar</td></tr>
+        <tr><td>Un motor, con más hielo en cada perla</td><td>0.64 g durante 39 h</td><td>21.8 millones de km</td><td>Más agua por segundo; sin reserva</td></tr>
+        <tr><td>Un motor, con más hielo y 180 t del agua de vida</td><td>0.95 g durante 26 h</td><td>1.85 millones de km</td><td>Quedan 20 t de agua de vida, que se recicla</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="chico">Por eso el agua de vida es también la reserva del motor: con la mitad de la potencia, la perilla del hielo da casi el mismo empuje. La nave llega con horas de retraso, no se pierde.</p>
+  </div>
+</section>
+
+<!-- RLR · motor de aire -->
+<section id="aire" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">El motor de aire</p>
+    <h2>Cómo se opera el que va cerca de la gente</h2>
+    <p class="lede chico">Cuatro motores preenfriados de la familia SABRE, en dos góndolas bajo el vientre. Respiran aire hasta Mach 5.5; en Marte funcionan como cohetes de hidrógeno y oxígeno.</p>
+    <div class="corte-svg" data-svg="/img/motor-aire.svg" aria-live="polite"></div>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>Modo</th><th>Empuje por motor</th><th>Rendimiento</th><th>Cuándo</th></tr></thead>
+      <tbody>
+        <tr><td>Aire, nivel del mar</td><td>1.8 MN</td><td>3,500 s</td><td>Pista y primeros minutos</td></tr>
+        <tr><td>Aire, Mach 5.5</td><td>1.3 MN</td><td>3,500 s</td><td>Al final de la subida, a 26 km</td></tr>
+        <tr><td>Cohete</td><td>2.0 MN</td><td>450 s</td><td>Aterrizaje en Marte</td></tr>
+        <tr><td>Cohete forzado</td><td>2.6 MN</td><td>~450 s</td><td>Subida desde Marte y emergencias</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="chico">El rendimiento dice cuántos segundos empuja 1 kg de combustible con un peso de 1 kg. Respirando aire, el motor rinde casi ocho veces más que como cohete, porque no carga su oxígeno.</p>
+    <div class="dos">
+      <div>
+        <h3>La secuencia en la Tierra</h3>
+        <ul class="lista">
+          <li><b>Pista.</b> 1,572 t, cuatro motores a 1.8 MN: empuje entre peso de 0.47. Gasta 210 kg de hidrógeno por segundo. Despega a 350 km/h tras 1,476 m.</li>
+          <li><b>Subida.</b> Las rampas de la toma se mueven con la velocidad para que los choques caigan justo en la boca.</li>
+          <li><b>Mach 5.5, 26 km.</b> El aire ya no alcanza. Se cierran las compuertas y se apagan los motores.</li>
+          <li><b>Arco.</b> La nave levanta la nariz a 58° y sube por inercia hasta 119 km. Ahí enciende la fusión.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Lo delicado</h3>
+        <ul class="lista">
+          <li><b>La escarcha.</b> El preenfriador enfría el aire de 1,000 °C a −150 °C en una vigésima de segundo. El vapor de agua del aire se congelaría en los tubos en segundos. Se evita con un rocío fino de anticongelante y enfriando por etapas.</li>
+          <li><b>El circuito de helio.</b> Cerrado y sin fugas: mueve la turbina del compresor y se vuelve a enfriar con el hidrógeno a −253 °C.</li>
+          <li><b>El cambio a cohete.</b> Sólo en Marte, con la toma cerrada y el oxígeno líquido del tanque de popa.</li>
+          <li><b>Cien vuelos entre revisiones.</b> Esa es la meta: el preenfriador se probó en tierra a Mach 5 en 2019, pero el motor completo nunca se ha encendido.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sub">Marte: aterrizar y volver a subir</h3>
+    <div class="dos">
+      <p><b>Bajar.</b> La nave entra planeando en el aire marciano, que la frena de casi todo. Los últimos 750 m/s los quita con los cuatro motores en modo cohete y 250 t de oxígeno e hidrógeno que trajo desde el muelle.</p>
+      <p><b>Subir.</b> En Marte se cargan 630 t de oxígeno e hidrógeno hechas con hielo marciano, incluidas 90 t de agua para la fusión. Cuatro motores a 2.6 MN, empuje entre peso de 1.33: apaga a 65 km y 582 m/s, y sube por inercia hasta 110 km. Ahí, con la colonia del otro lado del horizonte, la fusión enciende suave y la lleva al muelle de Deimos, donde esperan el agua y los núcleos del regreso.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · logística -->
+<section id="logistica" class="seccion">
+  <div class="ancho">
+    <p class="ceja">Lo que necesita alrededor</p>
+    <h2>La cadena que alimenta al motor</h2>
+    <p class="lede chico">Un motor así no vive solo. Cada viaje redondo pide esto:</p>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>Dónde</th><th>Qué</th><th>Cuánto por viaje</th></tr></thead>
+      <tbody>
+        <tr><td>Puerto en la Tierra</td><td>Pista larga junto al mar, con zona libre para despegues abortados</td><td>La nave despega en 1.5 km</td></tr>
+        <tr><td></td><td>Planta de hidrógeno líquido</td><td>116 t · 1,274 MWh</td></tr>
+        <tr><td></td><td>Agua para la salida</td><td>106 t</td></tr>
+        <tr><td></td><td>Fábrica de perlas de salida y traslado</td><td>71 millones de perlas · 88 t</td></tr>
+        <tr><td></td><td>Hangar para cargar anillos</td><td>Zona libre de 58 m alrededor de cada anillo</td></tr>
+        <tr><td>Muelle a 100,000 km</td><td>Agua para el crucero (de la Luna)</td><td>297 t</td></tr>
+        <tr><td></td><td>Núcleos de decaborano-11 (de la Tierra)</td><td>326 t</td></tr>
+        <tr><td></td><td>Oxígeno e hidrógeno para aterrizar en Marte</td><td>214 t y 36 t</td></tr>
+        <tr><td>Marte</td><td>Oxígeno e hidrógeno para subir, hechos con hielo marciano</td><td>630 t, con 90 t de agua para la fusión</td></tr>
+        <tr><td>Muelle de Deimos</td><td>Agua y núcleos para volver</td><td>297 t y 326 t</td></tr>
+        <tr><td>Industria</td><td>Boro-11 para los núcleos</td><td>578 t por viaje redondo</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="chico">El boro-11 es el 80 % del boro natural y sobra cuando la industria nuclear separa el boro-10. Lo que no existe es la escala: hoy el decaborano se hace por kilos y aquí se necesitan unas 650 toneladas por viaje redondo.</p>
+  </div>
+</section>
+
+<!-- RLR · ruta -->
+<section id="ruta" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">La ruta</p>
+    <h2>En qué orden se construye</h2>
+    <p class="lede chico">Cada paso prueba algo que el siguiente necesita. Sin fechas: cada uno depende de que el anterior funcione.</p>
+    <ol class="vuelo parejo">
+      <li><span class="vt">Paso 1</span><b>Una perla que gane</b><p>En un laboratorio en tierra, una perla de protón-boro que devuelva más energía de la que recibe. Luego 100 veces. Luego 1,000.</p></li>
+      <li><span class="vt">Paso 2</span><b>El foco que no se escapa</b><p>Una perla que se quede con sus propios rayos X: menos de 13 por millón hacia afuera. Sin esto no hay motor.</p></li>
+      <li><span class="vt">Paso 3</span><b>Ritmo</b><p>Láseres de megajulios a 10, luego 1,000, luego 10,000 disparos por segundo, con el 25 % de eficiencia.</p></li>
+      <li><span class="vt">Paso 4</span><b>Fábrica y cañón</b><p>20,000 perlas por segundo, a ±1 % de masa y ±20 micras en el foco.</p></li>
+      <li><span class="vt">Paso 5</span><b>Anillo de prueba</b><p>Un anillo de 20 T y 4.6 m, en vacío, que aguante golpes y neutrones durante mil millones de ciclos.</p></li>
+      <li><span class="vt">Paso 6</span><b>Motor chico en el espacio</b><p>Un motor de demostración a una centésima de la potencia, en una nave sin gente, lejos de la Tierra.</p></li>
+      <li><span class="vt">Paso 7</span><b>Motor de aire en vuelo</b><p>El motor combinado completo, primero en banco y luego en un avión de prueba.</p></li>
+      <li><span class="vt">Paso 8</span><b>La cadena</b><p>Agua de la Luna, el muelle a 100,000 km, el boro-11 industrial y la planta en Marte.</p></li>
+      <li><span class="vt">Paso 9</span><b>AURELIA sin gente</b><p>Un viaje completo a Marte y de regreso, con carga.</p></li>
+      <li><span class="vt">Paso 10</span><b>AURELIA con gente</b><p>Primero tripulación, luego pasajeros.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- RLR · qué inventar -->
+<section id="inventar" class="seccion">
+  <div class="ancho">
+    <p class="ceja">Qué hay que inventar</p>
+    <h2>Cada invento, con su meta</h2>
+    <p class="lede chico">Esto es lo que separa el diseño de una nave que vuela. Para cada cosa: la meta que pide el diseño, lo mejor que existe hoy y cuánto falta.</p>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>Qué</th><th>Meta</th><th>Hoy</th><th>Cuánto falta</th></tr></thead>
+      <tbody>
+        <tr><td><b>Luz y rayos X que escapan del foco</b></td><td>≤ 13 por millón de la energía</td><td>El diseño de hoy deja salir ~19 %</td><td>~14,000×</td></tr>
+        <tr><td><b>Calor de los láseres</b></td><td>≤ 150 MW en crucero</td><td>224 GW con ganancia 1,000 y láser al 25 %</td><td>Ganancia ~1.5 millones, o láseres mucho más eficientes</td></tr>
+        <tr><td><b>Ganancia de una perla protón-boro</b></td><td>1,000</td><td>Ninguna ha encendido; con deuterio-tritio, el récord está alrededor de 4</td><td>&gt; 250×, con un combustible mucho más difícil</td></tr>
+        <tr><td><b>Disparos por segundo</b></td><td>10,000 por motor</td><td>El láser más grande: unos pocos al día. Láseres de diodos: 10 por segundo con ~100 J</td><td>~1,000× en ritmo y ~10,000× en energía por disparo</td></tr>
+        <tr><td><b>Eficiencia del láser</b></td><td>25 %</td><td>Menos de 1 % en el láser más grande; 10 a 20 % en laboratorio</td><td>2× sobre lo mejor</td></tr>
+        <tr><td><b>Fábrica de perlas</b></td><td>20,000 por segundo, ±1 % de masa</td><td>A mano, unas pocas al día; los diseños de plantas piden ~10 por segundo</td><td>~2,000×</td></tr>
+        <tr><td><b>Cañón de perlas</b></td><td>20,000 por segundo, 2 km/s, ±20 µm</td><td>Unas por segundo a ~400 m/s</td><td>~10,000× en ritmo, 5× en velocidad</td></tr>
+        <tr><td><b>Anillo superconductor abierto</b></td><td>20 T, 4.6 m, 10,000 golpes por segundo, en vacío</td><td>20 T en un imán de fusión cerrado y en tierra (2021)</td><td>Forma, tamaño y fatiga nuevos</td></tr>
+        <tr><td><b>Anillo que aguante neutrones</b></td><td>9 × 10²¹ por cm² en cada viaje</td><td>Las cintas superconductoras aguantan ~3 × 10¹⁸</td><td>~3,000×, o un escudo propio</td></tr>
+        <tr><td><b>Desprendimiento del plasma</b></td><td>Que el chorro se suelte del campo</td><td>Visto en toberas magnéticas pequeñas</td><td>Escala</td></tr>
+        <tr><td><b>Bobina de recuperación</b></td><td>1 % de cada pulso, 90 % hasta los condensadores</td><td>Conversión directa probada en máquinas pulsadas pequeñas</td><td>Escala y ritmo</td></tr>
+        <tr><td><b>Radiadores</b></td><td>299 MW a 1,250 K</td><td>Estación Espacial: ~0.07 MW a ~300 K</td><td>~4,000×</td></tr>
+        <tr><td><b>Núcleos de decaborano-11</b></td><td>~650 t por viaje redondo</td><td>Se hace por kilos</td><td>Escala industrial nueva</td></tr>
+        <tr><td><b>Muelle de agua a 100,000 km</b></td><td>~900 t por viaje entre agua, núcleos y propelentes</td><td>No existe; nadie ha sacado agua de la Luna</td><td>Todo</td></tr>
+        <tr><td><b>Motor de aire combinado</b></td><td>1.8 MN por motor, 100 vuelos entre revisiones</td><td>Preenfriador probado en tierra a Mach 5 (2019); motor entero nunca encendido</td><td>Integrar y volar</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 class="sub">Los rayos X, de cerca</h3>
+    <div class="dos">
+      <p>Al encender, los electrones del plasma protón-boro están tan calientes que brillan en rayos X duros, de cientos de miles de electronvoltios. Esos rayos atraviesan casi todo: el poco hielo de una perla de crucero no los detiene. Por eso hoy casi una quinta parte de cada pulso sale como luz, y un 15 % de esa luz pega en la nave.</p>
+      <div>
+        <p><b>Lo que se ha pensado, con su número:</b></p>
+        <ul class="lista">
+          <li><b>Una cortina de litio</b> que se evapore y salga con el chorro: costaría unas 85 toneladas de litio por segundo. No.</li>
+          <li><b>Alejar el anillo del foco</b> hasta que su cara aguante: tendría que estar a unos 240 m. No.</li>
+          <li><b>Una perla que se trague su luz:</b> plasma con electrones más fríos que los núcleos, o un manto que convierta los rayos X en empuje. Es investigación abierta, y es el camino que queda.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · palancas -->
+<section id="palancas" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">Si una meta no se alcanza</p>
+    <h2>Lo que se cede, y cuánto</h2>
+    <p class="lede chico">Ninguna meta es todo o nada. Si una se queda corta, la nave cede tiempo de viaje, no seguridad.</p>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>Si…</th><th>Entonces…</th></tr></thead>
+      <tbody>
+        <tr><td>El calor se queda como hoy</td><td>El motor sólo puede usar la potencia que los radiadores aguantan: 7.4 GW de chorro en lugar de 60 TW. El viaje en la ventana favorable tarda unos 44 días, acelerando a 2 milésimas de g, en lugar de 2.1 días. Hoy son 7 meses.</td></tr>
+        <tr><td>La ganancia llega a 100 y no a 1,000</td><td>Los láseres piden diez veces más. La bobina tendría que tomar el 4.4 % de cada pulso y el calor de los láseres sube diez veces. La electricidad aún cierra; el calor, menos.</td></tr>
+        <tr><td>Los planetas están lejos</td><td>Sin cambiar nada del motor: 5.5 días a 0.4 g a distancia promedio, y 10 días a 0.22 g del otro lado del Sol.</td></tr>
+        <tr><td>El muelle a 100,000 km no existe</td><td>Todo el propelente tendría que subir desde la Tierra: la nave no despega con 900 t más. Sin muelle no hay viaje a 1 g.</td></tr>
+        <tr><td>El motor de aire no llega a Mach 5.5</td><td>La fusión tendría que encender más abajo y más cerca de la gente, o la nave necesitaría una segunda etapa. Se rompe la regla de «cerca de la gente, química».</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="porque">
+      <p class="chico">La forma de leer esta página: el motor de AURELIA-300 no viola ninguna ley de la física, y su cuenta de energía está hecha entera. Lo que falta es tecnología, y cada pieza tiene una meta con número. La más lejana es que el foco se quede con su luz. Si eso se logra, lo demás es ingeniería muy difícil pero conocida.</p>
+    </div>
+    <p class="mas"><a class="boton" href="/#propulsion">Volver a los motores</a> <a class="boton sec" href="/renders">Ver la nave por dentro</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie">
+  <div class="ancho">
+    <div class="pie-marca"><img src="/emblema.svg" alt="" width="40" height="40"><div><b>AURELIA-300</b><span>La aeronave interplanetaria Tierra–Marte · diseño conceptual, diciembre de 2026</span></div></div>
+    <p>Un proyecto de Ricardo López Reyero. Las cifras son metas de diseño calculadas; lo que no existe todavía está dicho como tal.</p>
+    <p><a href="/">Volver a AURELIA-300</a> · <a href="https://capitaltorreon.com">capitaltorreon.com</a></p>
+  </div>
+</footer>
+
+<script src="/sitio.js" defer></script>
+<div data-login-ct style="position:fixed;top:12px;right:12px;z-index:9999"></div>
+<script src="https://login.capitaltorreon.com/login.js" defer></script>
+</body>
+</html>
