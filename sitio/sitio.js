@@ -147,7 +147,7 @@
   if (caja && fotos.length) {
     let datos = {};
     let actual = -1;
-    fetch("/img/renders.json").then((r) => r.json()).then((j) => { datos = j; }).catch(() => {});
+    fetch(caja.dataset.datos || "/img/renders.json").then((r) => r.json()).then((j) => { datos = j; }).catch(() => {});
     const img = $("[data-caja-img]", caja), tit = $("[data-caja-titulo]", caja), desc = $("[data-caja-descarga]", caja);
     const limpio = (s) => s.replace(/[\\/:*?"<>|]/g, "").trim();
     const mostrar = (i) => {

@@ -1,0 +1,262 @@
+{
+ "interior-domo-salida": {
+  "titulo": "Domo Estelar: la Tierra al salir",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.6,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-domo-nino": {
+  "titulo": "Domo Estelar: la primera vez",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.5,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-domo-volteo": {
+  "titulo": "Domo Estelar: El Volteo, diez minutos sin peso",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-domo-pareja": {
+  "titulo": "Domo Estelar: la Vía Láctea en crucero",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-domo-bar": {
+  "titulo": "El bar del Domo de noche",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-domo-llegada": {
+  "titulo": "Domo Estelar: Marte al llegar",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.6,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-mirador-marte": {
+  "titulo": "Mirador privado para dos",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.5,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-mirador-lectura": {
+  "titulo": "Mirador privado: leer frente a las estrellas",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-santuario": {
+  "titulo": "Santuario bajo el óculo",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.6,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-puente": {
+  "titulo": "Puente de mando",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.6,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-suite-tina-tierra": {
+  "titulo": "Suite: tina para dos frente a la Tierra",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-suite-tina-marte": {
+  "titulo": "Suite: la tina y Marte en la mañana",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.5,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-principal-bano": {
+  "titulo": "Cabina Principal: baño con tina y vapor",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-termas": {
+  "titulo": "Las Termas",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-suite-recamara": {
+  "titulo": "Suite: despertar con la Vía Láctea",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-cabina-familia": {
+  "titulo": "Cabina doble: la familia y la ventana",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-cabina-individual": {
+  "titulo": "Cabina individual: escribir en el espacio",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.6,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-asientos-cuna": {
+  "titulo": "Asientos-cuna durante el ascenso",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-comedor": {
+  "titulo": "El comedor",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-ping-pong": {
+  "titulo": "Ping pong en la cubierta 17",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.6,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ }
+}
