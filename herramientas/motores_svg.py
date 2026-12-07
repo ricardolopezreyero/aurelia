@@ -183,7 +183,7 @@ def motor_aire():
     modos = [
         ("Pista", f"{A['empuje_sl_mn']:.1f} MN por motor · Isp {es(A['isp_sl'])} s", "aire entra, helio a toda máquina, sin oxígeno a bordo"),
         ("Mach 5.5 · 26 km", f"{A['empuje_m55_mn']:.1f} MN por motor · Isp {es(A['isp_m55'])} s", "el preenfriador al límite: el aire llega a 1,000 °C"),
-        ("Modo cohete", f"{A['empuje_cohete_mn']:.1f} MN por motor · Isp {es(A['isp_cohete'])} s", "toma cerrada, entra O₂ líquido: aterrizaje en Marte"),
+        ("Modo cohete", f"{A['empuje_cohete_mn']:.1f} MN por motor · Isp {es(A['isp_cohete'])} s", "toma cerrada, entra O₂ líquido: subida desde Marte"),
     ]
     for i, (t, a, b) in enumerate(modos):
         x = 30 + i * 390

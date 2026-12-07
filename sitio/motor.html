@@ -422,7 +422,7 @@
   <div class="ancho">
     <p class="ceja">Si algo falla</p>
     <h2>Qué hace la nave en cada caso</h2>
-    <p class="lede chico">Dos anillos, cuatro motores de aire y agua de sobra. El diseño está pensado para que ninguna falla sola deje a la nave sin forma de llegar.</p>
+    <p class="lede chico">Dos anillos, cuatro motores de aire, seis cohetes de aterrizaje y agua de sobra. El diseño está pensado para que ninguna falla sola deje a la nave sin forma de llegar.</p>
     <div class="tabla-env">
     <table>
       <thead><tr><th>Falla</th><th>Qué pasa</th><th>Qué hace la nave</th></tr></thead>
@@ -434,7 +434,7 @@
         <tr><td>Un radiador se perfora</td><td>Menos capacidad para tirar calor.</td><td>Se aísla el segmento y el motor baja potencia a lo que quede.</td></tr>
         <tr><td>La fusión no enciende a 119 km</td><td>Sin fusión, la nave no llega a órbita.</td><td>Baja planeando, como un avión sin motor, a la pista de regreso.</td></tr>
         <tr><td>Un motor de aire falla en la pista</td><td>Queda el 75 % del empuje.</td><td>Con tres, empuje entre peso de 0.35: más que un avión de pasajeros con todos sus motores. Antes de la velocidad de decisión, se frena.</td></tr>
-        <tr><td>Un motor de aire falla al aterrizar en Marte</td><td>Quedan tres en modo cohete.</td><td>A empuje forzado, 2.6 MN cada uno, suman 7.8 MN contra 6 MN de peso. Aterriza.</td></tr>
+        <tr><td>Un cohete del vientre falla al aterrizar en Marte</td><td>Quedan cinco, y el empuje ya no está parejo.</td><td>El de enfrente baja y los otros suben a 115 %: la siguen sosteniendo derecha. Toca la pista igual, a 180 km/h, falle en el momento que falle.</td></tr>
       </tbody>
     </table>
     </div>
@@ -468,7 +468,7 @@
       <tbody>
         <tr><td>Aire, nivel del mar</td><td>1.8 MN</td><td>3,500 s</td><td>Pista y primeros minutos</td></tr>
         <tr><td>Aire, Mach 5.5</td><td>1.3 MN</td><td>3,500 s</td><td>Al final de la subida, a 26 km</td></tr>
-        <tr><td>Cohete</td><td>2.0 MN</td><td>450 s</td><td>Aterrizaje en Marte</td></tr>
+        <tr><td>Cohete</td><td>2.0 MN</td><td>450 s</td><td>En Marte, ya en el aire tras despegar</td></tr>
         <tr><td>Cohete forzado</td><td>2.6 MN</td><td>~450 s</td><td>Subida desde Marte y emergencias</td></tr>
       </tbody>
     </table>
@@ -495,10 +495,13 @@
       </div>
     </div>
 
-    <h3 class="sub">Marte: aterrizar y volver a subir</h3>
+    <h3 class="sub">Marte: aterrizar en pista y volver a subir</h3>
     <div class="dos">
-      <p><b>Bajar.</b> La nave entra planeando en el aire marciano, que la frena de casi todo. Los últimos 750 m/s los quita con los cuatro motores en modo cohete y 250 t de oxígeno e hidrógeno que trajo desde el muelle.</p>
-      <p><b>Subir.</b> En Marte se cargan 630 t de oxígeno e hidrógeno hechas con hielo marciano, incluidas 90 t de agua para la fusión. Cuatro motores a 2.6 MN, empuje entre peso de 1.33: apaga a 65 km y 582 m/s, y sube por inercia hasta 110 km. Ahí, con la colonia del otro lado del horizonte, la fusión enciende suave y la lleva al muelle de Deimos, donde esperan el agua y los núcleos del regreso.</p>
+      <div>
+      <p><b>Bajar.</b> El aire de Marte pesa el 1 % del de la Tierra: con las alas solas, la nave tocaría la pista a 1,390 km/h. Por eso lleva seis cohetes de hidrógeno y oxígeno en el vientre, de 1.8 MN cada uno, en dos filas de tres alrededor del centro de masa: una adelante de las góndolas y otra entre ellas. Su empuje sale hacia abajo del vientre; con la nariz arriba frena y sostiene al mismo tiempo.</p>
+      <p>La nave planea y el aire la frena de 2,800 a 1,490 km/h. A 4.4 km encienden los seis. Con la nariz hasta 48° arriba, en dos minutos y medio bajan la velocidad a la de un avión. En los últimos 100 m la nave se aplana, porque arriba de 6° la cola tocaría la pista. Toca sobre el triciclo a 180 km/h, bajando 1.2 m/s, apaga y frena con las ruedas en 840 m. Usa 206 t de las 250 t de oxígeno e hidrógeno que trajo del muelle; lo que sobra alcanza para 37 segundos más sostenida en el aire.</p>
+      </div>
+      <p><b>Subir, de la misma pista.</b> En Marte se cargan 630 t de oxígeno e hidrógeno hechas con hielo marciano, incluidas 90 t de agua para la fusión. Los seis cohetes del vientre la levantan de la pista; mientras la nariz sube, toman el empuje los cuatro motores de aire en modo cohete forzado. Cuatro motores a 2.6 MN, empuje entre peso de 1.33: apaga a 65 km y 582 m/s, y sube por inercia hasta 110 km. Ahí, con la colonia del otro lado del horizonte, la fusión enciende suave y la lleva al muelle de Deimos, donde esperan el agua y los núcleos del regreso.</p>
     </div>
   </div>
 </section>
@@ -576,6 +579,7 @@
         <tr><td><b>Radiadores</b></td><td>299 MW a 1,250 K</td><td>Estación Espacial: ~0.07 MW a ~300 K</td><td>~4,000×</td></tr>
         <tr><td><b>Núcleos de decaborano-11</b></td><td>~650 t por viaje redondo</td><td>Se hace por kilos</td><td>Escala industrial nueva</td></tr>
         <tr><td><b>Muelle de agua a 100,000 km</b></td><td>~900 t por viaje entre agua, núcleos y propelentes</td><td>No existe; nadie ha sacado agua de la Luna</td><td>Todo</td></tr>
+        <tr><td><b>Cohetes del vientre</b></td><td>Seis de 1.8 MN, hidrógeno y oxígeno, de 30 a 100 % de empuje</td><td>RS-25: 2.3 MN, de 67 a 109 %; los cohetes que aterrizan hoy bajan hasta ~40 %</td><td>Existen de ese tamaño; falta que bajen más y que su chorro no dañe la pista</td></tr>
         <tr><td><b>Motor de aire combinado</b></td><td>1.8 MN por motor, 100 vuelos entre revisiones</td><td>Preenfriador probado en tierra a Mach 5 (2019); motor entero nunca encendido</td><td>Integrar y volar</td></tr>
       </tbody>
     </table>

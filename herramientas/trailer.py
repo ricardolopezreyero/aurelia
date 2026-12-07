@@ -48,7 +48,7 @@ TITULOS = [
     ("crucero", "volteo", 4, "Acelera a 1 g", "Dos días con peso como en casa; a la mitad, El Volteo"),
     ("marte", "llegada", 5, "Llega a Marte", "Frena la segunda mitad del camino"),
     ("entrada", "entrada", 6, "Baja", "Entra planeando en el aire de Marte"),
-    ("aterrizaje", "aterrizaje", 7, "Aterriza", "Los últimos 750 m/s en modo cohete, sobre cuatro patas"),
+    ("aterrizaje", "aterrizaje", 7, "Aterriza en pista", "Seis cohetes en el vientre la sostienen; toca a 180 km/h"),
 ]
 
 

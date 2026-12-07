@@ -113,7 +113,7 @@ H2_FLUJO_SL = 4 * EMPUJE_AIRE_SL / (ISP_AIRE_SL * g)
 
 # ------------------------------------------------------------------ 3. aterrizaje en Marte (modo cohete)
 ISP_COHETE = 450.0
-DV_MARTE = 750.0                               # tras el aerofrenado: frenada final y aterrizaje vertical
+DV_MARTE = 750.0                               # tras el planeo: cohetes del vientre hasta tocar la pista (usa ~600; ver motor_logica 5a)
 MARTE_PROP = NAVE * (m_ratio(DV_MARTE, ISP_COHETE * g) - 1)
 OF = 6.0
 MARTE_LOX, MARTE_LH2 = MARTE_PROP * OF / (OF + 1), MARTE_PROP / (OF + 1)

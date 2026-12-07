@@ -1,6 +1,6 @@
 # RLR · AURELIA-300 — tomas animadas del tráiler · Ricardo López Reyero
 # blender -b aurelia_alta.blend --python escena_trailer.py -- <toma> <ancho> <muestras> <carpeta/> [cuadros a-b]
-# Tomas: despegue (pista al atardecer), entrada (plasma sobre Marte), aterrizaje (vertical, sobre cuatro patas)
+# Tomas: despegue (pista al atardecer), entrada (plasma sobre Marte), aterrizaje (en pista, con los cohetes del vientre)
 import sys, os, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy
@@ -145,7 +145,7 @@ def metal(nombre, color=(0.62, 0.63, 0.65), rug=0.28):
     return MAT.principled(nombre, **{"Base Color": (*color, 1), "Metallic": 1.0, "Roughness": rug})[0]
 
 
-# ------------------------------------------------------------------ tren de pista y patas de Marte
+# ------------------------------------------------------------------ tren de pista y cohetes del vientre
 def tren(G):
     """Triciclo: rueda de nariz y dos principales por fuera de las góndolas. G = altura del suelo."""
     m_pata, m_llanta = metal("Tren_Acero", (0.78, 0.79, 0.81), 0.18), MAT.principled("Llanta", **{"Base Color": (0.02, 0.02, 0.02, 1), "Roughness": 0.7})[0]
@@ -166,29 +166,64 @@ def tren(G):
             cilindro(f"Tren_{nombre}_Eje", (x - 1.0, y, eje), (x + 1.0, y, eje), 0.16, m_pata)
 
 
-def patas():
-    """Cuatro patas telescópicas que salen del borde de salida, más largas que los anillos."""
-    m = metal("Patas_Titanio", (0.66, 0.64, 0.60), 0.32)
-    pies = []
-    for y in (-21.0, 21.0):
-        for z_pie, z_raiz in ((-13.0, -0.6), (15.0, 3.2)):
-            raiz = Vector((-50.0, y, z_raiz))
-            pie = Vector((-76.0, y * 1.22, z_pie))
-            mitad = raiz.lerp(pie, 0.55)
-            cilindro("Pata_Funda", raiz, mitad, 0.75, m)
-            cilindro("Pata_Vastago", mitad, pie, 0.46, m)
-            d = (pie - raiz).normalized()
-            bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=2.2, depth=0.45, location=pie + d * 0.2)
-            p = bpy.context.active_object
-            p.name = "Pata_Pie"
-            p.rotation_euler = Vector((-1, 0, 0)).to_track_quat("Z", "Y").to_euler()
-            p.data.materials.append(m)
-            pies.append(pie)
-    return pies
+# seis cohetes en el vientre, dos filas de tres alrededor del centro de masa (x ≈ −18):
+# adelante de las góndolas y, atrás, entre ellas
+VIENTRE = [(-4.0, -7.0), (-4.0, 0.0), (-4.0, 7.0), (-32.0, -4.0), (-32.0, 0.0), (-32.0, 4.0)]
+
+
+def mat_chorro_vientre():
+    """Chorro de hidrógeno y oxígeno en aire casi vacío: tenue, azulado, con discos de choque."""
+    mat = bpy.data.materials.new("Chorro_Vientre")
+    N = MAT.Nodos(mat)
+    tc = N.n("ShaderNodeTexCoord")
+    x, y, z = N.sep(tc.outputs["Object"])
+    d = N.m("SUBTRACT", 0.0, z)                                   # metros desde la tobera, hacia abajo
+    r = N.m("SQRT", N.m("ADD", N.m("MULTIPLY", x, x), N.m("MULTIPLY", y, y)))
+    radio = N.m("ADD", 1.05, N.m("MULTIPLY", d, 0.30))
+    rn = N.m("DIVIDE", r, radio)
+    nucleo = N.m("SUBTRACT", 1.0, N.suave(rn, 0.15, 1.0))
+    cae = N.m("EXPONENT", N.m("DIVIDE", d, -float(env("LCH", "5.5"))))
+    diamante = N.m("ADD", 0.72, N.m("MULTIPLY", 0.28, N.m("COSINE", N.m("MULTIPLY", d, 2.6))))
+    t = N.n("ShaderNodeValue"); t.name = "empuje"
+    fuerza = N.m("MULTIPLY", N.m("MULTIPLY", N.m("MULTIPLY", nucleo, cae), diamante), N.m("MULTIPLY", t.outputs[0], float(env("FCH", "9.0"))))
+    fuerza = N.m("MULTIPLY", fuerza, N.suave(d, 0.0, 0.25))
+    col = N.mezcla(N.m("SUBTRACT", 1.0, cae), (0.92, 0.90, 1.0, 1), (0.48, 0.58, 1.0, 1))
+    em = N.n("ShaderNodeEmission")
+    N._in(em.inputs["Color"], col); N._in(em.inputs["Strength"], fuerza)
+    out = N.n("ShaderNodeOutputMaterial")
+    N.nt.links.new(em.outputs[0], out.inputs["Volume"])
+    return mat, t
+
+
+def cohetes_vientre():
+    """Toberas, chorros y luces de los seis cohetes del vientre. Devuelve (valor de empuje, luces)."""
+    m_tob = metal("Tobera_Vientre", (0.30, 0.28, 0.27), 0.35)
+    m_boca = MAT.principled("Boca_Vientre", **{"Base Color": (0, 0, 0, 1), "Emission Color": (0.75, 0.82, 1.0, 1), "Emission Strength": 30.0})[0]
+    m_ch, t = mat_chorro_vientre()
+    luces = []
+    for x, y in VIENTRE:
+        z0 = bajo_casco(x, y)
+        bpy.ops.mesh.primitive_cone_add(vertices=40, radius1=1.12, radius2=0.55, depth=1.5, end_fill_type="NOTHING", location=(x, y, z0 - 0.7))
+        tb = bpy.context.active_object; tb.name = "Tobera_Vientre"; tb.data.materials.append(m_tob)
+        sol = tb.modifiers.new("Grosor", "SOLIDIFY"); sol.thickness = 0.06
+        bpy.ops.object.shade_smooth()
+        bpy.ops.mesh.primitive_circle_add(vertices=40, radius=0.52, fill_type="NGON", location=(x, y, z0 - 0.05))
+        bc = bpy.context.active_object; bc.name = "Boca_Vientre"; bc.data.materials.append(m_boca)
+        bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=7.0, depth=16.0, location=(x, y, z0 - 1.45 - 8.0))
+        ch = bpy.context.active_object; ch.name = "Chorro_Vientre"; ch.data.materials.append(m_ch)
+        ch.visible_shadow = False
+        for v in ch.data.vertices:                                    # el origen en la boca, el chorro hacia abajo
+            v.co.z -= 8.0
+        ch.location.z += 8.0
+        ld = bpy.data.lights.new("Luz_Vientre", "POINT"); ld.color = (0.80, 0.86, 1.0); ld.shadow_soft_size = 2.5
+        lo = bpy.data.objects.new("Luz_Vientre", ld); bpy.context.scene.collection.objects.link(lo)
+        lo.location = (x, y, z0 - 3.5)
+        luces.append(lo)
+    return t, luces
 
 
 # ------------------------------------------------------------------ materiales del suelo
-def mat_pista():
+def mat_pista(asfalto=((0.035, 0.035, 0.038, 1), (0.075, 0.072, 0.07, 1)), tierra_c=((0.20, 0.15, 0.09, 1), (0.34, 0.28, 0.17, 1)), pintura_c=(0.75, 0.74, 0.70, 1)):
     mat = bpy.data.materials.new("Pista")
     N = MAT.Nodos(mat)
     tc = N.n("ShaderNodeTexCoord")
@@ -201,10 +236,10 @@ def mat_pista():
     centro = N.m("MULTIPLY", N.m("SUBTRACT", 1.0, N.suave(ay, 0.45, 0.6)), N.m("LESS_THAN", N.m("FRACT", N.m("DIVIDE", x, 60.0)), 0.5))
     orilla = N.m("MULTIPLY", N.suave(ay, 41.0, 41.3), N.m("SUBTRACT", 1.0, N.suave(ay, 42.2, 42.5)))
     pintura = N.m("MINIMUM", N.m("ADD", centro, orilla), 1.0)
-    asf = N.mezcla(N.m("MULTIPLY", ns.outputs["Fac"], 1.0), (0.035, 0.035, 0.038, 1), (0.075, 0.072, 0.07, 1))
-    tierra = N.mezcla(ns.outputs["Fac"], (0.20, 0.15, 0.09, 1), (0.34, 0.28, 0.17, 1))
+    asf = N.mezcla(N.m("MULTIPLY", ns.outputs["Fac"], 1.0), *asfalto)
+    tierra = N.mezcla(ns.outputs["Fac"], *tierra_c)
     base = N.mezcla(pista, tierra, asf)
-    col = N.mezcla(N.m("MULTIPLY", pintura, pista), base, (0.75, 0.74, 0.70, 1))
+    col = N.mezcla(N.m("MULTIPLY", pintura, pista), base, pintura_c)
     b = N.n("ShaderNodeBsdfPrincipled")
     N._in(b.inputs["Base Color"], col)
     N._in(b.inputs["Roughness"], N.m("SUBTRACT", 0.92, N.m("MULTIPLY", pista, 0.22)))
@@ -221,11 +256,11 @@ def mat_regolito():
     N._in(ns.inputs["Vector"], tc.outputs["Object"])
     fino = N.n("ShaderNodeTexNoise"); fino.inputs["Scale"].default_value = 0.6; fino.inputs["Detail"].default_value = 8.0
     N._in(fino.inputs["Vector"], tc.outputs["Object"])
-    vo = N.n("ShaderNodeTexVoronoi"); vo.inputs["Scale"].default_value = 0.35
+    vo = N.n("ShaderNodeTexVoronoi"); vo.inputs["Scale"].default_value = float(env("PIEDRA", "1.4"))
     N._in(vo.inputs["Vector"], tc.outputs["Object"])
     piedra = N.m("SUBTRACT", 1.0, N.suave(vo.outputs["Distance"], 0.05, 0.22))
     col = N.mezcla(ns.outputs["Fac"], (0.36, 0.16, 0.075, 1), (0.58, 0.31, 0.16, 1))
-    col = N.mezcla(N.m("MULTIPLY", piedra, 0.55), col, (0.16, 0.09, 0.06, 1))
+    col = N.mezcla(N.m("MULTIPLY", piedra, 0.35), col, (0.22, 0.12, 0.07, 1))
     b = N.n("ShaderNodeBsdfPrincipled")
     N._in(b.inputs["Base Color"], col)
     b.inputs["Roughness"].default_value = 0.96
@@ -407,7 +442,7 @@ def toma_entrada():
     lanzar()
 
 
-# ------------------------------------------------------------------ 3. aterrizaje vertical en Marte
+# ------------------------------------------------------------------ 3. aterrizaje en pista en Marte
 def mat_polvo():
     mat = bpy.data.materials.new("Polvo")
     mat.cycles.volume_step_rate = 0.6
@@ -417,12 +452,12 @@ def mat_polvo():
     r = N.m("SQRT", N.m("ADD", N.m("MULTIPLY", x, x), N.m("MULTIPLY", y, y)))
     t = N.n("ShaderNodeValue"); t.name = "fuerza_polvo"
     w = N.n("ShaderNodeValue"); w.name = "tiempo"
-    ns = N.n("ShaderNodeTexNoise", noise_dimensions="4D"); ns.inputs["Scale"].default_value = 0.035; ns.inputs["Detail"].default_value = 7.0; ns.inputs["Roughness"].default_value = 0.62
+    ns = N.n("ShaderNodeTexNoise", noise_dimensions="4D"); ns.inputs["Scale"].default_value = float(env("PSC", "0.07")); ns.inputs["Detail"].default_value = 7.0; ns.inputs["Roughness"].default_value = 0.62
     N._in(ns.inputs["Vector"], tc.outputs["Object"]); N._in(ns.inputs["W"], w.outputs[0])
     alcance = N.m("ADD", 30.0, N.m("MULTIPLY", t.outputs[0], 170.0))
     anillo = N.m("SUBTRACT", 1.0, N.suave(r, N.m("MULTIPLY", alcance, 0.55), alcance))
     alto = N.m("EXPONENT", N.m("DIVIDE", z, N.m("MULTIPLY", N.m("ADD", 3.0, N.m("MULTIPLY", r, 0.05)), -1.0)))
-    dens = N.m("MULTIPLY", N.m("MULTIPLY", N.m("MULTIPLY", anillo, alto), N.m("POWER", N.m("MAXIMUM", N.m("SUBTRACT", ns.outputs["Fac"], 0.32), 0.0), 1.3)), N.m("MULTIPLY", t.outputs[0], float(env("DP", "0.6"))))
+    dens = N.m("MULTIPLY", N.m("MULTIPLY", N.m("MULTIPLY", anillo, alto), N.m("POWER", N.m("MAXIMUM", N.m("SUBTRACT", ns.outputs["Fac"], float(env("PUM", "0.42"))), 0.0), float(env("PPOT", "1.0")))), N.m("MULTIPLY", t.outputs[0], float(env("DP", "2.4"))))
     vs = N.n("ShaderNodeVolumePrincipled")
     vs.inputs["Color"].default_value = (0.78, 0.48, 0.30, 1)
     vs.inputs["Anisotropy"].default_value = 0.35
@@ -450,59 +485,109 @@ def cielo_marte(sol_dir):
     N.nt.links.new(bg.outputs[0], out.inputs[0])
 
 
+def luces_pista(G, x0, n, paso, y=44.0, fuerza=60.0):
+    ml = MAT.principled("Luz_Pista", **{"Base Color": (0, 0, 0, 1), "Emission Color": (1.0, 0.78, 0.45, 1), "Emission Strength": fuerza})[0]
+    for yy in (-y, y):
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=8, ring_count=6, radius=0.35, location=(x0, yy, G + 0.4))
+        lz = bpy.context.active_object
+        lz.name = "Luces_Pista"
+        lz.data.materials.append(ml)
+        ar = lz.modifiers.new("Fila", "ARRAY"); ar.count = n; ar.use_relative_offset = False
+        ar.use_constant_offset = True; ar.constant_offset_displace = (paso, 0, 0)
+        lz.visible_shadow = False
+
+
+def colonia(G):
+    """La base a lo lejos: domos, tanques y una torre, para dar escala."""
+    blanco = MAT.principled("Domo", **{"Base Color": (0.78, 0.74, 0.68, 1), "Roughness": 0.55})[0]
+    ventana = MAT.principled("Ventana_Base", **{"Base Color": (0, 0, 0, 1), "Emission Color": (1.0, 0.82, 0.55, 1), "Emission Strength": 6.0})[0]
+    for (x, y, r) in ((820.0, 520.0, 34.0), (880.0, 470.0, 20.0), (760.0, 470.0, 16.0), (950.0, 560.0, 26.0)):
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=r, location=(x, y, G))
+        d = bpy.context.active_object; d.name = "Domo"; d.data.materials.append(blanco); bpy.ops.object.shade_smooth()
+        bpy.ops.mesh.primitive_torus_add(major_radius=r * 0.985, minor_radius=0.5, location=(x, y, G + r * 0.17))
+        v = bpy.context.active_object; v.name = "Ventanas"; v.data.materials.append(ventana)
+    for k in range(3):
+        cilindro("Tanque", (700.0 + k * 16, 600.0, G), (700.0 + k * 16, 600.0, G + 22.0), 6.0, blanco)
+    cilindro("Torre", (640.0, 380.0, G), (640.0, 380.0, G + 48.0), 2.2, blanco)
+
+
 def toma_aterrizaje():
+    """En pista, en Marte: los últimos segundos antes de tocar. Vuela casi plana a 50 m/s
+    (180 km/h), bajando 1.2 m/s, sostenida por los seis cohetes del vientre; toca con el
+    tren principal, baja la nariz, apaga y frena. (motor_logica.py, 5a.)"""
     n = int(float(env("SEG", "6.0")) * FPS)
-    MAT.asignar(brillo_venas=0.25, ima=float(env("IMA", "2.0")))
+    MAT.asignar(brillo_venas=0.0, ima=float(env("IMA", "2.0")))
     EM.ocultar_interior()
-    E.winglets(0.0)
-    X.escapes_aire("cohete", float(env("FA", "1.6")))
-    luces = []
-    for e in [o for o in bpy.data.objects if o.name.startswith("Escape_Aire_")]:
-        ld = bpy.data.lights.new(f"Luz_{e.name}", "POINT"); ld.energy = float(env("LF", "1.2e5")); ld.color = (1.0, 0.78, 0.62); ld.shadow_soft_size = 3.0
-        lo = bpy.data.objects.new(ld.name, ld); bpy.context.scene.collection.objects.link(lo)
-        lo.location = e.matrix_world.translation + Vector((-14.0, 0.0, 0.0))
-        luces.append(lo)
-    pies = patas()
-    nave = E.mover_nave(inclinar=-90.0)
-    G = -76.0 - 0.6                          # el suelo, donde tocan los pies
-    h0 = float(env("H0", "70"))
-    for f in range(1, n + 1, 2):
-        t = (f - 1) / (n - 1)
-        h = h0 * (1 - t) ** 1.8 + 0.4
-        nave.location = (0.0, 0.0, h)
-        nave.rotation_euler = (math.radians(0.4 * math.sin(f * 0.21)), math.radians(-90.0 + 0.3 * math.sin(f * 0.13)), 0.0)
+    E.winglets(25.0)
+    G = -2.9 - 3.4
+    tren(G)
+    empuje, luces = cohetes_vientre()
+    nave = E.mover_nave()
+    v, baja = 50.0 / FPS, 1.2 / FPS
+    f_toque = int(n * float(env("TOQUE", "0.62")))
+    cab = math.radians(1.6)
+    x_toque = 0.0
+    for f in range(1, n + 1):
+        if f <= f_toque:
+            x = x_toque - v * (f_toque - f)
+            th = cab
+            z = 26.0 * math.sin(cab) + baja * (f_toque - f) + 0.05 * math.sin(f * 0.37)
+        else:
+            u = (f - f_toque) / FPS
+            x = x_toque + 50.0 * u - 0.5 * 1.5 * u * u
+            k = min(1.0, (f - f_toque) / 20.0)
+            th = cab * (1 - k * k * (3 - 2 * k))
+            z = 26.0 * math.sin(th)
+        nave.location = (x, 0.0, z)
+        nave.rotation_euler = (0.0, -th, 0.0)
         nave.keyframe_insert("location", frame=f)
         nave.keyframe_insert("rotation_euler", frame=f)
-    sol_dir = Vector(vec("SOL", (-0.55, 0.45, 0.42))).normalized()
+    # empuje: sostiene hasta tocar, luego se apaga en medio segundo
+    lf = float(env("LF", "6e4"))
+    for f, val in ((1, 1.0), (f_toque, 1.0), (f_toque + 12, 0.0), (n, 0.0)):
+        empuje.outputs[0].default_value = val; empuje.outputs[0].keyframe_insert("default_value", frame=f)
+        for lo in luces:
+            lo.data.energy = lf * val; lo.data.keyframe_insert("energy", frame=f)
+    sol_dir = Vector(vec("SOL", (-0.35, -0.80, 0.42))).normalized()
     cielo_marte(sol_dir)
     E.sol(sol_dir, float(env("SOLF", "2.6")))
     bpy.data.objects["Sol"].data.color = (1.0, 0.93, 0.84)
-    # suelo plano donde baja la nave; lomas suaves a lo lejos
-    bpy.ops.mesh.primitive_grid_add(x_subdivisions=240, y_subdivisions=240, size=12000.0, location=(0, 0, G))
+    # pista de regolito sinterizado y suelo marciano alrededor, con lomas a lo lejos
+    plano("Pista_Marte", -3000, 3000, -60, 60, G + 0.02, mat_pista(asfalto=((0.10, 0.065, 0.05, 1), (0.16, 0.105, 0.08, 1)),
+                                                                   tierra_c=((0.36, 0.16, 0.075, 1), (0.52, 0.27, 0.14, 1)),
+                                                                   pintura_c=(0.62, 0.52, 0.42, 1)))
+    bpy.ops.mesh.primitive_grid_add(x_subdivisions=240, y_subdivisions=240, size=12000.0, location=(0, 0, G - 0.05))
     suelo = bpy.context.active_object
     suelo.name = "Suelo_Marte"
     suelo.data.materials.append(mat_regolito())
     vg = suelo.vertex_groups.new(name="lejos")
-    for v in suelo.data.vertices:
-        r = Vector((v.co.x, v.co.y)).length
-        w = min(max((r - 350.0) / 1400.0, 0.0), 1.0)
-        vg.add([v.index], w * w * (3 - 2 * w), "REPLACE")
+    for vv in suelo.data.vertices:
+        w = min(max((abs(vv.co.y) - 1200.0) / 1800.0, 0.0), 1.0)
+        vg.add([vv.index], w * w * (3 - 2 * w), "REPLACE")
     tx = bpy.data.textures.new("Relieve", "CLOUDS"); tx.noise_scale = 420.0
-    dm = suelo.modifiers.new("Relieve", "DISPLACE"); dm.texture = tx; dm.strength = float(env("LOMAS", "90")); dm.mid_level = 0.0
+    dm = suelo.modifiers.new("Relieve", "DISPLACE"); dm.texture = tx; dm.strength = float(env("LOMAS", "160")); dm.mid_level = 0.0
     dm.texture_coords = "OBJECT"; dm.vertex_group = "lejos"
     bpy.ops.object.shade_smooth()
+    luces_pista(G, -3000.0, 100, 60.0, y=58.0, fuerza=float(env("FL", "40")))
+    colonia(G)
+    # polvo que levantan los chorros: viaja con la nave y se queda atrás
     mpv, tpv, wpv = mat_polvo()
-    caja("Polvo", -420, 420, -420, 420, -2.0, 90.0, mpv).location = (0, 0, G)
-    for f, val in ((1, 0.15), (int(n * 0.45), 0.55), (n, 1.0)):
+    polvo = caja("Polvo", -260, 260, -260, 260, -2.0, 60.0, mpv)
+    polvo.scale = (1.6, 1.0, 1.0)
+    for f in (1, f_toque, n):
+        u = (f - f_toque) / FPS
+        xn = x_toque - 50.0 * (f_toque - f) / FPS if f <= f_toque else x_toque + 50.0 * u
+        polvo.location = (xn - float(env("POLVO_ATRAS", "45")), 0.0, G)
+        polvo.keyframe_insert("location", frame=f)
+    for f, val in ((1, 0.18), (f_toque, 0.30), (f_toque + 14, 0.34), (n, 0.26)):
         tpv.outputs[0].default_value = val; tpv.outputs[0].keyframe_insert("default_value", frame=f)
-    for f, val in ((1, 0.0), (n, 2.2)):
+    for f, val in ((1, 0.0), (n, 1.8)):
         wpv.outputs[0].default_value = val; wpv.outputs[0].keyframe_insert("default_value", frame=f)
-    c = E.camara(vec("CAM", (-170.0, -215.0, G + 10.0)), (0, 0, 0), lente=float(env("LENTE", "30")))
-    for f, p in ((1, vec("CAM", (-170.0, -215.0, G + 10.0))), (n, vec("CAM2", (-150.0, -195.0, G + 7.0)))):
-        c.location = p; c.keyframe_insert("location", frame=f)
+    # cámara a ras del suelo, a un lado de la pista, siguiendo a la nave
+    c = E.camara(vec("CAM", (40.0, -112.0, G + 1.6)), (0, 0, 0), lente=float(env("LENTE", "26")))
     mira = bpy.data.objects.new("Mira", None); bpy.context.scene.collection.objects.link(mira)
     mira.parent = nave
-    mira.location = vec("MIRA", (-30.0, 0.0, 0.0))     # en coordenadas de la nave: hacia la cola
+    mira.location = vec("MIRA", (-8.0, 0.0, 4.0))
     tr = c.constraints.new("TRACK_TO"); tr.target, tr.track_axis, tr.up_axis = mira, "TRACK_NEGATIVE_Z", "UP_Y"
     preparar(n, exposicion=float(env("EXPO", "0.0")))
     lanzar()

@@ -156,6 +156,71 @@ def ascenso(m_seca, F=EMPUJE_COHETE_MARTE):
     return None
 
 
+# ------------------------------------------------------------------ 5a. aterrizar en pista en Marte
+# El aire de Marte pesa 1 % del de la Tierra: con sólo las alas la nave tocaría la
+# pista a Mach 1.6. Por eso lleva seis cohetes en el vientre, en dos filas de tres
+# alrededor del centro de masa. Su empuje sale perpendicular al vientre: con la nariz
+# arriba frena y sostiene; casi plana, sólo sostiene. Toca sobre el triciclo, casi
+# plana (la cola pegaría arriba de ~6°), y frena con las ruedas.
+RHO_MARTE, H_ESC_MARTE, R_MARTE = 0.020, 11_100.0, 3_389.5e3
+VIENTRE_N, VIENTRE_F = 6, 1.8e6                       # cohetes del vientre y empuje de cada uno (N)
+VIENTRE_TOPE = 0.80                                    # la guía usa hasta 80 %: el resto es para una falla
+V_TOQUE = 50.0                                         # m/s al tocar la pista
+MU_FRENO = 0.4                                         # ruedas sobre regolito sinterizado
+
+
+def cn_delta(a):
+    """Fuerza normal de un ala delta de poca finura (lineal + vórtice de borde)."""
+    return 1.6 * math.sin(a) * math.cos(a) ** 2 + 3.0 * math.sin(a) ** 2 * math.cos(a)
+
+
+def pista_marte(falla=None, h0=9_000.0, v0=780.0, gam0=-4.0, KZ=0.05, VZM=50.0, EX=1.0, HV=60.0):
+    """Desde el final del planeo (9 km, 780 m/s) hasta tocar la pista. falla = segundo
+    en que se apaga un cohete (los otros reacomodan: quedan 4 efectivos a 115 %)."""
+    m = M.M_FIN_CRUCERO
+    x, h = 0.0, h0
+    vx, vz = v0 * math.cos(math.radians(gam0)), v0 * math.sin(math.radians(gam0))
+    th, t, dt, prop, dv, pico = math.radians(40), 0.0, 0.05, 0.0, 0.0, 0.0
+    Tmax = VIENTRE_N * VIENTRE_F
+    pista = []
+    while h > 0 and t < 900:
+        Tm = Tmax if (falla is None or t < falla) else Tmax * 4 / 6 * 1.15
+        tope = VIENTRE_TOPE * Tm if falla is None else Tm
+        V = math.hypot(vx, vz); gam = math.atan2(vz, vx)
+        q = 0.5 * RHO_MARTE * math.exp(-h / H_ESC_MARTE) * V * V
+        vz_d = -min(max(KZ * h, 1.2), VZM)
+        vx_d = V_TOQUE + (v0 - V_TOQUE) * min(1, max(h - HV, 0) / (h0 - HV)) ** EX
+        cent = vx * vx / (R_MARTE + h)
+        ax, az = 0.35 * (vx_d - vx), 0.6 * (vz_d - vz) + G_MARTE - cent
+        A = q * M.AREA_PLANTA * 0.03
+        Fx, Fz = m * ax + A * math.cos(gam), m * az + A * math.sin(gam)
+        lim = math.radians(4 + 64 * min(1, max(0, (h - 30) / 600)))    # casi plana cerca del suelo
+        th_d = max(min(math.atan2(-Fx, Fz), lim), 0.0)
+        th += max(min(th_d - th, math.radians(6) * dt), -math.radians(6) * dt)   # gira a lo más 6°/s
+        a = th - gam
+        N = q * M.AREA_PLANTA * cn_delta(a) if a > 0 else 0.0
+        zb = (-math.sin(th), math.cos(th))
+        T = min(max(Fx * zb[0] + Fz * zb[1] - N, 0.0), tope)
+        if 0 < T < 0.3 * Tm:
+            T = 0.3 * Tm if h < 4_000 else 0.0          # mínimo de 30 %, o apagados
+        pico = max(pico, T)
+        fx = (T + N) * zb[0] - A * math.cos(gam)
+        fz = (T + N) * zb[1] - A * math.sin(gam) - m * G_MARTE + m * cent
+        vx += fx / m * dt; vz += fz / m * dt; x += vx * dt; h += vz * dt
+        md = T / ISP; m -= md * dt; prop += md * dt; dv += T / m * dt; t += dt
+        if abs(t - round(t)) < dt / 2:
+            pista.append([round(t), round(h), round(vx, 1), round(vz, 1), round(math.degrees(th), 1), round(T / 1e6, 2)])
+    return dict(t=t, km=x / 1e3, v_toque=vx, vz_toque=vz, cabeceo=math.degrees(th), prop_t=prop / 1e3, dv=dv,
+                empuje_pico_mn=pico / 1e6, m_toque_t=m / 1e3, curva=pista)
+
+
+PISTA = pista_marte()
+PISTA_FALLAS = {f: pista_marte(falla=f) for f in (30, 60, 120, round(PISTA["t"] * 0.7), round(PISTA["t"] - 15))}
+PLANEO_PURO = math.sqrt(2 * PISTA["m_toque_t"] * 1e3 * G_MARTE / (RHO_MARTE * M.AREA_PLANTA * 1.0))
+CARRERA_MARTE = V_TOQUE ** 2 / (2 * MU_FRENO * G_MARTE)
+SOSTEN_MARTE = PISTA["m_toque_t"] * 1e3 * G_MARTE                    # N que sostienen los cohetes al final
+HOVER_S = (M.MARTE_PROP - PISTA["prop_t"] * 1e3) / (SOSTEN_MARTE / ISP)  # segundos de espera con lo que sobra
+
 MARTE_AGUA_SALIDA = 90e3                             # agua para la salida con fusión hasta el muelle de Deimos (estimada)
 MARTE_SUBE = ascenso(M.NAVE + 30e3 + MARTE_AGUA_SALIDA)
 # para el crucero de regreso, en Marte se cargan agua y núcleos (como en el muelle)
@@ -218,6 +283,7 @@ BRECHAS = [
     dict(cosa="Radiadores", meta=f"{RAD_MW:,.0f} MW a 1,250 K con metal líquido", hoy="Estación Espacial: ~0.07 MW a ~300 K", brecha="~4,000×"),
     dict(cosa="Núcleos de decaborano-11", meta=f"{M.COMB_CRUCERO/1e3*2:,.0f} t por viaje redondo", hoy="El boro-11 sobra al enriquecer boro-10 (industria nuclear); el decaborano se hace por kilos", brecha="Escala industrial nueva"),
     dict(cosa="Muelle de agua a 100,000 km", meta="~900 t por viaje entre agua, núcleos y propelentes", hoy="No existe; nadie ha sacado agua de la Luna", brecha="Todo"),
+    dict(cosa="Cohetes del vientre", meta="Seis de 1.8 MN, hidrógeno y oxígeno, de 30 a 100 % de empuje", hoy="RS-25: 2.3 MN, de 67 a 109 %; los cohetes que aterrizan hoy bajan hasta ~40 %", brecha="Existen de ese tamaño; falta que bajen más y que su chorro no dañe la pista"),
     dict(cosa="Motor de aire combinado", meta="1.8 MN por motor, 100 vuelos entre revisiones", hoy="Preenfriador probado en tierra a Mach 5 (2019); motor entero nunca encendido", brecha="Integrar y volar"),
 ]
 
@@ -231,6 +297,9 @@ datos = dict(
     perlas=dict(cuenta=CUENTA, hielo_kg_s=HIELO_KG_S, frio_mw=FRIO_MW),
     falla=dict(sin_reserva=SIN_RESERVA, con_reserva=CON_RESERVA, pasa_fijo_mkm=pasa_fijo / 1e9, regreso_h=regreso_h),
     marte=MARTE_SUBE, logistica=logistica, brechas=BRECHAS,
+    pista_marte=dict(PISTA, fallas={str(k): {kk: vv for kk, vv in v.items() if kk != "curva"} for k, v in PISTA_FALLAS.items()},
+                     planeo_puro=PLANEO_PURO, carrera_m=CARRERA_MARTE, cohetes=VIENTRE_N, empuje_mn=VIENTRE_F / 1e6,
+                     sosten_mn=SOSTEN_MARTE / 1e6, espera_s=HOVER_S, presupuesto_t=M.MARTE_PROP / 1e3),
     escudo=dict(d_m=D_CUBIERTA, decadas=DECADAS, agua_m=ESCUDO_AGUA_M, mixto_m=ESCUDO_MIXTO_M, sv_s=dosis_sin),
     radiador_km2=RAD_KM2, lento=LENTO, p_ok_gw=P_OK / 1e9,
     volteo=dict(torque_knm=TORQUE / 1e3, rcs_kn=EMPUJE_RCS / 1e3),
