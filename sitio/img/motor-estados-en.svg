@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="Diagram of the fusion engine states, from the hangar to shutdown, and how it responds to failures" data-author="RLR" data-rev="181218" font-family="Jost, Futura, Avenir Next, system-ui, sans-serif">
+<title>Fusion engine states</title>
+<!-- RLR · Ricardo López Reyero -->
+<defs><marker id="fl-ebe8e1" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#ebe8e1"/></marker><marker id="fl-a9acb2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a9acb2"/></marker></defs>
+<rect width="1200" height="520" fill="#0a0b0d"/>
+<rect x="60" y="70" width="250" height="86" rx="12" fill="#121419" stroke="#a9acb2" stroke-width="1.4"/>
+<text x="78" y="104" font-size="17" fill="#ebe8e1" text-anchor="start" font-weight="500" >Cold</text>
+<text x="78" y="130" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >rings uncharged · in the hangar</text>
+<rect x="330" y="70" width="250" height="86" rx="12" fill="#121419" stroke="#1fb5a8" stroke-width="1.4"/>
+<text x="348" y="104" font-size="17" fill="#ebe8e1" text-anchor="start" font-weight="500" >Charged</text>
+<text x="348" y="130" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >rings at 20 T · departure pellets</text>
+<rect x="600" y="70" width="250" height="86" rx="12" fill="#121419" stroke="#1fb5a8" stroke-width="1.4"/>
+<text x="618" y="104" font-size="17" fill="#ebe8e1" text-anchor="start" font-weight="500" >Armed</text>
+<text x="618" y="130" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >above 100 km · exhaust cone clear</text>
+<rect x="870" y="70" width="250" height="86" rx="12" fill="#121419" stroke="#a98bff" stroke-width="1.4"/>
+<text x="888" y="104" font-size="17" fill="#ebe8e1" text-anchor="start" font-weight="500" >Ramp-up</text>
+<text x="888" y="130" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >10 → 2,000 pulses/s in 30 s</text>
+<rect x="870" y="250" width="250" height="86" rx="12" fill="#121419" stroke="#a98bff" stroke-width="1.4"/>
+<text x="888" y="284" font-size="17" fill="#ebe8e1" text-anchor="start" font-weight="500" >Thrust</text>
+<text x="888" y="310" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >the throttle sets ice, rate and energy</text>
+<rect x="600" y="250" width="250" height="86" rx="12" fill="#121419" stroke="#1fb5a8" stroke-width="1.4"/>
+<text x="618" y="284" font-size="17" fill="#ebe8e1" text-anchor="start" font-weight="500" >The Flip</text>
+<text x="618" y="310" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >10 min off · the ship turns 180°</text>
+<rect x="330" y="250" width="250" height="86" rx="12" fill="#121419" stroke="#a9acb2" stroke-width="1.4"/>
+<text x="348" y="284" font-size="17" fill="#ebe8e1" text-anchor="start" font-weight="500" >Shutdown</text>
+<text x="348" y="310" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >far from Mars · rings on standby</text>
+<rect x="60" y="250" width="250" height="86" rx="12" fill="#121419" stroke="#a9acb2" stroke-width="1.4"/>
+<text x="78" y="284" font-size="17" fill="#ebe8e1" text-anchor="start" font-weight="500" >Safe</text>
+<text x="78" y="310" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >rings discharged · inspection</text>
+<path d="M314,113 324,113" fill="none" stroke="#ebe8e1" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#fl-ebe8e1)" />
+<path d="M584,113 594,113" fill="none" stroke="#ebe8e1" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#fl-ebe8e1)" />
+<path d="M854,113 864,113" fill="none" stroke="#ebe8e1" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#fl-ebe8e1)" />
+<path d="M995,160 995,244" fill="none" stroke="#ebe8e1" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#fl-ebe8e1)" />
+<path d="M866,293 856,293" fill="none" stroke="#ebe8e1" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#fl-ebe8e1)" />
+<path d="M596,293 586,293" fill="none" stroke="#ebe8e1" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#fl-ebe8e1)" />
+<path d="M326,293 316,293" fill="none" stroke="#ebe8e1" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#fl-ebe8e1)" />
+<path d="M765,340 765,370 930,370 930,342" fill="none" stroke="#a9acb2" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#fl-a9acb2)" />
+<text x="890" y="390" font-size="12" fill="#a9acb2" text-anchor="middle" font-weight="400" >and fires again to brake</text>
+<text x="60" y="436" font-size="15" fill="#ffb36b" text-anchor="start" font-weight="500" >If something fails</text>
+<text x="60" y="456" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >· Pellet broken or out of position → it is not fired; that pulse is skipped (the ship doesn’t even feel it)</text>
+<text x="60" y="474" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >· One laser beam drops out → the other 7 make up for it with more energy; the module is swapped in flight</text>
+<text x="60" y="492" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >· One engine shuts down → the other throttles back and brakes, with the life-support water as reserve</text>
+<text x="60" y="510" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >· A ring loses superconductivity → that engine shuts itself down and dumps its energy into resistors</text>
+</svg>

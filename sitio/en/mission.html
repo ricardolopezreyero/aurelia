@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<!-- RLR · AURELIA-300 · Ricardo López Reyero -->
+<html lang="en" data-rev="181218">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mission · AURELIA-300</title>
+<meta name="description" content="How AURELIA-300 travels from Earth to Mars: flight phases, travel times and a calculator for the trip at 1 g.">
+<meta name="author" content="Ricardo López Reyero">
+<meta name="rev" content="181218">
+<meta name="theme-color" content="#050607">
+<link rel="canonical" href="https://aurelia.capitaltorreon.com/en/mission">
+<!--alternos-->
+<link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/mision">
+<link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/mission">
+<link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/mision">
+<!--/alternos-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AURELIA-300">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://aurelia.capitaltorreon.com/en/mission">
+<meta property="og:title" content="Mission · AURELIA-300">
+<meta property="og:description" content="How AURELIA-300 travels from Earth to Mars: flight phases, travel times and a calculator for the trip at 1 g.">
+<meta property="og:image" content="https://aurelia.capitaltorreon.com/img/tarjeta.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mission · AURELIA-300">
+<meta name="twitter:description" content="How AURELIA-300 travels from Earth to Mars: flight phases, travel times and a calculator for the trip at 1 g.">
+<meta name="twitter:image" content="https://aurelia.capitaltorreon.com/img/tarjeta.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fuentes/Jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+
+<!--barra-->
+<header class="barra" data-barra>
+  <a class="marca" href="/en/" aria-label="AURELIA-300, home">
+    <img src="/emblema.svg" alt="" width="28" height="28"><span>AURELIA-300</span>
+  </a>
+  <nav class="menu" aria-label="Sections">
+    <a href="/en/ship">The Ship</a>
+    <a href="/en/mission" aria-current="page">Mission</a>
+    <a href="/en/engines">Engines</a>
+    <a href="/en/interior">Interior</a>
+    <a href="/en/gallery">Gallery</a>
+    <a href="/en/model">Print It</a>
+  </nav>
+  <div class="tam" role="group" aria-label="Language and text size">
+    <a class="idioma" href="/mision" hreflang="es" lang="es" data-idioma="es" aria-label="Leer esta página en español">ES</a>
+    <button type="button" data-tam="-1" aria-label="Smaller text">A−</button>
+    <button type="button" data-tam="1" aria-label="Larger text">A+</button>
+  </div>
+</header>
+<!--/barra-->
+
+<main id="inicio">
+
+<!-- RLR · cabecera de página -->
+<section class="cabecera">
+  <picture>
+    <source type="image/webp" srcset="/img/marte-960.webp 960w, /img/marte-1600.webp 1600w, /img/marte-2560.webp 2560w" sizes="100vw">
+    <img width="1600" height="900" src="/img/marte-1600.webp" alt="Mars seen from the ship on arrival" fetchpriority="high">
+  </picture>
+  <div class="cabecera-texto">
+    <p class="ceja">The mission</p>
+    <h1>Mission</h1>
+    <p class="entrada">Accelerate at 1&nbsp;g for half the way and brake for the other half: from Earth to Mars in about two days, when the planets are close.</p>
+  </div>
+</section>
+
+<!-- RLR · misión -->
+<section id="mision" class="seccion">
+  <div class="ancho">
+    <p class="ceja">Mission profile</p>
+    <h2>Accelerate at 1&nbsp;g for half the way and brake for the other half</h2>
+    <p class="lede chico">This way the trip takes days instead of the ~7 months of a current mission, and passengers feel normal weight for almost the whole journey: the acceleration is the artificial gravity.</p>
+
+    <div class="calc">
+      <div class="calc-entrada">
+        <label for="dist">Earth–Mars distance <output id="dist-o">78</output><span class="u">million km</span></label>
+        <input id="dist" type="range" min="55" max="400" step="1" value="78">
+        <div class="marcas-r"><span>55</span><span>225</span><span>400</span></div>
+      </div>
+      <div class="calc-salida">
+        <div><span class="u">With the IMA, always at 1&nbsp;g</span><b id="c-dias">2.1</b><span class="u">days</span><small id="c-horas">50 hours</small></div>
+        <div><span class="u">With the real engine</span><b id="c-real">2.1</b><span class="u">days</span><small id="c-real-g">at 1.00 g</small></div>
+        <div class="calc-ancho"><span class="u">Top speed with the IMA</span><b id="c-vel">875</b><span class="u">km/s</span><small id="c-luz">0.29 % of the speed of light</small></div>
+      </div>
+      <p class="formula">time = 2 × √(distance ÷ acceleration) · top speed = √(distance × acceleration), at the midpoint. The real engine holds 1&nbsp;g up to about 85 million km; beyond that it runs short of power and pellets (see <a href="/en/engines#propulsion">Engines</a>).</p>
+    </div>
+
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>Planet positions</th><th>Distance</th><th>Duration with the IMA (1&nbsp;g)</th><th>Top speed (at the midpoint)</th><th>Real engine</th></tr></thead>
+      <tbody>
+        <tr><td>Closest approach (rare)</td><td>55 million km</td><td>1.7 days</td><td>735 km/s</td><td>1.7 days at 1&nbsp;g</td></tr>
+        <tr><td>Favorable window</td><td>78 million km</td><td>2.1 days</td><td>875 km/s</td><td>2.1 days at 1&nbsp;g</td></tr>
+        <tr><td>Average distance</td><td>225 million km</td><td>3.5 days</td><td>1,485 km/s</td><td>5.5 days at 0.40&nbsp;g</td></tr>
+        <tr><td>Opposite sides of the Sun (going around it)</td><td>~400 million km</td><td>4.7 days</td><td>1,980 km/s</td><td>10 days at 0.22&nbsp;g</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="chico">Even at 1,980 km/s the ship travels at less than 0.7% of the speed of light, so there are no relativistic effects to design for.</p>
+
+    <h3 class="sub">Flight phases</h3>
+    <ol class="fases">
+      <li><b>Horizontal takeoff</b> from a runway (spaceport) on the four air-breathing engines, a climb to Mach 5.5 and 26 km, and an unpowered coast up to 119 km over the ocean.</li>
+      <li><b>Fusion ignition</b> above 100 km, departure at 1.2&nbsp;g and transfer at 0.3&nbsp;g to the water dock, at 100,000 km, where the ship takes on the water and fuel cores for the cruise.</li>
+      <li><b>Acceleration cruise at 1&nbsp;g.</b> “Down” points toward the tail: the ship is a 22-story building flying nose first.</li>
+      <li><b>The Flip</b> at the midpoint: fusion shuts down for 10 minutes and the ship turns 180°. Ten minutes of planned weightlessness, turned into the highlight of the trip.</li>
+      <li><b>Braking cruise at 1&nbsp;g,</b> tail first.</li>
+      <li><b>Mars ramp</b> (optional): for the last 12 hours braking drops to 0.38&nbsp;g, Mars gravity, so the body arrives already adapted. It adds a few hours to the trip.</li>
+      <li><b>Entry and runway landing on Mars:</b> fusion shuts down far from the planet and the ship glides into the Martian air. At 4 km altitude six rockets in the belly ignite to brake it and hold it up, because that air is so thin the wings alone are not enough. It touches down on the runway almost level, at 180 km/h, on its landing gear.</li>
+    </ol>
+  </div>
+</section>
+
+<!--siguiente-->
+<nav class="siguiente" aria-label="Keep reading">
+  <div class="ancho">
+    <a class="ant" href="/en/ship"><span>← Previous</span><b>The Ship</b></a>
+    <a class="sig" href="/en/engines"><span>Next →</span><b>Engines</b></a>
+  </div>
+</nav>
+<!--/siguiente-->
+
+</main>
+
+<!--pie-->
+<footer class="pie">
+  <div class="ancho">
+    <div class="pie-marca"><img src="/emblema.svg" alt="" width="40" height="40"><div><b>AURELIA-300</b><span>The Earth–Mars interplanetary aircraft · conceptual design, December 2026</span></div></div>
+    <nav class="pie-mapa" aria-label="Site map">
+      <div><h2>The Ship</h2><ul><li><a href="/en/ship">The Ship</a></li><li><a href="/en/ship#visor">3D Viewer</a></li><li><a href="/en/gallery">Gallery</a></li><li><a href="/en/inside">Inside · 20 scenes</a></li></ul></div>
+      <div><h2>The Trip</h2><ul><li><a href="/en/#trailer">Trailer</a></li><li><a href="/en/mission" aria-current="page">Mission</a></li><li><a href="/en/engines">Engines</a></li><li><a href="/en/engine">The Engine in Depth</a></li></ul></div>
+      <div><h2>On Board</h2><ul><li><a href="/en/interior">Interior</a></li><li><a href="/en/interior#ritmo">The 84 hours</a></li><li><a href="/en/on-board">On Board</a></li><li><a href="/en/on-board#cuidado">Health and care</a></li></ul></div>
+      <div><h2>More</h2><ul><li><a href="/en/model">Print It in 3D</a></li><li><a href="/en/notes">Notes and Prompts</a></li><li><a href="/AURELIA-300.pdf" download="AURELIA-300 · La aeronave interplanetaria Tierra–Marte · 2026-12-06 11h44.pdf">Original document, in Spanish (PDF · 0.6 MB)</a></li><li><a href="/mision" hreflang="es" lang="es" data-idioma="es">Versión en español</a></li></ul></div>
+    </nav>
+    <p class="pie-creditos">A project by Ricardo López Reyero. Earth and Mars textures: NASA. Jost typeface (SIL Open Font License). · <a href="https://capitaltorreon.com">capitaltorreon.com</a></p>
+  </div>
+</footer>
+<!--/pie-->
+
+<script src="/sitio.js" defer></script>
+<div data-login-ct style="position:fixed;top:12px;right:12px;z-index:9999"></div>
+<script src="https://login.capitaltorreon.com/login.js" defer></script>
+</body>
+</html>
+<!-- RLR · Ricardo López Reyero -->

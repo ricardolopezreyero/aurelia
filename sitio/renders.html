@@ -9,6 +9,11 @@
 <meta name="author" content="Ricardo López Reyero">
 <meta name="theme-color" content="#050607">
 <link rel="canonical" href="https://aurelia.capitaltorreon.com/renders">
+<!--alternos-->
+<link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/renders">
+<link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/inside">
+<link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/renders">
+<!--/alternos-->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AURELIA-300">
 <meta property="og:locale" content="es_MX">
@@ -33,22 +38,26 @@
 </head>
 <body>
 
+<!--barra-->
 <header class="barra" data-barra>
   <a class="marca" href="/" aria-label="AURELIA-300, inicio">
     <img src="/emblema.svg" alt="" width="28" height="28"><span>AURELIA-300</span>
   </a>
   <nav class="menu" aria-label="Secciones">
-    <a href="#espacio">El espacio</a>
-    <a href="#tinas">Tinas y Termas</a>
-    <a href="#cabinas">Cabinas</a>
-    <a href="#a-bordo">A bordo</a>
-    <a href="/#interior">Planos</a>
+    <a href="/nave">La nave</a>
+    <a href="/mision">Misión</a>
+    <a href="/motores">Motores</a>
+    <a href="/interior">Interior</a>
+    <a href="/galeria">Galería</a>
+    <a href="/maqueta">Imprímela</a>
   </nav>
-  <div class="tam" role="group" aria-label="Tamaño del texto">
+  <div class="tam" role="group" aria-label="Idioma y tamaño del texto">
+    <a class="idioma" href="/en/inside" hreflang="en" lang="en" data-idioma="en" aria-label="Read this page in English">EN</a>
     <button type="button" data-tam="-1" aria-label="Texto más chico">A−</button>
     <button type="button" data-tam="1" aria-label="Texto más grande">A+</button>
   </div>
 </header>
+<!--/barra-->
 
 <main id="inicio">
 
@@ -190,7 +199,7 @@
         <figcaption><b>Ping pong en la cubierta 17</b>Dos mesas junto al gimnasio y el estudio de yoga.</figcaption>
       </figure>
     </div>
-    <p class="mas"><a class="boton" href="/#interior">Ver los planos de las 22 cubiertas</a> <a class="boton sec" href="/#galeria">Ver los renders de la nave por fuera</a></p>
+    <p class="mas"><a class="boton" href="/interior#interior">Ver los planos de las 22 cubiertas</a> <a class="boton sec" href="/galeria">Ver los renders de la nave por fuera</a></p>
   </div>
   <dialog class="caja" data-caja data-datos="/img/interiores.json" aria-label="Imagen ampliada">
     <img data-caja-img alt="">
@@ -198,15 +207,32 @@
   </dialog>
 </section>
 
+<!--siguiente-->
+<nav class="siguiente" aria-label="Seguir leyendo">
+  <div class="ancho">
+    <a class="ant" href="/galeria"><span>← Anterior</span><b>Galería</b></a>
+    <a class="sig" href="/maqueta"><span>Sigue →</span><b>Imprímela</b></a>
+  </div>
+</nav>
+<!--/siguiente-->
+
 </main>
 
+<!--pie-->
 <footer class="pie">
   <div class="ancho">
     <div class="pie-marca"><img src="/emblema.svg" alt="" width="40" height="40"><div><b>AURELIA-300</b><span>La aeronave interplanetaria Tierra–Marte · diseño conceptual, diciembre de 2026</span></div></div>
-    <p>Un proyecto de Ricardo López Reyero. Escenas de diseño conceptual: personas, vistas y espacios ilustrativos.</p>
-    <p><a href="/">Volver a AURELIA-300</a> · <a href="https://capitaltorreon.com">capitaltorreon.com</a></p>
+    <nav class="pie-mapa" aria-label="Mapa del sitio">
+      <div><h2>La nave</h2><ul><li><a href="/nave">La nave</a></li><li><a href="/nave#visor">Visor 3D</a></li><li><a href="/galeria">Galería</a></li><li><a href="/renders" aria-current="page">Adentro · 20 escenas</a></li></ul></div>
+      <div><h2>El viaje</h2><ul><li><a href="/#trailer">Tráiler</a></li><li><a href="/mision">Misión</a></li><li><a href="/motores">Motores</a></li><li><a href="/motor">El motor a fondo</a></li></ul></div>
+      <div><h2>A bordo</h2><ul><li><a href="/interior">Interior</a></li><li><a href="/interior#ritmo">Las 84 horas</a></li><li><a href="/a-bordo">A bordo</a></li><li><a href="/a-bordo#cuidado">Salud y cuidado</a></li></ul></div>
+      <div><h2>Más</h2><ul><li><a href="/maqueta">Imprímela en 3D</a></li><li><a href="/notas">Notas y prompts</a></li><li><a href="/AURELIA-300.pdf" download="AURELIA-300 · La aeronave interplanetaria Tierra–Marte · 2026-12-06 11h44.pdf">Documento original (PDF · 0.6 MB)</a></li><li><a href="/en/inside" hreflang="en" lang="en" data-idioma="en">English version</a></li></ul></div>
+    </nav>
+    <p>Escenas de diseño conceptual: personas, vistas y espacios ilustrativos.</p>
+    <p class="pie-creditos">Un proyecto de Ricardo López Reyero. Texturas de la Tierra y Marte: NASA. Tipografía Jost (SIL Open Font License). · <a href="https://capitaltorreon.com">capitaltorreon.com</a></p>
   </div>
 </footer>
+<!--/pie-->
 
 <script src="/sitio.js" defer></script>
 <div data-login-ct style="position:fixed;top:12px;right:12px;z-index:9999"></div>

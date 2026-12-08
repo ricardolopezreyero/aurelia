@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<!-- RLR · AURELIA-300 · Ricardo López Reyero -->
+<html lang="es-MX" data-rev="181218">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Notas y prompts · AURELIA-300</title>
+<meta name="description" content="Cifras verificadas, ajustes al diseño original de AURELIA-300 y prompts para modelarla y generar imágenes.">
+<meta name="author" content="Ricardo López Reyero">
+<meta name="rev" content="181218">
+<meta name="theme-color" content="#050607">
+<link rel="canonical" href="https://aurelia.capitaltorreon.com/notas">
+<!--alternos-->
+<link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/notas">
+<link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/notes">
+<link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/notas">
+<!--/alternos-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AURELIA-300">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://aurelia.capitaltorreon.com/notas">
+<meta property="og:title" content="Notas y prompts · AURELIA-300">
+<meta property="og:description" content="Cifras verificadas, ajustes al diseño original de AURELIA-300 y prompts para modelarla y generar imágenes.">
+<meta property="og:image" content="https://aurelia.capitaltorreon.com/img/tarjeta.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Notas y prompts · AURELIA-300">
+<meta name="twitter:description" content="Cifras verificadas, ajustes al diseño original de AURELIA-300 y prompts para modelarla y generar imágenes.">
+<meta name="twitter:image" content="https://aurelia.capitaltorreon.com/img/tarjeta.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fuentes/Jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+
+<!--barra-->
+<header class="barra" data-barra>
+  <a class="marca" href="/" aria-label="AURELIA-300, inicio">
+    <img src="/emblema.svg" alt="" width="28" height="28"><span>AURELIA-300</span>
+  </a>
+  <nav class="menu" aria-label="Secciones">
+    <a href="/nave">La nave</a>
+    <a href="/mision">Misión</a>
+    <a href="/motores">Motores</a>
+    <a href="/interior">Interior</a>
+    <a href="/galeria">Galería</a>
+    <a href="/maqueta">Imprímela</a>
+  </nav>
+  <div class="tam" role="group" aria-label="Idioma y tamaño del texto">
+    <a class="idioma" href="/en/notes" hreflang="en" lang="en" data-idioma="en" aria-label="Read this page in English">EN</a>
+    <button type="button" data-tam="-1" aria-label="Texto más chico">A−</button>
+    <button type="button" data-tam="1" aria-label="Texto más grande">A+</button>
+  </div>
+</header>
+<!--/barra-->
+
+<main id="inicio">
+
+<!-- RLR · cabecera de página -->
+<section class="cabecera">
+  <picture>
+    <source type="image/webp" srcset="/img/planta-960.webp 960w, /img/planta-1600.webp 1600w, /img/planta-2560.webp 2560w" sizes="100vw">
+    <img width="1600" height="900" src="/img/planta-1600.webp" alt="AURELIA-300 vista desde arriba: la planta ojival completa" fetchpriority="high">
+  </picture>
+  <div class="cabecera-texto">
+    <p class="ceja">Notas del diseño</p>
+    <h1>Notas y prompts</h1>
+    <p class="entrada">Las cifras que se verificaron, los ajustes al diseño original y los prompts para modelarla y pedir imágenes.</p>
+  </div>
+</section>
+
+<!-- RLR · prompts -->
+<section id="prompts" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">Prompts</p>
+    <h2>Para modelar y para pedir imágenes</h2>
+    <p class="lede chico">Van en inglés porque las herramientas de 3D e imagen responden mejor así. El maestro está ordenado por prioridad: forma, proporciones, materiales, color, detalles y ambiente.</p>
+    <article class="prompt">
+      <header><h3>Prompt maestro para modelar en 3D</h3><button type="button" class="boton chico" data-copiar="p-maestro">Copiar</button></header>
+      <pre id="p-maestro">AURELIA-300 — interplanetary passenger spacecraft for 300 guests, hero 3D model. Ferrari-level attention to detail: every line aligned, every surface finished.
+
+FORM: a single seamless blended-wing body in an ogival delta planform (Concorde-like ogee curve fused into the hull). No tubular fuselage, no vertical tail. Top view: elongated triangle with continuously curved leading edges, 74° sweep at the root easing to 58° toward the tips. Side view: razor-thin blade with a gentle dorsal hump where the cabin sits, maximum thickness at 60% of length.
+
+PROPORTIONS: length 120 m, wingspan 60 m (2:1), max thickness 12 m, wingtips thinning to 30 cm.
+
+NOSE: sharp 5 m needle tip in matte black ceramic, ending in a 24-facet polished point cut like a brilliant diamond that catches the sunlight. Thin horizontal vision slit of transparent armor at the nose base (no conventional cockpit windshield).
+
+DORSAL: a soft spine ridge running nose to tail. At 30% of length, a flush, frameless teardrop-shaped transparent observation dome, 18 m long, gold-tinted glass held by a single machined titanium rim in champagne finish; through it, a hint of a warm lit lounge. Just aft of the dome, a flush 3 m circular skylight with the same rim.
+
+WINGS: upper surface pearl-white with a faint leaf-vein pattern of heat pipes glowing softly gold beneath the skin; a fine satin micro-riblet texture visible only in grazing light. Seamless morphing trailing edge with no visible hinges or gaps. Folding winglets raised 25°, their rear edges finely serrated like owl feathers. Each wingtip ends in a 40 cm clear crystal teardrop with an inner red (left) or green (right) glow.
+
+THE AURORA LINE: where white meets black, one continuous iridescent stripe drawn like a single brushstroke — a 2 mm hairline at the nose, widening to 15 cm at the wing roots, tapering back to 2 mm at each crystal wingtip. Structural color shifting green to turquoise to blue with viewing angle (#0E7C61 → #1FB5A8 → #3A6FD8), faintly self-illuminated.
+
+HULL: upper surface pearl-white satin ceramic (#F2F0EA). All panel seams radiate from the nose tip like the ribs of a fan, with uniform 0.8 mm gaps. Underside, nose and leading edges matte obsidian black (#121315); the belly is covered in hexagonal ceramic tiles that shrink smoothly from 30 cm at the tail to 5 cm at the nose, like reptile scales. A faint bronze heat patina along the leading edges. Champagne gold (#C9A24A) only on glass films, the dome rim and the lettering.
+
+TAIL: nearly straight trailing edge with a 40 m horizontal slot at the center that glows soft cyan-white (#CFF6FF), brightest at the center and fading toward the ends — the propulsion emitter. No nozzles.
+
+BRANDING: the name "AURELIA" in thin, widely spaced letters of inlaid champagne titanium, flush with the hull, on the upper surface near the tail, next to an emblem: a letter A formed by the ship's own top-view silhouette inside a fine ring. Registration AUR-300-01 on the belly in barely visible graphite.
+
+DETAILS: retracted landing gear doors flush with the belly; a flush dorsal docking port near the tail ringed with 12 engraved index marks like a luxury watch bezel; no visible rivets, antennas or greebles. Clean, monolithic, aerospace-grade surfaces.
+
+STYLE &amp; SCENE: photorealistic, premium industrial design, the elegance of a Ferrari crossed with a stealth aircraft. Shown in low Earth orbit, three-quarter front view from slightly above, Earth's blue limb and Mars as a small red dot in the background, hard sunlight with deep shadows, PBR materials, 8K render.
+
+AVOID: rocket nozzles, flames, exhaust plumes, tubular fuselage, vertical tail fin, visible thrusters, visible hinges, sci-fi greebles, weapons, glossy plastic look, cartoon style.</pre>
+    </article>
+    <article class="prompt">
+      <header><h3>Prompts de interiores</h3><button type="button" class="boton chico" data-copiar="p-interiores">Copiar</button></header>
+      <p class="chico">El primer párrafo fija el lenguaje de diseño común; después se pide una escena a la vez.</p>
+      <pre id="p-interiores">AURELIA-300 — interior scenes of a 300-guest interplanetary spacecraft.
+
+SHARED DESIGN LANGUAGE: warm minimalism, closer to a Japanese onsen hotel than to a sci-fi set, with Ferrari-level craftsmanship. Book-matched walnut panels whose grain mirrors side to side (#6B4A33), ivory wool upholstery with fine aurora-teal contrast stitching (#EDE6D8), graphite floors (#2B2D31), thin aurora-teal light lines at floor level (#1FB5A8), champagne-gold machined aluminum handles shaped for the palm (#C9A24A). Only indirect light: no visible light sources. Gently curved walls following a lens-shaped floor plan 40 m wide, ceilings 2.4 m. Every object sits in its own recess. Photorealistic architectural photography, 8K. No visible screws, no plastic, no clutter, no neon, no holograms.
+
+1. PRINCIPAL CABIN — OFFICE: private executive office, book-matched walnut desk with no visible cables, ergonomic pivoting cradle chair, 49-inch curved screen with the camera hidden behind the panel, a slim console showing live ship status, a 1.2 m round real porthole framed in champagne titanium with stars outside, a small physical privacy button glowing amber, a walnut door open to the adjoining boardroom.
+2. PRINCIPAL CABIN — BEDROOM AND BATH: king bed on a pivoting cradle platform, full wall showing a live view of Earth, two clock faces on the wall (Earth time and Mars time), basalt double vanity, freestanding soaking tub for two, glass steam room.
+3. DECISION ROOM: boardroom for 10, oval walnut table with a basalt inlay engraved in gold with the Earth–Mars trajectory and a small point of light marking the ship's position, pivoting cradle chairs, an 8 m wraparound video wall showing remote participants life-size at eye level, total acoustic calm, doors on both ends to two private offices.
+4. MIRADOR: lounge under an 18 m teardrop glass dome with Earth filling the view, low sofas, a curved bar inlaid with a polished slice of Martian meteorite, six private two-seat alcoves along the edge.
+5. SANCTUARY: circular silent room for 40, pale wood and wool felt, floor cushions in concentric rings, a single 3 m skylight showing real stars, no religious symbols.
+6. THERMAL BATHS: bathhouse for 60, hot pool with rising steam, cold plunge, cedar sauna, thin basalt slabs, rain showers in full-height private stalls, warm amber light.
+7. VERTICAL FARM: two-level grow deck, six-tier aeroponic racks of lettuce, tomatoes, strawberries and herbs under warm-white and pink LED light, a walkway between racks, a glass-walled bioreactor room glowing softly in the background.
+8. GARDEN: living garden deck, circular walking path, herb beds, a small tea house set for a dinner for two, daylight-like ceiling.
+9. SUITE: 20 m² cabin, king bed, bathtub for two, one full wall showing a live view of space, pivoting cradle seats folded flush into the wall, a polished basalt pebble key on the nightstand.
+10. DOUBLE CABIN: 11 m² cabin, convertible bed, compact bathroom with rain shower, wall-size virtual window, two pivoting cradle seats.
+11. DINING ROOM: 150-seat restaurant with an open kitchen, long shared tables and tables for two, ridged zero-g glasses and magnetic-base plates, fresh greens from the farm on the pass.
+12. CLINIC: calm medical bay with six beds, seamless ceramic surfaces, copper-alloy handles, soft daylight, nothing cluttered.
+13. CORE STAIRCASE: a spiral stair through a light well, one continuous walnut handrail with no visible joints rising out of view.</pre>
+    </article>
+    <article class="prompt">
+      <header><h3>Prompt corto para imágenes rápidas</h3><button type="button" class="boton chico" data-copiar="p-corto">Copiar</button></header>
+      <pre id="p-corto">Photorealistic interplanetary spacecraft AURELIA-300, seamless ogival delta blended-wing body, pearl-white top, matte black ceramic belly, iridescent green-to-blue pinstripe along the leading edge, gold-tinted teardrop observation dome with a warm lit lounge inside, glowing cyan-white slot at the trailing edge, no rocket nozzles, orbiting Earth, cinematic hard sunlight, 8K.</pre>
+    </article>
+    <p class="chico">Vistas adicionales para pedir después: planta superior ortográfica, perfil lateral con cotas, vista inferior, y un corte longitudinal que muestre las 22 cubiertas, el núcleo central y la popa. Las primeras tres ya están en la galería y el corte está en la sección de interior.</p>
+  </div>
+</section>
+
+<!-- RLR · notas del diseño -->
+<section id="notas" class="seccion">
+  <div class="ancho">
+    <p class="ceja">Notas del diseño</p>
+    <h2>Cifras verificadas y seis ajustes</h2>
+    <p>Se revisó cada número físico del documento: los tiempos y velocidades de la tabla de misión (t = 2√(d/a)), la energía de 5.2 × 10¹⁷ J y los ~6 TW, el impacto de 380 kJ del grano de polvo, la velocidad bajo 0.7% de la luz, los retrasos de luz, las cuentas de pasajeros, cabinas, tripulación, baños, comida y horas. Todos cuadran.</p>
+    <ul class="lista">
+      <li><b>El motor.</b> El documento propone el IMA, un impulsor que mueve la nave sin expulsar nada; eso choca con la conservación del momento, una de las leyes mejor probadas de la física. Lo cambiamos por motores que sí la cumplen: cuatro de aire para la pista y la atmósfera y dos de fusión de pulsos para el espacio (ver <a href="/motores#propulsion">Motores</a>). En la ventana favorable hacen lo mismo que el IMA; lejos de ella, el viaje tarda hasta 10 días.</li>
+      <li><b>Numeración de cubiertas.</b> La tabla de distribución pone el Santuario en la cubierta 3, las Termas en la 16, Movimiento en la 17 y la Clínica en la 18; algunos párrafos decían 2, 15, 16 y 17. Esta página usa la numeración de la tabla en todos lados.</li>
+      <li><b>Winglets en órbita.</b> El prompt maestro los describe levantados 25°, pero el diseño dice que en el espacio se aplanan para sumar radiador. Los renders en órbita los muestran planos; el visor 3D los levanta con «Winglets a 25°».</li>
+      <li><b>Flecha de 58° en las puntas.</b> Con 120 m de largo, 60 m de envergadura y 74° en la raíz, la curva ojival que cierra en las puntas llega a unos 64° en su tramo más abierto. El modelo respeta las medidas y conserva la curva continua; los 58° serían posibles solo con más envergadura o menos largo.</li>
+      <li><b>La maqueta.</b> A escala 1:500, las puntas reales de 30 cm medirían 0.6 mm, menos de lo que una impresora casera sostiene. En la maqueta engrosamos las puntas a 1.2 mm y redondeamos los filos; la forma y las medidas son las mismas. Las letras se grabaron en Futura, que a ese tamaño se imprime más limpia, y la matrícula se movió un poco hacia la nariz, delante de la compuerta de la escalinata, igual que en los renders. Los pilones de los anillos de fusión, de 17 cm de grueso en la nave, también se engrosaron a 1.2 mm.</li>
+      <li><b>Ping pong a bordo.</b> La cubierta 17 suma dos mesas de ping pong. A 1&nbsp;g se juega igual que en la Tierra.</li>
+    </ul>
+  </div>
+</section>
+
+<!--siguiente-->
+<nav class="siguiente" aria-label="Seguir leyendo">
+  <div class="ancho">
+    <a class="ant" href="/maqueta"><span>← Anterior</span><b>Imprímela</b></a>
+    <a class="sig" href="/"><span>Volver al inicio →</span><b>AURELIA-300</b></a>
+  </div>
+</nav>
+<!--/siguiente-->
+
+</main>
+
+<!--pie-->
+<footer class="pie">
+  <div class="ancho">
+    <div class="pie-marca"><img src="/emblema.svg" alt="" width="40" height="40"><div><b>AURELIA-300</b><span>La aeronave interplanetaria Tierra–Marte · diseño conceptual, diciembre de 2026</span></div></div>
+    <nav class="pie-mapa" aria-label="Mapa del sitio">
+      <div><h2>La nave</h2><ul><li><a href="/nave">La nave</a></li><li><a href="/nave#visor">Visor 3D</a></li><li><a href="/galeria">Galería</a></li><li><a href="/renders">Adentro · 20 escenas</a></li></ul></div>
+      <div><h2>El viaje</h2><ul><li><a href="/#trailer">Tráiler</a></li><li><a href="/mision">Misión</a></li><li><a href="/motores">Motores</a></li><li><a href="/motor">El motor a fondo</a></li></ul></div>
+      <div><h2>A bordo</h2><ul><li><a href="/interior">Interior</a></li><li><a href="/interior#ritmo">Las 84 horas</a></li><li><a href="/a-bordo">A bordo</a></li><li><a href="/a-bordo#cuidado">Salud y cuidado</a></li></ul></div>
+      <div><h2>Más</h2><ul><li><a href="/maqueta">Imprímela en 3D</a></li><li><a href="/notas" aria-current="page">Notas y prompts</a></li><li><a href="/AURELIA-300.pdf" download="AURELIA-300 · La aeronave interplanetaria Tierra–Marte · 2026-12-06 11h44.pdf">Documento original (PDF · 0.6 MB)</a></li><li><a href="/en/notes" hreflang="en" lang="en" data-idioma="en">English version</a></li></ul></div>
+    </nav>
+    <p class="pie-creditos">Un proyecto de Ricardo López Reyero. Texturas de la Tierra y Marte: NASA. Tipografía Jost (SIL Open Font License). · <a href="https://capitaltorreon.com">capitaltorreon.com</a></p>
+  </div>
+</footer>
+<!--/pie-->
+
+<script src="/sitio.js" defer></script>
+<div data-login-ct style="position:fixed;top:12px;right:12px;z-index:9999"></div>
+<script src="https://login.capitaltorreon.com/login.js" defer></script>
+</body>
+</html>
+<!-- RLR · Ricardo López Reyero -->

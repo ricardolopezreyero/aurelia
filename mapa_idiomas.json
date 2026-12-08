@@ -1,0 +1,16 @@
+{
+ "_autor": "Ricardo López Reyero",
+ "es_en": {
+  "/": "/en/",
+  "/nave": "/en/ship",
+  "/mision": "/en/mission",
+  "/motores": "/en/engines",
+  "/motor": "/en/engine",
+  "/interior": "/en/interior",
+  "/a-bordo": "/en/on-board",
+  "/galeria": "/en/gallery",
+  "/renders": "/en/inside",
+  "/maqueta": "/en/model",
+  "/notas": "/en/notes"
+ }
+}

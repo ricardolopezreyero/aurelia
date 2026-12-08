@@ -4,7 +4,7 @@
   "name": "aurelia",
   "main": "worker.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./sitio", "binding": "ASSETS", "not_found_handling": "none", "run_worker_first": ["/video/*"] },
+  "assets": { "directory": "./sitio", "binding": "ASSETS", "not_found_handling": "none", "run_worker_first": ["/video/*", "/", "/en/", "/nave", "/nave.html", "/en/ship", "/en/ship.html", "/mision", "/mision.html", "/en/mission", "/en/mission.html", "/motores", "/motores.html", "/en/engines", "/en/engines.html", "/motor", "/motor.html", "/en/engine", "/en/engine.html", "/interior", "/interior.html", "/en/interior", "/en/interior.html", "/a-bordo", "/a-bordo.html", "/en/on-board", "/en/on-board.html", "/galeria", "/galeria.html", "/en/gallery", "/en/gallery.html", "/renders", "/renders.html", "/en/inside", "/en/inside.html", "/maqueta", "/maqueta.html", "/en/model", "/en/model.html", "/notas", "/notas.html", "/en/notes", "/en/notes.html", "/index.html", "/en", "/en/index.html"] },
   "routes": [{ "pattern": "aurelia.capitaltorreon.com", "custom_domain": true }],
   "workers_dev": false,
   "preview_urls": false

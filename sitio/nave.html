@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<!-- RLR · AURELIA-300 · Ricardo López Reyero -->
+<html lang="es-MX" data-rev="181218">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La nave · AURELIA-300</title>
+<meta name="description" content="Forma, materiales, colores y detalles del ala volante AURELIA-300, con un modelo 3D interactivo que se puede girar y encender.">
+<meta name="author" content="Ricardo López Reyero">
+<meta name="rev" content="181218">
+<meta name="theme-color" content="#050607">
+<link rel="canonical" href="https://aurelia.capitaltorreon.com/nave">
+<!--alternos-->
+<link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/nave">
+<link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/ship">
+<link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/nave">
+<!--/alternos-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AURELIA-300">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://aurelia.capitaltorreon.com/nave">
+<meta property="og:title" content="La nave · AURELIA-300">
+<meta property="og:description" content="Forma, materiales, colores y detalles del ala volante AURELIA-300, con un modelo 3D interactivo que se puede girar y encender.">
+<meta property="og:image" content="https://aurelia.capitaltorreon.com/img/tarjeta.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="La nave · AURELIA-300">
+<meta name="twitter:description" content="Forma, materiales, colores y detalles del ala volante AURELIA-300, con un modelo 3D interactivo que se puede girar y encender.">
+<meta name="twitter:image" content="https://aurelia.capitaltorreon.com/img/tarjeta.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fuentes/Jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+
+<!--barra-->
+<header class="barra" data-barra>
+  <a class="marca" href="/" aria-label="AURELIA-300, inicio">
+    <img src="/emblema.svg" alt="" width="28" height="28"><span>AURELIA-300</span>
+  </a>
+  <nav class="menu" aria-label="Secciones">
+    <a href="/nave" aria-current="page">La nave</a>
+    <a href="/mision">Misión</a>
+    <a href="/motores">Motores</a>
+    <a href="/interior">Interior</a>
+    <a href="/galeria">Galería</a>
+    <a href="/maqueta">Imprímela</a>
+  </nav>
+  <div class="tam" role="group" aria-label="Idioma y tamaño del texto">
+    <a class="idioma" href="/en/ship" hreflang="en" lang="en" data-idioma="en" aria-label="Read this page in English">EN</a>
+    <button type="button" data-tam="-1" aria-label="Texto más chico">A−</button>
+    <button type="button" data-tam="1" aria-label="Texto más grande">A+</button>
+  </div>
+</header>
+<!--/barra-->
+
+<main id="inicio">
+
+<!-- RLR · cabecera de página -->
+<section class="cabecera">
+  <picture>
+    <source type="image/webp" srcset="/img/perfil-960.webp 960w, /img/perfil-1600.webp 1600w, /img/perfil-2560.webp 2560w" sizes="100vw">
+    <img width="1600" height="900" src="/img/perfil-1600.webp" alt="AURELIA-300 de perfil: el ala volante blanca, delgada como una hoja, con el lomo suave de la cabina" fetchpriority="high">
+  </picture>
+  <div class="cabecera-texto">
+    <p class="ceja">Forma, materiales y detalles</p>
+    <h1>La nave</h1>
+    <p class="entrada">Un ala volante de 120 m hecha de una sola pieza continua: blanca arriba, negra abajo. Gírala en 3D y mira de qué está hecha.</p>
+  </div>
+</section>
+
+<!-- RLR · visor 3D -->
+<section id="visor" class="seccion visor-sec">
+  <div class="ancho">
+    <p class="ceja">Modelo 3D interactivo</p>
+    <h2>Gírala, acércate, enciende sus motores</h2>
+    <p class="lede chico">El mismo modelo de los renders, con sus materiales: la línea aurora, las juntas en abanico, las escamas del vientre, las góndolas con sus toberas y los anillos de fusión. Arrastra para girar, rueda o pellizca para acercarte.</p>
+  </div>
+  <div class="visor" data-visor data-base="/modelo/" data-draco="/vendor/draco/">
+    <canvas aria-label="Modelo 3D de AURELIA-300"></canvas>
+    <div class="cotas" data-cotas aria-hidden="true"></div>
+    <div class="carga"><span data-estado>Cargando la nave…</span><i><b data-progreso></b></i></div>
+    <div class="vistas" role="group" aria-label="Vistas">
+      <button type="button" data-vista="heroe" aria-pressed="true">Tres cuartos</button>
+      <button type="button" data-vista="planta">Planta</button>
+      <button type="button" data-vista="perfil">Perfil</button>
+      <button type="button" data-vista="vientre">Vientre</button>
+      <button type="button" data-vista="nariz">Nariz</button>
+      <button type="button" data-vista="domo">Domo</button>
+      <button type="button" data-vista="cola">Cola</button>
+    </div>
+    <div class="modos" role="group" aria-label="Motores">
+      <span>Motores</span>
+      <button type="button" data-modo="apagados" aria-pressed="true">Apagados</button>
+      <button type="button" data-modo="pista" aria-pressed="false">Pista</button>
+      <button type="button" data-modo="hipersonico" aria-pressed="false">Mach 5.5</button>
+      <button type="button" data-modo="salida" aria-pressed="false">Salida</button>
+      <button type="button" data-modo="crucero" aria-pressed="false">Crucero 1&nbsp;g</button>
+      <button type="button" data-modo="marte" aria-pressed="false">Desde Marte</button>
+    </div>
+    <div class="mandos" role="group" aria-label="Acciones">
+      <button type="button" data-accion="atmosfera" aria-pressed="false"><span>Winglets a 25°</span></button>
+      <button type="button" data-accion="saludo"><span>El saludo</span></button>
+      <button type="button" data-accion="cotas" aria-pressed="false"><span>Cotas</span></button>
+      <button type="button" data-accion="sonido" aria-pressed="true" aria-label="Silenciar" class="icono"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+  <div class="ancho">
+    <ul class="pistas">
+      <li><b>Motores.</b> Pista, Mach 5.5 y Desde Marte (la subida, en modo cohete) encienden los cuatro motores de aire; Salida y Crucero, la fusión. Antes de la primera perla, la luz corre por la ranura de los láseres con un solo acorde en La.</li>
+      <li><b>Winglets a 25°.</b> Se levantan para la atmósfera y se aplanan en el espacio para sumar radiador, en 8 segundos exactos y con un clic suave al terminar.</li>
+      <li><b>El saludo.</b> Cuando empieza el abordaje, la línea aurora recorre una vez toda la nave, de la nariz a las puntas de las alas.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- RLR · forma y dimensiones -->
+<section id="forma" class="seccion">
+  <div class="ancho">
+    <p class="ceja">Forma y dimensiones</p>
+    <h2>Una sola pieza continua</h2>
+    <p class="lede chico">Un ala volante en flecha ojival (como el ala del Concorde, pero fundida con el fuselaje), sin cola vertical ni fuselaje tubular. Vista desde arriba es un triángulo alargado de bordes curvos; vista de lado, una hoja delgada con un lomo suave donde vive la cabina.</p>
+  </div>
+  <div class="planos">
+    <figure class="plano plano-planta">
+      <div class="plano-lienzo"><div class="plano-img">
+        <img width="1600" height="896" src="/img/planta-1600.webp" srcset="/img/planta-960.webp 960w, /img/planta-1600.webp 1600w, /img/planta-2560.webp 2560w" sizes="(min-width: 1200px) 1140px, 100vw" alt="Planta superior ortográfica de AURELIA-300" loading="lazy">
+        <svg class="cotas-svg" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">
+          <line x1="24" y1="530" x2="976" y2="530"/><line x1="24" y1="520" x2="24" y2="540"/><line x1="976" y1="520" x2="976" y2="540"/>
+          <line x1="985" y1="42" x2="985" y2="518"/><line x1="975" y1="42" x2="995" y2="42"/><line x1="975" y1="518" x2="995" y2="518"/>
+        </svg>
+        <span class="et et-largo">120 m</span><span class="et et-env">60 m</span>
+      </div></div>
+      <figcaption>Planta superior. El Domo Estelar al 30% del largo, el óculo del Santuario justo detrás, el nombre AURELIA y el emblema cerca de la cola, junto al puerto de acoplamiento.</figcaption>
+    </figure>
+    <figure class="plano plano-perfil">
+      <div class="plano-lienzo">
+        <img width="1600" height="448" src="/img/perfil-1600.webp" srcset="/img/perfil-960.webp 960w, /img/perfil-1600.webp 1600w, /img/perfil-2560.webp 2560w" sizes="(min-width: 1200px) 1140px, 100vw" alt="Perfil lateral ortográfico de AURELIA-300" loading="lazy">
+      </div>
+      <figcaption>Perfil lateral. Espesor máximo de 12 m al 60% del largo; las puntas de las alas bajan a 30 cm.</figcaption>
+    </figure>
+    <figure class="plano plano-vientre">
+      <div class="plano-lienzo">
+        <img width="1600" height="896" src="/img/vientre-1600.webp" srcset="/img/vientre-960.webp 960w, /img/vientre-1600.webp 1600w, /img/vientre-2560.webp 2560w" sizes="(min-width: 1200px) 1140px, 100vw" alt="Vientre de AURELIA-300 en cerámica negra con la matrícula AUR-300-01" loading="lazy">
+      </div>
+      <figcaption>Vientre plano y ligeramente cóncavo, tipo waverider, todo en cerámica negra. Matrícula AUR-300-01 en gris grafito, apenas visible.</figcaption>
+    </figure>
+  </div>
+  <div class="ancho">
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>Medida</th><th>Valor</th><th>Referencia</th></tr></thead>
+      <tbody>
+        <tr><td>Largo</td><td>120 m</td><td>Airbus A380: 73 m</td></tr>
+        <tr><td>Envergadura</td><td>60 m</td><td>La mitad del largo: proporción de flecha</td></tr>
+        <tr><td>Espesor máximo</td><td>12 m, al 60% del largo</td><td>Ahí caben las 22 cubiertas</td></tr>
+        <tr><td>Flecha del borde de ataque</td><td>74° en la raíz, 58° hacia las puntas</td><td>Curva ojival continua</td></tr>
+        <tr><td>Masa al despegue</td><td>~1,350 t, de las cuales ~200 t son agua y ~110 t comida</td><td>A380 lleno: 575 t</td></tr>
+        <tr><td>Superficie de radiador (lomo de las alas)</td><td>~2,400 m²</td><td>Expulsa el calor de los motores de fusión (~300 MW)</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 class="sub">Pieza por pieza</h3>
+    <dl class="piezas">
+      <div><dt>Nariz «aguja estelar»</dt><dd>Punta de aguja de 5 m, ligeramente aplanada, en cerámica de ultra-alta temperatura. Es el primer escudo contra el polvo.</dd></div>
+      <div><dt>Lomo o «espina dorsal»</dt><dd>Una cresta suave que corre de la nariz a la cola. A 30% del largo se abre el Domo Estelar, una burbuja transparente en forma de gota de 18 m, casi a ras del casco, que es el mirador de pasajeros. Justo detrás, un óculo de 3 m da luz de estrellas al Santuario.</dd></div>
+      <div><dt>Vientre</dt><dd>Plano y ligeramente cóncavo, tipo waverider (la nave «surfea» su propia onda de choque al entrar en atmósfera). Todo en cerámica negra.</dd></div>
+      <div><dt>Alas</dt><dd>Se adelgazan hasta 30 cm en las puntas. Las puntas tienen winglets plegables que se levantan 25° en atmósfera para estabilidad y se aplanan en el espacio para sumar radiador.</dd></div>
+      <div><dt>Cola</dt><dd>Borde de salida casi recto con la ranura de 40 m al centro, ahora la ventana de los láseres, que brilla blanco-cian. Detrás, los dos anillos de fusión de 4.6 m sobre pilones; bajo el vientre, las dos góndolas con los cuatro motores de aire. Elevones para el planeo.</dd></div>
+      <div><dt>Puente de mando</dt><dd>Sin parabrisas tradicional. Una ranura de visión de ALON (cristal de aluminio) integrada en la base de la nariz, y todo lo demás por cámaras.</dd></div>
+      <div><dt>Accesos</dt><dd>Una escalinata ventral que se despliega del vientre al 60% del largo, dos puertas laterales en la raíz de las alas y un puerto de acoplamiento dorsal cerca de la cola para conectar con estaciones orbitales.</dd></div>
+      <div><dt>Tren de aterrizaje</dt><dd>Triciclo retráctil, el mismo en los dos planetas: la nave despega y aterriza en pista en la Tierra y en Marte. Como el aire de Marte es tan delgado, ahí la sostienen además seis cohetes en el vientre, en dos filas de tres, durante los últimos minutos.</dd></div>
+      <div><dt>Luces</dt><dd>Línea continua verde aurora en todo el borde de ataque, luces de navegación en las puntas y la ranura de los láseres como «firma» luminosa trasera.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- RLR · materiales -->
+<section id="materiales" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">Materiales</p>
+    <h2>Cada zona, el material que resuelve su problema</h2>
+    <p class="lede chico">Calor en el vientre y la nariz, polvo al frente, radiación alrededor de la gente, y ligereza en todo.</p>
+    <div class="tabla-env">
+    <table class="mat">
+      <thead><tr><th>Zona</th><th>Material</th><th>Por qué</th></tr></thead>
+      <tbody>
+        <tr><td>Estructura primaria (costillas y largueros)</td><td>Compuesto de nanotubos de carbono; uniones en aluminuro de titanio</td><td>Más resistente que el acero a una fracción del peso</td></tr>
+        <tr><td>Nariz y bordes de ataque</td><td>Cerámicas de ultra-alta temperatura (carburo de hafnio, diboruro de zirconio)</td><td>Aguantan más de 2,500 °C al entrar en atmósfera</td></tr>
+        <tr><td>Vientre</td><td>Carbono-carbono reforzado bajo losetas cerámicas negras</td><td>Escudo térmico reutilizable para cada entrada</td></tr>
+        <tr><td>Lomo y alas (radiadores)</td><td>Paneles radiadores con capa reflectora solar óptica</td><td>Rebotan la luz del Sol y emiten el calor de los motores en infrarrojo</td></tr>
+        <tr><td>Escudo anti-polvo (nariz y cola)</td><td>Escudo Whipple multicapa: láminas separadas por vacío</td><td>La primera capa pulveriza el grano y las siguientes absorben la nube</td></tr>
+        <tr><td>Piel exterior</td><td>Polímero autorreparable sobre el compuesto</td><td>Sella solo los micro-impactos</td></tr>
+        <tr><td>Blindaje de radiación</td><td>Tanques de agua alrededor de las cubiertas + polietileno con boro</td><td>El hidrógeno frena partículas; el agua es blindaje y reserva a la vez</td></tr>
+        <tr><td>Domo Estelar, óculo y ventanas</td><td>ALON (cristal de aluminio) en tres capas, con película de oro</td><td>Transparente, tres veces más duro que el vidrio; el oro bloquea infrarrojo</td></tr>
+        <tr><td>Paneles interiores</td><td>Compuesto de bambú y micelio</td><td>Ligero, cálido al tacto, de aspecto natural</td></tr>
+        <tr><td>Tapicería y alfombras</td><td>Lana merino y lana técnica</td><td>La lana es retardante de fuego por naturaleza; ya se usa en asientos de avión</td></tr>
+        <tr><td>Superficies de contacto</td><td>Aluminio anodizado champagne y cerámica mate</td><td>Premium, fácil de limpiar, sin brillos que cansen la vista</td></tr>
+        <tr><td>Termas</td><td>Láminas delgadas de basalto, cedro y cerámica antiderrapante</td><td>La piedra guarda calor y la madera resiste el vapor</td></tr>
+        <tr><td>Santuario</td><td>Fieltro de lana y madera clara</td><td>Absorben el sonido hasta dejar la sala en silencio</td></tr>
+        <tr><td>Clínica</td><td>Cerámica sin juntas y aleación de cobre en manijas y barandales</td><td>El cobre elimina microbios por contacto; sin juntas no hay dónde se escondan</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · colores -->
+<section id="colores" class="seccion">
+  <div class="ancho">
+    <p class="ceja">Colores y acabados</p>
+    <h2>Blanca arriba, negra abajo, una sola línea iridiscente entre ambos mundos</h2>
+    <p class="lede chico">Cada color tiene una razón térmica, no solo de imagen: el blanco refleja el Sol, el negro es el escudo térmico y el oro bloquea infrarrojo.</p>
+    <h3 class="sub">Exterior</h3>
+    <ul class="paleta">
+      <li><i style="background:#F2F0EA"></i><b>Blanco perla cerámico, satinado</b><code>#F2F0EA</code><span>Todo el lomo y la cara superior de las alas. Refleja la luz solar; es la capa reflectora de los radiadores.</span></li>
+      <li><i style="background:#121315;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)"></i><b>Negro obsidiana mate</b><code>#121315</code><span>Vientre, nariz y bordes de ataque. Color natural de la cerámica térmica.</span></li>
+      <li><i style="background:linear-gradient(90deg,#0E7C61,#1FB5A8,#3A6FD8)"></i><b>Aurora iridiscente</b><code>#0E7C61 → #1FB5A8 → #3A6FD8</code><span>Línea de 15 cm donde se encuentran blanco y negro, de la nariz a las puntas. Color estructural (nanoestructura, como un ala de mariposa): no se decolora con la radiación UV.</span></li>
+      <li><i style="background:#C9A24A"></i><b>Oro champagne</b><code>#C9A24A</code><span>Película del Domo y de las ventanas, filete fino alrededor del Domo. Bloquea el infrarrojo del Sol.</span></li>
+      <li><i style="background:#CFF6FF;box-shadow:0 0 18px #CFF6FF88"></i><b>Brillo de la ranura</b><code>#CFF6FF</code><span>Ventana de los láseres en la cola. Firma luminosa de la nave.</span></li>
+    </ul>
+    <div class="identidad">
+      <img src="/emblema.svg" alt="Emblema de AURELIA: una A formada por la silueta de la nave dentro de un anillo" width="120" height="120" loading="lazy">
+      <p><b>Identidad.</b> El nombre AURELIA en letras finas y muy espaciadas de titanio color champagne, embutidas a ras del casco sobre el lomo, cerca de la cola. Al lado va el emblema: una A formada por la silueta de la nave vista desde arriba, dentro de un anillo fino. Matrícula AUR-300-01 en el vientre, en gris grafito, apenas visible.</p>
+    </div>
+    <h3 class="sub">Interior</h3>
+    <ul class="paleta">
+      <li><i style="background:#EDE6D8"></i><b>Marfil lana</b><code>#EDE6D8</code><span>Paredes, tapicería de cabinas.</span></li>
+      <li><i style="background:#6B4A33"></i><b>Nogal (tono del bambú)</b><code>#6B4A33</code><span>Paneles, mesas, pasamanos.</span></li>
+      <li><i style="background:#2B2D31;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)"></i><b>Grafito</b><code>#2B2D31</code><span>Pisos, marcos, controles.</span></li>
+      <li><i style="background:#1FB5A8"></i><b>Aurora</b><code>#1FB5A8</code><span>Acentos mínimos: cojines, líneas de luz de piso, señalética.</span></li>
+      <li><i style="background:#C9A24A"></i><b>Champagne</b><code>#C9A24A</code><span>Detalles metálicos, numeración de suites.</span></li>
+    </ul>
+    <p class="nota-luz"><b>Luz:</b> LED circadiano que imita un día terrestre: blanco frío de 5,000 K en la «mañana», cálido de 2,700 K en la «tarde» y ámbar tenue de noche. En un viaje sin amaneceres, la luz es el reloj del cuerpo.</p>
+  </div>
+</section>
+
+<!-- RLR · detalles -->
+<section id="detalles" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">Detalles exteriores</p>
+    <h2>Nada está ahí sin una razón</h2>
+    <p class="lede chico">Tres reglas guían cada detalle, como en un Ferrari: nada está ahí sin una razón, todo lo que se ve está alineado con algo, y lo que no se ve está terminado igual que lo visible. Cada pieza cumple una función y, además, se ve bien haciéndolo.</p>
+    <figure class="foto ancha">
+      <picture><source type="image/webp" srcset="/img/nariz-960.webp 960w, /img/nariz-1600.webp 1600w, /img/nariz-2400.webp 2400w" sizes="(min-width: 1200px) 1140px, 100vw"><img width="1600" height="900" src="/img/nariz-1600.webp" alt="La nariz de AURELIA-300: aguja de cerámica negra con la punta tallada que destella con el Sol" loading="lazy"></picture>
+      <figcaption>La nariz tallada como gema: 24 facetas pulidas que atrapan la luz del Sol antes que cualquier otra parte.</figcaption>
+    </figure>
+    <div class="tres">
+      <div>
+        <h3>Las alas</h3>
+        <dl class="piezas compactas">
+          <div><dt>La línea aurora como pincelada</dt><dd>Nace en la nariz como un hilo de 2 mm, se abre a 15 cm en la raíz de las alas y vuelve a afinarse a 2 mm en cada punta. Vista desde arriba parece un solo trazo de pincel.</dd></div>
+          <div><dt>Venas de hoja</dt><dd>Los conductos de calor bajo los radiadores se ramifican como las venas de una hoja, la forma más eficiente de repartir un fluido. En la sombra del espacio, cuando la fusión trabaja, esas venas brillan apenas en dorado sobre el blanco.</dd></div>
+          <div><dt>Piel de tiburón</dt><dd>Micro-surcos de 0.1 mm alineados con el flujo de aire, que reducen la fricción en atmósfera. De lejos no se notan; con luz rasante aparece un satinado fino que es la firma de la nave.</dd></div>
+          <div><dt>Borde de salida sin rendijas</dt><dd>Los elevones no tienen bisagras ni huecos: son piel flexible que se curva («ala adaptable», que la NASA ya voló en pruebas). El ala se ve de una sola pieza aunque se esté moviendo.</dd></div>
+          <div><dt>Winglets de pluma de búho</dt><dd>El borde trasero de cada winglet tiene un aserrado de 3 mm, copiado de las plumas del búho, que vuela en silencio. En atmósfera reduce el silbido del aire en las puntas.</dd></div>
+          <div><dt>El pliegue de los winglets</dt><dd>Se levantan y se aplanan en 8 segundos exactos, sincronizados, con el mecanismo oculto. Al terminar se oye un clic suave y amortiguado, afinado a propósito.</dd></div>
+          <div><dt>Las puntas de cristal</dt><dd>Cada ala termina en una gota de cristal de aluminio de 40 cm donde muere la línea aurora. Dentro van las luces de navegación: roja a la izquierda y verde a la derecha, sin ningún foco visible.</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3>El casco</h3>
+        <dl class="piezas compactas">
+          <div><dt>Juntas alineadas a un solo punto</dt><dd>Todas las uniones entre paneles siguen líneas que salen de la punta de la nariz, como las varillas de un abanico. La separación entre paneles es de 0.8 mm en toda la nave.</dd></div>
+          <div><dt>Escamas que se hacen pequeñas</dt><dd>Las losetas negras del vientre son hexagonales y bajan de 30 cm en la cola a 5 cm en la nariz, donde el calor es mayor. La función dibuja un degradado, como escamas de reptil.</dd></div>
+          <div><dt>Nariz tallada como gema</dt><dd>La punta de cerámica tiene 24 facetas pulidas, como un diamante en corte de brillante.</dd></div>
+          <div><dt>El aro del Domo</dt><dd>Una sola pieza de titanio maquinada de un bloque, sin soldaduras, con acabado champagne. Por dentro, invisible desde afuera, lleva grabadas la fecha y las coordenadas del primer despegue.</dd></div>
+          <div><dt>Letras embutidas</dt><dd>El nombre AURELIA va en titanio incrustado a ras del casco, no pintado. La tipografía, Aurelia Sans, se diseñó solo para esta nave y se usa también en toda la señalética interior.</dd></div>
+          <div><dt>El puerto de acoplamiento como reloj</dt><dd>El anillo del puerto dorsal tiene 12 marcas grabadas, como el bisel de un reloj de lujo, que la tripulación usa para alinear el acople.</dd></div>
+          <div><dt>Tren de aterrizaje</dt><dd>Rines de titanio forjado y amortiguadores pulidos a espejo. Por dentro de las compuertas va el emblema en relieve: solo se ve cuando la nave está en tierra.</dd></div>
+          <div><dt>Pátina de vuelo</dt><dd>Con cada entrada a la atmósfera, el calor tiñe el filo de los bordes de ataque con un tornasol bronce, igual que el titanio cuando se calienta. Está calculado para que la nave envejezca bonito.</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3>Luz y sonido</h3>
+        <dl class="piezas compactas">
+          <div><dt>La respiración</dt><dd>En reposo, la ranura de los láseres late muy despacio, a 12 respiraciones por minuto, el ritmo de una persona tranquila.</dd></div>
+          <div><dt>El encendido</dt><dd>Antes de la primera perla, la luz nace en el centro de la ranura y corre hacia los extremos en 3 segundos. Por dentro suena un solo acorde suave en La (A de Aurelia).</dd></div>
+          <div><dt>El saludo</dt><dd>Cuando empieza el abordaje, la línea aurora recorre una vez toda la nave, de la nariz a las puntas de las alas.</dd></div>
+          <div><dt>La escalinata</dt><dd>Cada escalón se ilumina en verde aurora justo al pisarlo, y el pasamanos de nogal se mantiene a 32 °C, la temperatura de la piel.</dd></div>
+          <div><dt>Una firma por motor</dt><dd>Cada uno de los seis motores, cuatro de aire y dos de fusión, lleva una placa con la firma de la ingeniera o el ingeniero que lo calibró, como hacen los grandes fabricantes con sus motores.</dd></div>
+        </dl>
+      </div>
+    </div>
+    <figure class="foto ancha">
+      <picture><source type="image/webp" srcset="/img/puerto-960.webp 960w, /img/puerto-1600.webp 1600w, /img/puerto-2400.webp 2400w" sizes="(min-width: 1200px) 1140px, 100vw"><img width="1600" height="900" src="/img/puerto-1600.webp" alt="Cerca de la cola: el nombre AURELIA en titanio incrustado, el emblema y el puerto de acoplamiento con su bisel de 12 marcas" loading="lazy"></picture>
+      <figcaption>Cerca de la cola: el nombre en titanio incrustado a ras del casco, el emblema y el puerto de acoplamiento con su bisel de 12 marcas, como el de un reloj. Atrás, las venas de hoja bajo los radiadores.</figcaption>
+    </figure>
+    <figure class="foto ancha">
+      <picture><source type="image/webp" srcset="/img/noche-960.webp 960w, /img/noche-1600.webp 1600w, /img/noche-2560.webp 2560w" sizes="(min-width: 1200px) 1140px, 100vw"><img width="1600" height="900" src="/img/noche-1600.webp" alt="AURELIA-300 en la sombra de la Tierra: las venas de hoja brillan en dorado y la línea aurora en verde, sobre las luces de las ciudades" loading="lazy"></picture>
+      <figcaption>En la sombra de la Tierra, con el amanecer orbital en el horizonte: las venas de hoja brillan apenas en dorado y la línea aurora dibuja el borde de ataque.</figcaption>
+    </figure>
+
+    <p class="ceja separada">Detalles interiores</p>
+    <h2>Todo lo que se toca está tibio</h2>
+    <p class="lede chico">Todo lo que se mueve lo hace en silencio y cada cosa tiene su lugar. Esto último es más que orden: dos veces por viaje el piso se vuelve pared, y en el arco, en el muelle y en El Volteo todo flota.</p>
+    <div class="tres">
+      <div>
+        <h3>Tacto</h3>
+        <ul class="lista">
+          <li><b>Nada frío bajo la mano.</b> Pasamanos, manijas y brazos de asiento son de nogal, lana o metal templado a 32 °C. Las superficies frías (piedra, cerámica) solo están donde no se tocan.</li>
+          <li><b>Manijas para la palma.</b> Cada manija está maquinada en aluminio champagne con la forma de una mano cerrada y una pequeña muesca para el pulgar. No hay un solo plástico al alcance de la mano en toda la nave.</li>
+          <li><b>Costuras contadas.</b> La tapicería de lana lleva costura de contraste en hilo aurora, con puntadas cada 4 mm exactos, iguales en los 2,000 asientos y cabeceras.</li>
+          <li><b>Madera espejada.</b> Los paneles de nogal se cortan en pares, así que la veta de un lado refleja la del otro, como en los interiores de los autos de lujo.</li>
+        </ul>
+        <h3>Cada cosa en su lugar</h3>
+        <ul class="lista">
+          <li>Cada objeto tiene un hueco, un imán o un nicho propio. Al voltearse el piso o en ingravidez nada se cae y nada vuela.</li>
+          <li>Las alfombras y acabados están pensados para verse bien en dos orientaciones: como piso en crucero y como pared en atmósfera.</li>
+          <li>Los asientos-cuna giran en 12 segundos, sin ruido. Una línea de luz avisa 5 segundos antes de que empiecen a moverse.</li>
+          <li>La vajilla tiene base magnética y los vasos llevan estrías internas para beber en gravedad cero, como la taza de espresso que ya se usó en la Estación Espacial.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Luz, sonido y aroma</h3>
+        <ul class="lista">
+          <li><b>Luz sin focos.</b> Toda la iluminación es indirecta: ningún pasajero ve una fuente de luz, solo superficies iluminadas. En una emergencia, las líneas de piso cambian de aurora a blanco y marcan el camino a la cápsula de escape más cercana.</li>
+          <li><b>Acústica por espacio.</b> Cada sala tiene su propia afinación. En el Comedor oyes tu mesa pero no la de al lado, el Santuario apaga el eco casi por completo y en el Auditorio la música suena como en sala de conciertos.</li>
+          <li><b>Puertas que no azotan.</b> Todas cierran solas con amortiguador magnético y un sonido sordo y profundo, afinado como el cierre de puerta de un auto de lujo.</li>
+          <li><b>El aroma de Aurelia.</b> Una fragancia propia de cedro, bergamota y té blanco, muy tenue, en las áreas comunes. Las Termas huelen a eucalipto, y las cabinas no huelen a nada salvo que el pasajero lo elija.</li>
+        </ul>
+        <h3>Escondidos <small>solo para quien los busca</small></h3>
+        <ul class="lista">
+          <li>La escalera del núcleo tiene un pasamanos de nogal continuo que recorre las 22 cubiertas sin una sola unión visible.</li>
+          <li>Bajo cada asiento del Auditorio hay grabada una estrella distinta del catálogo, con su nombre.</li>
+          <li>El acorde en La del encendido se repite, casi inaudible, cuando la nave toca suelo marciano.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Objetos y rituales</h3>
+        <ul class="lista">
+          <li><b>La llave de basalto.</b> Cada pasajero recibe una piedra de basalto pulido, del tamaño de un guijarro, con su número de cabina grabado. Abre su puerta y sus servicios, y al final del viaje se la lleva de recuerdo.</li>
+          <li><b>Dos relojes.</b> Cada cabina tiene dos carátulas: la hora de la Tierra y la hora de Marte, donde el día dura 24 horas y 39 minutos. A mitad del viaje, la carátula de Marte pasa a ser la principal.</li>
+          <li><b>Tu cielo en la ventana.</b> Al entrar por primera vez, la ventana virtual muestra el cielo sobre la ciudad de cada pasajero en ese momento. Luego cambia a la vista en vivo de la nave.</li>
+          <li><b>Un pedazo de Marte.</b> La barra del Mirador tiene incrustada una lámina de meteorito marciano real: lo primero de Marte que tocas va contigo en el viaje.</li>
+          <li><b>Sábanas y toallas.</b> Algodón orgánico y bambú. Las toallas siempre están tibias y el agua sale caliente desde el primer segundo.</li>
+          <li><b>Pensado también para niños.</b> Pasamanos y apagadores a su altura en todas las áreas comunes, además de los de adulto.</li>
+        </ul>
+        <h3>Cubierta Ejecutiva</h3>
+        <ul class="lista">
+          <li><b>La mesa que es mapa.</b> La mesa de la Sala de Decisiones tiene incrustada en basalto la trayectoria Tierra–Marte, grabada en oro. Un punto de luz se mueve sobre ella y muestra en tiempo real dónde va la nave.</li>
+          <li><b>Escritorio de un solo árbol.</b> Las cubiertas de las dos oficinas salen del mismo tronco de nogal, cortado en espejo: la veta continúa de una oficina a la otra a través de la Sala.</li>
+          <li><b>Cero cables.</b> Carga inalámbrica bajo la madera y conexiones ocultas en cajones que se abren con un toque.</li>
+          <li><b>Un botón físico de privacidad</b> en cada oficina: con un toque apaga cámaras y micrófonos, y una luz ámbar confirma que nadie escucha.</li>
+          <li><b>El ojo de buey.</b> La única ventana real privada está enmarcada en el mismo titanio champagne del Domo, con la fecha de primer despegue grabada por dentro.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--siguiente-->
+<nav class="siguiente" aria-label="Seguir leyendo">
+  <div class="ancho">
+    <a class="ant" href="/"><span>← Anterior</span><b>Inicio</b></a>
+    <a class="sig" href="/mision"><span>Sigue →</span><b>Misión</b></a>
+  </div>
+</nav>
+<!--/siguiente-->
+
+</main>
+
+<!--pie-->
+<footer class="pie">
+  <div class="ancho">
+    <div class="pie-marca"><img src="/emblema.svg" alt="" width="40" height="40"><div><b>AURELIA-300</b><span>La aeronave interplanetaria Tierra–Marte · diseño conceptual, diciembre de 2026</span></div></div>
+    <nav class="pie-mapa" aria-label="Mapa del sitio">
+      <div><h2>La nave</h2><ul><li><a href="/nave" aria-current="page">La nave</a></li><li><a href="/nave#visor">Visor 3D</a></li><li><a href="/galeria">Galería</a></li><li><a href="/renders">Adentro · 20 escenas</a></li></ul></div>
+      <div><h2>El viaje</h2><ul><li><a href="/#trailer">Tráiler</a></li><li><a href="/mision">Misión</a></li><li><a href="/motores">Motores</a></li><li><a href="/motor">El motor a fondo</a></li></ul></div>
+      <div><h2>A bordo</h2><ul><li><a href="/interior">Interior</a></li><li><a href="/interior#ritmo">Las 84 horas</a></li><li><a href="/a-bordo">A bordo</a></li><li><a href="/a-bordo#cuidado">Salud y cuidado</a></li></ul></div>
+      <div><h2>Más</h2><ul><li><a href="/maqueta">Imprímela en 3D</a></li><li><a href="/notas">Notas y prompts</a></li><li><a href="/AURELIA-300.pdf" download="AURELIA-300 · La aeronave interplanetaria Tierra–Marte · 2026-12-06 11h44.pdf">Documento original (PDF · 0.6 MB)</a></li><li><a href="/en/ship" hreflang="en" lang="en" data-idioma="en">English version</a></li></ul></div>
+    </nav>
+    <p class="pie-creditos">Un proyecto de Ricardo López Reyero. Texturas de la Tierra y Marte: NASA. Tipografía Jost (SIL Open Font License). · <a href="https://capitaltorreon.com">capitaltorreon.com</a></p>
+  </div>
+</footer>
+<!--/pie-->
+
+<script src="/sitio.js" defer></script>
+<script type="module" src="/js/visor.js"></script>
+<div data-login-ct style="position:fixed;top:12px;right:12px;z-index:9999"></div>
+<script src="https://login.capitaltorreon.com/login.js" defer></script>
+</body>
+</html>
+<!-- RLR · Ricardo López Reyero -->

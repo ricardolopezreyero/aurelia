@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<!-- RLR · AURELIA-300 · Ricardo López Reyero -->
+<html lang="es-MX" data-rev="181218">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Misión · AURELIA-300</title>
+<meta name="description" content="Cómo viaja AURELIA-300 de la Tierra a Marte: fases del vuelo, tiempos y una calculadora del viaje a 1 g.">
+<meta name="author" content="Ricardo López Reyero">
+<meta name="rev" content="181218">
+<meta name="theme-color" content="#050607">
+<link rel="canonical" href="https://aurelia.capitaltorreon.com/mision">
+<!--alternos-->
+<link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/mision">
+<link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/mission">
+<link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/mision">
+<!--/alternos-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AURELIA-300">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://aurelia.capitaltorreon.com/mision">
+<meta property="og:title" content="Misión · AURELIA-300">
+<meta property="og:description" content="Cómo viaja AURELIA-300 de la Tierra a Marte: fases del vuelo, tiempos y una calculadora del viaje a 1 g.">
+<meta property="og:image" content="https://aurelia.capitaltorreon.com/img/tarjeta.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Misión · AURELIA-300">
+<meta name="twitter:description" content="Cómo viaja AURELIA-300 de la Tierra a Marte: fases del vuelo, tiempos y una calculadora del viaje a 1 g.">
+<meta name="twitter:image" content="https://aurelia.capitaltorreon.com/img/tarjeta.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fuentes/Jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+
+<!--barra-->
+<header class="barra" data-barra>
+  <a class="marca" href="/" aria-label="AURELIA-300, inicio">
+    <img src="/emblema.svg" alt="" width="28" height="28"><span>AURELIA-300</span>
+  </a>
+  <nav class="menu" aria-label="Secciones">
+    <a href="/nave">La nave</a>
+    <a href="/mision" aria-current="page">Misión</a>
+    <a href="/motores">Motores</a>
+    <a href="/interior">Interior</a>
+    <a href="/galeria">Galería</a>
+    <a href="/maqueta">Imprímela</a>
+  </nav>
+  <div class="tam" role="group" aria-label="Idioma y tamaño del texto">
+    <a class="idioma" href="/en/mission" hreflang="en" lang="en" data-idioma="en" aria-label="Read this page in English">EN</a>
+    <button type="button" data-tam="-1" aria-label="Texto más chico">A−</button>
+    <button type="button" data-tam="1" aria-label="Texto más grande">A+</button>
+  </div>
+</header>
+<!--/barra-->
+
+<main id="inicio">
+
+<!-- RLR · cabecera de página -->
+<section class="cabecera">
+  <picture>
+    <source type="image/webp" srcset="/img/marte-960.webp 960w, /img/marte-1600.webp 1600w, /img/marte-2560.webp 2560w" sizes="100vw">
+    <img width="1600" height="900" src="/img/marte-1600.webp" alt="Marte visto desde la nave al llegar" fetchpriority="high">
+  </picture>
+  <div class="cabecera-texto">
+    <p class="ceja">La misión</p>
+    <h1>Misión</h1>
+    <p class="entrada">Acelerar a 1&nbsp;g la mitad del camino y frenar la otra mitad: de la Tierra a Marte en unos dos días, cuando los planetas se acercan.</p>
+  </div>
+</section>
+
+<!-- RLR · misión -->
+<section id="mision" class="seccion">
+  <div class="ancho">
+    <p class="ceja">Perfil de misión</p>
+    <h2>Acelerar a 1&nbsp;g la mitad del camino y frenar la otra mitad</h2>
+    <p class="lede chico">Así el viaje dura días en vez de los ~7 meses de una misión actual, y los pasajeros sienten peso normal casi todo el trayecto: la aceleración es la gravedad artificial.</p>
+
+    <div class="calc">
+      <div class="calc-entrada">
+        <label for="dist">Distancia Tierra–Marte <output id="dist-o">78</output><span class="u">millones de km</span></label>
+        <input id="dist" type="range" min="55" max="400" step="1" value="78">
+        <div class="marcas-r"><span>55</span><span>225</span><span>400</span></div>
+      </div>
+      <div class="calc-salida">
+        <div><span class="u">Con el IMA, siempre a 1&nbsp;g</span><b id="c-dias">2.1</b><span class="u">días</span><small id="c-horas">50 horas</small></div>
+        <div><span class="u">Con el motor real</span><b id="c-real">2.1</b><span class="u">días</span><small id="c-real-g">a 1.00 g</small></div>
+        <div class="calc-ancho"><span class="u">Velocidad máxima con el IMA</span><b id="c-vel">875</b><span class="u">km/s</span><small id="c-luz">0.29 % de la velocidad de la luz</small></div>
+      </div>
+      <p class="formula">tiempo = 2 × √(distancia ÷ aceleración) · velocidad máxima = √(distancia × aceleración), a mitad de camino. El motor real sostiene 1&nbsp;g hasta unos 85 millones de km; más lejos le faltan potencia y perlas (ver <a href="/motores#propulsion">Motores</a>).</p>
+    </div>
+
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>Posición de los planetas</th><th>Distancia</th><th>Duración con el IMA (1&nbsp;g)</th><th>Velocidad máxima (a mitad de camino)</th><th>Motor real</th></tr></thead>
+      <tbody>
+        <tr><td>Máximo acercamiento (raro)</td><td>55 millones de km</td><td>1.7 días</td><td>735 km/s</td><td>1.7 días a 1&nbsp;g</td></tr>
+        <tr><td>Ventana favorable</td><td>78 millones de km</td><td>2.1 días</td><td>875 km/s</td><td>2.1 días a 1&nbsp;g</td></tr>
+        <tr><td>Distancia promedio</td><td>225 millones de km</td><td>3.5 días</td><td>1,485 km/s</td><td>5.5 días a 0.40&nbsp;g</td></tr>
+        <tr><td>Lados opuestos del Sol (rodeándolo)</td><td>~400 millones de km</td><td>4.7 días</td><td>1,980 km/s</td><td>10 días a 0.22&nbsp;g</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="chico">Incluso a 1,980 km/s la nave va a menos de 0.7% de la velocidad de la luz, así que no hay efectos relativistas que diseñar.</p>
+
+    <h3 class="sub">Fases del vuelo</h3>
+    <ol class="fases">
+      <li><b>Despegue horizontal</b> desde pista (aeropuerto espacial) con los cuatro motores de aire, subida a Mach 5.5 y 26 km, y un salto sin motor hasta 119 km sobre el océano.</li>
+      <li><b>Encendido de la fusión</b> arriba de 100 km, salida a 1.2&nbsp;g y traslado a 0.3&nbsp;g hasta el muelle de agua, a 100,000 km, donde carga el agua y los núcleos del crucero.</li>
+      <li><b>Crucero de aceleración a 1&nbsp;g.</b> El «abajo» apunta hacia la cola: la nave es un edificio de 22 pisos volando de punta.</li>
+      <li><b>El Volteo</b> a mitad de camino: la fusión se apaga 10 minutos y la nave gira 180°. Diez minutos de ingravidez programada, convertidos en el momento estelar del viaje.</li>
+      <li><b>Crucero de frenado a 1&nbsp;g,</b> con la cola por delante.</li>
+      <li><b>Rampa marciana</b> (opcional): las últimas 12 horas el frenado baja a 0.38&nbsp;g, la gravedad de Marte, para que el cuerpo llegue ya adaptado. Añade unas horas al trayecto.</li>
+      <li><b>Entrada y aterrizaje en pista en Marte:</b> la fusión se apaga lejos del planeta y la nave entra planeando en el aire marciano. A 4 km de altura encienden seis cohetes en el vientre que la frenan y la sostienen, porque ese aire es tan delgado que las alas solas no alcanzan. Toca la pista casi plana, a 180 km/h, sobre su tren de aterrizaje.</li>
+    </ol>
+  </div>
+</section>
+
+<!--siguiente-->
+<nav class="siguiente" aria-label="Seguir leyendo">
+  <div class="ancho">
+    <a class="ant" href="/nave"><span>← Anterior</span><b>La nave</b></a>
+    <a class="sig" href="/motores"><span>Sigue →</span><b>Motores</b></a>
+  </div>
+</nav>
+<!--/siguiente-->
+
+</main>
+
+<!--pie-->
+<footer class="pie">
+  <div class="ancho">
+    <div class="pie-marca"><img src="/emblema.svg" alt="" width="40" height="40"><div><b>AURELIA-300</b><span>La aeronave interplanetaria Tierra–Marte · diseño conceptual, diciembre de 2026</span></div></div>
+    <nav class="pie-mapa" aria-label="Mapa del sitio">
+      <div><h2>La nave</h2><ul><li><a href="/nave">La nave</a></li><li><a href="/nave#visor">Visor 3D</a></li><li><a href="/galeria">Galería</a></li><li><a href="/renders">Adentro · 20 escenas</a></li></ul></div>
+      <div><h2>El viaje</h2><ul><li><a href="/#trailer">Tráiler</a></li><li><a href="/mision" aria-current="page">Misión</a></li><li><a href="/motores">Motores</a></li><li><a href="/motor">El motor a fondo</a></li></ul></div>
+      <div><h2>A bordo</h2><ul><li><a href="/interior">Interior</a></li><li><a href="/interior#ritmo">Las 84 horas</a></li><li><a href="/a-bordo">A bordo</a></li><li><a href="/a-bordo#cuidado">Salud y cuidado</a></li></ul></div>
+      <div><h2>Más</h2><ul><li><a href="/maqueta">Imprímela en 3D</a></li><li><a href="/notas">Notas y prompts</a></li><li><a href="/AURELIA-300.pdf" download="AURELIA-300 · La aeronave interplanetaria Tierra–Marte · 2026-12-06 11h44.pdf">Documento original (PDF · 0.6 MB)</a></li><li><a href="/en/mission" hreflang="en" lang="en" data-idioma="en">English version</a></li></ul></div>
+    </nav>
+    <p class="pie-creditos">Un proyecto de Ricardo López Reyero. Texturas de la Tierra y Marte: NASA. Tipografía Jost (SIL Open Font License). · <a href="https://capitaltorreon.com">capitaltorreon.com</a></p>
+  </div>
+</footer>
+<!--/pie-->
+
+<script src="/sitio.js" defer></script>
+<div data-login-ct style="position:fixed;top:12px;right:12px;z-index:9999"></div>
+<script src="https://login.capitaltorreon.com/login.js" defer></script>
+</body>
+</html>
+<!-- RLR · Ricardo López Reyero -->

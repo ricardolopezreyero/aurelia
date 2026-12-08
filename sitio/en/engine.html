@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<!-- RLR · AURELIA-300 · el motor a fondo · Ricardo López Reyero -->
+<html lang="en" data-rev="181218">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The AURELIA-300 Engine in Depth · how it is built and operated</title>
+<meta name="description" content="Everything the AURELIA-300 engine needs to work: the energy budget of each pulse, the twelve components with their numbers, how it starts and shuts down, what it does if something fails, and the exact target for everything still to be invented.">
+<meta name="author" content="Ricardo López Reyero">
+<meta name="theme-color" content="#050607">
+<link rel="canonical" href="https://aurelia.capitaltorreon.com/en/engine">
+<!--alternos-->
+<link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/motor">
+<link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/engine">
+<link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/motor">
+<!--/alternos-->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AURELIA-300">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://aurelia.capitaltorreon.com/en/engine">
+<meta property="og:title" content="The AURELIA-300 Engine in Depth">
+<meta property="og:description" content="The energy budget of each pulse, the twelve components, how it is operated, what it does if something fails, and what is still to be invented, with numbers.">
+<meta property="og:image" content="https://aurelia.capitaltorreon.com/img/tarjeta-motor.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Close-up of the AURELIA-300 tail: the air-breathing engine nacelles and the two fusion rings">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The AURELIA-300 Engine in Depth">
+<meta name="twitter:description" content="The energy budget of each pulse, the twelve components, how it is operated, what it does if something fails, and what is still to be invented, with numbers.">
+<meta name="twitter:image" content="https://aurelia.capitaltorreon.com/img/tarjeta-motor.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fuentes/Jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" imagesrcset="/img/motor-cerca-960.webp 960w, /img/motor-cerca-1600.webp 1600w, /img/motor-cerca-2400.webp 2400w" imagesizes="100vw">
+<link rel="stylesheet" href="/estilos.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"The AURELIA-300 Engine in Depth","author":{"@type":"Person","name":"Ricardo López Reyero"},"dateCreated":"2026-12-07","inLanguage":"en","image":"https://aurelia.capitaltorreon.com/img/tarjeta-motor.jpg"}</script>
+</head>
+<body>
+
+<!--barra-->
+<header class="barra" data-barra>
+  <a class="marca" href="/en/" aria-label="AURELIA-300, home">
+    <img src="/emblema.svg" alt="" width="28" height="28"><span>AURELIA-300</span>
+  </a>
+  <nav class="menu" aria-label="Sections">
+    <a href="/en/ship">The Ship</a>
+    <a href="/en/mission">Mission</a>
+    <a href="/en/engines">Engines</a>
+    <a href="/en/interior">Interior</a>
+    <a href="/en/gallery">Gallery</a>
+    <a href="/en/model">Print It</a>
+  </nav>
+  <div class="tam" role="group" aria-label="Language and text size">
+    <a class="idioma" href="/motor" hreflang="es" lang="es" data-idioma="es" aria-label="Leer esta página en español">ES</a>
+    <button type="button" data-tam="-1" aria-label="Smaller text">A−</button>
+    <button type="button" data-tam="1" aria-label="Larger text">A+</button>
+  </div>
+</header>
+<!--/barra-->
+
+<main id="inicio">
+
+<!-- RLR · portada -->
+<section class="portada">
+  <picture>
+    <source type="image/webp" srcset="/img/motor-cerca-960.webp 960w, /img/motor-cerca-1600.webp 1600w, /img/motor-cerca-2400.webp 2400w" sizes="100vw">
+    <img width="1600" height="900" src="/img/motor-cerca-1600.webp" alt="Close-up of the AURELIA-300 tail: two nacelles with four nozzles and the two fusion rings on their pylons" fetchpriority="high">
+  </picture>
+  <div class="portada-texto">
+    <p class="ceja">The Engine in Depth</p>
+    <h1>How it is built and operated</h1>
+    <p class="entrada">Everything the engine needs to work: the energy budget of each pulse, every component with its numbers, how it starts, what it does if something fails, and the exact target for what is still to be invented.</p>
+    <div class="acciones">
+      <a class="boton" href="#cuenta">Start with the numbers</a>
+      <a class="boton sec" href="/en/engines">The engines on the main page</a>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · resumen -->
+<section id="resumen" class="seccion">
+  <div class="ancho">
+    <p class="ceja">On one page</p>
+    <h2>An engine of small explosions, 20,000 per second</h2>
+    <div class="dos">
+      <p class="lede chico">AURELIA-300 carries two different kinds of engine. Four air-breathing engines take it off the runway and out of the atmosphere; two pulsed fusion engines take it to Mars. This page is the manual for both, with more weight on the fusion engine, which is the hard one.</p>
+      <p>Each fusion engine fires pea-sized fuel pellets at a focus behind a superconducting ring. Lasers ignite them; each one explodes with the energy of almost a ton of TNT, and the ring's field turns that explosion into thrust. In cruise, each engine does this 10,000 times per second. <b>On paper it works, with numbers that close on electricity and thrust, but not on heat:</b> with today's physics, the ship would take in 8,000 times more heat than it can reject. Below is the full budget and the exact target that would solve it.</p>
+    </div>
+    <div class="cifras">
+      <div><b>3.7 GJ</b><span class="u">per pulse in cruise</span><small>892 kg of TNT, every 100 microseconds per engine</small></div>
+      <div><b>3,050</b><span class="u">million pellets</span><small>over the 2.1 days of cruise: 624 t</small></div>
+      <div><b>15</b><span class="u">things to invent</span><small>each with its target and what exists today</small></div>
+    </div>
+    <ul class="indice">
+      <li><a href="#cuenta">The budget of one pulse</a></li>
+      <li><a href="#modos">What each mode demands</a></li>
+      <li><a href="#piezas">The twelve components</a></li>
+      <li><a href="#pulso">100 microseconds</a></li>
+      <li><a href="#operar">How it is operated</a></li>
+      <li><a href="#fallas">If something fails</a></li>
+      <li><a href="#aire">The air-breathing engine</a></li>
+      <li><a href="#logistica">What it needs on the ground</a></li>
+      <li><a href="#ruta">The roadmap to build it</a></li>
+      <li><a href="#inventar">What has to be invented</a></li>
+      <li><a href="#palancas">If a target is not met</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- RLR · la cuenta -->
+<section id="cuenta" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">The budget that rules everything</p>
+    <h2>Where the energy of one pulse goes</h2>
+    <p class="lede chico">The whole design comes from this budget. One cruise pulse releases 3.73 gigajoules. If every part has somewhere to go, the engine works; if one does not, it doesn't.</p>
+    <div class="corte-svg" data-svg="/img/pulso-energia.svg" aria-live="polite"></div>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>Part of the pulse</th><th>How much</th><th>Where it goes</th></tr></thead>
+      <tbody>
+        <tr><td>Exhaust</td><td>2.99 GJ · 80 %</td><td>Helium nuclei and the ice turned to plasma, pushed by the ring's field. This is the thrust.</td></tr>
+        <tr><td>Light and X-rays</td><td>0.71 GJ · 18.9 %</td><td>They leave the focus in all directions. 15 % hits the rings and the stern; the rest is lost to space.</td></tr>
+        <tr><td>Recovery</td><td>37 MJ · 1 %</td><td>The coil turns it into electricity for the lasers of the next pulse.</td></tr>
+        <tr><td>Neutrons</td><td>3.7 MJ · 0.1 %</td><td>Stopped by the shadow shield. It is small because the reaction is proton-boron.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="dos">
+      <div>
+        <h3>The electricity closes</h3>
+        <p>To ignite the pellet, the lasers deliver 3.73 MJ of light to the focus. That is one thousandth of the pulse: the target gain is 1,000. With lasers that turn 25 % of their electricity into light, that takes 14.9 MJ from the capacitors. The coil returns 37 MJ, and 33.6 MJ reach the capacitors. That is more than twice what is needed. In fact, taking 0.44 % of each pulse would be enough; the rest is left in the exhaust.</p>
+        <p class="chico">With both engines, that is 75 GW of laser light, 298 GW from the internal grid and 373 GW to spare. The ship makes its own electricity while the engine is running.</p>
+      </div>
+      <div>
+        <h3>The heat does not close</h3>
+        <p>Every second, with both engines in cruise, 2,115 GW of light and X-rays fall on the ship, plus 224 GW lost by the lasers and 75 GW from the coil. That is <b>2,414 GW</b>. The radiators reject 0.3 GW. <b>It is 8,072 times too much.</b></p>
+        <p>To make it fit, two things have to happen at once: the light that escapes from the focus toward the ship must be at most <b>13 parts per million</b> of the pulse energy, not today's 19 %, and the pellet gain must be <b>1.5 million</b>, or the lasers must waste far less. Neither is close. It is invention number one on this list.</p>
+      </div>
+    </div>
+    <p class="chico">Design targets used: pellet gain 1,000 · laser 25 % wall-plug to light · coil 1 % of the pulse, 90 % reaching the capacitors · the ship sees 15 % of the light from the focus · ring face up to 10 MW/m² · radiators of 299 MW at 1,250 K over 2,400 m² of the upper hull.</p>
+  </div>
+</section>
+
+<!-- RLR · modos -->
+<section id="modos" class="seccion">
+  <div class="ancho">
+    <p class="ceja">What each mode demands</p>
+    <h2>One engine, three ways to use it</h2>
+    <p class="lede chico">Power, pulse rate and pellet size change with the stage of the trip. The dial is the ice: more ice gives more thrust and a slower exhaust; less ice gives a very fast exhaust that uses almost no propellant.</p>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th></th><th>Departure</th><th>Transfer</th><th>Cruise</th></tr></thead>
+      <tbody>
+        <tr><td>Purpose</td><td>From 119 km to orbit, over the ocean</td><td>From orbit to the dock at 100,000 km</td><td>From the dock to Mars</td></tr>
+        <tr><td>Acceleration</td><td>1.2 g</td><td>0.3 g</td><td>1 g</td></tr>
+        <tr><td>Duration</td><td>8 min</td><td>3.2 h</td><td>2.1 days</td></tr>
+        <tr><td>Exhaust velocity</td><td>200 km/s</td><td>1,000 km/s</td><td>5,400 km/s</td></tr>
+        <tr><td>Jet power, both engines</td><td>1.7 TW</td><td>2.1 TW</td><td>60 → 43 TW</td></tr>
+        <tr><td>Thrust, both engines</td><td>17.1 MN</td><td>4.2 MN</td><td>22.1 MN</td></tr>
+        <tr><td>Pulses per second, each engine</td><td>2,000</td><td>3,000</td><td>10,000</td></tr>
+        <tr><td>Fusion energy per pulse</td><td>0.54 GJ · 128 kg of TNT</td><td>0.43 GJ · 104 kg of TNT</td><td>3.73 GJ · 892 kg of TNT</td></tr>
+        <tr><td>Core of each pellet</td><td>15 mg</td><td>12 mg</td><td>107 mg</td></tr>
+        <tr><td>Ice in each pellet</td><td>21.4 g</td><td>0.68 g</td><td>0.10 g</td></tr>
+        <tr><td>Pellet size</td><td>Ø 35 mm</td><td>Ø 11 mm</td><td>Ø 7.5 mm</td></tr>
+        <tr><td>Pellets per second, both engines</td><td>4,000</td><td>6,000</td><td>20,000</td></tr>
+        <tr><td>Mass flow out per second</td><td>85.7 kg</td><td>4.2 kg</td><td>4.1 kg</td></tr>
+        <tr><td>Pellets over the whole leg</td><td>1.95 million · 41 t</td><td>69 million · 47 t</td><td>3,050 million · 624 t</td></tr>
+        <tr><td>Laser light per pulse</td><td>0.54 MJ</td><td>0.43 MJ</td><td>3.73 MJ</td></tr>
+        <tr><td>Electricity recovered per pulse</td><td>5.4 MJ</td><td>4.3 MJ</td><td>37 MJ</td></tr>
+        <tr><td>Impulse on the ring per pulse</td><td>4,285 N·s</td><td>694 N·s</td><td>1,105 N·s</td></tr>
+        <tr><td>Spacing between pellets in flight</td><td>1 m</td><td>67 cm</td><td>20 cm</td></tr>
+        <tr><td>Heat on the ship</td><td>69 GW · 232× the radiators</td><td>84 GW · 282×</td><td>2,414 GW · 8,072×</td></tr>
+        <tr><td>Heat on the ring face</td><td>134× the limit</td><td>162×</td><td>4,657×</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="chico">The core barely changes between departure and transfer; what changes is the ice, from 21 grams to less than one. In cruise the core is seven times larger because the power is thirty times higher. The departure pellet weighs more than a ping-pong ball (2.7 g): it is almost all ice.</p>
+  </div>
+</section>
+
+<!-- RLR · piezas -->
+<section id="piezas" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">Component by component</p>
+    <h2>The twelve components of the fusion engine</h2>
+    <p class="lede chico">For each component: what it does, its numbers, how it would be built and what is still to be invented. The bar shows how close it is, from 1 (idea on paper) to 9 (flying).</p>
+    <div class="corte-svg" data-svg="/img/motor-fusion.svg" aria-live="polite"></div>
+
+    <article class="pieza" id="p-perla">
+      <h3><span class="pz-n">01</span>The pellet</h3>
+      <p>The fuel, in doses. A proton-boron core surrounded by ice. The core provides the energy; the ice provides the mass the exhaust pushes.</p>
+      <div class="pz-grid">
+        <div><h4>Numbers</h4><ul class="lista">
+          <li>Core: 107 mg in cruise, 15 mg at departure.</li>
+          <li>Ice: from 21.4 g to 0.1 g depending on the mode.</li>
+          <li>Mass held to ±1 %: a heavier pellet pushes sideways.</li>
+          <li>Per round trip: about 6,200 million.</li></ul></div>
+        <div><h4>How it is built</h4><p>The core is decaborane (B₁₀H₁₄) made with boron-11: a stable solid that already holds the hydrogen and the boron together. A thin capsule encloses it and holds the ice. It is made on the ground in sealed cartridges of thousands of cores; the ice is added on board, just before firing.</p></div>
+        <div><h4>What is still to be invented</h4><p>A pellet that ignites. No proton-boron pellet has ever been ignited. It needs a design that reaches a gain of 1,000, at temperatures about ten times higher than deuterium-tritium fuel.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:1"><i aria-hidden="true"></i>Readiness 1 of 9</p>
+    </article>
+
+    <article class="pieza" id="p-fabrica">
+      <h3><span class="pz-n">02</span>The pellet factory</h3>
+      <p>It takes cores from the cartridges, coats them with the exact layer of ice for the flight mode and delivers them to the injector already measured.</p>
+      <div class="pz-grid">
+        <div><h4>Numbers</h4><ul class="lista">
+          <li>20,000 pellets per second in cruise, 10,000 per engine.</li>
+          <li>2 kg of ice per second: it needs 1.3 MW of cooling.</li>
+          <li>At departure it would be 86 kg of ice per second and 57 MW of cooling.</li></ul></div>
+        <div><h4>How it is built</h4><p>Rotating molds at −40 °C that freeze water onto each core, a scale for every pellet and automatic rejection of any that fall outside ±1 %. <b>Departure and transfer pellets are made on the ground:</b> 71 million, in cold cartridges. That way the onboard factory only runs in cruise, using water from the dock.</p></div>
+        <div><h4>What is still to be invented</h4><p>The rate. Fusion lab targets are made by hand, a few per day; power plant designs call for about 10 per second. Here it is 20,000: about 2,000 times more.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:2"><i aria-hidden="true"></i>Readiness 2 of 9</p>
+    </article>
+
+    <article class="pieza" id="p-canon">
+      <h3><span class="pz-n">03</span>The pellet injector</h3>
+      <p>An electromagnetic launcher that fires each pellet at the focus with an aim of a fraction of a millimeter.</p>
+      <div class="pz-grid">
+        <div><h4>Numbers</h4><ul class="lista">
+          <li>10,000 shots per second per engine, at 2 km/s.</li>
+          <li>Arrival at the focus within ±20 microns.</li>
+          <li>When one pellet explodes, the next is 20 cm away.</li></ul></div>
+        <div><h4>How it is built</h4><p>Coils in series that push a light sabot, which separates before the muzzle. Optical sensors track each pellet in flight and correct the laser timing, not the pellet. The pellet behind travels inside a shielded tube until the last instant, so the flash of the previous one does not reach it.</p></div>
+        <div><h4>What is still to be invented</h4><p>Test injectors fire a few pellets per second at about 400 m/s. This needs 10,000 times the rate and 5 times the speed. And the pellet has to survive passing 20 cm from an explosion: another reason the X-rays have to stay in the focus.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:2"><i aria-hidden="true"></i>Readiness 2 of 9</p>
+    </article>
+
+    <article class="pieza" id="p-laser">
+      <h3><span class="pz-n">04</span>The lasers</h3>
+      <p>They ignite the pellet. They compress and heat the core in billionths of a second.</p>
+      <div class="pz-grid">
+        <div><h4>Numbers</h4><ul class="lista">
+          <li>3.73 MJ of light per pulse in cruise; 0.54 MJ at departure.</li>
+          <li>75 GW of light with both engines, 298 GW from the internal grid.</li>
+          <li>Wall-plug efficiency: 25 %.</li>
+          <li>Waste heat: 224 GW.</li></ul></div>
+        <div><h4>How it is built</h4><p>Diode-pumped solid-state lasers, in repeated modules that are swapped like cartridges. Eight beams per ring. The energy comes from capacitors recharged by the recovery coil; the first pulse is fired from a startup bank charged from the ship's grid.</p></div>
+        <div><h4>What is still to be invented</h4><p>Three things at once. Energy: the world's largest laser delivers about 2 MJ, but only a few shots per day. Rate: diode-pumped lasers reach 10 shots per second at about 100 J. Efficiency: today, 10 % to 20 % in the lab. The gap is about 1,000 times in rate, 10,000 times in energy per shot and a factor of two in efficiency.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:2"><i aria-hidden="true"></i>Readiness 2 of 9</p>
+    </article>
+
+    <article class="pieza" id="p-optica">
+      <h3><span class="pz-n">05</span>The final optics</h3>
+      <p>The last parts that touch the light before the focus. They suffer the most: they face every explosion head-on.</p>
+      <div class="pz-grid">
+        <div><h4>Numbers</h4><ul class="lista">
+          <li>Eight per ring, aimed at the focus.</li>
+          <li>About 1,500 million explosions per engine on each cruise.</li></ul></div>
+        <div><h4>How it is built</h4><p>They cannot be glass: neutrons would darken it. They are metal mirrors that take the light at grazing incidence, as designed for laser fusion plants, with a shutter that opens only when the pulse passes. They are replaced at every stop, like the brake pads on a car.</p></div>
+        <div><h4>What is still to be invented</h4><p>A mirror that holds its aim after a billion hits of X-rays, neutrons and plasma debris. It has been tested in the lab in parts, not as a whole.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:2"><i aria-hidden="true"></i>Readiness 2 of 9</p>
+    </article>
+
+    <article class="pieza" id="p-anillo">
+      <h3><span class="pz-n">06</span>The superconducting ring</h3>
+      <p>The heart. Its field forms the magnetic cup that catches the explosion and sends it back out. It is the nozzle, and it does not wear out.</p>
+      <div class="pz-grid">
+        <div><h4>Numbers</h4><ul class="lista">
+          <li>20 tesla, 4.6 m in diameter, a tube 0.84 m thick.</li>
+          <li>The field pushes the ring outward with 159 MPa, about 1,600 atmospheres.</li>
+          <li>It stores about 2.6 GJ of magnetic energy.</li>
+          <li>It takes an impulse of 1,105 N·s, 10,000 times per second.</li>
+          <li>The focus sits 3.5 m from the tube.</li></ul></div>
+        <div><h4>How it is built</h4><p>Rare-earth oxide superconducting tape, the same used in the magnets MIT and CFS tested at 20 T in 2021, wound on a high-strength steel tube and cooled to 20 K with helium. It runs in persistent mode: it is charged once on the ground and needs no outside current. On the outside, the tungsten armor that faces the focus.</p></div>
+        <div><h4>What is still to be invented</h4><p>An open ring this size that withstands the fatigue of a billion impacts per trip. And the neutrons: each trip it receives 9 × 10²¹ per cm²; today's tapes lose their superconductivity at about 3 × 10¹⁸. It needs its own shield, a reduction of about 3,000 times, or a new superconductor.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:3"><i aria-hidden="true"></i>Readiness 3 of 9</p>
+    </article>
+
+    <article class="pieza" id="p-copa">
+      <h3><span class="pz-n">07</span>The magnetic cup</h3>
+      <p>It is not a part; it is the ring's field. The pellet's plasma compresses it, bounces off and leaves out the back.</p>
+      <div class="pz-grid">
+        <div><h4>Numbers</h4><ul class="lista">
+          <li>80 % of the pulse energy ends up in the exhaust.</li>
+          <li>The plasma leaves at 5,400 km/s in cruise.</li></ul></div>
+        <div><h4>How it is built</h4><p>The shape of the field is set by the ring; the field lines on the main page are calculated, not drawn. Fine-tuning is done by moving the focus a few millimeters: the thrust can be tilted to steer the ship with no moving parts.</p></div>
+        <div><h4>What is still to be invented</h4><p>Getting the plasma to detach from the field. Field lines close on themselves, and plasma that followed them would come back toward the ship. Detachment has been seen in small magnetic nozzle experiments; it has not been tested at this scale.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:2"><i aria-hidden="true"></i>Readiness 2 of 9</p>
+    </article>
+
+    <article class="pieza" id="p-bobina">
+      <h3><span class="pz-n">08</span>The recovery coil</h3>
+      <p>As the plasma compresses the field, it induces current in a coil. That current recharges the lasers for the next pulse.</p>
+      <div class="pz-grid">
+        <div><h4>Numbers</h4><ul class="lista">
+          <li>Designed for 1 % of the pulse: 37 MJ.</li>
+          <li>0.44 % is needed to close the electrical budget.</li>
+          <li>90 % of what it takes reaches the capacitors.</li></ul></div>
+        <div><h4>How it is built</h4><p>A cooled copper coil around the ring, separate from it, with solid-state switches that connect it only during the expansion. Its tuning decides how much is taken: every extra megajoule is one megajoule less in the exhaust and a bit more heat.</p></div>
+        <div><h4>What is still to be invented</h4><p>Scale and rate. Direct conversion from plasma to electricity has been tested in small pulsed machines. Here it is 37 MJ, 10,000 times per second.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:3"><i aria-hidden="true"></i>Readiness 3 of 9</p>
+    </article>
+
+    <article class="pieza" id="p-escudo">
+      <h3><span class="pz-n">09</span>The shadow shield</h3>
+      <p>A wedge at the stern between the focus and the people. Everything in front of it sits in its shadow.</p>
+      <div class="pz-grid">
+        <div><h4>Numbers</h4><ul class="lista">
+          <li>Without a shield, 20 m from the focus, the dose would be lethal in microseconds.</li>
+          <li>It has to be reduced about 10¹⁴ times to stay at 1 mSv per trip.</li>
+          <li>With water alone: 3.2 m. With tungsten, boron carbide and water: 2 m.</li></ul></div>
+        <div><h4>How it is built</h4><p>Layers: tungsten to slow fast neutrons and gamma rays, boron carbide to capture the slow ones, and the ship's water, which already surrounds the decks. This is known physics, from reactors and from the nuclear spacecraft designs of the 1960s.</p></div>
+        <div><h4>What is still to be invented</h4><p>Nothing new; it still has to be built at this scale and measured with a real engine behind it.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:4"><i aria-hidden="true"></i>Readiness 4 of 9</p>
+    </article>
+
+    <article class="pieza" id="p-radiador">
+      <h3><span class="pz-n">10</span>The radiators</h3>
+      <p>The ship's upper hull. There is no air in space: heat can only leave as infrared light.</p>
+      <div class="pz-grid">
+        <div><h4>Numbers</h4><ul class="lista">
+          <li>299 MW at 1,250 K over 2,400 m².</li>
+          <li>For today's heat load in cruise it would take 19 km², about 2,700 soccer fields.</li></ul></div>
+        <div><h4>How it is built</h4><p>Carbon-carbon panels with liquid-metal channels that collect heat from the lasers, the coil and the armor, and carry it to the upper hull. In independent segments: if one is punctured, it is isolated and the engine throttles down to what is left.</p></div>
+        <div><h4>What is still to be invented</h4><p>The Space Station rejects about 0.07 MW at about 300 K. Here it is 4,000 times more, at over 1,000 °C. And even that is not enough: the radiator only works if the focus stops heating the ship.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:3"><i aria-hidden="true"></i>Readiness 3 of 9</p>
+    </article>
+
+    <article class="pieza" id="p-pilones">
+      <h3><span class="pz-n">11</span>Pylons and dampers</h3>
+      <p>They carry the ring's thrust into the structure. Three titanium pylons per ring.</p>
+      <div class="pz-grid">
+        <div><h4>Numbers</h4><ul class="lista">
+          <li>11 MN of average thrust per engine in cruise.</li>
+          <li>Impacts at 10,000 per second; at departure, 2,000 impacts 4 times stronger.</li></ul></div>
+        <div><h4>How it is built</h4><p>At this rate the impacts feel like a hum. The ring's mass smooths them out, and tuned dampers remove the frequencies that would make the wing vibrate. When the rate changes between modes, the dangerous frequencies are crossed quickly.</p></div>
+        <div><h4>What is still to be invented</h4><p>No new physics: vibration and fatigue engineering, with long ground tests.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:4"><i aria-hidden="true"></i>Readiness 4 of 9</p>
+    </article>
+
+    <article class="pieza" id="p-control">
+      <h3><span class="pz-n">12</span>The engine's brain</h3>
+      <p>The system that decides every pulse: when to fire, how much ice to add, which way to push and when not to fire.</p>
+      <div class="pz-grid">
+        <div><h4>Numbers</h4><ul class="lista">
+          <li>The pellet travels 20 microns in 10 nanoseconds: that is the firing window.</li>
+          <li>20,000 decisions per second.</li></ul></div>
+        <div><h4>How it is built</h4><p>Dedicated electronics next to each ring, with three voting channels. If the pellet does not arrive where it should, the laser does not fire and the pellet keeps going. It splits thrust between the two engines to turn the ship, measures every pulse and tracks the fatigue of the ring and the optics.</p></div>
+        <div><h4>What is still to be invented</h4><p>Little at the core: synchronizing lasers to nanoseconds is already done. What is new is doing it with real pellets at this rate, with the radiation of the focus right next to it.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:4"><i aria-hidden="true"></i>Readiness 4 of 9</p>
+    </article>
+  </div>
+</section>
+
+<!-- RLR · ciclo del pulso -->
+<section id="pulso" class="seccion">
+  <div class="ancho">
+    <p class="ceja">100 microseconds</p>
+    <h2>What happens between one pulse and the next</h2>
+    <p class="lede chico">In cruise, each engine repeats this cycle 10,000 times per second, for two days.</p>
+    <div class="corte-svg" data-svg="/img/pulso-ciclo.svg" aria-live="polite"></div>
+    <ol class="leyenda">
+      <li><b>The pellet arrives.</b> It comes from the injector at 2 km/s. The sensors see it in the last few centimeters and calculate where it will be.</li>
+      <li><b>The lasers fire.</b> Eight beams, in a few nanoseconds, within the 10 ns window the pellet allows.</li>
+      <li><b>Ignition.</b> The core is compressed and reaches proton-boron fusion temperature. It releases 3.73 GJ.</li>
+      <li><b>The magnetic cup.</b> The plasma pushes the field against the ring in a few microseconds; the ring takes the impulse and the ship moves forward.</li>
+      <li><b>The coil collects.</b> The compressed field induces current; the capacitors recharge.</li>
+      <li><b>The plasma leaves.</b> It detaches from the field and heads aft at 5,400 km/s.</li>
+      <li><b>The field recovers.</b> The ring returns to its shape, the focus clears and the next pellet is already 20 cm away.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- RLR · operación -->
+<section id="operar" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">How it is operated</p>
+    <h2>From the hangar to Mars, step by step</h2>
+    <p class="lede chico">The engine has states, and each transition has conditions. None is skipped.</p>
+    <div class="corte-svg" data-svg="/img/motor-estados.svg" aria-live="polite"></div>
+
+    <h3 class="sub">On the ground</h3>
+    <ol class="vuelo parejo">
+      <li><span class="vt">Hangar</span><b>Cool and charge the rings</b><p>They are cooled to 20 K and charged to 20 T just once; after that they stay in persistent mode. While they are charged, no one comes within 58 m: that is where the field drops to 0.5 mT, the limit for pacemakers.</p></li>
+      <li><span class="vt">Hangar</span><b>Load cartridges</b><p>In go the departure pellets (1.95 million, 41 t) and transfer pellets (69 million, 47 t), made on the ground, plus the reserve cores.</p></li>
+      <li><span class="vt">Pad</span><b>Hydrogen and water</b><p>116 t of liquid hydrogen (1,632 m³) and 106 t of water. Liquefying that hydrogen takes about 1,274 MWh per flight.</p></li>
+      <li><span class="vt">Runway</span><b>Fusion off and safe</b><p>Lasers uncharged, injector locked, rings charged. The air-breathing engines take off.</p></li>
+    </ol>
+
+    <h3 class="sub">Ignition up high</h3>
+    <ol class="vuelo parejo">
+      <li><span class="vt">119 km</span><b>Conditions</b><p>Above 100 km, over the ocean, no crewed station above the horizon, the exhaust pointed away from Earth and the passengers seated in their cabins.</p></li>
+      <li><span class="vt">0 → 20 s</span><b>Ramp-up</b><p>First 10 pulses per second with the departure pellets. Every pulse is checked: position, energy, impulse on the ring. Then it climbs to 2,000 per second.</p></li>
+      <li><span class="vt">8 min</span><b>Departure at 1.2 g</b><p>21 g pellets, almost all water. Lots of thrust, slow exhaust: 200 km/s.</p></li>
+      <li><span class="vt">3.2 h</span><b>Transfer at 0.3 g</b><p>The cartridges switch to the transfer pellets. The ship climbs to the dock at 100,000 km.</p></li>
+    </ol>
+
+    <h3 class="sub">Dock and cruise</h3>
+    <ol class="vuelo parejo">
+      <li><span class="vt">Dock</span><b>Load and inspect</b><p>297 t of water, 326 t of cores, 214 t of liquid oxygen and 36 t of liquid hydrogen. The ring armor and the optics are inspected; worn ones are replaced.</p></li>
+      <li><span class="vt">Cruise</span><b>Ramp-up to 10,000</b><p>The onboard factory starts making pellets with 0.1 g of ice. Each engine climbs to 10,000 pulses per second.</p></li>
+      <li><span class="vt">Midway</span><b>The Flip</b><p>Both engines shut down. The ship turns 180° in 8 minutes with maneuvering thrusters of just 1 kN at the wingtips. About ten minutes of weightlessness. They restart, now braking.</p></li>
+      <li><span class="vt">Before Mars</span><b>Shutdown far out</b><p>Fusion shuts down far from the planet. Lasers discharged, injector locked. The rings stay charged for the return.</p></li>
+    </ol>
+    <p class="chico">The dial, in short: 21.4 g of ice at departure, 0.68 g in transfer and 0.1 g in cruise. With more ice the exhaust is slower and pushes harder; with less, it is faster and uses less. The same dial serves for emergencies, as shown below.</p>
+
+    <h3 class="sub">Maintenance</h3>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>How often</th><th>What</th></tr></thead>
+      <tbody>
+        <tr><td>Every pulse</td><td>The engine's brain measures position, energy and impulse. If anything falls outside the margin, the next pulse is not fired.</td></tr>
+        <tr><td>Every stop at the dock</td><td>Replacement of the final optics and of the armor plates that took the most. Inspection of pylons and dampers.</td></tr>
+        <tr><td>Every round trip</td><td>Inspection of the lasers module by module, the injector and the factory. Measurement of fatigue and of the accumulated dose in the rings.</td></tr>
+        <tr><td>When the numbers call for it</td><td>Full ring replacement, on the ground, with the ring discharged.</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · fallas -->
+<section id="fallas" class="seccion">
+  <div class="ancho">
+    <p class="ceja">If something fails</p>
+    <h2>What the ship does in each case</h2>
+    <p class="lede chico">Two rings, four air-breathing engines, six landing rockets and water to spare. The design is meant so that no single failure leaves the ship with no way to get there.</p>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>Failure</th><th>What happens</th><th>What the ship does</th></tr></thead>
+      <tbody>
+        <tr><td>A pellet does not ignite</td><td>One pulse in 10,000 is lost.</td><td>The next one arrives in 100 µs. If several fail in a row, the injector stops and is inspected.</td></tr>
+        <tr><td>A pellet arrives out of position</td><td>It would push sideways.</td><td>The laser does not fire; the pellet keeps going and leaves with the exhaust.</td></tr>
+        <tr><td>One of eight laser beams fails</td><td>Less energy at the focus.</td><td>The other seven make up for it; if more are lost, the engine lowers its pulse rate.</td></tr>
+        <tr><td>The ring loses superconductivity</td><td>Its 2.6 GJ of magnetic energy has to come out fast.</td><td>It is dumped into resistors in a few seconds. That engine shuts down; the other keeps running.</td></tr>
+        <tr><td>A radiator is punctured</td><td>Less capacity for heat rejection.</td><td>The segment is isolated and the engine throttles down to what is left.</td></tr>
+        <tr><td>Fusion does not ignite at 119 km</td><td>Without fusion, the ship cannot reach orbit.</td><td>It glides down, like an airplane with no engines, to the return runway.</td></tr>
+        <tr><td>An air-breathing engine fails on the runway</td><td>75 % of the thrust remains.</td><td>With three, thrust-to-weight is 0.35: more than an airliner with all its engines. Before decision speed, the takeoff is aborted.</td></tr>
+        <tr><td>A belly rocket fails while landing on Mars</td><td>Five remain, and the thrust is no longer balanced.</td><td>The opposite one throttles down and the others go up to 115 %: they keep holding it level. It still touches down on the runway at 180 km/h, whenever the failure happens.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 class="sub">The big case: a fusion engine shuts down mid-cruise</h3>
+    <p>The ship is at 875 km/s, right at the flip, and only one engine is left to brake. There are three ways to handle it:</p>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>How it brakes</th><th>Braking</th><th>Overshoots Mars by</th><th>What it costs</th></tr></thead>
+      <tbody>
+        <tr><td>One engine, dial unchanged</td><td>0.5 g</td><td>39 million km</td><td>About 50 h to come back</td></tr>
+        <tr><td>One engine, more ice in each pellet</td><td>0.64 g for 39 h</td><td>21.8 million km</td><td>More water per second; no reserve</td></tr>
+        <tr><td>One engine, more ice and 180 t of life-support water</td><td>0.95 g for 26 h</td><td>1.85 million km</td><td>20 t of life-support water remain, and it is recycled</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="chico">That is why the life-support water is also the engine's reserve: with half the power, the ice dial gives almost the same thrust. The ship arrives hours late, but it is not lost.</p>
+  </div>
+</section>
+
+<!-- RLR · motor de aire -->
+<section id="aire" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">The air-breathing engine</p>
+    <h2>How to operate the one that runs near people</h2>
+    <p class="lede chico">Four precooled engines of the SABRE family, in two nacelles under the belly. They breathe air up to Mach 5.5; on Mars they work as hydrogen-oxygen rockets.</p>
+    <div class="corte-svg" data-svg="/img/motor-aire.svg" aria-live="polite"></div>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>Mode</th><th>Thrust per engine</th><th>Specific impulse</th><th>When</th></tr></thead>
+      <tbody>
+        <tr><td>Air, sea level</td><td>1.8 MN</td><td>3,500 s</td><td>Runway and first few minutes</td></tr>
+        <tr><td>Air, Mach 5.5</td><td>1.3 MN</td><td>3,500 s</td><td>At the end of the climb, at 26 km</td></tr>
+        <tr><td>Rocket</td><td>2.0 MN</td><td>450 s</td><td>On Mars, already airborne after takeoff</td></tr>
+        <tr><td>Boosted rocket</td><td>2.6 MN</td><td>~450 s</td><td>Climb from Mars and emergencies</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="chico">Specific impulse says how many seconds 1 kg of propellant can produce a thrust equal to 1 kg of weight. Breathing air, the engine is almost eight times more efficient than as a rocket, because it does not carry its own oxygen.</p>
+    <div class="dos">
+      <div>
+        <h3>The sequence on Earth</h3>
+        <ul class="lista">
+          <li><b>Runway.</b> 1,572 t, four engines at 1.8 MN: thrust-to-weight of 0.47. It burns 210 kg of hydrogen per second. Liftoff at 350 km/h after 1,476 m.</li>
+          <li><b>Climb.</b> The inlet ramps move with speed so the shocks land right at the inlet lip.</li>
+          <li><b>Mach 5.5, 26 km.</b> The air is no longer enough. The inlet doors close and the engines shut down.</li>
+          <li><b>Arc.</b> The ship pitches its nose up to 58° and coasts up to 119 km. There it ignites fusion.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>The tricky parts</h3>
+        <ul class="lista">
+          <li><b>Frost.</b> The precooler cools the air from 1,000 °C to −150 °C in a twentieth of a second. The water vapor in the air would freeze in the tubes within seconds. This is avoided with a fine antifreeze spray and by cooling in stages.</li>
+          <li><b>The helium loop.</b> Closed and leak-free: it drives the compressor turbine and is cooled again by the hydrogen at −253 °C.</li>
+          <li><b>The switch to rocket mode.</b> Only on Mars, with the inlet closed and liquid oxygen from the aft tank.</li>
+          <li><b>A hundred flights between overhauls.</b> That is the target: the precooler was ground-tested at Mach 5 in 2019, but the complete engine has never been fired.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sub">Mars: landing on a runway and climbing back up</h3>
+    <div class="dos">
+      <div>
+      <p><b>Coming down.</b> The Martian air is 1 % as dense as Earth's: with the wings alone, the ship would touch down at 1,390 km/h. That is why it carries six hydrogen-oxygen rockets in the belly, 1.8 MN each, in two rows of three around the center of mass: one ahead of the nacelles and one between them. Their thrust points down out of the belly; with the nose up, they brake and hold the ship up at the same time.</p>
+      <p>The ship glides and the air slows it from 2,800 to 1,490 km/h. At 4.4 km all six ignite. With the nose up to 48°, in two and a half minutes they bring the speed down to that of an airplane. In the last 100 m the ship levels off, because above 6° the tail would strike the runway. It touches down on its tricycle gear at 180 km/h, descending at 1.2 m/s, shuts down and brakes on its wheels in 840 m. It uses 206 t of the 250 t of oxygen and hydrogen it brought from the dock; what is left is enough for 37 more seconds of hover.</p>
+      </div>
+      <p><b>Climbing back, from the same runway.</b> On Mars it loads 630 t of oxygen and hydrogen made from Martian ice, including 90 t of water for fusion. The six belly rockets lift it off the runway; as the nose comes up, the four air-breathing engines take over the thrust in boosted rocket mode. Four engines at 2.6 MN, thrust-to-weight of 1.33: burnout at 65 km and 582 m/s, then it coasts up to 110 km. There, with the colony beyond the horizon, fusion ignites gently and takes it to the Deimos dock, where the water and cores for the return are waiting.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · logística -->
+<section id="logistica" class="seccion">
+  <div class="ancho">
+    <p class="ceja">What it needs around it</p>
+    <h2>The supply chain that feeds the engine</h2>
+    <p class="lede chico">An engine like this does not live on its own. Each round trip needs this:</p>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>Where</th><th>What</th><th>How much per trip</th></tr></thead>
+      <tbody>
+        <tr><td>Spaceport on Earth</td><td>Long runway by the sea, with a clear zone for aborted takeoffs</td><td>The ship takes off in 1.5 km</td></tr>
+        <tr><td></td><td>Liquid hydrogen plant</td><td>116 t · 1,274 MWh</td></tr>
+        <tr><td></td><td>Water for departure</td><td>106 t</td></tr>
+        <tr><td></td><td>Factory for departure and transfer pellets</td><td>71 million pellets · 88 t</td></tr>
+        <tr><td></td><td>Hangar for charging the rings</td><td>58 m clear zone around each ring</td></tr>
+        <tr><td>Dock at 100,000 km</td><td>Water for cruise (from the Moon)</td><td>297 t</td></tr>
+        <tr><td></td><td>Decaborane-11 cores (from Earth)</td><td>326 t</td></tr>
+        <tr><td></td><td>Oxygen and hydrogen for landing on Mars</td><td>214 t and 36 t</td></tr>
+        <tr><td>Mars</td><td>Oxygen and hydrogen for the climb, made from Martian ice</td><td>630 t, including 90 t of water for fusion</td></tr>
+        <tr><td>Deimos dock</td><td>Water and cores for the return</td><td>297 t and 326 t</td></tr>
+        <tr><td>Industry</td><td>Boron-11 for the cores</td><td>578 t per round trip</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="chico">Boron-11 is 80 % of natural boron and is left over when the nuclear industry separates out boron-10. What does not exist is the scale: today decaborane is made by the kilogram, and this needs about 650 tons per round trip.</p>
+  </div>
+</section>
+
+<!-- RLR · ruta -->
+<section id="ruta" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">The roadmap</p>
+    <h2>The order in which it gets built</h2>
+    <p class="lede chico">Each step proves something the next one needs. No dates: each one depends on the previous one working.</p>
+    <ol class="vuelo parejo">
+      <li><span class="vt">Step 1</span><b>A pellet with gain</b><p>In a lab on the ground, a proton-boron pellet that returns more energy than it receives. Then 100 times. Then 1,000.</p></li>
+      <li><span class="vt">Step 2</span><b>A focus that does not leak</b><p>A pellet that holds in its own X-rays: less than 13 parts per million escaping. Without this there is no engine.</p></li>
+      <li><span class="vt">Step 3</span><b>Rate</b><p>Megajoule lasers at 10, then 1,000, then 10,000 shots per second, at 25 % efficiency.</p></li>
+      <li><span class="vt">Step 4</span><b>Factory and injector</b><p>20,000 pellets per second, within ±1 % in mass and ±20 microns at the focus.</p></li>
+      <li><span class="vt">Step 5</span><b>Test ring</b><p>A 20 T, 4.6 m ring, in vacuum, that withstands impacts and neutrons for a billion cycles.</p></li>
+      <li><span class="vt">Step 6</span><b>Small engine in space</b><p>A demonstration engine at one hundredth of the power, on an uncrewed ship, far from Earth.</p></li>
+      <li><span class="vt">Step 7</span><b>Air-breathing engine in flight</b><p>The complete combined-cycle engine, first on a test stand and then on a test aircraft.</p></li>
+      <li><span class="vt">Step 8</span><b>The supply chain</b><p>Water from the Moon, the dock at 100,000 km, industrial boron-11 and the plant on Mars.</p></li>
+      <li><span class="vt">Step 9</span><b>AURELIA uncrewed</b><p>A full trip to Mars and back, with cargo.</p></li>
+      <li><span class="vt">Step 10</span><b>AURELIA with people</b><p>First crew, then passengers.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- RLR · qué inventar -->
+<section id="inventar" class="seccion">
+  <div class="ancho">
+    <p class="ceja">What has to be invented</p>
+    <h2>Each invention, with its target</h2>
+    <p class="lede chico">This is what separates the design from a ship that flies. For each item: the target the design requires, the best that exists today and how far there is to go.</p>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>What</th><th>Target</th><th>Today</th><th>Gap</th></tr></thead>
+      <tbody>
+        <tr><td><b>Light and X-rays escaping the focus</b></td><td>≤ 13 parts per million of the energy</td><td>Today's design lets out ~19 %</td><td>~14,000×</td></tr>
+        <tr><td><b>Laser waste heat</b></td><td>≤ 150 MW in cruise</td><td>224 GW with gain 1,000 and lasers at 25 %</td><td>Gain ~1.5 million, or much more efficient lasers</td></tr>
+        <tr><td><b>Gain of a proton-boron pellet</b></td><td>1,000</td><td>None has ignited; with deuterium-tritium, the record is around 4</td><td>&gt; 250×, with a much harder fuel</td></tr>
+        <tr><td><b>Shots per second</b></td><td>10,000 per engine</td><td>The largest laser: a few per day. Diode-pumped lasers: 10 per second at ~100 J</td><td>~1,000× in rate and ~10,000× in energy per shot</td></tr>
+        <tr><td><b>Laser efficiency</b></td><td>25 %</td><td>Under 1 % in the largest laser; 10 to 20 % in the lab</td><td>2× over the best</td></tr>
+        <tr><td><b>Pellet factory</b></td><td>20,000 per second, ±1 % in mass</td><td>By hand, a few per day; plant designs call for ~10 per second</td><td>~2,000×</td></tr>
+        <tr><td><b>Pellet injector</b></td><td>20,000 per second, 2 km/s, ±20 µm</td><td>A few per second at ~400 m/s</td><td>~10,000× in rate, 5× in speed</td></tr>
+        <tr><td><b>Open superconducting ring</b></td><td>20 T, 4.6 m, 10,000 impacts per second, in vacuum</td><td>20 T in a closed fusion magnet, on the ground (2021)</td><td>New shape, size and fatigue</td></tr>
+        <tr><td><b>Neutron-tolerant ring</b></td><td>9 × 10²¹ per cm² each trip</td><td>Superconducting tapes withstand ~3 × 10¹⁸</td><td>~3,000×, or a dedicated shield</td></tr>
+        <tr><td><b>Plasma detachment</b></td><td>The exhaust detaches from the field</td><td>Seen in small magnetic nozzles</td><td>Scale</td></tr>
+        <tr><td><b>Recovery coil</b></td><td>1 % of each pulse, 90 % reaching the capacitors</td><td>Direct conversion tested in small pulsed machines</td><td>Scale and rate</td></tr>
+        <tr><td><b>Radiators</b></td><td>299 MW at 1,250 K</td><td>Space Station: ~0.07 MW at ~300 K</td><td>~4,000×</td></tr>
+        <tr><td><b>Decaborane-11 cores</b></td><td>~650 t per round trip</td><td>Made by the kilogram</td><td>New industrial scale</td></tr>
+        <tr><td><b>Water dock at 100,000 km</b></td><td>~900 t per trip of water, cores and propellants</td><td>Does not exist; no one has extracted water from the Moon</td><td>Everything</td></tr>
+        <tr><td><b>Belly rockets</b></td><td>Six of 1.8 MN, hydrogen-oxygen, throttling from 30 to 100 %</td><td>RS-25: 2.3 MN, from 67 to 109 %; today's landing rockets throttle down to ~40 %</td><td>They exist at this size; they still need to throttle deeper and keep their exhaust from damaging the runway</td></tr>
+        <tr><td><b>Combined-cycle air-breathing engine</b></td><td>1.8 MN per engine, 100 flights between overhauls</td><td>Precooler ground-tested at Mach 5 (2019); complete engine never fired</td><td>Integrate and fly</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 class="sub">The X-rays, up close</h3>
+    <div class="dos">
+      <p>At ignition, the electrons in the proton-boron plasma are so hot that they glow in hard X-rays, hundreds of thousands of electronvolts. Those rays pass through almost anything: the little ice on a cruise pellet does not stop them. That is why today almost a fifth of each pulse leaves as light, and about 15 % of that light hits the ship.</p>
+      <div>
+        <p><b>What has been considered, with its number:</b></p>
+        <ul class="lista">
+          <li><b>A lithium curtain</b> that vaporizes and leaves with the exhaust: it would cost about 85 tons of lithium per second. No.</li>
+          <li><b>Moving the ring away from the focus</b> until its face can take it: it would have to be about 240 m away. No.</li>
+          <li><b>A pellet that swallows its own light:</b> plasma with electrons cooler than the nuclei, or a blanket that turns the X-rays into thrust. It is open research, and it is the path that remains.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · palancas -->
+<section id="palancas" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">If a target is not met</p>
+    <h2>What gets traded away, and how much</h2>
+    <p class="lede chico">No target is all or nothing. If one falls short, the ship gives up travel time, not safety.</p>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>If…</th><th>Then…</th></tr></thead>
+      <tbody>
+        <tr><td>The heat stays where it is today</td><td>The engine can only use the power the radiators can handle: 7.4 GW of jet power instead of 60 TW. The trip in the favorable window takes about 44 days, accelerating at 2 thousandths of a g, instead of 2.1 days. Today it takes 7 months.</td></tr>
+        <tr><td>The gain reaches 100, not 1,000</td><td>The lasers need ten times more. The coil would have to take 4.4 % of each pulse, and the laser waste heat rises tenfold. The electricity still closes; the heat, even less.</td></tr>
+        <tr><td>The planets are far apart</td><td>Without changing anything in the engine: 5.5 days at 0.4 g at average distance, and 10 days at 0.22 g from the far side of the Sun.</td></tr>
+        <tr><td>The dock at 100,000 km does not exist</td><td>All the propellant would have to come up from Earth: the ship cannot take off with 900 t more. Without the dock there is no trip at 1 g.</td></tr>
+        <tr><td>The air-breathing engine does not reach Mach 5.5</td><td>Fusion would have to ignite lower and closer to people, or the ship would need a second stage. That breaks the rule of “near people, chemical.”</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="porque">
+      <p class="chico">How to read this page: the AURELIA-300 engine does not break any law of physics, and its energy budget is fully worked out. What is missing is technology, and every component has a target with a number. The farthest one is getting the focus to hold in its own light. If that is achieved, the rest is very hard but known engineering.</p>
+    </div>
+    <p class="mas"><a class="boton" href="/en/engines">Back to the engines</a> <a class="boton sec" href="/en/inside">See the ship inside</a></p>
+  </div>
+</section>
+
+<!--siguiente-->
+<nav class="siguiente" aria-label="Keep reading">
+  <div class="ancho">
+    <a class="ant" href="/en/engines"><span>← Previous</span><b>Engines</b></a>
+    <a class="sig" href="/en/interior"><span>Next →</span><b>Interior</b></a>
+  </div>
+</nav>
+<!--/siguiente-->
+
+</main>
+
+<!--pie-->
+<footer class="pie">
+  <div class="ancho">
+    <div class="pie-marca"><img src="/emblema.svg" alt="" width="40" height="40"><div><b>AURELIA-300</b><span>The Earth–Mars interplanetary aircraft · conceptual design, December 2026</span></div></div>
+    <nav class="pie-mapa" aria-label="Site map">
+      <div><h2>The Ship</h2><ul><li><a href="/en/ship">The Ship</a></li><li><a href="/en/ship#visor">3D Viewer</a></li><li><a href="/en/gallery">Gallery</a></li><li><a href="/en/inside">Inside · 20 scenes</a></li></ul></div>
+      <div><h2>The Trip</h2><ul><li><a href="/en/#trailer">Trailer</a></li><li><a href="/en/mission">Mission</a></li><li><a href="/en/engines">Engines</a></li><li><a href="/en/engine" aria-current="page">The Engine in Depth</a></li></ul></div>
+      <div><h2>On Board</h2><ul><li><a href="/en/interior">Interior</a></li><li><a href="/en/interior#ritmo">The 84 hours</a></li><li><a href="/en/on-board">On Board</a></li><li><a href="/en/on-board#cuidado">Health and care</a></li></ul></div>
+      <div><h2>More</h2><ul><li><a href="/en/model">Print It in 3D</a></li><li><a href="/en/notes">Notes and Prompts</a></li><li><a href="/AURELIA-300.pdf" download="AURELIA-300 · La aeronave interplanetaria Tierra–Marte · 2026-12-06 11h44.pdf">Original document, in Spanish (PDF · 0.6 MB)</a></li><li><a href="/motor" hreflang="es" lang="es" data-idioma="es">Versión en español</a></li></ul></div>
+    </nav>
+    <p>Figures are calculated design targets; what doesn't exist yet is said plainly.</p>
+    <p class="pie-creditos">A project by Ricardo López Reyero. Earth and Mars textures: NASA. Jost typeface (SIL Open Font License). · <a href="https://capitaltorreon.com">capitaltorreon.com</a></p>
+  </div>
+</footer>
+<!--/pie-->
+
+<script src="/sitio.js" defer></script>
+<div data-login-ct style="position:fixed;top:12px;right:12px;z-index:9999"></div>
+<script src="https://login.capitaltorreon.com/login.js" defer></script>
+</body>
+</html>

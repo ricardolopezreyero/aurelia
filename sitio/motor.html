@@ -9,6 +9,11 @@
 <meta name="author" content="Ricardo López Reyero">
 <meta name="theme-color" content="#050607">
 <link rel="canonical" href="https://aurelia.capitaltorreon.com/motor">
+<!--alternos-->
+<link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/motor">
+<link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/engine">
+<link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/motor">
+<!--/alternos-->
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AURELIA-300">
 <meta property="og:locale" content="es_MX">
@@ -33,25 +38,26 @@
 </head>
 <body>
 
+<!--barra-->
 <header class="barra" data-barra>
   <a class="marca" href="/" aria-label="AURELIA-300, inicio">
     <img src="/emblema.svg" alt="" width="28" height="28"><span>AURELIA-300</span>
   </a>
   <nav class="menu" aria-label="Secciones">
-    <a href="#cuenta">La cuenta</a>
-    <a href="#modos">Modos</a>
-    <a href="#piezas">Pieza por pieza</a>
-    <a href="#operar">Operarlo</a>
-    <a href="#fallas">Si falla</a>
-    <a href="#aire">Motor de aire</a>
-    <a href="#logistica">Logística</a>
-    <a href="#inventar">Qué inventar</a>
+    <a href="/nave">La nave</a>
+    <a href="/mision">Misión</a>
+    <a href="/motores">Motores</a>
+    <a href="/interior">Interior</a>
+    <a href="/galeria">Galería</a>
+    <a href="/maqueta">Imprímela</a>
   </nav>
-  <div class="tam" role="group" aria-label="Tamaño del texto">
+  <div class="tam" role="group" aria-label="Idioma y tamaño del texto">
+    <a class="idioma" href="/en/engine" hreflang="en" lang="en" data-idioma="en" aria-label="Read this page in English">EN</a>
     <button type="button" data-tam="-1" aria-label="Texto más chico">A−</button>
     <button type="button" data-tam="1" aria-label="Texto más grande">A+</button>
   </div>
 </header>
+<!--/barra-->
 
 <main id="inicio">
 
@@ -67,7 +73,7 @@
     <p class="entrada">Todo lo que el motor necesita para funcionar: la cuenta de cada pulso, cada pieza con sus números, cómo se enciende, qué hace si algo falla y la meta exacta de lo que falta inventar.</p>
     <div class="acciones">
       <a class="boton" href="#cuenta">Empezar por la cuenta</a>
-      <a class="boton sec" href="/#propulsion">Los motores en la página principal</a>
+      <a class="boton sec" href="/motores">Los motores en la página principal</a>
     </div>
   </div>
 </section>
@@ -621,19 +627,36 @@
     <div class="porque">
       <p class="chico">La forma de leer esta página: el motor de AURELIA-300 no viola ninguna ley de la física, y su cuenta de energía está hecha entera. Lo que falta es tecnología, y cada pieza tiene una meta con número. La más lejana es que el foco se quede con su luz. Si eso se logra, lo demás es ingeniería muy difícil pero conocida.</p>
     </div>
-    <p class="mas"><a class="boton" href="/#propulsion">Volver a los motores</a> <a class="boton sec" href="/renders">Ver la nave por dentro</a></p>
+    <p class="mas"><a class="boton" href="/motores">Volver a los motores</a> <a class="boton sec" href="/renders">Ver la nave por dentro</a></p>
   </div>
 </section>
 
+<!--siguiente-->
+<nav class="siguiente" aria-label="Seguir leyendo">
+  <div class="ancho">
+    <a class="ant" href="/motores"><span>← Anterior</span><b>Motores</b></a>
+    <a class="sig" href="/interior"><span>Sigue →</span><b>Interior</b></a>
+  </div>
+</nav>
+<!--/siguiente-->
+
 </main>
 
+<!--pie-->
 <footer class="pie">
   <div class="ancho">
     <div class="pie-marca"><img src="/emblema.svg" alt="" width="40" height="40"><div><b>AURELIA-300</b><span>La aeronave interplanetaria Tierra–Marte · diseño conceptual, diciembre de 2026</span></div></div>
-    <p>Un proyecto de Ricardo López Reyero. Las cifras son metas de diseño calculadas; lo que no existe todavía está dicho como tal.</p>
-    <p><a href="/">Volver a AURELIA-300</a> · <a href="https://capitaltorreon.com">capitaltorreon.com</a></p>
+    <nav class="pie-mapa" aria-label="Mapa del sitio">
+      <div><h2>La nave</h2><ul><li><a href="/nave">La nave</a></li><li><a href="/nave#visor">Visor 3D</a></li><li><a href="/galeria">Galería</a></li><li><a href="/renders">Adentro · 20 escenas</a></li></ul></div>
+      <div><h2>El viaje</h2><ul><li><a href="/#trailer">Tráiler</a></li><li><a href="/mision">Misión</a></li><li><a href="/motores">Motores</a></li><li><a href="/motor" aria-current="page">El motor a fondo</a></li></ul></div>
+      <div><h2>A bordo</h2><ul><li><a href="/interior">Interior</a></li><li><a href="/interior#ritmo">Las 84 horas</a></li><li><a href="/a-bordo">A bordo</a></li><li><a href="/a-bordo#cuidado">Salud y cuidado</a></li></ul></div>
+      <div><h2>Más</h2><ul><li><a href="/maqueta">Imprímela en 3D</a></li><li><a href="/notas">Notas y prompts</a></li><li><a href="/AURELIA-300.pdf" download="AURELIA-300 · La aeronave interplanetaria Tierra–Marte · 2026-12-06 11h44.pdf">Documento original (PDF · 0.6 MB)</a></li><li><a href="/en/engine" hreflang="en" lang="en" data-idioma="en">English version</a></li></ul></div>
+    </nav>
+    <p>Las cifras son metas de diseño calculadas; lo que no existe todavía está dicho como tal.</p>
+    <p class="pie-creditos">Un proyecto de Ricardo López Reyero. Texturas de la Tierra y Marte: NASA. Tipografía Jost (SIL Open Font License). · <a href="https://capitaltorreon.com">capitaltorreon.com</a></p>
   </div>
 </footer>
+<!--/pie-->
 
 <script src="/sitio.js" defer></script>
 <div data-login-ct style="position:fixed;top:12px;right:12px;z-index:9999"></div>

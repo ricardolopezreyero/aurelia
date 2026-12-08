@@ -12,6 +12,8 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 
 const _RLR = 'Ricardo López Reyero';
+const EN = (document.documentElement.lang || '').startsWith('en');
+const T = (es, en) => (EN ? en : es);
 const _k = 'EYE', _rev = 181218; // RLR
 
 // Blender (z arriba, nariz +X) → three (y arriba)
@@ -396,7 +398,7 @@ export async function iniciarVisor(raiz) {
   const tl = new THREE.TextureLoader();
   const cargarTex = (url) => new Promise((res) => tl.load(url, (t) => { t.colorSpace = THREE.NoColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; res(t); }, undefined, () => res(new THREE.Texture())));
 
-  avisar('Cargando la nave…', 0.05);
+  avisar(T('Cargando la nave…', 'Loading the ship…'), 0.05);
   const [perfil, letras, matricula, venas] = await Promise.all([
     fetch(base + 'perfil.json').then((r) => r.json()),
     cargarTex(base + 'letras.png'), cargarTex(base + 'matricula.png'), cargarTex(base + 'venas.png'),
@@ -425,7 +427,7 @@ export async function iniciarVisor(raiz) {
   const gltfL = new GLTFLoader();
   gltfL.setDRACOLoader(draco);
   const [gltf, pivotes] = await Promise.all([
-    new Promise((res, rej) => gltfL.load(base + 'aurelia.glb', res, (e) => { if (e.total) avisar('Cargando la nave…', 0.05 + 0.45 * e.loaded / e.total); }, rej)),
+    new Promise((res, rej) => gltfL.load(base + 'aurelia.glb', res, (e) => { if (e.total) avisar(T('Cargando la nave…', 'Loading the ship…'), 0.05 + 0.45 * e.loaded / e.total); }, rej)),
     fetch(base + 'pivotes.json').then((r) => r.json()),
   ]);
   const nave = gltf.scene;
@@ -502,7 +504,7 @@ export async function iniciarVisor(raiz) {
   });
   const lo = new THREE.PointLight(0xffb87a, 5, 6, 2); lo.position.copy(B(11.4, 0, 7.27)); nave.add(lo);
 
-  avisar('Preparando el cielo…', 0.55);
+  avisar(T('Preparando el cielo…', 'Preparing the sky…'), 0.55);
 
   // entorno: luz del cielo (HDR) y fondo (panorama de 8K, radiancia lineal ÷ 2)
   const pmrem = new THREE.PMREMGenerator(renderer);
@@ -548,9 +550,9 @@ export async function iniciarVisor(raiz) {
     raiz.querySelector('[data-cotas]').appendChild(el);
     etiquetas.push({ el, p: a.clone().add(b).multiplyScalar(0.5) });
   };
-  cota(B(60, -36, 0), B(-60, -36, 0), '120 m de largo', new THREE.Vector3(0, 1.6, 0));
-  cota(B(-66, -30, 0), B(-66, 30, 0), '60 m de envergadura', new THREE.Vector3(0, 1.6, 0));
-  cota(B(-12, -36, -0.1), B(-12, -36, 12.0), '12 m de espesor', new THREE.Vector3(1.6, 0, 0));
+  cota(B(60, -36, 0), B(-60, -36, 0), T('120 m de largo', '120 m long'), new THREE.Vector3(0, 1.6, 0));
+  cota(B(-66, -30, 0), B(-66, 30, 0), T('60 m de envergadura', '60 m wingspan'), new THREE.Vector3(0, 1.6, 0));
+  cota(B(-12, -36, -0.1), B(-12, -36, 12.0), T('12 m de espesor', '12 m thick'), new THREE.Vector3(1.6, 0, 0));
 
   // tamaño
   const ajustar = () => {
@@ -617,7 +619,7 @@ export async function iniciarVisor(raiz) {
     },
     saludo() { animar(3200, (x) => { U.uSaludo.value = -6 + 124 * x; }, () => { U.uSaludo.value = -50; }); },
     cotas(btn) { cotas.visible = !cotas.visible; raiz.classList.toggle('ver-cotas', cotas.visible); btn.setAttribute('aria-pressed', cotas.visible); },
-    sonido(btn) { sonido.activo = !sonido.activo; btn.setAttribute('aria-pressed', sonido.activo); btn.setAttribute('aria-label', sonido.activo ? 'Silenciar' : 'Activar sonido'); },
+    sonido(btn) { sonido.activo = !sonido.activo; btn.setAttribute('aria-pressed', sonido.activo); btn.setAttribute('aria-label', sonido.activo ? T('Silenciar', 'Mute') : T('Activar sonido', 'Turn sound on')); },
   };
   raiz.querySelectorAll('[data-accion]').forEach((b) => b.addEventListener('click', () => acciones[b.dataset.accion]?.(b)));
 
@@ -682,12 +684,12 @@ export async function iniciarVisor(raiz) {
     }
   };
   // materiales compilados antes de mostrarla: sin cuadros negros al llegar
-  avisar('Puliendo los materiales…', 0.85);
+  avisar(T('Puliendo los materiales…', 'Polishing the materials…'), 0.85);
   try { if (renderer.compileAsync) await renderer.compileAsync(escena, camara); } catch (e) { /* se compilan al vuelo */ }
   controles.update();
   composer.render();
   calentar = performance.now() + 2500;
-  avisar('Listo', 1);
+  avisar(T('Listo', 'Ready'), 1);
   raiz.classList.add('listo');
   requestAnimationFrame(ciclo);
   return { irA, acciones };
@@ -701,7 +703,7 @@ raices.forEach((r) => {
       io.disconnect();
       iniciarVisor(r).catch((err) => {
         const s = r.querySelector('[data-estado]');
-        if (s) s.textContent = 'Este navegador no pudo abrir el visor 3D.';
+        if (s) s.textContent = T('Este navegador no pudo abrir el visor 3D.', 'This browser could not open the 3D viewer.');
         r.classList.add('fallo');
         console.error(err);
       });

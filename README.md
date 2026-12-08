@@ -31,6 +31,9 @@ python3 herramientas/motor_logica.py
 python3 herramientas/motor_logica_svg.py
 zsh blender/trailer_render.sh
 python3 herramientas/trailer.py
+python3 herramientas/trailer.py --en
+python3 herramientas/traducir_svg.py
+python3 herramientas/paginas.py
 ```
 
 ```bash
@@ -54,6 +57,15 @@ cd web && npm install && npm run build
 ```
 
 Las texturas de la Tierra, la Luna, Marte y la Vía Láctea son de la NASA (dominio público) y van en `blender/tex/`; no se suben al repositorio por su tamaño.
+
+## Páginas e idiomas
+
+El sitio son 11 páginas en español (`sitio/*.html`) y las mismas 11 en inglés (`sitio/en/*.html`): inicio, la nave, misión, motores, el motor a fondo, interior, a bordo, galería, adentro, imprímela y notas. El menú lleva seis; lo demás vive en el pie, que es un mapa del sitio.
+
+- `herramientas/paginas.py` llena en todas las páginas la barra, el pie, el «sigue» de abajo y las ligas `hreflang`, y escribe `mapa_idiomas.json` (ruta en español → ruta en inglés). Se corre después de tocar cualquier página.
+- `herramientas/traducir_svg.py` saca los diagramas `-en.svg` con el diccionario `herramientas/i18n/svg_en.json`; las cajas de luz leen `interiores-en.json` y `renders-en.json`. `sitio.js` y el visor eligen solos lo `-en` cuando la página está en inglés.
+- `herramientas/i18n/GUIA.md` es la guía para traducir: rutas, glosario y lo que no se toca.
+- `worker.js` decide el idioma: si el visitante ya escogió con el botón ES/EN (cookie `idioma`), se respeta siempre; si no, quien abre una página en español con el navegador en otro idioma pasa a la versión en inglés. Los robots y las vistas previas de ligas no se mueven.
 
 ## Publicar
 

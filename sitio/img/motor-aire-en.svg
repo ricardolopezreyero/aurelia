@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Section of the precooled air-breathing engine: intake, precooler, compressor, helium loop, hydrogen tank, chambers and nozzles" data-author="RLR" data-rev="181218" font-family="Jost, Futura, Avenir Next, system-ui, sans-serif">
+<title>AURELIA-300 precooled air-breathing engine (schematic section)</title>
+<!-- RLR · Ricardo López Reyero -->
+<defs><pattern id="tanque" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#5b8cff" stroke-width="1" opacity=".35"/></pattern><linearGradient id="llama" x1="0" x2="1"><stop offset="0" stop-color="#ffb36b" stop-opacity=".9"/><stop offset=".35" stop-color="#9fb6ff" stop-opacity=".55"/><stop offset="1" stop-color="#9fb6ff" stop-opacity="0"/></linearGradient><marker id="fl-d8dde6" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#d8dde6"/></marker><marker id="fl-c9a24a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#c9a24a"/></marker><marker id="fl-5b8cff" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#5b8cff"/></marker><marker id="fl-9fe8ff" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9fe8ff"/></marker></defs>
+<path d="M20,60 1180,60 1180,144 20,144Z" fill="#1a1c20" stroke="none" stroke-width="1.0" stroke-linejoin="round" />
+<text x="34" y="86" font-size="11" fill="#a9acb2" text-anchor="start" font-weight="500" letter-spacing="1.5">SHIP’S BELLY (black ceramic)</text>
+<path d="M70,150 1030,150 1050,168 1050,342 1030,360 110,360 70,214Z" fill="#24272c" stroke="#a9acb2" stroke-width="1.2" stroke-linejoin="round" />
+<path d="M30,144 95,160 150,184 205,212" fill="none" stroke="#ebe8e1" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M70,214 205,214 205,352 110,352Z" fill="#0a0b0d" stroke="none" stroke-width="1.0" stroke-linejoin="round" />
+<path d="M30,144 108,216" fill="none" stroke="#a9acb2" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 4"/>
+<path d="M95,160 108,216" fill="none" stroke="#a9acb2" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 4"/>
+<path d="M150,184 108,216" fill="none" stroke="#a9acb2" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 4"/>
+<path d="M70,214 205,224" fill="none" stroke="#ebe8e1" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M26,242 90,242 205,250" fill="none" stroke="#d8dde6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#fl-d8dde6)" opacity=".8"/>
+<path d="M26,264 90,264 205,259" fill="none" stroke="#d8dde6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#fl-d8dde6)" opacity=".8"/>
+<path d="M26,286 90,286 205,268" fill="none" stroke="#d8dde6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#fl-d8dde6)" opacity=".8"/>
+<path d="M26,308 90,308 205,277" fill="none" stroke="#d8dde6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#fl-d8dde6)" opacity=".8"/>
+<path d="M26,330 90,330 205,286" fill="none" stroke="#d8dde6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#fl-d8dde6)" opacity=".8"/>
+<g class="num" data-n="1"><circle cx="118" cy="118" r="10.5" fill="#0a0b0d" stroke="#ebe8e1" stroke-width="1.2"/><text x="118" y="122.3" font-size="12" fill="#ebe8e1" text-anchor="middle" font-weight="500">1</text></g>
+<g class="num" data-n="13"><circle cx="66" cy="386" r="10.5" fill="#0a0b0d" stroke="#ebe8e1" stroke-width="1.2"/><text x="66" y="390.3" font-size="12" fill="#ebe8e1" text-anchor="middle" font-weight="500">13</text></g>
+<text x="84" y="391" font-size="11" fill="#a9acb2" text-anchor="start" font-weight="400" >door: closes the intake in rocket mode</text>
+<path d="M212,220 212,346" fill="none" stroke="#c9a24a" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>
+<path d="M216.2,220 216.2,346" fill="none" stroke="#c9a24a" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>
+<path d="M220.4,220 220.4,346" fill="none" stroke="#c9a24a" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>
+<path d="M224.6,220 224.6,346" fill="none" stroke="#c9a24a" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>
+<path d="M228.8,220 228.8,346" fill="none" stroke="#c9a24a" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>
+<path d="M233,220 233,346" fill="none" stroke="#c9a24a" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>
+<path d="M237.2,220 237.2,346" fill="none" stroke="#c9a24a" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>
+<path d="M241.4,220 241.4,346" fill="none" stroke="#c9a24a" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>
+<path d="M245.6,220 245.6,346" fill="none" stroke="#c9a24a" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>
+<path d="M249.8,220 249.8,346" fill="none" stroke="#c9a24a" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>
+<path d="M254,220 254,346" fill="none" stroke="#c9a24a" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>
+<path d="M258.2,220 258.2,346" fill="none" stroke="#c9a24a" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>
+<path d="M262.4,220 262.4,346" fill="none" stroke="#c9a24a" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>
+<path d="M266.6,220 266.6,346" fill="none" stroke="#c9a24a" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>
+<path d="M270.8,220 270.8,346" fill="none" stroke="#c9a24a" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>
+<path d="M275,220 275,346" fill="none" stroke="#c9a24a" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>
+<g class="num" data-n="2"><circle cx="244" cy="200" r="10.5" fill="#0a0b0d" stroke="#ebe8e1" stroke-width="1.2"/><text x="244" y="204.3" font-size="12" fill="#ebe8e1" text-anchor="middle" font-weight="500">2</text></g>
+<text x="212" y="412" font-size="12" fill="#c9a24a" text-anchor="start" font-weight="500" >1,000 °C → −150 °C in 1/20 of a second</text>
+<path d="M300,230 370,254 370,320 300,342Z" fill="#1a1c20" stroke="#d8dde6" stroke-width="1.4" stroke-linejoin="round" />
+<path d="M306,236 312,338" fill="none" stroke="#d8dde6" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M317,240 323,334" fill="none" stroke="#d8dde6" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M328,244 334,330" fill="none" stroke="#d8dde6" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M339,248 345,326" fill="none" stroke="#d8dde6" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M350,252 356,322" fill="none" stroke="#d8dde6" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M361,256 367,318" fill="none" stroke="#d8dde6" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round" />
+<g class="num" data-n="3"><circle cx="335" cy="212" r="10.5" fill="#0a0b0d" stroke="#ebe8e1" stroke-width="1.2"/><text x="335" y="216.3" font-size="12" fill="#ebe8e1" text-anchor="middle" font-weight="500">3</text></g>
+<path d="M380,254 430,242 430,332 380,320Z" fill="#1a1c20" stroke="#c9a24a" stroke-width="1.4" stroke-linejoin="round" />
+<path d="M370,259 380,259" fill="none" stroke="#ebe8e1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<g class="num" data-n="4"><circle cx="405" cy="212" r="10.5" fill="#0a0b0d" stroke="#ebe8e1" stroke-width="1.2"/><text x="405" y="216.3" font-size="12" fill="#ebe8e1" text-anchor="middle" font-weight="500">4</text></g>
+<path d="M450,180 520,180 520,242 450,242Z" fill="#1a1c20" stroke="#ffb36b" stroke-width="1.4" stroke-linejoin="round" />
+<ellipse cx="485" cy="211" rx="20" ry="13" fill="#ffb36b" opacity=".35"/>
+<g class="num" data-n="5"><circle cx="485" cy="164" r="10.5" fill="#0a0b0d" stroke="#ebe8e1" stroke-width="1.2"/><text x="485" y="168.3" font-size="12" fill="#ebe8e1" text-anchor="middle" font-weight="500">5</text></g>
+<path d="M450,268 520,268 520,326 450,326Z" fill="#1a1c20" stroke="#5b8cff" stroke-width="1.4" stroke-linejoin="round" />
+<path d="M456,274 456,320" fill="none" stroke="#5b8cff" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M469,274 469,320" fill="none" stroke="#5b8cff" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M482,274 482,320" fill="none" stroke="#5b8cff" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M495,274 495,320" fill="none" stroke="#5b8cff" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M508,274 508,320" fill="none" stroke="#5b8cff" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round" />
+<g class="num" data-n="6"><circle cx="485" cy="252" r="10.5" fill="#0a0b0d" stroke="#ebe8e1" stroke-width="1.2"/><text x="485" y="256.3" font-size="12" fill="#ebe8e1" text-anchor="middle" font-weight="500">6</text></g>
+<circle cx="560" cy="298" r="17" fill="#1a1c20" stroke="#5b8cff" stroke-width="1.4"/>
+<path d="M549,298 571,298" fill="none" stroke="#5b8cff" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M560,287 560,309" fill="none" stroke="#5b8cff" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<g class="num" data-n="7"><circle cx="560" cy="266" r="10.5" fill="#0a0b0d" stroke="#ebe8e1" stroke-width="1.2"/><text x="560" y="270.3" font-size="12" fill="#ebe8e1" text-anchor="middle" font-weight="500">7</text></g>
+<path d="M240,220 240,194 450,194" fill="none" stroke="#c9a24a" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#fl-c9a24a)" />
+<path d="M520,226 540,226 540,268 432,268" fill="none" stroke="#c9a24a" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#fl-c9a24a)" />
+<path d="M430,314 450,314" fill="none" stroke="#c9a24a" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#fl-c9a24a)" />
+<path d="M450,290 440,290 440,354 226,354 226,344" fill="none" stroke="#c9a24a" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#fl-c9a24a)" />
+<path d="M600,166 900,166 900,344 600,344Z" fill="url(#tanque)" stroke="#5b8cff" stroke-width="1.4" stroke-linejoin="round" />
+<path d="M700,160 708,190 696,230 706,300 698,350" fill="none" stroke="#0a0b0d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M712,160 720,190 708,230 718,300 710,350" fill="none" stroke="#0a0b0d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<g class="num" data-n="8"><circle cx="780" cy="214" r="10.5" fill="#0a0b0d" stroke="#ebe8e1" stroke-width="1.2"/><text x="780" y="218.3" font-size="12" fill="#ebe8e1" text-anchor="middle" font-weight="500">8</text></g>
+<text x="750" y="242" font-size="12" fill="#5b8cff" text-anchor="middle" font-weight="500" >20 m tank · −253 °C</text>
+<path d="M600,298 577,298" fill="none" stroke="#5b8cff" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#fl-5b8cff)" />
+<path d="M543,298 520,298" fill="none" stroke="#5b8cff" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#fl-5b8cff)" />
+<path d="M500,268 500,242" fill="none" stroke="#5b8cff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#fl-5b8cff)" />
+<path d="M520,308 590,308 590,334 930,334 930,265" fill="none" stroke="#5b8cff" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#fl-5b8cff)" />
+<path d="M370,246 370,172 930,172 930,237" fill="none" stroke="#d8dde6" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#fl-d8dde6)" />
+<g class="num" data-n="9"><circle cx="640" cy="156" r="10.5" fill="#0a0b0d" stroke="#ebe8e1" stroke-width="1.2"/><text x="640" y="160.3" font-size="12" fill="#ebe8e1" text-anchor="middle" font-weight="500">9</text></g>
+<path d="M915,221 985,221 1005,233 1005,277 985,289 915,289Z" fill="#1a1c20" stroke="#ffb36b" stroke-width="1.6" stroke-linejoin="round" />
+<ellipse cx="955" cy="255" rx="30" ry="20" fill="#ffb36b" opacity=".45"/>
+<g class="num" data-n="10"><circle cx="955" cy="202" r="10.5" fill="#0a0b0d" stroke="#ebe8e1" stroke-width="1.2"/><text x="955" y="206.3" font-size="12" fill="#ebe8e1" text-anchor="middle" font-weight="500">10</text></g>
+<path d="M1005,233 1040,215 1080,199 1110,193" fill="none" stroke="#ebe8e1" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M1005,277 1040,295 1080,311 1110,317" fill="none" stroke="#ebe8e1" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M1010,255 1040,241 1066,249 1072,255 1066,261 1040,269Z" fill="#6d6f73" stroke="#ebe8e1" stroke-width="1.0" stroke-linejoin="round" />
+<path d="M1072,197 1190,185 1190,325 1072,313Z" fill="url(#llama)" stroke="none" stroke-width="1.0" stroke-linejoin="round" />
+<path d="M1103,255 L1112,243 L1121,255 L1112,267Z" fill="#fff3e0" opacity="0.55"/>
+<path d="M1129,255 L1138,245 L1147,255 L1138,265Z" fill="#fff3e0" opacity="0.40"/>
+<path d="M1153,255 L1162,247 L1171,255 L1162,263Z" fill="#fff3e0" opacity="0.25"/>
+<g class="num" data-n="11"><circle cx="1088" cy="175" r="10.5" fill="#0a0b0d" stroke="#ebe8e1" stroke-width="1.2"/><text x="1088" y="179.3" font-size="12" fill="#ebe8e1" text-anchor="middle" font-weight="500">11</text></g>
+<path d="M1000,382 960,382 960,289" fill="none" stroke="#9fe8ff" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#fl-9fe8ff)" />
+<g class="num" data-n="12"><circle cx="1020" cy="382" r="10.5" fill="#0a0b0d" stroke="#ebe8e1" stroke-width="1.2"/><text x="1020" y="386.3" font-size="12" fill="#ebe8e1" text-anchor="middle" font-weight="500">12</text></g>
+<text x="1036" y="387" font-size="11" fill="#9fe8ff" text-anchor="start" font-weight="400" >liquid O₂ (aft)</text>
+<path d="M420,407 442,407" fill="none" stroke="#d8dde6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<text x="448" y="411" font-size="11.5" fill="#a9acb2" text-anchor="start" font-weight="400" >air</text>
+<path d="M490,407 512,407" fill="none" stroke="#c9a24a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<text x="518" y="411" font-size="11.5" fill="#a9acb2" text-anchor="start" font-weight="400" >helium (closed loop)</text>
+<path d="M670,407 692,407" fill="none" stroke="#5b8cff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<text x="698" y="411" font-size="11.5" fill="#a9acb2" text-anchor="start" font-weight="400" >hydrogen</text>
+<path d="M780,407 802,407" fill="none" stroke="#9fe8ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<text x="808" y="411" font-size="11.5" fill="#a9acb2" text-anchor="start" font-weight="400" >oxygen</text>
+<path d="M870,407 892,407" fill="none" stroke="#ffb36b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<text x="898" y="411" font-size="11.5" fill="#a9acb2" text-anchor="start" font-weight="400" >combustion</text>
+<path d="M20,444 1180,444" fill="none" stroke="#2a2d33" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="30" y="470" font-size="12" fill="#ebe8e1" text-anchor="start" font-weight="600" letter-spacing="1.6">RUNWAY</text>
+<text x="30" y="492" font-size="13" fill="#ebe8e1" text-anchor="start" font-weight="400" >1.8 MN per engine · Isp 3,500 s</text>
+<text x="30" y="512" font-size="12" fill="#a9acb2" text-anchor="start" font-weight="400" >air comes in, helium at full power, no onboard oxygen</text>
+<text x="420" y="470" font-size="12" fill="#ebe8e1" text-anchor="start" font-weight="600" letter-spacing="1.6">MACH 5.5 · 26 KM</text>
+<text x="420" y="492" font-size="13" fill="#ebe8e1" text-anchor="start" font-weight="400" >1.3 MN per engine · Isp 1,800 s</text>
+<text x="420" y="512" font-size="12" fill="#a9acb2" text-anchor="start" font-weight="400" >precooler at its limit: the air arrives at 1,000 °C</text>
+<text x="810" y="470" font-size="12" fill="#ebe8e1" text-anchor="start" font-weight="600" letter-spacing="1.6">ROCKET MODE</text>
+<text x="810" y="492" font-size="13" fill="#ebe8e1" text-anchor="start" font-weight="400" >2.0 MN per engine · Isp 450 s</text>
+<text x="810" y="512" font-size="12" fill="#a9acb2" text-anchor="start" font-weight="400" >intake closed, liquid O₂ in: ascent from Mars</text>
+<text x="30" y="580" font-size="11" fill="#a9acb2" text-anchor="start" font-weight="400" >Schematic section of one nacelle (two engines per nacelle, four in total). Length compressed; heights roughly to scale.</text>
+</svg>

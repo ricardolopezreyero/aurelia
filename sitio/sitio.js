@@ -5,7 +5,18 @@
   const _k = "EYE", _rev = 181218;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-  const num = (n, d = 0) => n.toLocaleString("es-MX", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const EN = (document.documentElement.lang || "").startsWith("en");
+  const T = (es, en) => (EN ? en : es);
+  const enIngles = (ruta) => (EN ? ruta.replace(/\.(svg|json)$/, "-en.$1") : ruta);
+  const num = (n, d = 0) => n.toLocaleString(EN ? "en-US" : "es-MX", { minimumFractionDigits: d, maximumFractionDigits: d });
+
+  // ------------------------------------------------ idioma: recordar la elección (el Worker la respeta)
+  $$("[data-idioma]").forEach((a) => a.addEventListener("click", (e) => {
+    const l = a.dataset.idioma;
+    document.cookie = `idioma=${l}; path=/; max-age=31536000; samesite=lax; secure`;
+    try { localStorage.setItem("aurelia-idioma", l); } catch (x) {}
+    if (location.hash && !a.getAttribute("href").includes("#")) { e.preventDefault(); location.href = a.getAttribute("href") + location.hash; }
+  }));
 
   // ------------------------------------------------ tamaño del texto (A− / A+)
   const PASOS = [0.9, 1, 1.15, 1.3, 1.45];
@@ -24,7 +35,7 @@
   aplicarTam();
 
   // ------------------------------------------------ menú: sección actual
-  const ligas = new Map($$(".menu a").map((a) => [a.getAttribute("href").slice(1), a]));
+  const ligas = new Map($$('.menu a[href^="#"]').map((a) => [a.getAttribute("href").slice(1), a]));
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver((es) => {
       es.forEach((e) => {
@@ -47,9 +58,9 @@
       const v = Math.sqrt(d * g);
       $("#dist-o").textContent = dist.value;
       $("#c-dias").textContent = num(t / 86400, 1);
-      $("#c-horas").textContent = num(t / 3600, 0) + " horas";
+      $("#c-horas").textContent = num(t / 3600, 0) + T(" horas", " hours");
       $("#c-vel").textContent = num(v / 1000, 0);
-      $("#c-luz").textContent = num(v / c * 100, 2) + " % de la velocidad de la luz";
+      $("#c-luz").textContent = num(v / c * 100, 2) + T(" % de la velocidad de la luz", "% of the speed of light");
     };
     dist.addEventListener("input", calc);
     calc();
@@ -67,7 +78,7 @@
         const [d0, a0, t0] = C[i], [d1, a1, t1] = C[i + 1];
         const f = Math.max(0, Math.min(1, (d - d0) / (d1 - d0)));
         $("#c-real").textContent = num(t0 + (t1 - t0) * f, 1);
-        $("#c-real-g").textContent = "a " + num(a0 + (a1 - a0) * f, 2) + " g";
+        $("#c-real-g").textContent = T("a ", "at ") + num(a0 + (a1 - a0) * f, 2) + " g";
       };
       dist.addEventListener("input", real);
       real();
@@ -96,10 +107,10 @@
         $("#dial-vo").textContent = num(+v.value, 0);
         const hg = hielo * 1000;
         $("#dial-hielo").textContent = hg < 0.01 ? "0" : num(hg, hg < 1 ? 2 : hg < 10 ? 1 : 0);
-        $("#dial-diam").textContent = "Ø " + num(diam, diam < 10 ? 1 : 0) + " mm · " + num(modo.p.hz, 0) + " por segundo";
+        $("#dial-diam").textContent = "Ø " + num(diam, diam < 10 ? 1 : 0) + " mm · " + num(modo.p.hz, 0) + T(" por segundo", " per second");
         $("#dial-f").textContent = num(F / 1e6, F / 1e6 < 10 ? 1 : 0);
-        $("#dial-a").textContent = num(F / (modo.masa * 9.81), 2) + " g para " + num(modo.masa / 1e3, 0) + " t";
-        $("#dial-nucleo").textContent = num(modo.p.nucleo_mg, 0) + " mg" + (modo === modos["60"] ? " en crucero" : " cerca de la Tierra");
+        $("#dial-a").textContent = num(F / (modo.masa * 9.81), 2) + T(" g para ", " g for ") + num(modo.masa / 1e3, 0) + " t";
+        $("#dial-nucleo").textContent = num(modo.p.nucleo_mg, 0) + " mg" + (modo === modos["60"] ? T(" en crucero", " in cruise") : T(" cerca de la Tierra", " near Earth"));
       };
       bots.forEach((b) => b.addEventListener("click", () => {
         modo = modos[b.dataset.p];
@@ -114,26 +125,26 @@
 
   // ------------------------------------------------ cortes técnicos en línea (así usan la tipografía de la página)
   $$("[data-svg]").forEach((el) => {
-    fetch(el.dataset.svg).then((r) => r.text()).then((t) => { el.innerHTML = t; }).catch(() => {});
+    fetch(enIngles(el.dataset.svg)).then((r) => r.text()).then((t) => { el.innerHTML = t; }).catch(() => {});
   });
 
   // ------------------------------------------------ corte de cubiertas
   const corte = $("[data-corte]");
   if (corte) {
     const lienzo = $("[data-corte-svg]", corte), info = $("[data-corte-info]", corte);
-    fetch("/img/corte.svg").then((r) => r.text()).then((txt) => {
+    fetch(enIngles("/img/corte.svg")).then((r) => r.text()).then((txt) => {
       lienzo.innerHTML = txt;
       const cubs = $$("rect.cub", lienzo);
       const elegir = (r) => {
         cubs.forEach((x) => x.classList.toggle("activa", x === r));
-        $(".n", info).textContent = "Cubierta " + r.dataset.n;
+        $(".n", info).textContent = T("Cubierta ", "Deck ") + r.dataset.n;
         $("b", info).textContent = r.dataset.nombre;
         $("p", info).textContent = r.dataset.texto;
       };
       cubs.forEach((r) => {
         r.setAttribute("tabindex", "0");
         r.setAttribute("role", "button");
-        r.setAttribute("aria-label", "Cubierta " + r.dataset.n + ": " + r.dataset.nombre);
+        r.setAttribute("aria-label", T("Cubierta ", "Deck ") + r.dataset.n + ": " + r.dataset.nombre);
         r.addEventListener("click", () => elegir(r));
         r.addEventListener("mouseenter", () => elegir(r));
         r.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); elegir(r); } });
@@ -147,7 +158,7 @@
   if (caja && fotos.length) {
     let datos = {};
     let actual = -1;
-    fetch(caja.dataset.datos || "/img/renders.json").then((r) => r.json()).then((j) => { datos = j; }).catch(() => {});
+    fetch(enIngles(caja.dataset.datos || "/img/renders.json")).then((r) => r.json()).then((j) => { datos = j; }).catch(() => {});
     const img = $("[data-caja-img]", caja), tit = $("[data-caja-titulo]", caja), desc = $("[data-caja-descarga]", caja);
     const limpio = (s) => s.replace(/[\\/:*?"<>|]/g, "").trim();
     const mostrar = (i) => {
@@ -162,7 +173,7 @@
       tit.textContent = titulo;
       desc.href = `/img/${id}-full.${ext}`;
       desc.setAttribute("download", `AURELIA-300 · ${limpio(titulo)} · ${d.fecha || "2026-12-06"}.${ext}`);
-      desc.textContent = `⬇ Descargar ${ext.toUpperCase()} en alta${mb}`;
+      desc.textContent = T(`⬇ Descargar ${ext.toUpperCase()} en alta${mb}`, `⬇ Download full-size ${ext.toUpperCase()}${mb}`);
     };
     fotos.forEach((b, i) => b.addEventListener("click", () => { mostrar(i); caja.showModal(); }));
     $("[data-caja-cerrar]", caja).addEventListener("click", () => caja.close());
@@ -183,7 +194,7 @@
       document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
     }
     const antes = b.textContent;
-    b.textContent = "Copiado"; b.classList.add("copiado");
+    b.textContent = T("Copiado", "Copied"); b.classList.add("copiado");
     setTimeout(() => { b.textContent = antes; b.classList.remove("copiado"); }, 1800);
   }));
 

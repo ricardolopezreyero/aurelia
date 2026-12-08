@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="Diagram: where the energy of a cruise pulse goes and how much heat the ship has to handle" data-author="RLR" data-rev="181218" font-family="Jost, Futura, Avenir Next, system-ui, sans-serif">
+<title>Where the energy of a cruise pulse goes</title>
+<!-- RLR · Ricardo López Reyero -->
+<rect width="1200" height="560" fill="#0a0b0d"/>
+<text x="70" y="44" font-size="17" fill="#ebe8e1" text-anchor="start" font-weight="500" >One cruise pulse: 3.73 GJ of fusion, every 100 µs, in each engine</text>
+<rect x="70" y="70" width="40" height="380" fill="#ffffff" opacity=".92" rx="3"/>
+<text x="90" y="476" font-size="13" fill="#a9acb2" text-anchor="middle" font-weight="400" >focus</text>
+<path d="M110,70 C270,70 310,70 470,70 L470,374 C310,374 270,374 110,374 Z" fill="#a98bff" opacity=".55"/>
+<rect x="470" y="70" width="10" height="304" fill="#a98bff"/>
+<text x="494" y="86" font-size="15" fill="#ebe8e1" text-anchor="start" font-weight="500" >Directed exhaust</text>
+<text x="494" y="106" font-size="14" fill="#a98bff" text-anchor="start" font-weight="400" >2.98 GJ · 80%</text>
+<text x="494" y="125" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" font-style="italic">pushes the ship</text>
+<path d="M110,374 C270,374 310,182 470,182 L470,253.8 C310,253.8 270,445.8 110,445.8 Z" fill="#ffb36b" opacity=".55"/>
+<rect x="470" y="182" width="10" height="71.8" fill="#ffb36b"/>
+<text x="494" y="198" font-size="15" fill="#ebe8e1" text-anchor="start" font-weight="500" >X-rays and light</text>
+<text x="494" y="218" font-size="14" fill="#ffb36b" text-anchor="start" font-weight="400" >0.71 GJ · 19%</text>
+<text x="494" y="237" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" font-style="italic">radiate in all directions</text>
+<path d="M110,445.8 C270,445.8 310,294 470,294 L470,297.8 C310,297.8 270,449.6 110,449.6 Z" fill="#7cf2c8" opacity=".55"/>
+<rect x="470" y="294" width="10" height="3.8" fill="#7cf2c8"/>
+<text x="494" y="310" font-size="15" fill="#ebe8e1" text-anchor="start" font-weight="500" >Recovered as electricity</text>
+<text x="494" y="330" font-size="14" fill="#7cf2c8" text-anchor="start" font-weight="400" >37 MJ · 1%</text>
+<text x="494" y="349" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" font-style="italic">ring coil</text>
+<path d="M110,449.6 C270,449.6 310,406 470,406 L470,409 C310,409 270,452.6 110,452.6 Z" fill="#a9acb2" opacity=".55"/>
+<rect x="470" y="406" width="10" height="3" fill="#a9acb2"/>
+<text x="494" y="422" font-size="15" fill="#ebe8e1" text-anchor="start" font-weight="500" >Neutrons</text>
+<text x="494" y="442" font-size="14" fill="#a9acb2" text-anchor="start" font-weight="400" >3.7 MJ · 0.1%</text>
+<text x="494" y="461" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" font-style="italic">pass through almost everything</text>
+<text x="830" y="92" font-size="14" fill="#ebe8e1" text-anchor="start" font-weight="500" >What the ship takes, per second (two engines):</text>
+<rect x="830" y="118" width="320" height="20" fill="#ffb36b" opacity=".85" rx="2"/>
+<text x="830" y="158" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >Light hitting the rings and stern (15%)</text>
+<text x="1144" y="133" font-size="13" fill="#0a0b0d" text-anchor="end" font-weight="500" >2,115 GW</text>
+<rect x="830" y="192" width="33.9" height="20" fill="#7cf2c8" opacity=".85" rx="2"/>
+<text x="830" y="232" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >Laser waste heat</text>
+<text x="871.9" y="207" font-size="13" fill="#ebe8e1" text-anchor="start" font-weight="500" >224 GW</text>
+<rect x="830" y="266" width="2" height="20" fill="#1fb5a8" opacity=".85" rx="2"/>
+<text x="830" y="306" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >Dorsal radiators can reject</text>
+<text x="840" y="281" font-size="13" fill="#ebe8e1" text-anchor="start" font-weight="500" >299 MW</text>
+<text x="830" y="350" font-size="16" fill="#ffb36b" text-anchor="start" font-weight="500" >About 8,072 times too much.</text>
+<text x="830" y="374" font-size="13" fill="#a9acb2" text-anchor="start" font-weight="400" >To fit, the focus could only release</text>
+<text x="830" y="393" font-size="13" fill="#a9acb2" text-anchor="start" font-weight="400" >≤ 13 per million as light, and the laser</text>
+<text x="830" y="412" font-size="13" fill="#a9acb2" text-anchor="start" font-weight="400" >would need a gain of ~1.5 million.</text>
+<text x="830" y="450" font-size="12" fill="#a9acb2" text-anchor="start" font-weight="400" font-style="italic">Targets used: gain 1,000, laser at 25%,</text>
+<text x="830" y="467" font-size="12" fill="#a9acb2" text-anchor="start" font-weight="400" font-style="italic">300 MW radiators at 1,250 K.</text>
+<text x="70" y="500" font-size="13.5" fill="#7cf2c8" text-anchor="start" font-weight="400" >The electrical loop does close: the coil returns 37 MJ, and the laser draws 14.9 MJ from the power bus to deliver 3.73 MJ of light.</text>
+<text x="70" y="524" font-size="13.5" fill="#ebe8e1" text-anchor="start" font-weight="500" >What doesn’t close is the heat.</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-label="Three fuel pellets to scale: 35 mm for departure, 11 mm for transfer and 7.5 mm for cruise; the core is the same, only the ice changes" data-author="RLR" data-rev="181218" font-family="Jost, Futura, Avenir Next, system-ui, sans-serif">
+<title>Fuel pellets: the same core with more or less ice</title>
+<!-- RLR · Ricardo López Reyero -->
+<defs><radialGradient id="hielo" cx=".38" cy=".34"><stop offset="0" stop-color="#eaf6ff" stop-opacity=".65"/><stop offset=".7" stop-color="#7fb2e8" stop-opacity=".28"/><stop offset="1" stop-color="#3a6fd8" stop-opacity=".45"/></radialGradient><radialGradient id="nucleo" cx=".4" cy=".35"><stop offset="0" stop-color="#f3e3b5"/><stop offset=".6" stop-color="#c9a24a"/><stop offset="1" stop-color="#6b5320"/></radialGradient></defs>
+<circle cx="240" cy="235.9" r="124.1" fill="url(#hielo)" stroke="#9cc4ef" stroke-width="1"/>
+<circle cx="240" cy="235.9" r="10.8" fill="url(#nucleo)"/>
+<text x="240" y="394" font-size="12" fill="#ebe8e1" text-anchor="middle" font-weight="600" letter-spacing="1.4">DEPARTURE</text>
+<text x="240" y="416" font-size="12.5" fill="#ebe8e1" text-anchor="middle" font-weight="400" >Ø 35 mm · core 15 mg · ice 21.41 g</text>
+<text x="240" y="436" font-size="12.5" fill="#a9acb2" text-anchor="middle" font-weight="400" >exhaust at 200 km/s · 2,000 pellets per second</text>
+<text x="240" y="456" font-size="12" fill="#a9acb2" text-anchor="middle" font-weight="400" font-style="italic">pink: lots of ice, slow, dense exhaust</text>
+<circle cx="610" cy="320.4" r="39.6" fill="url(#hielo)" stroke="#9cc4ef" stroke-width="1"/>
+<circle cx="610" cy="320.4" r="10.1" fill="url(#nucleo)"/>
+<text x="610" y="394" font-size="12" fill="#ebe8e1" text-anchor="middle" font-weight="600" letter-spacing="1.4">TRANSFER TO THE DOCK</text>
+<text x="610" y="416" font-size="12.5" fill="#ebe8e1" text-anchor="middle" font-weight="400" >Ø 11 mm · core 12 mg · ice 0.68 g</text>
+<text x="610" y="436" font-size="12.5" fill="#a9acb2" text-anchor="middle" font-weight="400" >exhaust at 1,000 km/s · 3,000 pellets per second</text>
+<text x="610" y="456" font-size="12" fill="#a9acb2" text-anchor="middle" font-weight="400" font-style="italic">little ice</text>
+<circle cx="920" cy="333.8" r="26.2" fill="url(#hielo)" stroke="#9cc4ef" stroke-width="1"/>
+<circle cx="920" cy="333.8" r="20.6" fill="url(#nucleo)"/>
+<text x="920" y="394" font-size="12" fill="#ebe8e1" text-anchor="middle" font-weight="600" letter-spacing="1.4">CRUISE AT 1 G</text>
+<text x="920" y="416" font-size="12.5" fill="#ebe8e1" text-anchor="middle" font-weight="400" >Ø 7.5 mm · core 107 mg · ice 0.1 g</text>
+<text x="920" y="436" font-size="12.5" fill="#a9acb2" text-anchor="middle" font-weight="400" >exhaust at 5,400 km/s · 10,000 pellets per second</text>
+<text x="920" y="456" font-size="12" fill="#a9acb2" text-anchor="middle" font-weight="400" font-style="italic">almost bare: very fast exhaust</text>
+<text x="60" y="40" font-size="13" fill="#ebe8e1" text-anchor="start" font-weight="600" letter-spacing="1.8">THE ICE IS THE THROTTLE</text>
+<text x="60" y="62" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >The ship stores fuel cores and water separately. An instant before firing, the factory coats each core</text>
+<text x="60" y="80" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >with the exact layer of ice: more ice gives more thrust and less speed; less ice, the opposite. Drawn to the same scale.</text>
+<path d="M1060,170 1130,170" fill="none" stroke="#ebe8e1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<text x="1095" y="160" font-size="12" fill="#ebe8e1" text-anchor="middle" font-weight="400" >10 mm</text>
+<circle cx="1066" cy="210" r="7" fill="url(#nucleo)"/>
+<text x="1080" y="215" font-size="12" fill="#a9acb2" text-anchor="start" font-weight="400" >proton-boron core</text>
+<circle cx="1066" cy="236" r="7" fill="url(#hielo)" stroke="#9cc4ef"/>
+<text x="1080" y="241" font-size="12" fill="#a9acb2" text-anchor="start" font-weight="400" >ice (water)</text>
+</svg>

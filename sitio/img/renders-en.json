@@ -1,0 +1,249 @@
+{
+ "portada": {
+  "titulo": "AURELIA-300 in low orbit",
+  "w": 3200,
+  "h": 1800,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.4,
+  "fecha": "2026-12-06 15h49",
+  "foto": true
+ },
+ "heroe": {
+  "titulo": "Low orbit over the Gulf of California",
+  "w": 3200,
+  "h": 1800,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.4,
+  "fecha": "2026-12-06 15h59",
+  "foto": true
+ },
+ "noche": {
+  "titulo": "Orbital sunrise",
+  "w": 3200,
+  "h": 1800,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.3,
+  "fecha": "2026-12-06 16h18",
+  "foto": true
+ },
+ "marte": {
+  "titulo": "Arriving at Mars",
+  "w": 3200,
+  "h": 1800,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.4,
+  "fecha": "2026-12-06 16h21",
+  "foto": true
+ },
+ "nariz": {
+  "titulo": "A nose cut like a gem",
+  "w": 2400,
+  "h": 1350,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.2,
+  "fecha": "2026-12-06 16h03",
+  "foto": true
+ },
+ "domo": {
+  "titulo": "Star Dome",
+  "w": 2400,
+  "h": 1350,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.3,
+  "fecha": "2026-12-06 16h05",
+  "foto": true
+ },
+ "cola": {
+  "titulo": "Fusion rings and the laser slot",
+  "w": 2400,
+  "h": 1350,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.3,
+  "fecha": "2026-12-06 16h10",
+  "foto": true
+ },
+ "puerto": {
+  "titulo": "The name, the emblem and the port",
+  "w": 2400,
+  "h": 1350,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.3,
+  "fecha": "2026-12-06 16h12",
+  "foto": true
+ },
+ "maqueta": {
+  "titulo": "The printed scale model at 1:500",
+  "w": 2400,
+  "h": 1488,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.3,
+  "fecha": "2026-12-06 16h30",
+  "foto": true
+ },
+ "maqueta-cerca": {
+  "titulo": "Scale model: engraved name, emblem and port",
+  "w": 2400,
+  "h": 1488,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.4,
+  "fecha": "2026-12-06 16h33",
+  "foto": true
+ },
+ "planta": {
+  "titulo": "Top view",
+  "w": 3200,
+  "h": 1792,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.9,
+  "fecha": "2026-12-06 16h12",
+  "foto": false
+ },
+ "perfil": {
+  "titulo": "Side view",
+  "w": 3200,
+  "h": 896,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.3,
+  "fecha": "2026-12-06 16h12",
+  "foto": false
+ },
+ "vientre": {
+  "titulo": "Belly",
+  "w": 3200,
+  "h": 1792,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 2.2,
+  "fecha": "2026-12-06 16h13",
+  "foto": false
+ },
+ "motor-pista": {
+  "titulo": "Takeoff: the four air-breathing engines over the sea",
+  "w": 2400,
+  "h": 1350,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.3,
+  "fecha": "2026-12-06 15h30",
+  "foto": true
+ },
+ "motor-hipersonico": {
+  "titulo": "Mach 5.5 at 26 km",
+  "w": 2400,
+  "h": 1350,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.3,
+  "fecha": "2026-12-06 16h23",
+  "foto": true
+ },
+ "motor-salida": {
+  "titulo": "Departure: the fusion ignites at night",
+  "w": 2400,
+  "h": 1350,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.2,
+  "fecha": "2026-12-06 16h28",
+  "foto": true
+ },
+ "motor-crucero": {
+  "titulo": "Cruise at 1 g: the violet thread",
+  "w": 2400,
+  "h": 1350,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.5,
+  "fecha": "2026-12-06 16h29",
+  "foto": true
+ },
+ "motor-cerca": {
+  "titulo": "The tail up close: nozzles, pylons and rings",
+  "w": 2400,
+  "h": 1350,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.2,
+  "fecha": "2026-12-06 16h29",
+  "foto": true
+ },
+ "maqueta-motores": {
+  "titulo": "Scale model: nacelles, nozzles and fusion rings",
+  "w": 2400,
+  "h": 1488,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.2,
+  "fecha": "2026-12-06 16h31",
+  "foto": true
+ }
+}

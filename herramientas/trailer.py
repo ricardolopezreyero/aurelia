@@ -1,7 +1,7 @@
 # RLR · AURELIA-300 — el tráiler: de la pista a Marte en siete momentos · Ricardo López Reyero
 # Arma el video con las tomas animadas (renders/trailer/<toma>/), los renders fijos animados con
 # movimiento de cámara y brillo de motores, los títulos y la música de trailer_musica.py.
-# Salida: renders/trailer/maestro.mp4 y sitio/video/aurelia-trailer.mp4 (+ póster).
+# Salida: renders/trailer/maestro.mp4 y sitio/video/aurelia-trailer.mp4 (+ póster). Con --en: la versión en inglés (-en).
 import glob, math, os, subprocess, sys, time
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -16,6 +16,8 @@ W, H, FPS = 1920, 1080, 24
 ORO = (201, 162, 74)
 FUENTE = R("herramientas", "fuentes", "Jost.ttf")
 PRUEBA = "--prueba" in sys.argv          # baja resolución y sin la versión web
+EN = "--en" in sys.argv                  # versión en inglés: mismos cuadros, títulos en inglés
+SUF = "-en" if EN else ""
 
 # ------------------------------------------------------------------ el guion
 # tipo: seq (cuadros de Blender) · foto (render fijo con movimiento) · negro
@@ -50,6 +52,21 @@ TITULOS = [
     ("entrada", "entrada", 6, "Baja", "Entra planeando en el aire de Marte"),
     ("aterrizaje", "aterrizaje", 7, "Aterriza en pista", "Seis cohetes en el vientre la sostienen; toca a 180 km/h"),
 ]
+TITULOS_EN = [
+    ("despegue", "despegue", 1, "Takes off from a runway", "Four air-breathing engines · 350 km/h"),
+    ("pista", "hiper", 2, "Speeds up", "Up to Mach 5.5, 26 km high"),
+    ("cuna", "fusion", 3, "Leaves the atmosphere", "Coasts up to 119 km, then lights the fusion engines"),
+    ("crucero", "volteo", 4, "Accelerates at 1 g", "Two days with weight like at home; halfway, The Flip"),
+    ("marte", "llegada", 5, "Reaches Mars", "Braking the second half of the way"),
+    ("entrada", "entrada", 6, "Descends", "Glides into the Martian air"),
+    ("aterrizaje", "aterrizaje", 7, "Lands on a runway", "Six belly rockets hold it up; touchdown at 180 km/h"),
+]
+TEXTOS = dict(portada=("De la Tierra a Marte, en siete momentos", "From Earth to Mars, in seven moments"),
+              cierre=("De la Tierra a Marte en unos dos días, cuando los planetas se acercan", "From Earth to Mars in about two days, when the planets are close"),
+              titulo=("AURELIA-300 · tráiler", "AURELIA-300 · trailer"))
+if EN:
+    TITULOS = TITULOS_EN
+TX = {k: v[1 if EN else 0] for k, v in TEXTOS.items()}
 
 
 # ------------------------------------------------------------------ tiempos
@@ -192,7 +209,7 @@ def capa_cierre():
     im.alpha_composite(e, (W // 2 - 55, H // 2 - 230))
     f_t, f_l, f_u = fuente(84, 300), fuente(32, 400), fuente(30, 500)
     for txt, f, y, col, esp in (("AURELIA-300", f_t, H // 2 - 85, (255, 255, 255, 255), 14),
-                                ("De la Tierra a Marte en unos dos días, cuando los planetas se acercan", f_l, H // 2 + 32, (230, 230, 230, 240), 1.2),
+                                (TX["cierre"], f_l, H // 2 + 32, (230, 230, 230, 240), 1.2),
                                 ("aurelia.capitaltorreon.com", f_u, H // 2 + 120, (*ORO, 255), 3)):
         a = ancho_espaciado(txt, f, esp)
         texto_espaciado(d, ((W - a) / 2, y), txt, f, col, esp)
@@ -258,7 +275,7 @@ def cuadro(t):
     if t < i1 + 0.2:
         u = t - i0
         al = suave((u - 0.3) / 0.9) * (1 - suave((u - (i1 - i0) + 1.0) / 0.8))
-        a = sobre(a, CAPAS.setdefault("portada", capa_portada("AURELIA-300", "De la Tierra a Marte, en siete momentos")), al)
+        a = sobre(a, CAPAS.setdefault("portada", capa_portada("AURELIA-300", TX["portada"])), al)
     # títulos
     for desde, hasta, num, tit, lin in TITULOS:
         t0, t1 = T[desde][0] + 0.35, T[hasta][1] - 0.35
@@ -301,10 +318,10 @@ def main():
     for k, (a, b) in T.items():
         print(f"  {k:<11} {a:6.2f} → {b:6.2f}")
     MUS.generar(marcas(), DUR, wav)
-    maestro = R("renders", "trailer", "maestro.mp4")
+    maestro = R("renders", "trailer", f"maestro{SUF}.mp4")
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
            "-i", wav, "-c:v", "libx264", "-preset", "slow", "-crf", "14", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k",
-           "-metadata", "title=AURELIA-300 · tráiler", "-metadata", f"artist={_RLR}", "-shortest", maestro]
+           "-metadata", f"title={TX['titulo']}", "-metadata", f"artist={_RLR}", "-shortest", maestro]
     pr = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     n = int(DUR * FPS)
     t0 = time.time()
@@ -315,7 +332,7 @@ def main():
         b = (a * 255 + 0.5).astype(np.uint8)
         pr.stdin.write(b.tobytes())
         if abs(t - poster_t) < 0.5 / FPS:
-            Image.fromarray(b).save(R("renders", "trailer", "poster.png"))
+            Image.fromarray(b).save(R("renders", "trailer", f"poster{SUF}.png"))
         if i % 120 == 0:
             print(f"  cuadro {i}/{n} · {time.time() - t0:.0f} s")
     pr.stdin.close()
@@ -330,15 +347,15 @@ def web(maestro):
     """Versión para la página: debajo de 24 MB (límite de los archivos del sitio)."""
     dur = DUR
     kbps = int((23.0 * 8 * 1024) / dur) - 140               # lo que cabe, menos el audio
-    salida = R("sitio", "video", "aurelia-trailer.mp4")
+    salida = R("sitio", "video", f"aurelia-trailer{SUF}.mp4")
     pase = R("renders", "trailer", "pase")
     base = ["ffmpeg", "-y", "-loglevel", "error", "-i", maestro, "-c:v", "libx264", "-preset", "slow", "-b:v", f"{kbps}k",
             "-maxrate", f"{int(kbps * 1.6)}k", "-bufsize", f"{kbps * 2}k", "-pix_fmt", "yuv420p", "-profile:v", "high", "-tune", "film",
             "-passlogfile", pase]
     subprocess.run(base + ["-pass", "1", "-an", "-f", "mp4", "/dev/null"], check=True)
     subprocess.run(base + ["-pass", "2", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart",
-                           "-metadata", "title=AURELIA-300 · tráiler", "-metadata", f"artist={_RLR}", salida], check=True)
-    Image.open(R("renders", "trailer", "poster.png")).convert("RGB").save(R("sitio", "video", "aurelia-trailer.jpg"), quality=86, optimize=True, progressive=True)
+                           "-metadata", f"title={TX['titulo']}", "-metadata", f"artist={_RLR}", salida], check=True)
+    Image.open(R("renders", "trailer", f"poster{SUF}.png")).convert("RGB").save(R("sitio", "video", f"aurelia-trailer{SUF}.jpg"), quality=86, optimize=True, progressive=True)
     print("web", salida, f"{os.path.getsize(salida) / 1e6:.1f} MB · {kbps} kb/s")
 
 
