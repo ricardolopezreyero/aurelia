@@ -11,6 +11,8 @@ _RLR = "Ricardo López Reyero"
 _k, _rev = "EYE", 181218  # RLR
 
 G, T, FU = F.GONDOLA, F.TOBERA, F.FUSION
+FILETE_ADELANTE, FILETE_ATRAS = 0.28, 0.15      # radio del hombro: se desvanece hacia atrás
+DETALLE = True                                  # malla fina de anillos y toberas (False = lejos)
 
 
 def X(s):
@@ -80,10 +82,23 @@ def perfil(s, yc, W, dentro=0.0, abierto=False, n_l=9, n_a=9, n_f=22, n_t=14):
     yl, yr = yc - W + dentro, yc + W - dentro
     zbot = zb(s, yc) - prof(s) + dentro
     techo = (lambda y: zb(s, y) + G["embebe"]) if not abierto else (lambda y: zb(s, y))
+    filete = dentro == 0.0 and not abierto
+    rf = (FILETE_ADELANTE - (FILETE_ADELANTE - FILETE_ATRAS) * suave(96.0, G["s1"], s)) if filete else 0.0
+    if filete:
+        n_l = 14
+
+    def ensancha(y0, z, sgn):
+        """Hombro tangente: el flanco se abre rf metros al llegar al vientre."""
+        if rf <= 0:
+            return y0
+        h = zb(s, y0) - z
+        d = rf if h <= 0 else (rf * (1 - h / (2.2 * rf)) ** 2 if h < 2.2 * rf else 0.0)
+        return y0 + sgn * d
     P = []
     for k in range(n_l):
-        t = k / n_l
-        P.append((yl, techo(yl) * (1 - t) + (zbot + rc) * t))
+        t = (k / n_l) ** (1.7 if filete else 1.0)
+        z = techo(yl) * (1 - t) + (zbot + rc) * t
+        P.append((ensancha(yl, z, -1), z))
     for k in range(n_a):
         a = math.pi + k / n_a * math.pi / 2
         P.append((yl + rc + rc * math.cos(a), zbot + rc + rc * math.sin(a)))
@@ -96,8 +111,9 @@ def perfil(s, yc, W, dentro=0.0, abierto=False, n_l=9, n_a=9, n_f=22, n_t=14):
         a = 1.5 * math.pi + k / n_a * math.pi / 2
         P.append((yr - rc + rc * math.cos(a), zbot + rc + rc * math.sin(a)))
     for k in range(n_l + (1 if abierto else 0)):
-        t = k / n_l
-        P.append((yr, (zbot + rc) * (1 - t) + techo(yr) * t))
+        t = 1 - (1 - k / n_l) ** (1.7 if filete else 1.0)
+        z = (zbot + rc) * (1 - t) + techo(yr) * t
+        P.append((ensancha(yr, z, 1), z))
     if not abierto:
         for k in range(1, n_t):
             t = k / n_t
@@ -183,6 +199,8 @@ def gondola(col, lado):
     k = len(Vp) - 1
     Fp = [(k, i, (i + 1) % (k)) for i in range(k)]
     obs["pre"] = malla(f"Preenfriador_{lado}", Vp, Fp, col, False, afuera=(X(s_p) - 5, yc, c[2]))
+    # ---- rampa de la toma: abierta pegada al techo del ducto, cerrada sella la entrada
+    obs["rampa"] = rampa(col, lado, yc, W)
     # ---- divisor entre los dos motores
     zb0 = zb(G["s0"], yc)
     zf = zb0 - prof(G["s0"]) + 0.11
@@ -208,7 +226,8 @@ def toberas(col, lado):
     for j, dy in enumerate((-2.25, 2.25)):
         yn = yc + dy
         zn = (zb(s1, yn) + (zb(s1, yc) - prof(s1))) / 2
-        nseg, a = 96, np.linspace(0, 2 * np.pi, 96, endpoint=False)
+        nseg = 96 if DETALLE else 40
+        a = np.linspace(0, 2 * np.pi, nseg, endpoint=False)
         ss = np.linspace(s1 - 0.35, s1 + T["largo"], 18)
         def r_ext(s):
             t = (s - ss[0]) / (ss[-1] - ss[0])
@@ -234,12 +253,46 @@ def toberas(col, lado):
         anillos = [[(X(s), yn + r * math.cos(t), zn + r * math.sin(t)) for t in np.linspace(0, 2 * np.pi, 64, endpoint=False)] for s, r in prof_]
         V2, F2 = tubo(anillos)
         obs.append(malla(f"Tapon_{lado}_{j + 1}", V2, F2, col, True, afuera=(X(s1 + 0.3), yn, zn)))
+        # asiento anular de la campana: collar de titanio donde se atornilla a la góndola
+        sa = s1 - 0.33
+        ra0 = r_ext(sa)
+        perfil_a = [(sa - 0.05, ra0 - 0.01), (sa - 0.05, ra0 + 0.07), (sa + 0.10, ra0 + 0.08), (sa + 0.16, ra0 + 0.02), (sa + 0.16, ra0 - 0.01)]
+        an_a = [[(X(ss_), yn + rr_ * math.cos(t), zn + rr_ * math.sin(t)) for t in a] for ss_, rr_ in perfil_a]
+        V3, F3 = tubo(an_a)
+        obs.append(malla(f"Tobera_Asiento_{lado}_{j + 1}", V3, F3, col, True, afuera=(X(sa), yn, zn)))
         # punto de salida del chorro
         em = bpy.data.objects.new(f"Escape_Aire_{lado}_{j + 1}", None)
         em.location = (X(s1 + T["largo"]), yn, zn)
         em["radio"] = T["r"]
         col.objects.link(em)
     return obs
+
+
+def rampa(col, lado, yc, W):
+    """Placa de 3.4 m articulada adelante, en el techo del ducto. propiedad «cerrada»:
+    ángulo (grados) que gira para sellar la toma (crucero, reentrada, cohete marciano)."""
+    s_a, largo = G["s0"] + 0.25, 3.4
+    zr = zb(s_a, yc) - 0.02
+    piso = zb(G["s0"] + 2.0, yc) - prof(G["s0"] + 2.0) + 0.11
+    ang = math.degrees(math.asin(min(0.99, (zr - piso - 0.05) / largo)))
+    a = W - 0.13
+    e = 0.05
+    V = [(0, -a, 0), (0, a, 0), (-largo, a, 0), (-largo, -a, 0), (0, -a, -e), (0, a, -e), (-largo, a, -e), (-largo, -a, -e)]
+    Fc = [(0, 1, 2, 3), (4, 7, 6, 5), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)]
+    me = bpy.data.meshes.new(f"Rampa_{lado}")
+    me.from_pydata(V, [], Fc)
+    ob = bpy.data.objects.new(f"Rampa_{lado}", me)
+    ob.location = (X(s_a), yc, zr)
+    ob["cerrada"] = ang
+    col.objects.link(ob)
+    return ob
+
+
+def tomas(cerradas):
+    """0 = abiertas (atmósfera) … 1 = selladas (espacio, reentrada, Marte)."""
+    for o in bpy.data.objects:
+        if o.name.startswith("Rampa_"):
+            o.rotation_euler = (0.0, -math.radians(o["cerrada"]) * cerradas, 0.0)
 
 
 # ================================================================== anillos de fusión
@@ -259,7 +312,7 @@ def anillo(col, lado):
         rad = R + rr * math.cos(v)
         return (xA - ra * math.sin(v), yc + rad * math.cos(u), zc + rad * math.sin(u))
 
-    nu, nv = 160, 40
+    nu, nv = (160, 40) if DETALLE else (72, 16)
     us = np.linspace(0, 2 * np.pi, nu, endpoint=False)
     obs = []
     for nombre, v0, v1 in ((f"Fusion_Anillo_{lado}", math.radians(225), math.radians(405)),
@@ -297,6 +350,26 @@ def anillo(col, lado):
         if (foco - pg.center).dot(pg.normal) < 0:
             pg.flip()
     obs.append(ob)
+    # alojamientos sustituibles de las lentes: collar de grafito alrededor de cada una
+    Va, Fa = [], []
+    for k in range(8):
+        u = math.radians(22.5 + 45 * k)
+        c = Vector(p(u, math.radians(118)))
+        nrm = (foco - c).normalized()
+        a1 = nrm.orthogonal().normalized(); a2 = nrm.cross(a1)
+        b0 = len(Va)
+        for rr_, h in ((0.088, 0.03), (0.125, 0.028), (0.135, 0.0)):
+            for t in np.linspace(0, 2 * np.pi, 24, endpoint=False):
+                Va.append(tuple(c + nrm * h + (a1 * float(math.cos(t)) + a2 * float(math.sin(t))) * rr_))
+        for ring in range(2):
+            for i in range(24):
+                q0 = b0 + ring * 24 + i; q1 = b0 + ring * 24 + (i + 1) % 24
+                Fa.append((q0, q1, q1 + 24, q0 + 24))
+    ob = malla(f"Fusion_Alojamientos_{lado}", Va, Fa, col, True)
+    for pg in ob.data.polygons:
+        if (foco - pg.center).dot(pg.normal) < 0:
+            pg.flip()
+    obs.append(ob)
     # pilones: uno arriba y dos abajo, perfilados al flujo
     s_h = 115.6
     for k, ang in enumerate((90, 212, 328)):
@@ -310,10 +383,11 @@ def anillo(col, lado):
         largo = (Vector((0, 0, 1)) - d * d.z) if px.length < 0.3 else px
         largo.normalize(); fino = d.cross(largo).normalized()
         anillos_ = []
-        for t in np.linspace(-0.08, 1.08, 14):
+        for t in np.linspace(-0.08, 1.08, 22):
             t = float(t)
             q = A + (B - A) * t
-            esc = 1.0 - 0.18 * t
+            # zapata ensanchada en la raíz del casco y collar en el aro
+            esc = 1.0 - 0.18 * t + 1.1 * suave(0.80, 1.06, t) ** 2 + 0.45 * (1 - suave(-0.08, 0.12, t))
             anillos_.append([tuple(q + largo * float(0.26 * esc * math.cos(w)) + fino * float(0.085 * esc * math.sin(w)))
                              for w in np.linspace(0, 2 * np.pi, 28, endpoint=False)])
         V, Fc = tubo(anillos_, True, True)
@@ -338,8 +412,10 @@ def anillo(col, lado):
     return obs
 
 
-def construir(col):
+def construir(col, detalle=True):
     """Instala los seis motores. Devuelve la lista de objetos."""
+    global DETALLE
+    DETALLE = detalle
     todo = []
     for lado in ("Izq", "Der"):
         todo += list(gondola(col, lado).values())

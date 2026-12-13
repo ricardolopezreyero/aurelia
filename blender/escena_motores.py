@@ -8,6 +8,7 @@ import bpy
 from mathutils import Vector, Matrix
 import materiales as MAT
 import escena as E
+import motores_geo as MG
 import escapes as X
 
 _RLR = "Ricardo López Reyero"
@@ -35,8 +36,10 @@ def volumen_ajustes():
 
 
 def ocultar_interior():
+    """Apaga sólo los bañadores cálidos del Mirador; la cavidad, las cubiertas y los
+    sillones se quedan: si la cámara ve el vidrio, ve un interior, no un hueco negro."""
     for o in bpy.data.objects:
-        if o.name.startswith("Mirador"):
+        if o.name.startswith("Mirador_Calida"):
             o.hide_render = True
 
 
@@ -77,7 +80,57 @@ def cielo_fisico(elev, azim, altitud=600.0, fuerza=1.0):
     return Vector((math.cos(e) * math.sin(a), math.cos(e) * math.cos(a), math.sin(e)))
 
 
-def mar(z, tam=120000.0):
+def bruma(N, superficie, color, cerca=1500.0, lejos=38000.0, fuerza=1.0):
+    """Mezcla un sombreador con la bruma del horizonte según la distancia a la cámara."""
+    cam = N.n("ShaderNodeCameraData")
+    k = N.suave(cam.outputs["View Distance"], cerca, lejos)
+    em = N.n("ShaderNodeEmission")
+    em.inputs["Color"].default_value = color
+    em.inputs["Strength"].default_value = fuerza
+    mx = N.n("ShaderNodeMixShader")
+    N._in(mx.inputs[0], N.m("MULTIPLY", k, 0.7))
+    N.nt.links.new(superficie, mx.inputs[1])
+    N.nt.links.new(em.outputs[0], mx.inputs[2])
+    return mx.outputs[0]
+
+
+def costa(c_pos, mira, dist=24000.0, largo=90000.0, color=(0.05, 0.055, 0.07, 1), bruma_c=(0.62, 0.44, 0.33, 1)):
+    """Línea de costa lejana: lomas bajas a ~24 km, perpendiculares a la vista."""
+    d = (Vector(mira) - Vector(c_pos)); d.z = 0; d.normalize()
+    t = Vector((-d.y, d.x, 0))
+    nx, ny = 360, 24
+    import random
+    random.seed(181218)
+    fases = [random.uniform(0, 6.28) for _ in range(6)]
+    V, Fc = [], []
+    for j in range(ny + 1):
+        prof = j / ny * 4000.0
+        for i in range(nx + 1):
+            u = (i / nx - 0.5) * largo
+            h = sum(a * (0.5 + 0.5 * math.sin(u / l + f)) for a, l, f in zip((260, 140, 80, 40, 22, 9), (9000, 4100, 1900, 800, 330, 120), fases))
+            h *= min(1.0, prof / 900.0) * (0.55 + 0.45 * math.sin(u / 23000.0 + 1.3) ** 2)
+            p = Vector(c_pos) + d * (dist + prof) + t * u
+            V.append((p.x, p.y, mira[2] - 700.0 + h - 2.0))
+    for j in range(ny):
+        for i in range(nx):
+            a = j * (nx + 1) + i
+            Fc.append((a, a + 1, a + nx + 2, a + nx + 1))
+    me = bpy.data.meshes.new("Costa"); me.from_pydata(V, [], Fc)
+    me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
+    ob = bpy.data.objects.new("Costa", me)
+    bpy.context.scene.collection.objects.link(ob)
+    mat = bpy.data.materials.new("Costa")
+    N = MAT.Nodos(mat)
+    b = N.n("ShaderNodeBsdfPrincipled")
+    b.inputs["Base Color"].default_value = color
+    b.inputs["Roughness"].default_value = 0.9
+    out = N.n("ShaderNodeOutputMaterial")
+    N.nt.links.new(bruma(N, b.outputs[0], bruma_c, 6000.0, 60000.0, 0.55), out.inputs[0])
+    ob.data.materials.append(mat)
+    return ob
+
+
+def mar(z, tam=120000.0, bruma_c=(0.62, 0.44, 0.33, 1)):
     mat = bpy.data.materials.new("Mar")
     N = MAT.Nodos(mat)
     tc = N.n("ShaderNodeTexCoord")
@@ -92,11 +145,14 @@ def mar(z, tam=120000.0):
     N.nt.links.new(ola.outputs["Fac"], bump.inputs["Height"])
     b = N.n("ShaderNodeBsdfPrincipled")
     b.inputs["Base Color"].default_value = (0.004, 0.010, 0.016, 1)
-    b.inputs["Roughness"].default_value = 0.06
+    b.inputs["Roughness"].default_value = 0.10          # el mar no es un espejo del cielo
     b.inputs["IOR"].default_value = 1.33
     N.nt.links.new(bump.outputs[0], b.inputs["Normal"])
     out = N.n("ShaderNodeOutputMaterial")
-    N.nt.links.new(b.outputs[0], out.inputs[0])
+    if bruma_c:
+        N.nt.links.new(bruma(N, b.outputs[0], bruma_c, 5000.0, 70000.0, 0.28), out.inputs[0])
+    else:
+        N.nt.links.new(b.outputs[0], out.inputs[0])
     me = bpy.data.meshes.new("Mar")
     h = tam / 2
     me.from_pydata([(-h, -h, z), (h, -h, z), (h, h, z), (-h, h, z)], [], [(0, 1, 2, 3)])
@@ -109,6 +165,7 @@ def mar(z, tam=120000.0):
 def toma_pista():
     MAT.asignar(brillo_venas=0.0, ima=float(env("IMA", "3.0")))
     ocultar_interior()
+    MG.tomas(0.0)
     E.winglets(25.0)
     X.escapes_aire("pista", float(env("FA", "1")))
     E.mover_nave(rot_z=float(env("GIRO", "0")), inclinar=-float(env("CABECEO", "13")), alabeo=float(env("ALABEO", "-4")))
@@ -117,7 +174,10 @@ def toma_pista():
     E.sol(sd, float(env("SOLF", "2.2")))
     bpy.data.objects["Sol"].data.color = (1.0, 0.70, 0.46)
     mar(-float(env("ALTURA", "700")))
-    E.camara(vec("CAM", (-205, -120, -38)), vec("OBJ", (-55, 0, -8)), lente=float(env("LENTE", "40")))
+    cp, mo = vec("CAM", (-205, -120, -38)), vec("OBJ", (-55, 0, -8))
+    if env("COSTA", "1") == "1":
+        costa(cp, mo)
+    E.camara(cp, mo, lente=float(env("LENTE", "40")))
     volumen_ajustes()
     alto = int(ANCHO * 9 / 16)
     E.render(ANCHO, alto, MUESTRAS, SALIDA, exposicion=float(env("EXPO", "0.0")))
@@ -181,6 +241,7 @@ def aurora(centro, fuerza=1.0):
 def toma_salida():
     MAT.asignar(brillo_venas=0.55, ima=float(env("IMA", "4.0")))
     ocultar_interior()
+    MG.tomas(1.0)
     E.winglets(0.0)
     X.escapes_fusion("salida", float(env("FF", "1")))
     E.mover_nave(rot_z=float(env("GIRO", "0")), alabeo=float(env("ALABEO", "0")))
@@ -210,10 +271,11 @@ def toma_salida():
 def toma_crucero():
     MAT.asignar(brillo_venas=0.55, ima=float(env("IMA", "3.0")))
     ocultar_interior()
+    MG.tomas(1.0)
     E.winglets(0.0)
     X.escapes_fusion("crucero", float(env("FF", "1")))
     E.mover_nave(rot_z=float(env("GIRO", "0")), alabeo=float(env("ALABEO", "0")))
-    E.mundo(float(env("ESTRELLAS", "0.05")))
+    E.mundo(float(env("ESTRELLAS", "0.022")))         # fondo estelar abajo antes que subir el chorro
     E.sol(Vector(vec("SOL", (0.15, -0.55, 0.62))).normalized(), float(env("SOLF", "3.4")))
     c = E.camara(vec("CAM", (70, -165, 62)), vec("OBJ", (-120, 0, -6)), lente=float(env("LENTE", "28")))
     alto = int(ANCHO * 9 / 16)
@@ -230,7 +292,8 @@ def toma_crucero():
 def toma_hipersonico():
     MAT.asignar(brillo_venas=0.0, ima=float(env("IMA", "3.0")))
     ocultar_interior()
-    E.winglets(0.0)
+    MG.tomas(0.0)
+    E.winglets(25.0)          # aún en atmósfera: mismo instante que el modo «Mach 5.5» del visor
     X.escapes_aire("hipersonico", float(env("FA", "1")))
     E.mover_nave(rot_z=float(env("GIRO", "0")), inclinar=-float(env("CABECEO", "4")), alabeo=float(env("ALABEO", "6")))
     elev, azim = vec("SOLSKY", (24.0, 140.0))
@@ -246,6 +309,7 @@ def toma_hipersonico():
 def toma_cerca():
     MAT.asignar(brillo_venas=0.0, ima=0.0)
     ocultar_interior()
+    MG.tomas(1.0)
     E.winglets(float(env("WING", "0")))
     E.mover_nave(rot_z=float(env("GIRO", "0")))
     E.mundo(float(env("ESTRELLAS", "0.0")))
@@ -256,7 +320,7 @@ def toma_cerca():
     ld.color = (0.55, 0.70, 1.0)
     ld.angle = math.radians(40.0)
     lo = bpy.data.objects.new("Luz_Tierra", ld)
-    lo.rotation_euler = Vector((0.0, 0.25, 1.0)).to_track_quat("Z", "Y").to_euler()
+    lo.rotation_euler = Vector((0.0, 0.25, -1.0)).to_track_quat("Z", "Y").to_euler()   # +Z apunta a la fuente: la Tierra está abajo
     bpy.context.scene.collection.objects.link(lo)
     if env("FUS", "") :
         X.escapes_fusion(env("FUS"), float(env("FF", "1")))

@@ -9,6 +9,8 @@ import materiales as MAT
 import escena as E
 import escapes as X
 import escena_motores as EM
+import motores_geo as MG
+import tren_geo as TG
 
 _RLR = "Ricardo López Reyero"
 _k, _rev = "EYE", 181218  # RLR
@@ -146,24 +148,11 @@ def metal(nombre, color=(0.62, 0.63, 0.65), rug=0.28):
 
 
 # ------------------------------------------------------------------ tren de pista y cohetes del vientre
-def tren(G):
-    """Triciclo: rueda de nariz y dos principales por fuera de las góndolas. G = altura del suelo."""
-    m_pata, m_llanta = metal("Tren_Acero", (0.78, 0.79, 0.81), 0.18), MAT.principled("Llanta", **{"Base Color": (0.02, 0.02, 0.02, 1), "Roughness": 0.7})[0]
-    for nombre, x, y in (("Nariz", 32.0, 0.0), ("Izq", -26.0, 19.0), ("Der", -26.0, -19.0)):
-        z0 = bajo_casco(x, y)
-        r = 0.62 if nombre == "Nariz" else 0.78
-        eje = G + r
-        cilindro(f"Tren_{nombre}_Pata", (x, y, z0 + 0.3), (x, y, eje), 0.22, m_pata)
-        for dy in ((-0.45, 0.45) if nombre == "Nariz" else (-0.62, 0.62)):
-            for dx in ((0.0,) if nombre == "Nariz" else (-1.0, 1.0)):
-                bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=r, depth=0.42, location=(x + dx, y + dy, eje))
-                ll = bpy.context.active_object
-                ll.name = f"Tren_{nombre}_Llanta"
-                ll.rotation_euler = (math.pi / 2, 0, 0)
-                ll.data.materials.append(m_llanta)
-                bpy.ops.object.shade_smooth()
-        if nombre != "Nariz":
-            cilindro(f"Tren_{nombre}_Eje", (x - 1.0, y, eje), (x + 1.0, y, eje), 0.16, m_pata)
+def tren(G=None):
+    """Triciclo del modelo (tren_geo): nariz y dos principales entre las góndolas,
+    compuertas abiertas y pozos recortados en la piel. G se ignora: el suelo sale de la
+    altura del vientre (sistemas.ALTURA_VIENTRE)."""
+    TG.desplegar(tren=1.0, cohetes=0.0, escalera=0.0)
 
 
 # seis cohetes en el vientre, dos filas de tres alrededor del centro de masa (x ≈ −18):
@@ -196,20 +185,17 @@ def mat_chorro_vientre():
 
 
 def cohetes_vientre():
-    """Toberas, chorros y luces de los seis cohetes del vientre. Devuelve (valor de empuje, luces)."""
-    m_tob = metal("Tobera_Vientre", (0.30, 0.28, 0.27), 0.35)
+    """Seis campanas hundidas en sus pozos (tren_geo), tapas abiertas; el chorro nace en
+    la boca, 35 cm dentro de la piel. Devuelve (valor de empuje, luces)."""
+    TG.desplegar(tren=1.0, cohetes=1.0, escalera=0.0)
     m_boca = MAT.principled("Boca_Vientre", **{"Base Color": (0, 0, 0, 1), "Emission Color": (0.75, 0.82, 1.0, 1), "Emission Strength": 30.0})[0]
     m_ch, t = mat_chorro_vientre()
     luces = []
-    for x, y in VIENTRE:
-        z0 = bajo_casco(x, y)
-        bpy.ops.mesh.primitive_cone_add(vertices=40, radius1=1.12, radius2=0.55, depth=1.5, end_fill_type="NOTHING", location=(x, y, z0 - 0.7))
-        tb = bpy.context.active_object; tb.name = "Tobera_Vientre"; tb.data.materials.append(m_tob)
-        sol = tb.modifiers.new("Grosor", "SOLIDIFY"); sol.thickness = 0.06
-        bpy.ops.object.shade_smooth()
-        bpy.ops.mesh.primitive_circle_add(vertices=40, radius=0.52, fill_type="NGON", location=(x, y, z0 - 0.05))
+    for e in sorted([o for o in bpy.data.objects if o.name.startswith("Escape_Cohete_")], key=lambda o: o.name):
+        p = e.matrix_world.translation
+        bpy.ops.mesh.primitive_circle_add(vertices=40, radius=0.52, fill_type="NGON", location=(p.x, p.y, p.z + 1.45))
         bc = bpy.context.active_object; bc.name = "Boca_Vientre"; bc.data.materials.append(m_boca)
-        bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=7.0, depth=16.0, location=(x, y, z0 - 1.45 - 8.0))
+        bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=7.0, depth=16.0, location=(p.x, p.y, p.z - 8.0))
         ch = bpy.context.active_object; ch.name = "Chorro_Vientre"; ch.data.materials.append(m_ch)
         ch.visible_shadow = False
         for v in ch.data.vertices:                                    # el origen en la boca, el chorro hacia abajo
@@ -217,9 +203,137 @@ def cohetes_vientre():
         ch.location.z += 8.0
         ld = bpy.data.lights.new("Luz_Vientre", "POINT"); ld.color = (0.80, 0.86, 1.0); ld.shadow_soft_size = 2.5
         lo = bpy.data.objects.new("Luz_Vientre", ld); bpy.context.scene.collection.objects.link(lo)
-        lo.location = (x, y, z0 - 3.5)
+        lo.location = (p.x, p.y, p.z - 3.5)
         luces.append(lo)
     return t, luces
+
+
+# ------------------------------------------------------------------ escala: en pista, a la altura de los ojos
+def figura(nombre, x, y, G, gira=0.0, alto=1.75):
+    """Maniquí neutro de 1.75 m (sin rasgos): sólo para leer la escala."""
+    m = MAT.principled("Maniqui", **{"Base Color": (0.55, 0.56, 0.58, 1), "Roughness": 0.6})[0]
+    k = alto / 1.75
+    piezas = []
+    for dy in (-0.11, 0.11):
+        piezas.append(cilindro(f"{nombre}_Pierna", (x, y + dy, G), (x, y + dy * 0.9, G + 0.86 * k), 0.075 * k, m))
+    piezas.append(cilindro(f"{nombre}_Torso", (x, y, G + 0.86 * k), (x, y, G + 1.43 * k), 0.17 * k, m, v=20))
+    for dy in (-0.23, 0.23):
+        piezas.append(cilindro(f"{nombre}_Brazo", (x, y + dy, G + 1.40 * k), (x + 0.04, y + dy * 1.08, G + 0.82 * k), 0.05 * k, m))
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=12, radius=0.11 * k, location=(x, y, G + 1.62 * k))
+    c = bpy.context.active_object; c.name = f"{nombre}_Cabeza"; c.data.materials.append(m); bpy.ops.object.shade_smooth()
+    return piezas + [c]
+
+
+def vehiculo(nombre, x, y, G, gira=0.0):
+    """Vehículo de servicio en tierra de 6.4 × 2.4 × 2.5 m con faro ámbar."""
+    blanco = MAT.principled("Vehiculo", **{"Base Color": (0.80, 0.80, 0.78, 1), "Roughness": 0.35, "Coat Weight": 0.5})[0]
+    franja = MAT.principled("Vehiculo_Franja", **{"Base Color": (0.80, 0.30, 0.04, 1), "Roughness": 0.4})[0]
+    vidrio = MAT.principled("Vehiculo_Vidrio", **{"Base Color": (0.02, 0.025, 0.03, 1), "Roughness": 0.05, "Coat Weight": 1.0})[0]
+    llanta = MAT.principled("Llanta", **{"Base Color": (0.018, 0.018, 0.018, 1), "Roughness": 0.78})[0]
+    ambar = MAT.principled("Faro_Ambar", **{"Base Color": (0, 0, 0, 1), "Emission Color": (1.0, 0.55, 0.08, 1), "Emission Strength": 40.0})[0]
+    vac = bpy.data.objects.new(nombre, None); bpy.context.scene.collection.objects.link(vac)
+    vac.location = (x, y, G); vac.rotation_euler = (0, 0, math.radians(gira))
+    def caja_(n, c, d, mat, bisel=0.06):
+        bpy.ops.mesh.primitive_cube_add(size=1.0, location=c)
+        o = bpy.context.active_object; o.name = n; o.scale = d
+        bpy.ops.object.transform_apply(scale=True)
+        bv = o.modifiers.new("Bisel", "BEVEL"); bv.width = bisel; bv.segments = 3
+        o.data.materials.append(mat); o.parent = vac
+        return o
+    caja_(f"{nombre}_Caja", (-0.9, 0, 1.45), (4.4, 2.4, 2.1), blanco)
+    caja_(f"{nombre}_Cabina", (2.25, 0, 1.30), (1.9, 2.36, 1.8), blanco, 0.12)
+    caja_(f"{nombre}_Parabrisas", (3.21, 0, 1.70), (0.04, 2.1, 0.75), vidrio, 0.01)
+    caja_(f"{nombre}_Franja", (-0.9, 0, 0.95), (4.42, 2.42, 0.16), franja, 0.01)
+    for dx in (-2.2, 2.2):
+        for dy in (-1.08, 1.08):
+            bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.46, depth=0.32, location=(dx, dy, 0.46), rotation=(math.pi / 2, 0, 0))
+            w = bpy.context.active_object; w.name = f"{nombre}_Rueda"; w.data.materials.append(llanta); w.parent = vac
+    bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.12, depth=0.16, location=(2.4, 0, 2.30))
+    f = bpy.context.active_object; f.name = f"{nombre}_Faro"; f.data.materials.append(ambar); f.parent = vac
+    return vac
+
+
+def mat_concreto():
+    """Plataforma de losas de 7.5 × 7.5 m: juntas selladas, tono por losa, manchas de uso."""
+    mat = bpy.data.materials.new("Plataforma")
+    N = MAT.Nodos(mat)
+    tc = N.n("ShaderNodeTexCoord")
+    x, y, z = N.sep(tc.outputs["Object"])
+    fx = N.m("SUBTRACT", N.m("FRACT", N.m("DIVIDE", x, 7.5)), 0.5)
+    fy = N.m("SUBTRACT", N.m("FRACT", N.m("DIVIDE", y, 7.5)), 0.5)
+    d = N.m("MULTIPLY", N.m("SUBTRACT", 0.5, N.m("MAXIMUM", N.m("ABSOLUTE", fx), N.m("ABSOLUTE", fy))), 7.5)
+    junta = N.m("SUBTRACT", 1.0, N.suave(d, 0.006, 0.012))
+    losa = N.ruido(N.xyz(N.m("FLOOR", N.m("DIVIDE", x, 7.5)), N.m("FLOOR", N.m("DIVIDE", y, 7.5)), 4.0))
+    ns = N.n("ShaderNodeTexNoise"); ns.inputs["Scale"].default_value = 0.05; ns.inputs["Detail"].default_value = 8.0
+    N._in(ns.inputs["Vector"], tc.outputs["Object"])
+    fino = N.n("ShaderNodeTexNoise"); fino.inputs["Scale"].default_value = 3.0; fino.inputs["Detail"].default_value = 10.0
+    N._in(fino.inputs["Vector"], tc.outputs["Object"])
+    t = N.m("ADD", N.m("MULTIPLY", N.m("SUBTRACT", losa, 0.5), 0.16), N.m("MULTIPLY", N.m("SUBTRACT", ns.outputs["Fac"], 0.5), 0.7))
+    col = N.mezcla(N.m("ADD", 0.5, t), (0.24, 0.235, 0.22, 1), (0.36, 0.35, 0.33, 1))
+    col = N.mezcla(N.m("MULTIPLY", junta, 0.8), col, (0.06, 0.06, 0.06, 1))
+    b = N.n("ShaderNodeBsdfPrincipled")
+    N._in(b.inputs["Base Color"], col)
+    N._in(b.inputs["Roughness"], N.m("ADD", 0.82, N.m("MULTIPLY", N.m("SUBTRACT", fino.outputs["Fac"], 0.5), 0.2)))
+    bump = N.n("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.25
+    N._in(bump.inputs["Height"], N.m("ADD", N.m("MULTIPLY", fino.outputs["Fac"], 0.3), N.m("MULTIPLY", junta, -1.0)))
+    N._in(b.inputs["Normal"], bump.outputs[0])
+    out = N.n("ShaderNodeOutputMaterial")
+    N.nt.links.new(b.outputs[0], out.inputs[0])
+    return mat
+
+
+def toma_escala():
+    """Foto fija a 1.65 m del suelo: la nave en su tren, escalinata abajo con el umbral
+    encendido, una persona al pie, un vehículo de servicio y calzas en las ruedas."""
+    MAT.asignar(brillo_venas=0.0, ima=float(env("IMA", "2.0")))
+    cas = bpy.data.materials.get("Casco")
+    if cas and "umbral" in cas.node_tree.nodes:
+        cas.node_tree.nodes["umbral"].outputs[0].default_value = 1.0
+    EM.ocultar_interior()
+    MG.tomas(0.0)
+    E.winglets(25.0)
+    TG.desplegar(tren=1.0, cohetes=0.0, escalera=1.0)
+    G = TG.SUELO
+    for o in bpy.data.objects:
+        if o.name.startswith("Tren_Nariz_Faro") or o.name.startswith("Tren_Nariz_Llanta"):
+            pass
+    faro = bpy.data.materials.get("Tren_Faro")
+    if faro:
+        faro.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 25.0
+    elev, azim = vec("SOLSKY", (12.0, 140.0))
+    sd = EM.cielo_fisico(elev, azim, altitud=2.0, fuerza=float(env("CIELO", "1.0")))
+    E.sol(sd, float(env("SOLF", "2.4")))
+    bpy.data.objects["Sol"].data.color = (1.0, 0.80, 0.60)
+    # plataforma de concreto alrededor y la pista al lado
+    plano("Plataforma", -700, 700, -260, 260, G, mat_concreto())
+    pista = plano("Pista", -3000, 3000, -46, 46, G + 0.01, mat_pista())
+    pista.location.y = -170.0
+    luces_pista(G, -3000.0, 100, 60.0, y=44.0, fuerza=float(env("FL", "40")))
+    for o in bpy.data.objects:
+        if o.name.startswith("Luces_Pista"):
+            o.location.y += -170.0
+    # persona al pie de la escalinata, otra junto al tren de nariz, vehículo y calzas
+    d = next(c for c in TG.SI.COMPUERTAS if c["nombre"] == "Escalinata")
+    s_pie = d["s"] + d["hs"] - 2 * d["hs"] * math.cos(TG.math.asin(min(0.98, (TG.zb(d["s"], 0) - G) / (2 * d["hs"]))))
+    figura("Persona_1", 60.0 - s_pie + 1.4, 1.9, G)
+    figura("Persona_2", 60.0 - 61.5, -6.6, G)
+    vehiculo("Servicio", 60.0 - 58.0, -9.5, G, gira=18.0)
+    calza = MAT.principled("Calza", **{"Base Color": (0.85, 0.62, 0.05, 1), "Roughness": 0.5})[0]
+    for (s_, y_) in ((84.3, 5.2), (87.7, 5.2), (84.3, -5.2), (87.7, -5.2), (26.9, 0.0)):
+        for dy in (-0.75, 0.75):
+            bpy.ops.mesh.primitive_cube_add(size=1.0, location=(60.0 - s_, y_ + dy * (1.0 if abs(y_) > 1 else 0.55), G + 0.12))
+            c = bpy.context.active_object; c.scale = (0.35, 0.35, 0.24); c.data.materials.append(calza); c.name = "Calza"
+    alto = int(ANCHO * 9 / 16)
+    c = E.camara(vec("CAM", (-66.0, -56.0, G + 1.65)), vec("OBJ", (10.0, 0.0, G + 6.0)), lente=float(env("LENTE", "30")))
+    sc = bpy.context.scene
+    preparar(1, exposicion=float(env("EXPO", "-4.0")))
+    sc.render.use_motion_blur = False
+    sc.cycles.max_bounces = 10; sc.cycles.glossy_bounces = 5
+    sc.render.resolution_x, sc.render.resolution_y = ANCHO, alto
+    sc.render.image_settings.color_depth = "16"
+    sc.render.filepath = SALIDA if SALIDA.endswith(".png") else os.path.join(SALIDA, "escala.png")
+    bpy.ops.render.render(write_still=True)
+    print("RENDER", sc.render.filepath)
 
 
 # ------------------------------------------------------------------ materiales del suelo
@@ -279,7 +393,7 @@ def toma_despegue():
     EM.ocultar_interior()
     E.winglets(25.0)
     X.escapes_aire("pista", float(env("FA", "1.15")))
-    G = -2.9 - 3.4
+    G = TG.SUELO
     tren(G)
     nave = E.mover_nave()
     # rueda a 350 km/h, rota y se despega en el último tercio
@@ -519,7 +633,7 @@ def toma_aterrizaje():
     MAT.asignar(brillo_venas=0.0, ima=float(env("IMA", "2.0")))
     EM.ocultar_interior()
     E.winglets(25.0)
-    G = -2.9 - 3.4
+    G = TG.SUELO
     tren(G)
     empuje, luces = cohetes_vientre()
     nave = E.mover_nave()
@@ -594,5 +708,5 @@ def toma_aterrizaje():
 
 
 if __name__ == "__main__":
-    os.makedirs(SALIDA, exist_ok=True)
-    {"despegue": toma_despegue, "entrada": toma_entrada, "aterrizaje": toma_aterrizaje}[TOMA]()
+    os.makedirs(SALIDA if not SALIDA.endswith(".png") else os.path.dirname(SALIDA) or ".", exist_ok=True)
+    {"despegue": toma_despegue, "entrada": toma_entrada, "aterrizaje": toma_aterrizaje, "escala": toma_escala}[TOMA]()

@@ -8,6 +8,7 @@ from mathutils import Vector, Matrix
 import forma as F
 import malla as M
 import motores_geo as MG
+import tren_geo as TG
 
 _RLR = "Ricardo López Reyero"
 _k, _rev = "EYE", 181218  # RLR
@@ -23,6 +24,7 @@ RES = arg("--res", "media")
 N_LADO, N_U = {"alta": (300, 760), "media": (170, 400), "web": (78, 170)}[RES]
 COLECCION = "AURELIA-300"
 PROF_RANURA = 0.38        # el canal del IMA se hunde 38 cm en el borde de salida
+REMATE_NARIZ = float(os.environ.get("REMATE", "0.06"))   # radio del casquete de la nariz (m)
 
 
 def limpiar():
@@ -67,20 +69,12 @@ def casco(col):
     for nombre, filas in partes.items():
         V, Fc, T, UV = M.a_blender(g, filas, ranura=PROF_RANURA if nombre == "Casco" else 0.0,
                                    punta=puntas[nombre])
-        # aberturas del domo y del óculo (solo cara superior del casco)
+        # aberturas del domo y del óculo: se quita la piel y la orilla se cose contra el
+        # contorno exacto (bajo el aro), en las tres resoluciones; sin dientes ni rendijas
         if nombre == "Casco":
-            cen = np.array([V[f].mean(0) for f in Fc])
-            s_c, y_c = 60.0 - cen[:, 0], cen[:, 1]
-            w_d = F.domo_semiancho(s_c)
-            hueco = (T == 1) & (w_d > 0) & (np.abs(y_c) < w_d + 0.10)
-            r_o = np.hypot(s_c - F.OCULO["s"], y_c)
-            hueco |= (T == 1) & (r_o < F.OCULO["r"] + 0.07)
-            Fc = [f for f, h in zip(Fc, hueco) if not h]
-            T = T[~hueco]
-            usados = np.unique(np.concatenate([np.asarray(f) for f in Fc]))
-            remap = -np.ones(len(V), int); remap[usados] = np.arange(len(usados))
-            V, UV = V[usados], UV[usados]
-            Fc = [[int(remap[v]) for v in f] for f in Fc]
+            V, Fc, T, UV = coser_hueco(V, Fc, T, UV, contorno_domo(260, 0.16), contorno_domo(260, 0.12))
+            V, Fc, T, UV = coser_hueco(V, Fc, T, UV, circulo(F.OCULO["s"], 0.0, F.OCULO["r"] + 0.14, 96),
+                                       circulo(F.OCULO["s"], 0.0, F.OCULO["r"] + 0.10, 96))
         ob = objeto_malla(nombre, V, Fc, col, UV, True,
                           {"cara": ("FACE", T.astype(np.float32))})
         # el borde de salida y el canal del IMA van planos
@@ -100,6 +94,94 @@ def casco(col):
     return obs
 
 
+def _dentro(P, poly):
+    """Punto en polígono (rayo par-impar), vectorizado. P: (n, 2) en (s, y)."""
+    x, y = P[:, 0], P[:, 1]
+    xs, ys = poly[:, 0], poly[:, 1]
+    xs2, ys2 = np.roll(xs, -1), np.roll(ys, -1)
+    den = np.where(np.abs(ys2 - ys) < 1e-12, 1e-12, ys2 - ys)
+    adentro = np.zeros(len(P), bool)
+    for k in range(len(poly)):
+        cruza = ((ys[k] > y) != (ys2[k] > y)) & (x < xs[k] + (y - ys[k]) * (xs2[k] - xs[k]) / den[k])
+        adentro ^= cruza
+    return adentro
+
+
+def coser_hueco(V, Fc, T, UV, corte, anillo):
+    """Quita las caras de arriba que tocan el polígono `corte` y cose la orilla con un
+    anillo nuevo de vértices sobre el contorno `anillo` (más chico, bajo el aro)."""
+    sv = np.stack([60.0 - V[:, 0], V[:, 1]], -1)
+    vin = _dentro(sv, corte)
+    quitar = np.array([(t == 1) and bool(vin[f].any()) for f, t in zip(Fc, T)])
+    Fc = [f for f, q in zip(Fc, quitar) if not q]
+    T = T[~quitar]
+    # orilla: aristas de cara de arriba usadas una sola vez, cerca del hueco
+    cuenta = {}
+    for f, t in zip(Fc, T):                 # todas las caras: el borde de ataque no es orilla
+        for a, b in zip(f, f[1:] + f[:1]):
+            k = (min(a, b), max(a, b))
+            cuenta[k] = cuenta.get(k, 0) + 1
+    c = anillo.mean(0)
+    R = np.max(np.linalg.norm(anillo - c, axis=1)) + 3.0
+    vec = {}
+    for (a, b), n in cuenta.items():
+        if n == 1 and np.linalg.norm(sv[a] - c) < R and np.linalg.norm(sv[b] - c) < R:
+            vec.setdefault(a, []).append(b); vec.setdefault(b, []).append(a)
+    ini = next(iter(vec))
+    lazo, prev = [ini], None
+    while True:
+        cur = lazo[-1]
+        nxt = [v for v in vec[cur] if v != prev]
+        if not nxt or nxt[0] == ini:
+            break
+        prev = cur
+        lazo.append(nxt[0])
+    A = np.array(lazo)
+    # anillo nuevo sobre la piel
+    n_r = max(len(A) * 2, 96)
+    t_ = np.linspace(0, 1, len(anillo) + 1)
+    ext = np.vstack([anillo, anillo[:1]])
+    lr = np.r_[0, np.cumsum(np.linalg.norm(np.diff(ext, axis=0), axis=1))]
+    u = np.linspace(0, lr[-1], n_r, endpoint=False)
+    Bs = np.stack([np.interp(u, lr, ext[:, 0]), np.interp(u, lr, ext[:, 1])], -1)
+    area = lambda P: 0.5 * np.sum(P[:, 0] * np.roll(P[:, 1], -1) - np.roll(P[:, 0], -1) * P[:, 1])
+    if np.sign(area(sv[A])) != np.sign(area(Bs)):
+        Bs = Bs[::-1]
+    k0 = int(np.argmin(np.linalg.norm(Bs - sv[A[0]], axis=1)))
+    Bs = np.roll(Bs, -k0, axis=0)
+    zB = F.superficie(Bs[:, 0], Bs[:, 1], True)
+    i0 = len(V)
+    V = np.vstack([V, np.stack([60.0 - Bs[:, 0], Bs[:, 1], zB], -1)])
+    UV = np.vstack([UV, np.stack([Bs[:, 0] / F.LARGO, (Bs[:, 1] + F.SEMI) / (2 * F.SEMI)], -1)])
+    Bi = i0 + np.arange(n_r)
+    # cremallera por fracción de largo: une el lazo de la orilla con el anillo
+    def frac(P):
+        d = np.linalg.norm(np.diff(np.vstack([P, P[:1]]), axis=0), axis=1)
+        return np.r_[0, np.cumsum(d)] / d.sum()
+    fa, fb = frac(sv[A]), frac(Bs)
+    nuevas = []
+    i = j = 0
+    na, nb = len(A), n_r
+    while i < na or j < nb:
+        if j >= nb or (i < na and fa[i + 1] <= fb[j + 1]):
+            nuevas.append([int(A[i % na]), int(A[(i + 1) % na]), int(Bi[j % nb])]); i += 1
+        else:
+            nuevas.append([int(A[i % na]), int(Bi[(j + 1) % nb]), int(Bi[j % nb])]); j += 1
+    # las caras nuevas miran hacia arriba
+    for k, f in enumerate(nuevas):
+        p0, p1, p2 = V[f[0]], V[f[1]], V[f[2]]
+        if np.cross(p1 - p0, p2 - p0)[2] < 0:
+            nuevas[k] = [f[0], f[2], f[1]]
+    nuevas = [f for f in nuevas if len(set(f)) == 3]
+    Fc = Fc + nuevas
+    T = np.concatenate([T, np.ones(len(nuevas), T.dtype)])
+    usados = np.unique(np.concatenate([np.asarray(f) for f in Fc]))
+    remap = -np.ones(len(V), int); remap[usados] = np.arange(len(usados))
+    V, UV = V[usados], UV[usados]
+    Fc = [[int(remap[v]) for v in f] for f in Fc]
+    return V, Fc, T, UV
+
+
 # ------------------------------------------------------------------ nariz gema
 def gema(col):
     """Punta de cerámica tallada en 24 facetas (12 cometas + 12 estrellas)."""
@@ -113,23 +195,40 @@ def gema(col):
     A = anillo(s1, 24, 0.0, bw, rz, zc)
     sm = 0.55 * s1
     Bm = anillo(sm, 12, 0.5, 0.62 * bw, 0.62 * rz, zc - 0.04 * rz)
-    apex = Vector((60.0, 0, zc - 0.08 * rz + 0.02))
-    verts = A + Bm + [apex]
+    # remate: casquete cerámico sustituible de radio finito en lugar de un vértice ideal
+    Rr = REMATE_NARIZ
+    zr = zc - 0.08 * rz + 0.02
+    cen = Vector((60.0 - Rr, 0.0, zr))
+    capas = [(math.radians(90 - 90 * k / 4), k) for k in range(4)]         # 90°, 67.5°, 45°, 22.5°
+    rem = []
+    for a_, k in capas:
+        rem.append([cen + Vector((Rr * math.cos(a_), Rr * math.sin(a_) * math.cos(2 * math.pi * (j + 0.5) / 12),
+                                  Rr * math.sin(a_) * math.sin(2 * math.pi * (j + 0.5) / 12))) for j in range(12)])
+    apex = cen + Vector((Rr, 0, 0))
+    verts = A + Bm + [v for r_ in rem for v in r_] + [apex]
     ia = lambda k: k % 24
     ib = lambda k: 24 + (k % 12)
-    ap = 36
-    caras = []
+    ic = lambda c, k: 36 + 12 * c + (k % 12)
+    ap = 36 + 12 * len(rem)
+    caras, mats = [], []
     for k in range(12):
         # cometa: dos vértices del anillo grande, uno intermedio y la estrella
         caras.append((ia(2 * k), ia(2 * k + 1), ib(k)))
         caras.append((ia(2 * k + 1), ia(2 * k + 2), ib(k)))
     for k in range(12):
         caras.append((ib(k), ia(2 * k + 2), ib(k + 1)))
+    for k in range(12):                       # estrellas → ecuador del remate
+        caras.append((ib(k), ib(k + 1), ic(0, k)))
+    mats = [0] * len(caras)
+    for c_ in range(len(rem) - 1):
+        for k in range(12):
+            caras.append((ic(c_, k), ic(c_, k + 1), ic(c_ + 1, k + 1), ic(c_ + 1, k))); mats.append(1)
     for k in range(12):
-        caras.append((ib(k), ib(k + 1), ap))
+        caras.append((ic(len(rem) - 1, k), ic(len(rem) - 1, k + 1), ap)); mats.append(1)
     me = bpy.data.meshes.new("Nariz_Gema")
     me.from_pydata([tuple(v) for v in verts], [], caras)
     me.update()
+    me.polygons.foreach_set("material_index", mats)
     # normales hacia afuera
     bm = bmesh.new(); bm.from_mesh(me)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
@@ -193,9 +292,41 @@ def domo(col):
     for p in vidrio.data.polygons:
         if p.normal.z < 0:
             p.flip()
-    # aro de titanio champagne: una sola pieza maquinada
+    espesor_vidrio(vidrio, 0.05)
+    # aro de titanio champagne: una sola pieza maquinada; debajo, el asiento del vidrio
     aro = aro_desde_contorno("Domo_Aro", contorno_domo(nt, 0.34), contorno_domo(nt, -0.10), col, alto=0.055)
+    asiento("Domo_Asiento", contorno_domo(nt, -0.03), contorno_domo(nt, -0.24), col)
     return vidrio, aro
+
+
+def espesor_vidrio(ob, grosor):
+    """Laminado de vidrio con espesor real: cara interior y canto (sin lámina sin respaldo)."""
+    bm = bmesh.new(); bm.from_mesh(ob.data)
+    bmesh.ops.solidify(bm, geom=bm.faces[:], thickness=grosor)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(ob.data); bm.free()
+    ob.data.polygons.foreach_set("use_smooth", [True] * len(ob.data.polygons))
+
+
+def asiento(nombre, ext, inn, col, dz=-0.035, fondo=-0.42):
+    """Repisa oscura bajo el canto del vidrio y pared hacia adentro: segundo asiento."""
+    verts, caras = [], []
+    m = len(ext)
+    for P, d in ((ext, dz), (inn, dz), (inn, fondo)):
+        for s_, y_ in P:
+            verts.append(_sobre_casco(s_, y_, d))
+    for k in range(2):
+        for j in range(m):
+            a = k * m + j; b = k * m + (j + 1) % m
+            caras.append((a, b, b + m, a + m))
+    me = bpy.data.meshes.new(nombre)
+    me.from_pydata([tuple(v) for v in verts], [], caras)
+    bm = bmesh.new(); bm.from_mesh(me)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me); bm.free()
+    ob = bpy.data.objects.new(nombre, me)
+    col.objects.link(ob)
+    return ob
 
 
 def aro_desde_contorno(nombre, ext, inn, col, alto=0.06):
@@ -250,6 +381,8 @@ def oculo(col):
     for p in ob.data.polygons:
         if p.normal.z < 0:
             p.flip()
+    espesor_vidrio(ob, 0.04)
+    asiento("Oculo_Asiento", circulo(s0, 0, r - 0.01), circulo(s0, 0, r - 0.20), col)
     # pozo del Santuario bajo el óculo (madera clara) y su luz tenue
     zt = float(F.superficie(np.array([s0]), np.array([0.0]), True)[0])
     vs, cs = [], []
@@ -338,12 +471,58 @@ def interior_mirador(col):
         cs.append((0, 1, 2 * n + 1, 2 * n)); cs.append((2 * n - 2, 2 * n * 2 - 2, 2 * n * 2 - 1, 2 * n - 1))
         return malla(nombre, vs, cs)
 
+    # sillones: respaldo, asiento, brazos y pedestal a escala humana. En crucero el piso
+    # de cada cubierta mira a la nariz (+X de Blender) y el sillón mira al vidrio (+Z).
+    acum = {"Mirador_Sillones": ([], []), "Mirador_Marcos": ([], []), "Mirador_Pasamanos": ([], [])}
+
+    def caja_l(clave, o, a0, a1, b0, b1, c0, c1, inclina=0.0):
+        """Caja en el marco del sillón: a = arriba (+X), b = lado (Y), c = al vidrio (+Z)."""
+        V_, F_ = acum[clave]
+        base = len(V_)
+        ca, sa = math.cos(inclina), math.sin(inclina)
+        for a in (a0, a1):
+            for b in (b0, b1):
+                for c in (c0, c1):
+                    aa = a * ca + c * sa; cc = -a * sa + c * ca      # respaldo reclinado hacia atrás
+                    V_.append((o[0] + aa, o[1] + b, o[2] + cc))
+        for f in ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)):
+            F_.append(tuple(base + k for k in f))
+
     for i, ss in enumerate(np.arange(s0 + 2.4, s0 + L - 1.2, 3.3)):
         w = float(F.domo_semiancho(np.array([ss]))[0]) + 0.35
         placa(f"Mirador_Cubierta_{i}", ss, -w, w, 0.10, 4.2, 0.24)
-        for k in (-1, 1):
-            placa(f"Mirador_Sillon_{i}_{k}", ss - 0.62, k * w * 0.62 - 0.9 * w * 0.2, k * w * 0.62 + 0.9 * w * 0.2, 0.55, 1.1, 0.95, 8)
         placa(f"Mirador_Luz_{i}", ss + 0.14, -w * 0.92, w * 0.92, 4.05, 0.02, 0.02)
+        if w < 1.9:
+            continue
+        piso = 60.0 - ss + 0.12
+        lugares = [k * (w * 0.62 + d) for k in (-1, 1) for d in (-0.42, 0.42)]
+        for yy in lugares:
+            zt_ = float(surf(ss, yy)[0])
+            o = (piso, yy, zt_ - 1.55)
+            caja_l("Mirador_Marcos", o, 0.0, 0.36, -0.12, 0.12, 0.10, 0.34)
+            caja_l("Mirador_Sillones", o, 0.36, 0.50, -0.31, 0.31, -0.02, 0.50)
+            caja_l("Mirador_Sillones", o, 0.50, 1.22, -0.29, 0.29, -0.13, 0.0, math.radians(-12))
+            caja_l("Mirador_Sillones", o, 1.08, 1.30, -0.15, 0.15, -0.16, -0.04, math.radians(-12))   # cabecera
+            for sb in (-1, 1):
+                caja_l("Mirador_Marcos", o, 0.50, 0.70, sb * 0.31, sb * 0.39, 0.02, 0.48)
+        # pasamanos frente a los sillones, a lo ancho, siguiendo la curva del vidrio
+        V_, F_ = acum["Mirador_Pasamanos"]
+        n_ = 12
+        wl = (w - 0.35) * 0.86
+        yy_ = np.linspace(-wl, wl, 17)
+        b0 = len(V_)
+        for yy in yy_:
+            zr = float(surf(ss, float(yy))[0]) - 0.70
+            for t in np.linspace(0, 2 * np.pi, n_, endpoint=False):
+                V_.append((piso + 0.95 + 0.025 * math.cos(t), float(yy), zr + 0.025 * math.sin(t)))
+        for i_ in range(len(yy_) - 1):
+            a_ = b0 + i_ * n_
+            for j in range(n_):
+                F_.append((a_ + j, a_ + (j + 1) % n_, a_ + n_ + (j + 1) % n_, a_ + n_ + j))
+    for nombre, (V_, F_) in acum.items():
+        if V_:
+            o_ = malla(nombre, V_, F_)
+            o_.data.polygons.foreach_set("use_smooth", [nombre == "Mirador_Pasamanos"] * len(o_.data.polygons))
     # luz cálida indirecta: bañadores ocultos bajo el aro, apuntando al fondo
     for j, ss in enumerate((s0 + 0.24 * L, s0 + 0.50 * L, s0 + 0.76 * L)):
         w = float(F.domo_semiancho(np.array([ss]))[0])
@@ -390,13 +569,14 @@ def ranura_ima(col):
     for p in ob.data.polygons:
         if p.normal.x > 0:
             p.flip()
-    # divisores entre emisores (y = -10, 0, 10 m)
+    # divisores entre emisores (y = -10, 0, 10 m) y pasos opacos de los inyectores (±4 m)
     vs, cs = [], []
-    for yc in (-semi / 2, 0.0, semi / 2):
+    for yc in (-semi / 2, -F.FUSION["y"], 0.0, F.FUSION["y"], semi / 2):
         st, zt, zb = _borde_salida(yc)
         zd, zu = M.perfil_ranura(yc, zt, zb)
         x0, x1 = 60.0 - st + 0.07, 60.0 - st + PROF_RANURA + 0.01
-        y0, y1 = yc - 0.11, yc + 0.11
+        ancho = 0.11 if abs(abs(yc) - F.FUSION["y"]) > 0.01 else 0.42      # el inyector mide 0.68 m
+        y0, y1 = yc - ancho, yc + ancho
         z0, z1 = zd - 0.03, zu + 0.03
         b = len(vs)
         vs += [(x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0),
@@ -453,16 +633,160 @@ def puerto(col):
             p.flip()
     ob2 = bpy.data.objects.new("Puerto_Marcas", me2)
     col.objects.link(ob2)
+    escotilla(col)
     return ob
+
+
+def escotilla(col):
+    """Dentro del bisel: pedestal de transición, cara de acople plana (una regla apoya
+    en ella sin tocar el lomo), junta concéntrica, tapa central retraída y tres guías."""
+    s0, n = F.PUERTO["s"], 160
+    a = np.linspace(0, 2 * np.pi, n, endpoint=False)
+    zmax = max(float(F.superficie(np.array([s0 + 1.19 * math.cos(t)]), np.array([1.19 * math.sin(t)]), True)[0]) for t in a)
+    zf = zmax + 0.07                                       # plano de contacto
+    verts, caras = [], []
+    def anillo_z(r, z):
+        return [(60.0 - (s0 + r * math.cos(t)), r * math.sin(t), z) for t in a]
+    # pedestal: de la piel (r 1.19) al plano, luego la cara anular plana hasta r 0.97
+    piel = [_sobre_casco(s0 + 1.19 * math.cos(t), 1.19 * math.sin(t), -0.01) for t in a]
+    capas = [[tuple(v) for v in piel], anillo_z(1.19, zf - 0.012), anillo_z(1.175, zf), anillo_z(0.97, zf), anillo_z(0.955, zf - 0.012),
+             anillo_z(0.955, zf - 0.06)]
+    for c_ in capas:
+        verts += c_
+    for k in range(len(capas) - 1):
+        for j in range(n):
+            p0, p1 = k * n + j, k * n + (j + 1) % n
+            caras.append((p0, p1, p1 + n, p0 + n))
+    me = bpy.data.meshes.new("Puerto_Cara")
+    me.from_pydata(verts, [], caras)
+    bm = bmesh.new(); bm.from_mesh(me)
+    for f in bm.faces:
+        f.normal_update()
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me); bm.free()
+    for p in me.polygons:                 # el pedestal mira afuera y la cara mira arriba
+        c = p.center
+        rr = math.hypot(60.0 - c.x - s0, c.y)
+        radial = Vector((-(60.0 - c.x - s0), c.y, 0)).normalized() if rr > 1e-6 else Vector((0, 0, 1))
+        hacia = Vector((0, 0, 1)) if abs(p.normal.z) > 0.5 else (radial if rr > 1.0 else -radial)
+        if p.normal.dot(hacia) < 0:
+            p.flip()
+    col.objects.link(bpy.data.objects.new("Puerto_Cara", me))
+    # junta concéntrica (elastómero oscuro) a ras de la cara
+    vs, cs = anillo_z(1.09, zf + 0.002) + anillo_z(1.04, zf + 0.002), []
+    for j in range(n):
+        cs.append((j, (j + 1) % n, n + (j + 1) % n, n + j))
+    me = bpy.data.meshes.new("Puerto_Junta"); me.from_pydata(vs, [], cs)
+    for p in me.polygons:
+        if p.normal.z < 0:
+            p.flip()
+    col.objects.link(bpy.data.objects.new("Puerto_Junta", me))
+    # tapa central retraída 5 cm, con su ranura de cierre
+    vs, cs = [], []
+    for r, z in ((0.94, zf - 0.05), (0.90, zf - 0.05), (0.0, zf - 0.05)):
+        vs += anillo_z(max(r, 1e-4), z)
+    for k in range(2):
+        for j in range(n):
+            cs.append((k * n + j, k * n + (j + 1) % n, (k + 1) * n + (j + 1) % n, (k + 1) * n + j))
+    me = bpy.data.meshes.new("Puerto_Tapa"); me.from_pydata(vs, [], cs)
+    bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-3); bm.to_mesh(me); bm.free()
+    for p in me.polygons:
+        if p.normal.z < 0:
+            p.flip()
+    col.objects.link(bpy.data.objects.new("Puerto_Tapa", me))
+    # tres guías (pétalos) a 120°
+    vs, cs = [], []
+    for k in range(3):
+        t = math.radians(90 + 120 * k)
+        u = Vector((-math.cos(t), math.sin(t), 0)); w = Vector((-u.y, u.x, 0))
+        c = Vector((60.0 - s0, 0, zf)) + u * 1.12
+        b0 = len(vs)
+        for dz in (0.0, 0.14):
+            for du, dw in ((-0.05, -0.09), (0.05, -0.06), (0.05, 0.06), (-0.05, 0.09)):
+                vs.append(tuple(c + u * du + w * dw + Vector((0, 0, dz)) + (u * -0.04 if dz else Vector())))
+        cs += [(b0, b0 + 3, b0 + 2, b0 + 1), (b0 + 4, b0 + 5, b0 + 6, b0 + 7)]
+        cs += [(b0 + i, b0 + (i + 1) % 4, b0 + 4 + (i + 1) % 4, b0 + 4 + i) for i in range(4)]
+    me = bpy.data.meshes.new("Puerto_Guias"); me.from_pydata(vs, [], cs)
+    bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
+    col.objects.link(bpy.data.objects.new("Puerto_Guias", me))
+
+
+# ------------------------------------------------------------------ charnela y elevones
+def labio_charnela(col):
+    """Labio flexible sobre la charnela: una banda de 24 cm que en reposo es un sello a
+    ras y al plegar se curva con el winglet (clave de forma «plegado» = 25°). Tapa el
+    pliegue del lomo sin dejar ver una grieta en todo el giro."""
+    obs = []
+    for lado, sg in (("Izq", 1), ("Der", -1)):
+        w = bpy.data.objects.get(f"Winglet_{lado}")
+        piv = w.location.copy()
+        s_a = float(F.s_le(F.WINGLET_Y)) + 0.6
+        s_b = float(F.s_te(np.array([F.WINGLET_Y]))[0]) - 0.05
+        ss = np.linspace(s_a, s_b, 70)
+        offs = np.linspace(-0.12, 0.12, 9)
+        V0, V1 = [], []
+        ang = math.radians(25.0)
+        for s_ in ss:
+            for o in offs:
+                yy = sg * (F.WINGLET_Y + o)
+                z = float(F.superficie(np.array([s_]), np.array([abs(yy)]), True)[0]) + 0.003
+                V0.append((60.0 - s_, yy, z))
+                f = 0.5 - 0.5 * math.cos(math.pi * (o + 0.12) / 0.24)          # 0 adentro … 1 afuera
+                a = sg * ang * f
+                dy, dz = yy - piv.y, z - piv.z
+                V1.append((60.0 - s_, piv.y + dy * math.cos(a) - dz * math.sin(a), piv.z + dy * math.sin(a) + dz * math.cos(a) + 0.004 * math.sin(math.pi * f)))
+        m = len(offs)
+        Fc = [(i * m + j, i * m + j + 1, (i + 1) * m + j + 1, (i + 1) * m + j) for i in range(len(ss) - 1) for j in range(m - 1)]
+        me = bpy.data.meshes.new(f"Charnela_Labio_{lado}")
+        me.from_pydata(V0, [], Fc)
+        for p in me.polygons:
+            if p.normal.z < 0:
+                p.flip()
+        me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
+        ob = bpy.data.objects.new(f"Charnela_Labio_{lado}", me)
+        col.objects.link(ob)
+        ob.shape_key_add(name="Base")
+        k = ob.shape_key_add(name="plegado")
+        for i, v in enumerate(V1):
+            k.data[i].co = Vector(v)
+        obs.append(ob)
+    return obs
+
+
+def elevones(casco_ob, grados=3.0):
+    """Elevones adaptables: los últimos 2.6 m de cuerda entre la ranura y la charnela se
+    curvan sin rendijas (clave de forma «alabeo»: izquierdo arriba, derecho abajo)."""
+    me = casco_ob.data
+    if not me.shape_keys:
+        casco_ob.shape_key_add(name="Base")
+    k = casco_ob.shape_key_add(name="alabeo")
+    n = len(me.vertices)
+    co = np.zeros(n * 3); me.vertices.foreach_get("co", co); co = co.reshape(-1, 3)
+    s_ = 60.0 - co[:, 0]; y_ = co[:, 1]; ay = np.abs(y_)
+    ste = F.s_te(ay)
+    L = 2.6
+    t = np.clip((s_ - (ste - L)) / L, 0, 1)
+    wy = np.clip((ay - 20.3) / 1.0, 0, 1) * np.clip((26.2 - ay) / 0.7, 0, 1)
+    wy = wy * wy * (3 - 2 * wy)
+    dz = -np.sign(y_) * math.tan(math.radians(grados)) * L * t * t * wy
+    nuevo = co.copy(); nuevo[:, 2] += dz
+    k.data.foreach_set("co", nuevo.ravel())
+    return k
 
 
 # ------------------------------------------------------------------ puntas de cristal
 def puntas_cristal(col):
     obs = []
     for lado, signo in (("Izq", 1), ("Der", -1)):
-        y = signo * (F.SEMI - 0.08)
-        s = float(F.s_te(np.array([F.SEMI - 0.3]))[0]) - 0.15
-        z = float(F.superficie(np.array([s - 1.0]), np.array([F.SEMI - 0.5]), False)[0]) + 0.06
+        # alojado en el espesor de la punta (≈17 cm en y = 29.25), sin atravesar la piel
+        ya = F.SEMI - 0.75
+        y = signo * ya
+        s = float(F.s_te(np.array([ya]))[0]) - 0.20
+        zt_ = float(F.superficie(np.array([s]), np.array([ya]), True)[0])
+        zb_ = float(F.superficie(np.array([s]), np.array([ya]), False)[0])
+        th = zt_ - zb_
+        z = (zt_ + zb_) / 2
+        kz = 0.36 * th / (0.13 * 0.75)
         # gota de 40 cm apuntando hacia atrás
         bm = bmesh.new()
         bmesh.ops.create_uvsphere(bm, u_segments=32, v_segments=18, radius=0.13)
@@ -470,7 +794,7 @@ def puntas_cristal(col):
             x, yy, zz = v.co
             t = (x / 0.13 + 1) / 2          # 0 adelante … 1 atrás
             k = 1.0 - 0.75 * max(0.0, t - 0.45) / 0.55
-            v.co = Vector((x * 1.55 - 0.05, yy * k, zz * k * 0.75))
+            v.co = Vector((x * 1.55 - 0.05, yy * k * 0.9, zz * k * 0.75 * kz))
         me = bpy.data.meshes.new(f"Punta_Cristal_{lado}")
         bm.to_mesh(me); bm.free()
         me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
@@ -480,12 +804,19 @@ def puntas_cristal(col):
         ob.rotation_euler = (0, 0, math.pi)
         col.objects.link(ob)
         bm = bmesh.new()
-        bmesh.ops.create_uvsphere(bm, u_segments=16, v_segments=10, radius=0.035)
+        bmesh.ops.create_uvsphere(bm, u_segments=16, v_segments=10, radius=min(0.035, 0.22 * th))
         me2 = bpy.data.meshes.new(f"Luz_Nav_{lado}")
         bm.to_mesh(me2); bm.free()
         ob2 = bpy.data.objects.new(f"Luz_Nav_{lado}", me2)
         ob2.location = ob.location
         col.objects.link(ob2)
+        # la luz y su cristal viajan con el winglet: se emparentan sin moverse en reposo
+        w = bpy.data.objects.get("Winglet_Izq" if signo > 0 else "Winglet_Der")
+        if w is not None:
+            bpy.context.view_layer.update()
+            for o in (ob, ob2):
+                o.parent = w
+                o.matrix_parent_inverse = w.matrix_world.inverted()
         obs += [ob, ob2]
     return obs
 
@@ -504,7 +835,12 @@ def main():
     ranura_ima(nave)
     puerto(nave)
     puntas_cristal(nave)
-    MG.construir(coleccion("Motores", raiz))
+    labio_charnela(nave)
+    if RES != "web":
+        elevones(obs["Casco"])
+    MG.construir(coleccion("Motores", raiz), detalle=RES != "web")
+    if RES != "web":
+        TG.construir(coleccion("Tren", raiz))
     sc["autor"] = _RLR
     sc["rev"] = _rev
     salida = arg("--salida", os.path.join(os.path.dirname(__file__), f"aurelia_{RES}.blend"))

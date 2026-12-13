@@ -20,7 +20,7 @@ MODOS_AIRE = {
     # lam: largo de cada celda de choque · x0: primera celda · Ld: decaimiento de diamantes
     "pista": dict(L=34.0, R0=1.18, kc=0.016, Lc=16.0, lam=3.7, x0=0.9, Ld=11.0, Lm=14.0,
                   core=(0.22, 0.36, 1.0), dia=(1.0, 0.66, 0.42), mix=(0.30, 0.42, 1.0),
-                  A_core=0.30, A_dia=2.6, A_mix=0.10, rmax=4.2),
+                  A_core=0.30, A_dia=1.5, A_mix=0.06, rmax=4.2),
     "hipersonico": dict(L=56.0, R0=1.18, kc=0.08, Lc=26.0, lam=11.0, x0=2.0, Ld=16.0, Lm=24.0,
                         core=(0.30, 0.42, 1.0), dia=(0.95, 0.75, 0.62), mix=(0.38, 0.48, 1.0),
                         A_core=0.060, A_dia=0.035, A_mix=0.004, rmax=8.5),
@@ -154,7 +154,7 @@ def mat_fusion(modo, fuerza=1.0):
     x, y, z, r = _local(N)
     rho = N.m("SQRT", N.m("ADD", N.m("MULTIPLY", x, x), N.m("MULTIPLY", r, r)))
     fuego = _gauss(N, rho, P["sf"])
-    halo = N.m("MULTIPLY", _gauss(N, rho, P["sf"] * 2.6), 0.022)
+    halo = N.m("MULTIPLY", _gauss(N, rho, P["sf"] * 2.6), 0.011)    # menos halo: se ven los anillos
     copa = N.m("MULTIPLY", _gauss(N, N.m("SUBTRACT", rho, P["Rc"]), 0.30), N.m("SUBTRACT", 1.0, N.suave(x, -1.6, 0.6)))
     xp = N.m("MAXIMUM", x, 0.0)
     Rj = N.m("ADD", P["r0"], N.m("MULTIPLY", xp, P["tan"]))

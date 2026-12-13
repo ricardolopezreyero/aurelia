@@ -31,6 +31,7 @@ TOMAS = {
     "motor-crucero": ("Crucero a 1 g: el hilo violeta", True, "motor_crucero"),
     "motor-cerca": ("La cola de cerca: toberas, pilones y anillos", True, "motor_cerca"),
     "puerto": ("El nombre, el emblema y el puerto", True),
+    "escala": ("En tierra: tren, escalinata y una persona para la escala", True),
     "maqueta": ("La maqueta impresa a escala 1:500", True, "maqueta_maqueta"),
     "maqueta-cerca": ("Maqueta: nombre, emblema y puerto grabados", True, "maqueta_cerca"),
     "maqueta-motores": ("Maqueta: góndolas, toberas y anillos de fusión", True, "maqueta_motores"),

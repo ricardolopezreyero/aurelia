@@ -371,7 +371,9 @@ def resplandor():
                 gl.glare_type = "BLOOM"
             except Exception:
                 pass
-        for nombre, val in (("Threshold", 1.2), ("Size", 0.55), ("Strength", 0.35), ("Smoothness", 0.4), ("Quality", "High")):
+        # la mitad de fuerza que antes y umbral más alto: el destello no tapa la forma
+        for nombre, val in (("Threshold", float(os.environ.get("BLOOM_UMBRAL", "1.6"))), ("Size", 0.5),
+                            ("Strength", float(os.environ.get("BLOOM", "0.18"))), ("Smoothness", 0.4), ("Quality", "High")):
             try:
                 gl.inputs[nombre].default_value = val
             except Exception:
@@ -390,7 +392,7 @@ def mover_nave(rot_z=0.0, inclinar=0.0, alabeo=0.0, loc=(0, 0, 0)):
     vacio = bpy.data.objects.new("Aurelia", None)
     bpy.context.scene.collection.objects.link(vacio)
     for o in bpy.data.objects:
-        if o.type in ("MESH", "LIGHT") and o.name != "Sol" and o.name not in ("Atmosfera", "Marte") and not o.name.startswith(("Tierra", "Nubes", "Marte_", "Atmosfera_")) and o.parent is None:
+        if o is not vacio and o.type in ("MESH", "LIGHT", "EMPTY") and o.name != "Sol" and o.name not in ("Atmosfera", "Marte") and not o.name.startswith(("Tierra", "Nubes", "Marte_", "Atmosfera_")) and o.parent is None:
             o.parent = vacio
     vacio.rotation_euler = (math.radians(alabeo), math.radians(inclinar), math.radians(rot_z))
     vacio.location = loc
@@ -402,6 +404,17 @@ def winglets(grados):
         o = bpy.data.objects.get(n)
         if o:
             o.rotation_euler = (math.radians(grados) * sg, 0, 0)
+    # el labio flexible de la charnela se curva con ellos
+    for n in ("Charnela_Labio_Izq", "Charnela_Labio_Der"):
+        o = bpy.data.objects.get(n)
+        if o and o.data.shape_keys:
+            o.data.shape_keys.key_blocks["plegado"].value = max(0.0, min(1.0, grados / 25.0))
+
+
+def girar_sol(v, grados=None):
+    """Giro de la luz alrededor de la vertical para que el reflejo cruce los paños."""
+    g = float(os.environ.get("GIRO_SOL", "20")) if grados is None else grados
+    return (Matrix.Rotation(math.radians(g), 3, "Z") @ Vector(v)).normalized()
 
 
 # ============================================================================ tomas
@@ -413,8 +426,8 @@ def _env_vec(nombre, defecto):
 def toma_heroe(noche=False):
     """Órbita baja, tres cuartos de frente y un poco desde arriba; el limbo azul
     de la Tierra detrás y Marte como un punto rojo (como pide el prompt maestro)."""
-    sd = _env_vec("SOL", (-0.55, -0.45, 0.62))
-    sol_dir = Vector(sd).normalized() if not noche else Vector((0.25, 0.9, -0.36)).normalized()
+    sd = _env_vec("SOL", None)
+    sol_dir = (Vector(sd).normalized() if sd else girar_sol((-0.55, -0.45, 0.62))) if not noche else Vector((0.25, 0.9, -0.36)).normalized()
     MAT.asignar(brillo_venas=0.45 if noche else 0.3, ima=34.0 if noche else 12.0)
     mover_nave(rot_z=float(os.environ.get("GIRO", "0")), alabeo=float(os.environ.get("ALABEO", "0")))
     col = coleccion("Cielo")
@@ -488,13 +501,15 @@ def material_atm_marte(centro, R):
 def toma_marte():
     """Llegada a Marte: la nave en órbita alta, Marte gibboso detrás."""
     R_M = 3_389_500.0 / ESC
-    sol_dir = Vector(_env_vec("SOL", (-0.35, -0.80, 0.48))).normalized()
+    # tres cuartos trasero con 90 mm desde más lejos: la punta se separa del limbo y los
+    # anillos de fusión quedan al frente (no la misma cámara de 50 mm que la Tierra)
+    sol_dir = Vector(_env_vec("SOL", (0.30, -0.78, 0.55))).normalized()
     MAT.asignar(brillo_venas=0.3, ima=12.0)
     mover_nave(rot_z=float(os.environ.get("GIRO", "0")), alabeo=float(os.environ.get("ALABEO", "0")))
     col = coleccion("Cielo")
     mundo(0.0)
     sol(sol_dir, 5.0)
-    c = camara(_env_vec("CAM", (150, -112, 128)), _env_vec("OBJ", (-6, 2, -4)), lente=float(os.environ.get("LENTE", "50")),
+    c = camara(_env_vec("CAM", (-262, -205, 150)), _env_vec("OBJ", (4, 2, -3)), lente=float(os.environ.get("LENTE", "90")),
                rodar=float(os.environ.get("RODAR", "0")))
     # portada: la nave corrida a la derecha para dejar aire al título
     c.data.shift_x = float(os.environ.get("SHIFTX", "0"))
@@ -502,10 +517,10 @@ def toma_marte():
     sc = bpy.context.scene
     sc.render.resolution_x, sc.render.resolution_y = ANCHO, alto
     bpy.context.view_layer.update()
-    fx, fy = _env_vec("PUNTO", (0.30, -0.30))
+    fx, fy = _env_vec("PUNTO", (0.27, -0.33))
     cd = c.data
     d = (c.matrix_world.to_3x3() @ Vector((fx * cd.sensor_width / cd.lens, fy * cd.sensor_width / cd.lens * alto / ANCHO, -1.0))).normalized()
-    dist = float(os.environ.get("DIST", "230000"))
+    dist = float(os.environ.get("DIST", "420000"))
     centro = c.matrix_world.translation + d * dist
     ob, sm = esfera_gn("Marte_Planeta", R_M, col)
     ob.location = centro
@@ -536,7 +551,7 @@ def toma_pano():
     """Panorama equirectangular desde la nave (sin la nave) para el visor web:
     la Tierra abajo, Marte como un punto, el espacio negro. Centro del cuadro = nariz (+X)."""
     for o in list(bpy.data.objects):
-        if o.type in ("MESH", "LIGHT") and o.name != "Sol":
+        if o.type in ("MESH", "LIGHT", "EMPTY") and o.name != "Sol":
             bpy.data.objects.remove(o)
     sol_dir = Vector(_env_vec("SOL", (-0.55, -0.45, 0.62))).normalized()
     col = coleccion("Cielo")
@@ -599,6 +614,8 @@ def sol_para_destello(cam_pos, objeto="Nariz_Gema", elev=0.42):
     mw = ob.matrix_world
     mejor, sd = 9.0, None
     for p in ob.data.polygons:
+        if p.material_index != 0 or p.center.x > 60.0 - 0.45:
+            continue                       # el destello va en una faceta, nunca sobre el remate
         c = mw @ p.center
         n = (mw.to_3x3() @ p.normal).normalized()
         v = (c - Vector(cam_pos)).normalized()
@@ -614,7 +631,7 @@ def sol_para_destello(cam_pos, objeto="Nariz_Gema", elev=0.42):
 
 
 def toma_detalle(cual):
-    sol_dir = Vector((0.55, -0.62, 0.56)).normalized()
+    sol_dir = girar_sol((0.55, -0.62, 0.56))
     cams = {"nariz": ((63.5, -8.5, 3.2), (56.0, 0.0, 0.7), 45, 5.5),
             "domo": ((50.0, -22.0, 16.0), (24.0, 0.0, 3.6), 60, 2.5),
             "cola": ((-102.0, -34.0, 9.0), (-56.0, 0.0, 1.2), 45, 3.0),
@@ -627,9 +644,12 @@ def toma_detalle(cual):
         sol_dir = sol_para_destello(pos) or sol_dir
         print("SOL nariz", tuple(round(x, 3) for x in sol_dir))
     elif cual == "cola":
-        sol_dir = Vector((-0.55, -0.7, 0.45)).normalized()
+        sol_dir = girar_sol((-0.55, -0.7, 0.45))
+        winglets(float(os.environ.get("ALAS", "0")))
+        if bpy.data.objects["Casco"].data.shape_keys and "alabeo" in bpy.data.objects["Casco"].data.shape_keys.key_blocks:
+            bpy.data.objects["Casco"].data.shape_keys.key_blocks["alabeo"].value = float(os.environ.get("ALABEO_EL", "0.6"))
     elif cual == "puerto":
-        sol_dir = Vector((-0.10, 0.62, 0.70)).normalized()
+        sol_dir = girar_sol((-0.10, 0.62, 0.70), float(os.environ.get("GIRO_SOL", "-18")))
     MAT.asignar(brillo_venas=0.10 if cual == "puerto" else 0.3, ima=2.5 if cual == "cola" else 12.0)
     col = coleccion("Cielo")
     mundo(0.0)

@@ -14,6 +14,9 @@ def filas_y(n_lado):
     y[-1] = F.SEMI - 0.004
     k = int(np.argmin(np.abs(y - F.WINGLET_Y)))
     y[k] = F.WINGLET_Y
+    # fila exacta en el extremo de la ranura del IMA: el canal mide 40 m, no 39.3
+    d = np.abs(y - F.RANURA["semi"]); d[k] = 1e9
+    y[int(np.argmin(d))] = F.RANURA["semi"]
     lado = y[1:]
     return np.concatenate([-lado[::-1], [0.0], lado])
 
@@ -115,15 +118,21 @@ def a_blender(g, filas=None, ranura=0.0, punta=None):
     # punta del ala: cierra la fila exterior (arriba con abajo)
     if punta:
         r = 0 if punta == "ini" else nr - 1
+        sgn_ = 1.0 if ys[r] > 0 else -1.0
+        T_ = top.reshape(nr, nu, 3)[r]; B_ = bot.reshape(nr, nu, 3)[r]
+        mid = (T_ + B_) / 2
+        mid[:, 1] += sgn_ * 0.5 * (T_[:, 2] - B_[:, 2])     # canto redondo: sobresale medio espesor
+        im = n + np.arange(nu)
+        verts.append(mid); n += nu
         tira = []
         for j in range(nu - 1):
-            f = [idx_t[r, j], idx_t[r, j + 1], idx_b[r, j + 1], idx_b[r, j]]
-            g2 = []
-            for v in f:
-                if v not in g2:
-                    g2.append(int(v))
-            if len(g2) >= 3:
-                tira.append(g2)
+            for f in ([idx_t[r, j], idx_t[r, j + 1], im[j + 1], im[j]], [im[j], im[j + 1], idx_b[r, j + 1], idx_b[r, j]]):
+                g2 = []
+                for v in f:
+                    if v not in g2:
+                        g2.append(int(v))
+                if len(g2) >= 3:
+                    tira.append(g2)
         V0 = np.concatenate(verts)
         sgn = 1.0 if ys[r] > 0 else -1.0
         f = tira[len(tira) // 2]

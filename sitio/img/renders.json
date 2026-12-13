@@ -9,7 +9,7 @@
    2560
   ],
   "mb": 0.4,
-  "fecha": "2026-12-06 15h49",
+  "fecha": "2026-12-12 22h10",
   "foto": true
  },
  "heroe": {
@@ -22,7 +22,7 @@
    2560
   ],
   "mb": 0.4,
-  "fecha": "2026-12-06 15h59",
+  "fecha": "2026-12-12 22h18",
   "foto": true
  },
  "noche": {
@@ -34,8 +34,8 @@
    1600,
    2560
   ],
-  "mb": 0.3,
-  "fecha": "2026-12-06 16h18",
+  "mb": 0.4,
+  "fecha": "2026-12-12 22h40",
   "foto": true
  },
  "marte": {
@@ -47,8 +47,8 @@
    1600,
    2560
   ],
-  "mb": 0.4,
-  "fecha": "2026-12-06 16h21",
+  "mb": 0.3,
+  "fecha": "2026-12-12 22h43",
   "foto": true
  },
  "nariz": {
@@ -61,7 +61,7 @@
    2400
   ],
   "mb": 0.2,
-  "fecha": "2026-12-06 16h03",
+  "fecha": "2026-12-12 22h22",
   "foto": true
  },
  "domo": {
@@ -74,7 +74,7 @@
    2400
   ],
   "mb": 0.3,
-  "fecha": "2026-12-06 16h05",
+  "fecha": "2026-12-12 22h25",
   "foto": true
  },
  "cola": {
@@ -87,7 +87,72 @@
    2400
   ],
   "mb": 0.3,
-  "fecha": "2026-12-06 16h10",
+  "fecha": "2026-12-12 23h13",
+  "foto": true
+ },
+ "motor-pista": {
+  "titulo": "Despegue: los cuatro motores de aire sobre el mar",
+  "w": 2400,
+  "h": 1350,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.3,
+  "fecha": "2026-12-12 23h07",
+  "foto": true
+ },
+ "motor-hipersonico": {
+  "titulo": "Mach 5.5 a 26 km",
+  "w": 2400,
+  "h": 1350,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.3,
+  "fecha": "2026-12-12 23h08",
+  "foto": true
+ },
+ "motor-salida": {
+  "titulo": "Salida: la fusión enciende de noche",
+  "w": 2400,
+  "h": 1350,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.3,
+  "fecha": "2026-12-12 21h59",
+  "foto": true
+ },
+ "motor-crucero": {
+  "titulo": "Crucero a 1 g: el hilo violeta",
+  "w": 2400,
+  "h": 1350,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.3,
+  "fecha": "2026-12-12 22h00",
+  "foto": true
+ },
+ "motor-cerca": {
+  "titulo": "La cola de cerca: toberas, pilones y anillos",
+  "w": 2400,
+  "h": 1350,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.2,
+  "fecha": "2026-12-12 23h05",
   "foto": true
  },
  "puerto": {
@@ -100,7 +165,20 @@
    2400
   ],
   "mb": 0.3,
-  "fecha": "2026-12-06 16h12",
+  "fecha": "2026-12-12 22h32",
+  "foto": true
+ },
+ "escala": {
+  "titulo": "En tierra: tren, escalinata y una persona para la escala",
+  "w": 3200,
+  "h": 1800,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.6,
+  "fecha": "2026-12-12 22h48",
   "foto": true
  },
  "maqueta": {
@@ -129,110 +207,6 @@
   "fecha": "2026-12-06 16h33",
   "foto": true
  },
- "planta": {
-  "titulo": "Planta superior",
-  "w": 3200,
-  "h": 1792,
-  "anchos": [
-   960,
-   1600,
-   2560
-  ],
-  "mb": 0.9,
-  "fecha": "2026-12-06 16h12",
-  "foto": false
- },
- "perfil": {
-  "titulo": "Perfil lateral",
-  "w": 3200,
-  "h": 896,
-  "anchos": [
-   960,
-   1600,
-   2560
-  ],
-  "mb": 0.3,
-  "fecha": "2026-12-06 16h12",
-  "foto": false
- },
- "vientre": {
-  "titulo": "Vientre",
-  "w": 3200,
-  "h": 1792,
-  "anchos": [
-   960,
-   1600,
-   2560
-  ],
-  "mb": 2.2,
-  "fecha": "2026-12-06 16h13",
-  "foto": false
- },
- "motor-pista": {
-  "titulo": "Despegue: los cuatro motores de aire sobre el mar",
-  "w": 2400,
-  "h": 1350,
-  "anchos": [
-   960,
-   1600,
-   2400
-  ],
-  "mb": 0.3,
-  "fecha": "2026-12-06 15h30",
-  "foto": true
- },
- "motor-hipersonico": {
-  "titulo": "Mach 5.5 a 26 km",
-  "w": 2400,
-  "h": 1350,
-  "anchos": [
-   960,
-   1600,
-   2400
-  ],
-  "mb": 0.3,
-  "fecha": "2026-12-06 16h23",
-  "foto": true
- },
- "motor-salida": {
-  "titulo": "Salida: la fusión enciende de noche",
-  "w": 2400,
-  "h": 1350,
-  "anchos": [
-   960,
-   1600,
-   2400
-  ],
-  "mb": 0.2,
-  "fecha": "2026-12-06 16h28",
-  "foto": true
- },
- "motor-crucero": {
-  "titulo": "Crucero a 1 g: el hilo violeta",
-  "w": 2400,
-  "h": 1350,
-  "anchos": [
-   960,
-   1600,
-   2400
-  ],
-  "mb": 0.5,
-  "fecha": "2026-12-06 16h29",
-  "foto": true
- },
- "motor-cerca": {
-  "titulo": "La cola de cerca: toberas, pilones y anillos",
-  "w": 2400,
-  "h": 1350,
-  "anchos": [
-   960,
-   1600,
-   2400
-  ],
-  "mb": 0.2,
-  "fecha": "2026-12-06 16h29",
-  "foto": true
- },
  "maqueta-motores": {
   "titulo": "Maqueta: góndolas, toberas y anillos de fusión",
   "w": 2400,
@@ -245,5 +219,44 @@
   "mb": 0.2,
   "fecha": "2026-12-06 16h31",
   "foto": true
+ },
+ "planta": {
+  "titulo": "Planta superior",
+  "w": 3200,
+  "h": 1792,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.0,
+  "fecha": "2026-12-12 22h33",
+  "foto": false
+ },
+ "perfil": {
+  "titulo": "Perfil lateral",
+  "w": 3200,
+  "h": 896,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.3,
+  "fecha": "2026-12-12 22h34",
+  "foto": false
+ },
+ "vientre": {
+  "titulo": "Vientre",
+  "w": 3200,
+  "h": 1792,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 2.0,
+  "fecha": "2026-12-12 22h35",
+  "foto": false
  }
 }

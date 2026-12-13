@@ -8,6 +8,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 sys.path.insert(0, os.path.join(RAIZ, "blender"))
 import forma as F
+import sistemas as SI
 
 _RLR = "Ricardo López Reyero"
 _k, _rev = "EYE", 181218  # RLR
@@ -45,73 +46,135 @@ def perfil(n=2048):
     print("perfil listo")
 
 
-# ---------------------------------------------------------------- venas de hoja
+# ---------------------------------------------------------------- radiadores: tabla y venas
+def radiadores():
+    """Tabla de paneles activos (16 × 64, un píxel por panel) para Blender y la web, y
+    sistemas.json con compuertas, antenas y paneles para el visor."""
+    P = SI.paneles_radiador()
+    t = SI.tabla_radiador(P)
+    Image.fromarray((t * 255).astype(np.uint8), "L").save(os.path.join(TEX, "radiadores.png"))
+    Image.fromarray((t * 255).astype(np.uint8), "L").save(os.path.join(WEB, "radiadores.png"))
+    with open(os.path.join(WEB, "sistemas.json"), "w") as fh:
+        json.dump(SI.a_json(), fh, ensure_ascii=False, separators=(",", ":"))
+    m = np.flipud(SI.mascara_radiador(8192, 4096)).astype(np.uint8) * 255   # fila 0 = y +30 (arriba de la imagen = v 1)
+    im = Image.fromarray(m, "L").filter(ImageFilter.GaussianBlur(0.8))
+    im.save(os.path.join(TEX, "radiador.png"))
+    im.resize((4096, 2048), Image.LANCZOS).save(os.path.join(WEB, "radiador.png"))
+    r = SI.resumen()
+    print("radiadores", r)
+    return P
+
+
 def venas(W=16384, H=8192, salida_w=8192):
-    """Conductos de calor bajo los radiadores, ramificados como las venas de una hoja:
-    el pecíolo en los reactores (popa, al centro) y el nervio central por la espina."""
-    rnd = random.Random(181218)
+    """Conductos de calor bajo los radiadores. Dos colectores (ida y vuelta) corren por la
+    espina desde los reactores; en cada fila de paneles sale un ramal por la junta de arco
+    y cada panel lleva su propia hoja: nervio central y venas secundarias que no cruzan
+    el borde del panel. Así se puede cambiar un panel sin tocar a sus vecinos. En el
+    pliegue de los winglets el ramal se corta y lo cruza un puente flexible protegido."""
+    P = SI.paneles_radiador()
     img = Image.new("L", (W, H), 0)
     dr = ImageDraw.Draw(img)
-    pxm = W / F.LARGO  # px por metro
+    pxm = W / F.LARGO
 
-    def P(s, y):
+    def Pt(s, y):
         return (s * pxm, (F.SEMI - y) * pxm)
 
-    def limite(s, y):
-        b = float(F.b_le(s)); d, _ = F.linea_aurora(np.array([s]))
-        return abs(y) < b - float(d[0]) - 0.35 and s < float(F.s_te(np.array([y]))[0]) - 0.6
+    def linea(pts, w):
+        dr.line([Pt(*p) for p in pts], fill=255, width=max(1, int(round(w * pxm))), joint="curve")
 
-    def trazo(pts, w0, w1):
-        n = len(pts)
-        for i in range(n - 1):
-            w = w0 + (w1 - w0) * i / max(1, n - 2)
-            dr.line([P(*pts[i]), P(*pts[i + 1])], fill=255, width=max(1, int(round(w * pxm))))
+    def polar(r, a):
+        return (r * math.cos(a), r * math.sin(a))
 
-    # nervio central
-    mid = [(s, 0.0) for s in np.linspace(116, 52, 200)]
-    trazo(mid, 0.07, 0.035)
-    for lado in (1,):
-        for s0 in np.arange(55.0, 114.0, 4.4):
-            # vena secundaria: sale hacia adelante y se curva hacia el borde
-            ang = math.radians(48 + 10 * (s0 - 55) / 60 + rnd.uniform(-3, 3))
-            s, y = s0, 0.0
-            pts = [(s, y)]
-            paso = 0.35
-            dirx, diry = -math.cos(ang), math.sin(ang) * lado
-            largo = 0
-            while limite(s, y) and largo < 60:
-                s += dirx * paso; y += diry * paso; largo += paso
-                # se va abriendo hacia el borde
-                a = math.atan2(diry, dirx) - lado * 0.0045
-                dirx, diry = math.cos(a), math.sin(a)
-                pts.append((s, y))
-            if len(pts) > 3:
-                trazo(pts, 0.035, 0.012)
-                # terciarias alternadas
-                for j in range(8, len(pts) - 4, 7):
-                    if rnd.random() < 0.85:
-                        bs, by = pts[j]
-                        sub = rnd.choice((1, -1))
-                        a = math.atan2(diry, dirx) + sub * math.radians(rnd.uniform(32, 52))
-                        tx, ty = math.cos(math.atan2(pts[j + 1][1] - by, pts[j + 1][0] - bs) + sub * math.radians(rnd.uniform(32, 52))), \
-                                 math.sin(math.atan2(pts[j + 1][1] - by, pts[j + 1][0] - bs) + sub * math.radians(rnd.uniform(32, 52)))
-                        q = [(bs, by)]
-                        L = rnd.uniform(1.6, 4.2)
-                        for k in range(int(L / 0.3)):
-                            bs += tx * 0.3; by += ty * 0.3
-                            if not limite(bs, by):
-                                break
-                            q.append((bs, by))
-                        if len(q) > 2:
-                            trazo(q, 0.012, 0.005)
-    # simetría perfecta: un lado se dibuja y el otro es su espejo
+    dphi, drr, k = SI.DPHI, SI.DR, SI.RAYOS_POR_PANEL
+    # colectores: ida y vuelta a 1.7 y 2.3 m del eje, de la popa al primer panel
+    s_ini = min(p["s"] for p in P) - 2.0
+    for yc, w in ((1.7, 0.10), (2.3, 0.10)):
+        linea([(s, yc) for s in np.linspace(116.0, s_ini, 120)], w)
+    filas = {}
+    alimentadores = []                          # del colector al ramal, por la junta de arco
+    for p in P:
+        filas.setdefault(p["j"], []).append(p)
+    for j, ps in filas.items():
+        r = j * drr + 0.30                       # el ramal corre justo dentro de la fila
+        a_fin = max((p["i"] + 1) * k * dphi for p in ps) - 0.35 / r
+        a0 = math.asin(min(1.0, 2.3 / r))
+        alimentadores.append([polar(r, a) for a in np.linspace(math.asin(min(1.0, 1.7 / r)), math.asin(min(1.0, 3.6 / r)), 12)])
+        hay_winglet = any(abs(p["y"]) > F.WINGLET_Y for p in ps)
+        tramo = []
+        for a in np.linspace(a0, a_fin, 200):
+            s_, y_ = polar(r, a)
+            if abs(y_ - F.WINGLET_Y) < 0.55:     # pliegue: el ramal se interrumpe
+                if len(tramo) > 1:
+                    linea(tramo, 0.05)
+                tramo = []
+                continue
+            tramo.append((s_, y_))
+        if len(tramo) > 1:
+            linea(tramo, 0.05)
+        if hay_winglet:                          # puente flexible protegido
+            a_h = math.asin(min(1.0, F.WINGLET_Y / r))
+            linea([polar(r - 0.08, a_h - 0.7 / r), polar(r - 0.08, a_h + 0.7 / r)], 0.018)
+            linea([polar(r + 0.08, a_h - 0.7 / r), polar(r + 0.08, a_h + 0.7 / r)], 0.018)
+    # la hoja de cada panel
+    for p in P:
+        i, j = p["i"], p["j"]
+        a0, a1 = i * k * dphi, (i + 1) * k * dphi
+        r0, r1 = j * drr, (j + 1) * drr
+        am = 0.5 * (a0 + a1)
+        nerv = [polar(r, am) for r in np.linspace(r0 + 0.30, r1 - 0.35, 30)]
+        linea(nerv, 0.026)
+        mitad = 0.5 * (a1 - a0)
+        for n_, r in enumerate(np.linspace(r0 + 0.65, r1 - 0.75, 5)):
+            for sg in (1, -1):
+                pts = []
+                for t in np.linspace(0, 1, 14):
+                    rr = r + 0.55 * t
+                    aa = am + sg * t * (mitad - 0.22 / rr)
+                    pts.append(polar(rr, aa))
+                linea(pts, 0.013 - 0.003 * (n_ / 4))
     from PIL import ImageChops
-    img = ImageChops.lighter(img, img.transpose(Image.FLIP_TOP_BOTTOM))
-    img = img.filter(ImageFilter.GaussianBlur(1.2))
+    # recorte: nada de venas fuera de la zona útil ni sobre lo que se abre (los colectores sí)
+    mw, mh = 1200, 600
+    m = np.zeros((mh, mw), np.uint8)
+    for r_ in range(mh):
+        y_ = F.SEMI - (r_ + 0.5) * F.LARGO / mw
+        for c_ in range(mw):
+            s_ = (c_ + 0.5) * F.LARGO / mw
+            if y_ >= 0 and SI._region(s_, y_):
+                m[r_, c_] = 255
+    mascara = Image.fromarray(m, "L").filter(ImageFilter.MaxFilter(3)).resize((W, H), Image.BILINEAR)
+    col = Image.new("L", (W, H), 0)
+    dc = ImageDraw.Draw(col)
+    for yc in (1.7, 2.3):
+        dc.line([Pt(116.0, yc), Pt(s_ini, yc)], fill=255, width=max(1, int(round(0.10 * pxm))))
+    for a_ in alimentadores:
+        dc.line([Pt(*q) for q in a_], fill=255, width=max(1, int(round(0.05 * pxm))))
+    img = ImageChops.lighter(ImageChops.multiply(img, mascara), col)
+    img = ImageChops.lighter(img, img.transpose(Image.FLIP_TOP_BOTTOM))     # el otro lado, en espejo
+    img = img.filter(ImageFilter.GaussianBlur(1.1))
     img = img.resize((salida_w, salida_w // 2), Image.LANCZOS)
     img.save(os.path.join(TEX, "venas.png"))
     img.resize((4096, 2048), Image.LANCZOS).save(os.path.join(WEB, "venas.png"))
-    print("venas listas")
+    print("venas listas", len(P), "paneles por lado")
+
+
+# ---------------------------------------------------------------- rótulos de servicio
+ROTULOS = ["ACCESO  \u2192", "COHETE", "TREN", "AGUA", "ENERG\u00cdA 115 V", "DATOS", "NO PISAR", "CARGA"]
+
+
+def rotulos():
+    """Atlas de rótulos de servicio: letras de 4 a 6 cm en grafito que sólo se leen de
+    cerca (a 500 m desaparecen). Cada celda es 1024 × 128 px = 0.80 × 0.10 m."""
+    n = len(ROTULOS)
+    W, H = 1024, 128
+    img = Image.new("L", (W, H * n), 0)
+    dr = ImageDraw.Draw(img)
+    f = fuente(78, b"Medium")
+    for k, t in enumerate(ROTULOS):
+        dr.text((W / 2, H * k + H / 2), t, font=f, fill=255, anchor="mm")
+    img.save(os.path.join(TEX, "rotulos.png"))
+    img.save(os.path.join(WEB, "rotulos.png"))
+    print("rótulos listos")
 
 
 # ---------------------------------------------------------------- silueta y emblema
@@ -157,7 +220,7 @@ def dibujar_emblema(dr, cx, cy, R, color=255, grosor=4):
 
 # ---------------------------------------------------------------- letras sobre el lomo
 LETRAS = dict(s0=74.0, s1=101.0, y0=-3.0, y1=3.0)   # rectángulo del calco (m)
-MATRICULA = dict(s0=36.0, s1=68.0, y0=-4.0, y1=4.0)   # delante de la escalinata
+MATRICULA = dict(s0=33.0, s1=61.0, y0=-4.0, y1=4.0)   # entre el tren de nariz y los cohetes delanteros
 
 
 def letras():
@@ -208,7 +271,9 @@ if __name__ == "__main__":
     perfil()
     letras()
     matricula()
+    radiadores()
     venas()
+    rotulos()
     with open(os.path.join(RAIZ, "sitio", "emblema.svg"), "w") as fh:
         fh.write(emblema_svg(512, 12, "#C9A24A"))
     print("emblema listo")
