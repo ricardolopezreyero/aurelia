@@ -23,23 +23,25 @@ SUF = "-en" if EN else ""
 # tipo: seq (cuadros de Blender) · foto (render fijo con movimiento) · negro
 # zoom: (inicio, fin) · centro: ((x, y) inicio, (x, y) fin) en fracciones de la imagen · brillo: motores que laten
 CLIPS = [
-    dict(id="inicio", tipo="negro", dur=3.4),
-    dict(id="despegue", tipo="seq", src="renders/trailer/despegue", dur=5.5, entra=0.0),
-    dict(id="pista", tipo="foto", src="renders/motor_pista.png", dur=3.4, zoom=(1.02, 1.12), centro=((0.50, 0.52), (0.47, 0.50)), brillo=0.18, entra=0.4),
-    dict(id="hiper", tipo="foto", src="renders/motor_hipersonico.png", dur=3.4, zoom=(1.12, 1.02), centro=((0.46, 0.5), (0.53, 0.5)), brillo=0.12, entra=0.5),
-    dict(id="cuna", tipo="foto", src="renders/interior/asientos-cuna.jpg", dur=3.0, zoom=(1.0, 1.08), centro=((0.5, 0.5), (0.55, 0.47)), entra=0.5),
-    dict(id="arriba", tipo="foto", src="renders/heroe.png", dur=3.6, zoom=(1.0, 1.10), centro=((0.5, 0.5), (0.45, 0.47)), entra=0.6),
-    dict(id="fusion", tipo="foto", src="renders/motor_salida.png", dur=4.2, zoom=(1.16, 1.02), centro=((0.62, 0.42), (0.55, 0.47)), brillo=0.25, entra=0.0, destello=True),
-    dict(id="crucero", tipo="foto", src="renders/motor_crucero.png", dur=3.8, zoom=(1.0, 1.10), centro=((0.5, 0.5), (0.62, 0.45)), brillo=0.22, entra=0.6),
-    dict(id="domo", tipo="foto", src="renders/interior/domo-salida.jpg", dur=3.0, zoom=(1.0, 1.07), centro=((0.5, 0.5), (0.56, 0.48)), entra=0.5),
-    dict(id="pingpong", tipo="foto", src="renders/interior/ping-pong.jpg", dur=2.6, zoom=(1.06, 1.0), centro=((0.45, 0.5), (0.5, 0.5)), entra=0.4),
-    dict(id="volteo", tipo="foto", src="renders/interior/domo-volteo.jpg", dur=3.2, zoom=(1.0, 1.08), centro=((0.5, 0.52), (0.5, 0.45)), entra=0.5),
-    dict(id="marte", tipo="foto", src="renders/marte.png", dur=3.8, zoom=(1.0, 1.14), centro=((0.5, 0.5), (0.62, 0.58)), entra=0.7),
-    dict(id="mirador", tipo="foto", src="renders/interior/mirador-marte.jpg", dur=3.0, zoom=(1.0, 1.08), centro=((0.5, 0.5), (0.5, 0.42)), entra=0.5),
-    dict(id="llegada", tipo="foto", src="renders/interior/domo-llegada.jpg", dur=3.0, zoom=(1.08, 1.0), centro=((0.55, 0.45), (0.5, 0.5)), entra=0.5),
-    dict(id="entrada", tipo="seq", src="renders/trailer/entrada", dur=5.0, entra=0.5),
-    dict(id="aterrizaje", tipo="seq", src="renders/trailer/aterrizaje", dur=6.0, entra=0.5),
-    dict(id="final", tipo="congelar", dur=5.6, entra=0.0),
+    dict(id="inicio", tipo="negro", dur=1.2),
+    dict(id="tierra", tipo="seq", src="renders/trailer/tierra", dur=7.0, entra=1.2),
+    dict(id="despegue", tipo="seq", src="renders/trailer/despegue", dur=6.8, entra=0.8),
+    dict(id="pista", tipo="seq", src="renders/trailer/pista", dur=4.6, entra=0.7),
+    dict(id="hiper", tipo="seq", src="renders/trailer/hiper", dur=4.2, entra=0.7),
+    dict(id="cuna", tipo="foto", src="renders/interior/asientos-cuna.jpg", dur=3.2, zoom=(1.0, 1.05), centro=((0.5, 0.5), (0.53, 0.48)), entra=0.7),
+    dict(id="arriba", tipo="seq", src="renders/trailer/arriba", dur=5.4, entra=0.8),
+    dict(id="fusion", tipo="seq", src="renders/trailer/fusion", dur=5.2, entra=0.6, destello=0.35, destello_t=0.15),
+    dict(id="crucero", tipo="seq", src="renders/trailer/crucero", dur=4.8, entra=0.8),
+    dict(id="domo_fuera", tipo="seq", src="renders/trailer/domo", dur=4.6, entra=0.8),
+    dict(id="domo", tipo="foto", src="renders/interior/domo-salida.jpg", dur=3.2, zoom=(1.0, 1.05), centro=((0.5, 0.5), (0.54, 0.48)), entra=0.8),
+    dict(id="pingpong", tipo="foto", src="renders/interior/ping-pong.jpg", dur=2.8, zoom=(1.05, 1.0), centro=((0.46, 0.5), (0.5, 0.5)), entra=0.6),
+    dict(id="volteo", tipo="foto", src="renders/interior/domo-volteo.jpg", dur=3.2, zoom=(1.0, 1.05), centro=((0.5, 0.52), (0.5, 0.47)), entra=0.6),
+    dict(id="marte", tipo="seq", src="renders/trailer/marte", dur=5.2, entra=0.9),
+    dict(id="mirador", tipo="foto", src="renders/interior/mirador-marte.jpg", dur=3.2, zoom=(1.0, 1.05), centro=((0.5, 0.5), (0.5, 0.45)), entra=0.7),
+    dict(id="llegada", tipo="foto", src="renders/interior/domo-llegada.jpg", dur=3.0, zoom=(1.05, 1.0), centro=((0.54, 0.46), (0.5, 0.5)), entra=0.6),
+    dict(id="entrada", tipo="seq", src="renders/trailer/entrada", dur=5.0, entra=0.7),
+    dict(id="aterrizaje", tipo="seq", src="renders/trailer/aterrizaje", dur=6.0, entra=0.6),
+    dict(id="final", tipo="congelar", dur=5.8, entra=0.0),
 ]
 
 # títulos: (desde el clip, hasta el clip, número, título, línea)
@@ -190,16 +192,24 @@ def emblema(px):
 
 
 def capa_portada(arriba, abajo):
+    # Va sobre la nave en tierra: el bloque baja al piso limpio (tercio inferior)
+    # para no cruzar el ala ni el tren, con un velo suave abajo y sombra al texto.
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    e = emblema(120)
-    im.alpha_composite(e, (W // 2 - 60, H // 2 - 190))
+    e = emblema(110)
+    im.alpha_composite(e, (W // 2 - 55, 712))
     f_t, f_l = fuente(84, 300), fuente(32, 400)
     a = ancho_espaciado(arriba, f_t, 14)
-    texto_espaciado(d, ((W - a) / 2, H // 2 - 40), arriba, f_t, (255, 255, 255, 255), 14)
+    texto_espaciado(d, ((W - a) / 2, 836), arriba, f_t, (255, 255, 255, 255), 14)
     a = ancho_espaciado(abajo, f_l, 2)
-    texto_espaciado(d, ((W - a) / 2, H // 2 + 78), abajo, f_l, (225, 225, 225, 235), 2)
-    return im
+    texto_espaciado(d, ((W - a) / 2, 950), abajo, f_l, (238, 238, 238, 245), 2)
+    sombra = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    sombra.putalpha(im.getchannel("A").filter(ImageFilter.GaussianBlur(16)).point(lambda v: int(v * 0.55)))
+    y = np.arange(H, dtype=np.float32)
+    velo = np.clip((y - 640) / (H - 640), 0, 1) ** 1.6 * 0.42
+    v = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    v.putalpha(Image.fromarray(np.repeat((velo * 255).astype(np.uint8)[:, None], W, axis=1)))
+    return Image.alpha_composite(Image.alpha_composite(v, sombra), im)
 
 
 def capa_cierre():
@@ -248,8 +258,16 @@ def clip_en(c, u):
         return cuadro_seq(c, u)
     if c["tipo"] == "congelar":
         prev = next(x for x in CLIPS if x["id"] == "aterrizaje")
-        a = cuadro_seq(prev, prev["dur"] - 1 / FPS)
-        return a * (1 - 0.55 * suave(u / 2.0))
+        if "ultimo" not in CAPAS:
+            lista = cuadros_seq(prev)
+            CAPAS["ultimo"] = Image.open(lista[min(int(prev["dur"] * FPS), len(lista)) - 1]).convert("RGB").resize((W, H), Image.LANCZOS)
+        im = CAPAS["ultimo"]
+        z = 1.0 + 0.035 * (u / c["dur"])
+        s_ = 1.0 / z
+        vw, vh = W * s_, H * s_
+        im = im.transform((W, H), Image.AFFINE, (s_, 0, (W - vw) / 2, 0, s_, (H - vh) * 0.45), resample=Image.BICUBIC)
+        a = np.asarray(im, dtype=np.float32) / 255.0
+        return a * (1 - 0.55 * suave(u / 2.4))
     return cuadro_foto(c, u)
 
 
@@ -267,14 +285,17 @@ def cuadro(t):
         else:
             k = suave(u / e)
             a = a * (1 - k) + img * k
-        if c.get("destello") and u < 0.9:
-            a = a + (1 - a) * (1 - suave(u / 0.9)) * 0.95
+        if c.get("destello"):
+            td = c.get("destello_t", 0.0)
+            if td <= u < td + 1.2:
+                k = suave((u - td) / 0.12) * (1 - suave((u - td - 0.12) / 1.0))
+                a = a + (1 - a) * k * float(c["destello"])
     a = a * vineta()
     # portada
-    i0, i1 = T["inicio"]
+    i0, i1 = T["inicio"][0], T["tierra"][1] - 1.2
     if t < i1 + 0.2:
         u = t - i0
-        al = suave((u - 0.3) / 0.9) * (1 - suave((u - (i1 - i0) + 1.0) / 0.8))
+        al = suave((u - 1.4) / 1.1) * (1 - suave((u - (i1 - i0) + 1.2) / 1.0))
         a = sobre(a, CAPAS.setdefault("portada", capa_portada("AURELIA-300", TX["portada"])), al)
     # títulos
     for desde, hasta, num, tit, lin in TITULOS:
@@ -295,7 +316,7 @@ def cuadro(t):
 
 # ------------------------------------------------------------------ armar
 def marcas():
-    M = {"inicio": 0.0}
+    M = {"inicio": 0.0, "tierra": T["tierra"][0]}
     M["despegue"] = T["despegue"][0]
     M["acelera"] = T["pista"][0]
     M["atmosfera"] = T["cuna"][0]
@@ -325,7 +346,7 @@ def main():
     pr = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     n = int(DUR * FPS)
     t0 = time.time()
-    poster_t = T["despegue"][0] + 4.6
+    poster_t = T["tierra"][0] + 3.6           # la portada sobre la nave en tierra
     for i in range(n):
         t = i / FPS
         a = cuadro(t)

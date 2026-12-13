@@ -393,8 +393,9 @@ def _suave(a, b, x):
     return t * t * (3 - 2 * t)
 
 
-def desplegar(tren=0.0, cohetes=0.0, escalera=0.0, casco=None):
-    """0 guardado … 1 desplegado. Las compuertas del tren abren en el primer 30 %."""
+def desplegar(tren=0.0, cohetes=0.0, escalera=0.0, casco=None, pozos=True, visibilidad=True):
+    """0 guardado … 1 desplegado. Las compuertas del tren abren en el primer 30 %.
+    pozos=False: sólo gira piezas (para poner claves cuadro a cuadro sin rehacer los booleanos)."""
     puertas_tren = _suave(0.0, 0.3, tren)
     pata_ = _suave(0.25, 1.0, tren)
     abiertos = set()
@@ -425,9 +426,11 @@ def desplegar(tren=0.0, cohetes=0.0, escalera=0.0, casco=None):
                         h.rotation_euler = (0.0, -ob["abre"] * f, 0.0)
             if f > 1e-3:
                 abiertos.add(n.split("_Bisagra")[0])
+    if not pozos:                     # animación: sólo se mueven las piezas (los pozos ya están cortados)
+        return
     visibles = {"Tren": tren > 1e-3, "Cohete": cohetes > 1e-3, "Escalinata": escalera > 1e-3}
     col = bpy.data.collections.get("Tren")
-    if col:
+    if col and visibilidad:
         for ob in col.all_objects:
             if ob.name.endswith("_Corte"):
                 continue
@@ -448,3 +451,41 @@ def desplegar(tren=0.0, cohetes=0.0, escalera=0.0, casco=None):
         m.solver = "EXACT"
         m.use_hole_tolerant = True
         m.object = ct
+
+
+def piezas_moviles():
+    """Objetos que desplegar() mueve: muñones, pistones, bogies, bisagras y peldaños."""
+    out = []
+    for ob in bpy.data.objects:
+        n = ob.name
+        if (n.startswith("Tren_") and n.endswith(("_Munon", "_Piston", "_Bogie"))) or "_Bisagra" in n:
+            out.append(ob)
+            out += [h for h in ob.children if "nivela" in h.keys()]
+    return out
+
+
+def animar(curva, cohetes=0.0, escalera=0.0):
+    """curva: [(cuadro, tren 0…1)]. Corta los pozos con todo abierto y luego pone claves."""
+    desplegar(tren=1.0, cohetes=cohetes, escalera=escalera)
+    piezas = piezas_moviles()
+    for f, k in curva:
+        desplegar(tren=k, cohetes=cohetes, escalera=escalera, pozos=False)
+        for ob in piezas:
+            ob.keyframe_insert("rotation_euler", frame=f)
+            ob.keyframe_insert("location", frame=f)
+
+
+def fijar_pozos(casco=None):
+    """Hornea los booleanos de los pozos en la malla del casco. Cuando la nave se mueve
+    (tráiler), un booleano EXACTO sobre 740 mil vértices se recalcula en cada cuadro."""
+    casco = casco or bpy.data.objects.get("Casco")
+    if casco is None or not any(m.name.startswith("Pozo_") for m in casco.modifiers):
+        return
+    dg = bpy.context.evaluated_depsgraph_get()
+    viejo = casco.data
+    nuevo = bpy.data.meshes.new_from_object(casco.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg)
+    nuevo.name = viejo.name + "_Pozos"
+    for m in list(casco.modifiers):
+        if m.name.startswith("Pozo_"):
+            casco.modifiers.remove(m)
+    casco.data = nuevo

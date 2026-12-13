@@ -209,6 +209,15 @@ def generar(M, dur, ruta):
     for j, nm in enumerate(["D5", "A5", "F5", "E5"]):
         poner(mus, campana(nm, 4.0, fuerza=1.1), M["toque"] + 0.6 + j * 0.55)
 
+    # --- en tierra, antes de despegar: viento bajo y tres notas que abren
+    if "tierra" in M:
+        d = M["despegue"] - M["tierra"] + 1.0
+        v = paso_bajo(RNG.standard_normal((2, int(d * SR))), 380.0)
+        v *= envolvente(v.shape[1], [(0, 0.0), (1.5, 0.22), (d - 1.2, 0.26), (d, 0.0)])
+        poner(sfx, v, M["tierra"], 0.5)
+        for j, nm in enumerate(["A4", "D5", "F5"]):
+            poner(mus, campana(nm, 5.0, fuerza=0.55), M["tierra"] + 1.6 + j * 1.45)
+
     # --- sonido: rugido de la pista, que pasa frente a la cámara
     d = M["acelera"] - M["despegue"] + 1.5
     r = rugido(d, fc=520.0, grave=1.0)

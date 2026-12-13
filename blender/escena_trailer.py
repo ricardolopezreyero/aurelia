@@ -28,6 +28,7 @@ vec = EM.vec
 
 # ------------------------------------------------------------------ comunes
 def preparar(cuadros, exposicion=0.0, look="Medium High Contrast"):
+    TG.fijar_pozos()                   # los pozos ya cortados, fijos: la nave se mueve sin recalcularlos
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"
     prefs = bpy.context.preferences.addons["cycles"].preferences
@@ -332,6 +333,8 @@ def toma_escala():
     sc.render.resolution_x, sc.render.resolution_y = ANCHO, alto
     sc.render.image_settings.color_depth = "16"
     sc.render.filepath = SALIDA if SALIDA.endswith(".png") else os.path.join(SALIDA, "escala.png")
+    if E.ANIMAR:                       # escena_mov.py: la misma toma, caminando hacia la nave
+        return E.ANIMAR(sc)
     bpy.ops.render.render(write_still=True)
     print("RENDER", sc.render.filepath)
 
@@ -394,12 +397,16 @@ def toma_despegue():
     E.winglets(25.0)
     X.escapes_aire("pista", float(env("FA", "1.15")))
     G = TG.SUELO
-    tren(G)
-    nave = E.mover_nave()
     # rueda a 350 km/h, rota y se despega en el último tercio
     v = 97.0 / FPS
     x0 = -float(env("X0", "330"))
-    f_rot, f_fin = int(n * 0.50), n
+    f_rot, f_fin = int(n * float(env("ROTA", "0.50"))), n
+    # en cuanto despega, el tren sube: patas primero, compuertas al final
+    f_g0 = int(f_rot + (f_fin - f_rot) * float(env("GUARDA", "0.22")))
+    curva = [(1, 1.0)] + [(f, 1.0 - (lambda u: u * u * (3 - 2 * u))(min(1.0, (f - f_g0) / max(1, f_fin - f_g0))))
+                          for f in range(f_g0, f_fin + 1, 2)]
+    TG.animar(curva)
+    nave = E.mover_nave()
     for f in range(1, n + 1, 2):
         t = max(0.0, (f - f_rot) / (f_fin - f_rot))
         th = math.radians(9.0) * (3 * t * t - 2 * t * t * t)

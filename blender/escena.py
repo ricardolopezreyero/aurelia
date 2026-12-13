@@ -16,6 +16,7 @@ TOMA = A[0] if len(A) > 0 else "heroe"
 ANCHO = int(A[1]) if len(A) > 1 else 1280
 MUESTRAS = int(A[2]) if len(A) > 2 else 128
 SALIDA = A[3] if len(A) > 3 else f"/tmp/{TOMA}.png"
+ANIMAR = None                  # gancho: si se pone, render() anima en vez de una foto fija
 ESC = 100.0                     # la Tierra va a 1/100 (misma imagen, sin errores de precisión)
 R_T = 6_371_000.0 / ESC
 ALT = 400_000.0 / ESC           # órbita baja: 400 km
@@ -352,6 +353,8 @@ def render(ancho, alto, muestras, salida, exposicion=0.0, look="Medium High Cont
         sc.render.image_settings.color_depth = "16"
     sc.render.filepath = salida
     resplandor()
+    if ANIMAR:                       # escena_mov.py: la misma toma, en movimiento
+        return ANIMAR(sc)
     bpy.ops.render.render(write_still=True)
     print("RENDER", salida)
 
