@@ -258,5 +258,122 @@
   "mb": 2.0,
   "fecha": "2026-12-12 22h35",
   "foto": false
+ },
+ "mj-orbita": {
+  "titulo": "Amanecer en órbita sobre el golfo de California",
+  "w": 5888,
+  "h": 3296,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.9,
+  "fecha": "2026-12-19 13h06",
+  "foto": true
+ },
+ "mj-pista": {
+  "titulo": "En la pista, a la hora dorada",
+  "w": 5888,
+  "h": 3296,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.7,
+  "fecha": "2026-12-19 13h06",
+  "foto": true
+ },
+ "mj-despegue": {
+  "titulo": "Despegue sobre el Pacífico",
+  "w": 5888,
+  "h": 2781,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.0,
+  "fecha": "2026-12-19 13h06",
+  "foto": true
+ },
+ "mj-hipersonico": {
+  "titulo": "Mach 5.5 a 26 kilómetros",
+  "w": 5888,
+  "h": 3296,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.1,
+  "fecha": "2026-12-19 13h06",
+  "foto": true
+ },
+ "mj-fusion": {
+  "titulo": "La fusión enciende sobre la Tierra de noche",
+  "w": 5888,
+  "h": 3296,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.5,
+  "fecha": "2026-12-19 13h06",
+  "foto": true
+ },
+ "mj-crucero": {
+  "titulo": "Crucero a 1 g entre los planetas",
+  "w": 5888,
+  "h": 3296,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 2.6,
+  "fecha": "2026-12-19 13h06",
+  "foto": true
+ },
+ "mj-domo": {
+  "titulo": "La nariz y el Domo Estelar de cerca",
+  "w": 5888,
+  "h": 3296,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.2,
+  "fecha": "2026-12-19 13h07",
+  "foto": true
+ },
+ "mj-marte": {
+  "titulo": "Llegada a Marte sobre Valles Marineris",
+  "w": 5888,
+  "h": 3296,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.4,
+  "fecha": "2026-12-19 13h07",
+  "foto": true
+ },
+ "mj-jezero": {
+  "titulo": "Recién aterrizada en Marte, al atardecer",
+  "w": 5888,
+  "h": 2424,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.2,
+  "fecha": "2026-12-19 13h07",
+  "foto": true
  }
 }

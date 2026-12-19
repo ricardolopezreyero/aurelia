@@ -1,0 +1,99 @@
+{
+ "_nota": "Prompts de Midjourney v9 (HD, Thinking) para la galería «Visiones». Referencias de inspiración: renders del modelo 3D (heroe, escala, cola, motor-salida). RLR · 2026-12-19",
+ "adn": "AURELIA-300, a 120-meter tailless blended flying-wing spacecraft: one seamless lifting body shaped like a sharp arrowhead, a long needle-sharp ogive nose, leading edges swept back about 64 degrees, a gentle dorsal hump over the passenger decks, skin of matte pearl-white ceramic thermal tiles with ultra-fine hairline panel seams, thin satin gold-leaf accents, a slim glowing teal light line tracing the wing edge, a teardrop-shaped bronze-framed panoramic glass dome window near the nose revealing warm amber lounge seating inside, small winglet tips, two long underbelly engine nacelles each with two round air-breathing engine nozzles, and at the very tail two large polished gold superconducting fusion rings standing upright like twin hoops",
+ "cola": "8K, no text, no lettering, no logos, no watermark --ar 16:9",
+ "tomas": [
+  {
+   "id": "mj-orbita",
+   "refs": [
+    "heroe",
+    "escala"
+   ],
+   "titulo": "Amanecer en órbita sobre el golfo de California",
+   "title": "Orbital sunrise over the Gulf of California",
+   "prompt": "Ultra-detailed photorealistic space photograph, shot on a Hasselblad medium-format camera from a chase spacecraft, three-quarter top view. {adn}. It glides in low Earth orbit 400 km above the Gulf of California at orbital sunrise: a razor-thin golden sun flare breaks over the curved blue atmospheric limb, the Baja California peninsula and the turquoise sea far below through wisps of cloud, deep black sky with faint stars. Hard raking sunlight sculpts the curvature of the white hull and catches the gold accents and the fine tile seams; soft blue earthshine fills the shadowed belly. Crisp micro-detail, true feeling of scale of a 120-meter vessel, cinematic composition with the ship on the left third and the Earth's curve sweeping diagonally. ISS photography realism, {cola}"
+  },
+  {
+   "id": "mj-pista",
+   "refs": [
+    "escala",
+    "heroe"
+   ],
+   "titulo": "En la pista, a la hora dorada",
+   "title": "On the runway at golden hour",
+   "prompt": "Photorealistic golden-hour photograph at a desert-coast spaceport, low camera at human eye level near the nose. {adn}. It rests on a long concrete runway on a tall tricycle landing gear, the belly six meters above the ground, a slender folding airstair descending from the belly, a small electric ground tug and two ground crew in white coveralls for scale, tiny next to the ship. Warm low sun behind the camera paints the white ceramic skin in apricot light, long shadows across concrete expansion joints, heat shimmer, distant mountains and the sea on the horizon, pale blue dusk sky. 35mm lens, f/8, extreme detail on the tires, struts, panel seams and the dome glass reflecting the sunset. Aerospace documentary realism, {cola}"
+  },
+  {
+   "id": "mj-despegue",
+   "refs": [
+    "escala",
+    "heroe"
+   ],
+   "titulo": "Despegue sobre el Pacífico",
+   "title": "Takeoff over the Pacific",
+   "prompt": "Dramatic air-to-air photograph from a chase jet. {adn}. It climbs away from the ocean at dusk just after takeoff, nose pitched up 12 degrees, landing gear folding into the belly, the four air-breathing engines in the twin underbelly nacelles glowing white-blue with clean shock diamonds and faint heat haze, long vapor trails curling off the wingtips. Below, a calm Pacific Ocean with a silver path of sunset light and a coastline with the lit spaceport runway. Sky graded from rose pink to deep violet blue. Ship tack-sharp, 200mm telephoto compression, extraordinary detail on the white tiles and gold trim, IMAX documentary realism, {cola}"
+  },
+  {
+   "id": "mj-hipersonico",
+   "refs": [
+    "heroe",
+    "escala"
+   ],
+   "titulo": "Mach 5.5 a 26 kilómetros",
+   "title": "Mach 5.5 at 26 kilometers",
+   "prompt": "Photorealistic high-altitude photograph at 26 kilometers and Mach 5.5. {adn}. Seen from slightly below and beside, it cruises level above a vast sea of clouds; the sky above is near-black indigo fading to a thin electric-blue band at the curved horizon. The leading edges and the needle nose glow faintly cherry-orange from friction heating, a delicate translucent shock cone ripples the air around it, the four engines in the belly nacelles burn with a pale blue-white flame and a long heat plume. Side sunlight, crisp shadows, every tile seam visible. Like a real flight-test photo from a chase aircraft, {cola}"
+  },
+  {
+   "id": "mj-fusion",
+   "refs": [
+    "cola",
+    "motor-salida"
+   ],
+   "titulo": "La fusión enciende sobre la Tierra de noche",
+   "title": "Fusion ignition over the night side of Earth",
+   "prompt": "Cinematic photorealistic space image, rear three-quarter view from behind and above. {adn}. At the edge of space over the night side of Earth: city lights glitter like gold dust across a continent, a green and crimson aurora curtain rises over the pole, thin blue atmospheric limb. At the tail the two polished gold fusion rings ignite: from the focus of each ring a pencil-thin, perfectly straight beam of violet-white plasma shoots backward, blinding at the core and softening into a long magenta-lilac glow; the light reflects on the gold rings and rims the white hull. No smoke, no fire, no explosion: clean, precise, silent power. Deep blacks, high dynamic range, {cola}"
+  },
+  {
+   "id": "mj-crucero",
+   "refs": [
+    "heroe",
+    "cola"
+   ],
+   "titulo": "Crucero a 1 g entre los planetas",
+   "title": "Cruising at 1 g between the planets",
+   "prompt": "Breathtaking wide photograph of deep interplanetary space. {adn}. The ship is small in the frame, cruising at a steady one g between Earth and Mars, its twin fusion rings emitting one long, razor-straight violet thread of exhaust that crosses a third of the image. Behind it the Milky Way core arches dense and detailed, with dust lanes and nebulae; far away a tiny blue Earth and a pale crescent Moon. Side sunlight highlights the pearl-white hull and the gold rings. Immense distance and calm, James Webb and Hubble realism, ultra-fine stars, {cola}"
+  },
+  {
+   "id": "mj-domo",
+   "refs": [
+    "heroe",
+    "escala"
+   ],
+   "titulo": "La nariz y el Domo Estelar de cerca",
+   "title": "The nose and the Star Dome up close",
+   "prompt": "Extreme close-up macro photograph of the forward section of the ship. {adn}. The long nose tapers to a needle point like a cut gemstone, and the teardrop-shaped panoramic dome window, framed in brushed bronze, reveals rows of cream leather lounge seats and warm amber lighting inside, with a few seated passengers in silhouette. The thick glass reflects the curved blue Earth below and the black of space. Pearl ceramic tiles with hairline seams, tiny gold access-hatch rings, a thin teal light line along the edge. Shallow depth of field, focus on the dome rim, luxury watch photography meets spaceflight, {cola}"
+  },
+  {
+   "id": "mj-marte",
+   "refs": [
+    "heroe",
+    "escala"
+   ],
+   "titulo": "Llegada a Marte sobre Valles Marineris",
+   "title": "Arriving at Mars over Valles Marineris",
+   "prompt": "Photorealistic space photograph from high orbit around the planet Mars, NOT Earth. {adn}. The ship flies above Mars, seen from above and behind; the planet Mars fills the lower half of the frame and is unmistakably Mars: a rust-red, terracotta and butterscotch-orange world with the enormous canyon system of Valles Marineris cutting across it, dark basaltic plains, ochre dust and wind streaks, the three Tharsis shield volcanoes near the horizon, absolutely no oceans, no water, no green, no blue clouds. The thin Martian atmosphere glows as a faint pale salmon-pink haze along the curved limb against the black sky. The tiny lumpy potato-shaped moon Phobos hangs in the distance. Sharp white sunlight from the right, warm orange light reflected from Mars onto the belly of the white hull. Like a real HiRISE orbital photograph, {cola}",
+   "nota": "Segunda vuelta: la primera salió con aspecto de Tierra; se reforzó que es Marte."
+  },
+  {
+   "id": "mj-jezero",
+   "refs": [
+    "escala",
+    "heroe"
+   ],
+   "titulo": "Recién aterrizada en Marte, al atardecer",
+   "title": "Just landed on Mars, at sunset",
+   "prompt": "Photorealistic ground-level photograph on the surface of the planet Mars at sunset, NOT Earth. {adn}. It has just landed on a long runway of fused red regolith in Jezero Crater: vivid rust-red and orange Martian soil, scattered dark basalt rocks, ochre sand ripples and the eroded cliffs of the crater rim in the distance. Its six belly landing rockets are cooling, a thin veil of rust-colored dust still drifts around the landing gear, small runway edge lights glow along the ground. Behind it a small settlement of white pressurized domes with warm interior lights. The dusty Martian sky is butterscotch and pinkish-tan, and around the small pale Sun low near the horizon there is the characteristic cold blue glow of a Martian sunset. Fine red dust on the lower surfaces of the white hull, gold accents catching the last light. Wide 24mm lens, vast scale, quiet and triumphant, {cola}",
+   "nota": "Segunda vuelta: la primera salió con aspecto de Tierra; se reforzó que es Marte."
+  }
+ ]
+}

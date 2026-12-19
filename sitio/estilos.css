@@ -291,6 +291,7 @@ table.compacta td:last-child, table.compacta th:last-child { text-align: right; 
 .galeria .g-ancha { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
 .galeria .g-plano { background: radial-gradient(ellipse at 50% 50%, #1a1c20 0, #0c0d10 75%); }
 .galeria .g-plano img { object-fit: contain; padding: 6%; }
+.galeria .g-cine img { object-fit: contain; } /* RLR · tomas de cine más anchas que 16:9: la nave completa */
 @media (max-width: 800px) { .galeria { grid-template-columns: 1fr 1fr; } .galeria .g-ancha { grid-column: span 2; grid-row: auto; aspect-ratio: 16 / 9; } }
 .caja { padding: 0; border: 0; background: transparent; max-width: 96vw; max-height: 96vh; width: auto; color: var(--claro); }
 .caja::backdrop { background: rgba(0, 0, 0, .9); }

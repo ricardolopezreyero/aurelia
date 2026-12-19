@@ -258,5 +258,122 @@
   "mb": 2.0,
   "fecha": "2026-12-12 22h35",
   "foto": false
+ },
+ "mj-orbita": {
+  "titulo": "Orbital sunrise over the Gulf of California",
+  "w": 5888,
+  "h": 3296,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.9,
+  "fecha": "2026-12-19 13h06",
+  "foto": true
+ },
+ "mj-pista": {
+  "titulo": "On the runway at golden hour",
+  "w": 5888,
+  "h": 3296,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.7,
+  "fecha": "2026-12-19 13h06",
+  "foto": true
+ },
+ "mj-despegue": {
+  "titulo": "Takeoff over the Pacific",
+  "w": 5888,
+  "h": 2781,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.0,
+  "fecha": "2026-12-19 13h06",
+  "foto": true
+ },
+ "mj-hipersonico": {
+  "titulo": "Mach 5.5 at 26 kilometers",
+  "w": 5888,
+  "h": 3296,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.1,
+  "fecha": "2026-12-19 13h06",
+  "foto": true
+ },
+ "mj-fusion": {
+  "titulo": "Fusion ignition over the night side of Earth",
+  "w": 5888,
+  "h": 3296,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.5,
+  "fecha": "2026-12-19 13h06",
+  "foto": true
+ },
+ "mj-crucero": {
+  "titulo": "Cruising at 1 g between the planets",
+  "w": 5888,
+  "h": 3296,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 2.6,
+  "fecha": "2026-12-19 13h06",
+  "foto": true
+ },
+ "mj-domo": {
+  "titulo": "The nose and the Star Dome up close",
+  "w": 5888,
+  "h": 3296,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.2,
+  "fecha": "2026-12-19 13h07",
+  "foto": true
+ },
+ "mj-marte": {
+  "titulo": "Arriving at Mars over Valles Marineris",
+  "w": 5888,
+  "h": 3296,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.4,
+  "fecha": "2026-12-19 13h07",
+  "foto": true
+ },
+ "mj-jezero": {
+  "titulo": "Just landed on Mars, at sunset",
+  "w": 5888,
+  "h": 2424,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.2,
+  "fecha": "2026-12-19 13h07",
+  "foto": true
  }
 }
