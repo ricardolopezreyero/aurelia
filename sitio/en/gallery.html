@@ -21,13 +21,13 @@
 <meta property="og:url" content="https://aurelia.capitaltorreon.com/en/gallery">
 <meta property="og:title" content="Gallery · AURELIA-300">
 <meta property="og:description" content="Photorealistic renders of the AURELIA-300 exterior, to view large and download in high resolution.">
-<meta property="og:image" content="https://aurelia.capitaltorreon.com/img/tarjeta.jpg">
+<meta property="og:image" content="https://aurelia.capitaltorreon.com/img/tarjeta-aurelia-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Gallery · AURELIA-300">
 <meta name="twitter:description" content="Photorealistic renders of the AURELIA-300 exterior, to view large and download in high resolution.">
-<meta name="twitter:image" content="https://aurelia.capitaltorreon.com/img/tarjeta.jpg">
+<meta name="twitter:image" content="https://aurelia.capitaltorreon.com/img/tarjeta-aurelia-en.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -73,12 +73,14 @@
 </section>
 
 <!-- RLR · galería -->
-<section id="galeria" class="seccion oscura">
+<section id="galeria" class="seccion oscura cosmos">
+  <canvas class="cielo" data-cielo aria-hidden="true"></canvas>
   <div class="ancho">
     <p class="ceja">Gallery</p>
     <h2>Photorealistic renders</h2>
     <p class="lede chico">Physically based path tracing, with Earth, Mars and the Sun to scale. Tap an image to view it large and download it in high resolution.</p>
-    <div class="galeria" data-galeria>
+    <div class="acciones"><button type="button" class="boton sec chico" data-visor-abrir="renders">▶ View as a slideshow</button></div>
+    <div class="galeria" data-galeria="renders">
       <button type="button" data-foto="heroe" class="g-ancha"><img width="960" height="540" src="/img/heroe-960.webp" alt="Low orbit over the Gulf of California" loading="lazy"><span>Low orbit over the Gulf of California</span></button>
       <button type="button" data-foto="noche"><img width="960" height="540" src="/img/noche-960.webp" alt="Orbital sunrise" loading="lazy"><span>Orbital sunrise</span></button>
       <button type="button" data-foto="marte"><img width="960" height="540" src="/img/marte-960.webp" alt="Arrival at Mars" loading="lazy"><span>Arrival at Mars</span></button>
@@ -99,19 +101,17 @@
       <button type="button" data-foto="vientre" class="g-plano"><img width="960" height="538" src="/img/vientre-960.webp" alt="Belly" loading="lazy"><span>Belly</span></button>
     </div>
   </div>
-  <dialog class="caja" data-caja aria-label="Enlarged image">
-    <img data-caja-img alt="">
-    <div class="caja-pie"><span data-caja-titulo></span><a class="boton chico" data-caja-descarga href="#" download>Download in high resolution</a><button type="button" class="boton sec chico" data-caja-cerrar>Close</button></div>
-  </dialog>
 </section>
 
 <!-- RLR · visions with Midjourney -->
-<section id="visions" class="seccion oscura">
+<section id="visions" class="seccion oscura cosmos">
+  <canvas class="cielo" data-cielo aria-hidden="true"></canvas>
   <div class="ancho">
     <p class="ceja">Visions · Midjourney v9</p>
     <h2>Nine visions of the ship</h2>
     <p class="lede chico">Artistic interpretations made with Midjourney v9 from our renders, using one base prompt that describes the ship and nine scenes from the voyage. They don’t come from the 3D model: the shape, the rings and the windows vary from one image to the next. The full prompts are in <a href="/en/notes#visions">Notes and Prompts</a>.</p>
-    <div class="galeria" data-galeria>
+    <div class="acciones"><button type="button" class="boton" data-visor-abrir="visiones">▶ View full screen</button><a class="boton sec" href="/en/notes#visions">See the prompts</a></div>
+    <div class="galeria" data-galeria="visiones">
       <button type="button" data-foto="mj-orbita" class="g-ancha"><img width="960" height="540" src="/img/mj-orbita-960.webp" alt="Orbital sunrise over the Gulf of California" loading="lazy"><span>Orbital sunrise over the Gulf of California</span></button>
       <button type="button" data-foto="mj-pista"><img width="960" height="540" src="/img/mj-pista-960.webp" alt="On the runway at golden hour" loading="lazy"><span>On the runway at golden hour</span></button>
       <button type="button" data-foto="mj-despegue" class="g-cine"><img width="960" height="453" src="/img/mj-despegue-960.webp" alt="Takeoff over the Pacific" loading="lazy"><span>Takeoff over the Pacific</span></button>
@@ -124,6 +124,32 @@
     </div>
   </div>
 </section>
+
+<!-- RLR · visor de la galería -->
+<div class="estelar" data-visor role="dialog" aria-modal="true" aria-label="Full-screen gallery" hidden>
+  <canvas class="estelar-cielo" data-visor-cielo aria-hidden="true"></canvas>
+  <div class="estelar-barra">
+    <span class="estelar-num" data-visor-num>01 / 09</span>
+    <div class="estelar-botones">
+      <button type="button" class="estelar-b" data-visor-play aria-pressed="false"><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="i-pausa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><span data-visor-play-txt>Slideshow</span></button>
+      <button type="button" class="estelar-b" data-visor-pantalla aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span data-visor-pantalla-txt>Full screen</span></button>
+      <button type="button" class="estelar-b" data-visor-compartir><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      <a class="estelar-b oro" data-visor-descarga href="#" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Download</span> <small data-visor-mb></small></a>
+      <button type="button" class="estelar-b redondo" data-visor-cerrar aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </div>
+  <figure class="estelar-escena" data-visor-escena><img data-visor-img alt=""></figure>
+  <button type="button" class="estelar-flecha ant" data-visor-ant aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" class="estelar-flecha sig" data-visor-sig aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="estelar-pie">
+    <div class="estelar-progreso" aria-hidden="true"><i data-visor-barra></i></div>
+    <h2 class="estelar-tit" data-visor-tit></h2>
+    <p class="estelar-etiqueta" data-visor-etiqueta></p>
+    <div class="estelar-tira" data-visor-tira></div>
+    <p class="estelar-ayuda">← → to move · Space: slideshow · F: full screen · Esc: exit</p>
+  </div>
+  <p class="estelar-aviso" data-visor-aviso role="status" aria-live="polite"></p>
+</div>
 
 <!--siguiente-->
 <nav class="siguiente" aria-label="Keep reading">
@@ -152,6 +178,7 @@
 <!--/pie-->
 
 <script src="/sitio.js" defer></script>
+<script src="/visor.js" defer></script>
 <div data-login-ct style="position:fixed;top:12px;right:12px;z-index:9999"></div>
 <script src="https://login.capitaltorreon.com/login.js" defer></script>
 </body>

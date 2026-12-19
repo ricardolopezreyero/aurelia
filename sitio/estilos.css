@@ -456,3 +456,110 @@ table.compacta td:last-child, table.compacta th:last-child { text-align: right; 
 .pie-mapa a:hover, .pie-mapa a[aria-current="page"] { opacity: 1; text-decoration: underline; text-decoration-color: var(--aurora); text-underline-offset: 4px; }
 .pie-creditos { margin-top: 1rem; }
 @media (max-width: 800px) { .pie-mapa { grid-template-columns: 1fr 1fr; } }
+
+/* ------------------------------------------------ RLR · galería inmersiva: cielo, tarjetas vivas y visor */
+.cosmos { position: relative; overflow: hidden; isolation: isolate;
+  background:
+    radial-gradient(ellipse 70% 45% at 12% 0%, rgba(58, 111, 216, .16), transparent 62%),
+    radial-gradient(ellipse 60% 40% at 92% 100%, rgba(31, 181, 168, .11), transparent 60%),
+    radial-gradient(ellipse 40% 30% at 70% 35%, rgba(201, 162, 74, .05), transparent 70%),
+    #030407; }
+.cosmos > .ancho { position: relative; z-index: 1; }
+.cosmos .cielo { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.cosmos .acciones { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.4rem; }
+.cosmos .galeria { counter-reset: foto; perspective: 1400px; }
+.cosmos .galeria button { counter-increment: foto; transform-style: preserve-3d;
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--s, 1));
+  transition: transform .55s cubic-bezier(.16, .84, .3, 1), box-shadow .45s ease, opacity .9s ease, filter .9s ease;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .05); }
+.cosmos .galeria button::before { content: counter(foto, decimal-leading-zero); position: absolute; top: .7rem; left: .85rem; z-index: 2; font-size: .72rem; letter-spacing: .22em; font-weight: 500; color: var(--oro); text-shadow: 0 1px 8px rgba(0, 0, 0, .9); opacity: .9; }
+.cosmos .galeria button::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .35s ease;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .16), transparent 42%); }
+.cosmos .galeria button span { z-index: 2; transition: transform .45s cubic-bezier(.16, .84, .3, 1), letter-spacing .45s ease; }
+.cosmos .galeria button:hover { --s: 1.025; z-index: 2; box-shadow: 0 24px 70px rgba(0, 0, 0, .65), 0 0 0 1px rgba(201, 162, 74, .5), 0 0 46px rgba(31, 181, 168, .16); }
+.cosmos .galeria button:hover::after { opacity: 1; }
+.cosmos .galeria button:hover span { transform: translateY(-3px); letter-spacing: .015em; }
+.cosmos .galeria button.inclinado { transition-duration: .14s, .45s, .9s, .9s; }
+.cosmos .galeria button:focus-visible { outline: 2px solid var(--oro); outline-offset: 3px; }
+.cosmos .galeria .g-cine img { background: #000; }
+.js-visor .cosmos .galeria button:not(.visto) { opacity: 0; filter: blur(10px); transform: perspective(1000px) translateY(38px) scale(.93); }
+html.estelar-abierto, html.estelar-abierto body { overflow: hidden; }
+
+.estelar { position: fixed; inset: 0; z-index: 10000; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); color: var(--claro); overflow: hidden;
+  background:
+    radial-gradient(ellipse 60% 50% at 18% 12%, rgba(58, 111, 216, .18), transparent 60%),
+    radial-gradient(ellipse 55% 45% at 85% 88%, rgba(31, 181, 168, .12), transparent 60%),
+    radial-gradient(ellipse 90% 90% at 50% 50%, #070a12 0, #010203 75%);
+  opacity: 0; transition: opacity .45s ease; }
+.estelar[hidden] { display: none; }
+.estelar.abierto { opacity: 1; }
+.estelar-cielo { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.estelar-barra, .estelar-pie, .estelar-flecha { transition: opacity .5s ease, transform .5s ease; }
+.estelar.quieto { cursor: none; }
+.estelar.quieto .estelar-barra { opacity: 0; transform: translateY(-8px); }
+.estelar.quieto .estelar-pie { opacity: 0; transform: translateY(8px); }
+.estelar.quieto .estelar-flecha { opacity: 0; }
+.estelar-barra { position: relative; z-index: 3; display: flex; align-items: center; gap: 1rem; padding: .85rem clamp(.8rem, 2vw, 1.4rem); background: linear-gradient(rgba(1, 2, 3, .7), transparent); }
+.estelar-num { font-size: .8rem; letter-spacing: .28em; color: var(--oro); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.estelar-botones { margin-left: auto; display: flex; gap: .45rem; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.estelar-b { display: inline-flex; align-items: center; gap: .45rem; font: inherit; font-size: .84rem; font-weight: 450; color: var(--claro); text-decoration: none; cursor: pointer;
+  padding: .45rem .9rem; border-radius: 999px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .16); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: background .2s, border-color .2s, transform .2s; }
+.estelar-b:hover { background: rgba(255, 255, 255, .14); transform: translateY(-1px); }
+.estelar-b:focus-visible, .estelar-flecha:focus-visible, .estelar-mini:focus-visible { outline: 2px solid var(--oro); outline-offset: 2px; }
+.estelar-b svg { width: 1.05em; height: 1.05em; flex: none; }
+.estelar-b small { font-size: .74rem; opacity: .7; }
+.estelar-b.oro { background: var(--perla); color: var(--tinta); border-color: var(--perla); }
+.estelar-b.oro:hover { background: #fff; }
+.estelar-b.redondo { padding: .45rem; }
+.estelar-b[aria-pressed="true"] { border-color: var(--oro); color: #fff; background: rgba(201, 162, 74, .18); }
+.estelar-b .i-pausa, .estelar-b[aria-pressed="true"] .i-play { display: none; }
+.estelar-b[aria-pressed="true"] .i-pausa { display: block; }
+.estelar-escena { position: relative; z-index: 1; margin: 0; min-height: 0; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); place-items: center; padding: .4rem clamp(1rem, 6vw, 5.5rem); }
+.estelar-escena img { max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 3px; opacity: 0; transform-origin: 50% 55%;
+  box-shadow: 0 40px 140px rgba(0, 0, 0, .85), 0 0 0 1px rgba(255, 255, 255, .06), 0 0 90px rgba(58, 111, 216, .10); user-select: none; -webkit-user-drag: none; }
+.estelar-escena img.entra { animation: estelar-emerge 1.15s cubic-bezier(.16, .84, .3, 1) both, estelar-paseo 16s linear 1.15s forwards; }
+.estelar-escena img.sale { animation: estelar-hunde .36s ease-in both; }
+@keyframes estelar-emerge {
+  0% { opacity: 0; transform: scale(.8); filter: blur(22px) brightness(2.2) saturate(.6); }
+  55% { opacity: 1; filter: blur(2px) brightness(1.18) saturate(1); }
+  100% { opacity: 1; transform: scale(1); filter: none; } }
+@keyframes estelar-paseo { from { opacity: 1; transform: scale(1); } to { opacity: 1; transform: scale(1.05); } }
+@keyframes estelar-hunde { from { opacity: 1; } to { opacity: 0; transform: scale(1.08); filter: blur(12px) brightness(1.6); } }
+.estelar-flecha { position: absolute; top: 50%; z-index: 3; width: 3.2rem; height: 3.2rem; margin-top: -1.6rem; display: grid; place-items: center; cursor: pointer; color: #fff;
+  border-radius: 50%; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .18); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: background .2s, transform .2s, opacity .5s; }
+.estelar-flecha:hover { background: rgba(255, 255, 255, .16); transform: scale(1.06); }
+.estelar-flecha svg { width: 1.3rem; height: 1.3rem; }
+.estelar-flecha.ant { left: clamp(.5rem, 1.6vw, 1.4rem); }
+.estelar-flecha.sig { right: clamp(.5rem, 1.6vw, 1.4rem); }
+.estelar-pie { position: relative; z-index: 3; padding: .2rem clamp(.8rem, 2vw, 1.4rem) .8rem; background: linear-gradient(transparent, rgba(1, 2, 3, .75) 40%); text-align: center; }
+.estelar-progreso { height: 2px; max-width: 520px; margin: 0 auto .7rem; background: rgba(255, 255, 255, .1); border-radius: 2px; overflow: hidden; opacity: 0; transition: opacity .3s; }
+.estelar.presentando .estelar-progreso { opacity: 1; }
+.estelar-progreso i { display: block; height: 100%; transform: scaleX(0); transform-origin: left; background: linear-gradient(90deg, var(--aurora), var(--oro)); }
+.estelar-tit { font-size: clamp(1.05rem, .9rem + .7vw, 1.55rem); font-weight: 340; margin: 0; letter-spacing: .01em; text-shadow: 0 2px 18px rgba(0, 0, 0, .9); }
+.estelar-etiqueta { margin: .15rem 0 .6rem; font-size: .76rem; letter-spacing: .18em; text-transform: uppercase; color: var(--aurora); }
+.estelar-tira { min-width: 0; display: flex; gap: .45rem; justify-content: safe center; overflow-x: auto; padding: .35rem .2rem; scrollbar-width: none; }
+.estelar-tira::-webkit-scrollbar { display: none; }
+.estelar-mini { flex: none; width: 92px; aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: 4px; overflow: hidden; cursor: pointer; background: #000; opacity: .45;
+  outline: 1px solid rgba(255, 255, 255, .12); transition: opacity .25s, transform .25s, outline-color .25s; }
+.estelar-mini img { width: 100%; height: 100%; object-fit: cover; }
+.estelar-mini:hover { opacity: .85; }
+.estelar-mini.actual { opacity: 1; transform: translateY(-3px) scale(1.06); outline: 2px solid var(--oro); }
+.estelar-ayuda { margin: .5rem 0 0; font-size: .72rem; letter-spacing: .06em; color: var(--claro-2); opacity: .7; }
+.estelar-aviso { position: absolute; left: 50%; top: 4.6rem; z-index: 4; margin: 0; transform: translate(-50%, -6px); padding: .5rem 1rem; border-radius: 999px; font-size: .85rem;
+  background: rgba(10, 12, 16, .82); border: 1px solid rgba(201, 162, 74, .45); opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s; }
+.estelar-aviso.ver { opacity: 1; transform: translate(-50%, 0); }
+.estelar:fullscreen { background-color: #010203; }
+@media (max-width: 760px) {
+  .estelar-b span { display: none; }
+  .estelar-b { padding: .5rem; }
+  .estelar-b.oro small { display: none; }
+  .estelar-flecha { width: 2.5rem; height: 2.5rem; margin-top: -1.25rem; background: rgba(0, 0, 0, .35); }
+  .estelar-escena { padding: .3rem .4rem; }
+  .estelar-mini { width: 64px; }
+  .estelar-ayuda { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .estelar-escena img.entra { animation: none; opacity: 1; }
+  .estelar-escena img.sale { animation: none; }
+  .cosmos .galeria button { transition: none; }
+}
