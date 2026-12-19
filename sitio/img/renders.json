@@ -366,14 +366,14 @@
  "mj-jezero": {
   "titulo": "Recién aterrizada en Marte, al atardecer",
   "w": 5888,
-  "h": 2424,
+  "h": 2414,
   "anchos": [
    960,
    1600,
    2560
   ],
-  "mb": 1.2,
-  "fecha": "2026-12-19 13h07",
+  "mb": 2.0,
+  "fecha": "2026-12-19 13h58",
   "foto": true
  }
 }

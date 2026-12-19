@@ -93,7 +93,8 @@
    "titulo": "Recién aterrizada en Marte, al atardecer",
    "title": "Just landed on Mars, at sunset",
    "prompt": "Photorealistic ground-level photograph on the surface of the planet Mars at sunset, NOT Earth. {adn}. It has just landed on a long runway of fused red regolith in Jezero Crater: vivid rust-red and orange Martian soil, scattered dark basalt rocks, ochre sand ripples and the eroded cliffs of the crater rim in the distance. Its six belly landing rockets are cooling, a thin veil of rust-colored dust still drifts around the landing gear, small runway edge lights glow along the ground. Behind it a small settlement of white pressurized domes with warm interior lights. The dusty Martian sky is butterscotch and pinkish-tan, and around the small pale Sun low near the horizon there is the characteristic cold blue glow of a Martian sunset. Fine red dust on the lower surfaces of the white hull, gold accents catching the last light. Wide 24mm lens, vast scale, quiet and triumphant, {cola}",
-   "nota": "Segunda vuelta: la primera salió con aspecto de Tierra; se reforzó que es Marte."
+   "nota": "Segunda vuelta: la primera salió con aspecto de Tierra; se reforzó que es Marte.",
+   "edicion": "Tercera vuelta (19-dic-2026): edición por instrucciones en Midjourney sobre la imagen escalada para agrandar motores y tren: «Make the propulsion and landing gear much bigger and heavier, true to scale for a 2,250-tonne, 120-meter ship: two very large, long, thick engine nacelles under the belly, each about one quarter of the ship's length, with two big round air-intake/nozzle engines each clearly visible; and massive landing gear: two main gear legs with heavy multi-wheel bogies of big tires (like an A380 but larger) plus a strong twin-wheel nose gear. Keep everything else identical: same ship, same Mars sunset, same domes, same lighting and camera.» Se eligió la opción que conservó los anillos de fusión."
   }
  ]
 }
