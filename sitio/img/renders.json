@@ -375,5 +375,239 @@
   "mb": 2.0,
   "fecha": "2026-12-19 13h58",
   "foto": true
+ },
+ "mj-dentro-volteo": {
+  "titulo": "El Volteo: flotando frente al Domo Estelar",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.3,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-dentro-mirador": {
+  "titulo": "Brindis en el Mirador con la Tierra entera",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.0,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-dentro-santuario": {
+  "titulo": "El Santuario bajo el óculo de estrellas",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.1,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-dentro-termas": {
+  "titulo": "Las Termas con Marte en la pared",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.0,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-dentro-jardin": {
+  "titulo": "El Jardín y la casa de té bajo un cometa",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.5,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-dentro-suite": {
+  "titulo": "Suite con tina frente a la Tierra que se aleja",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.8,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-dentro-puente": {
+  "titulo": "El puente de mando con Marte de frente",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-dentro-comedor": {
+  "titulo": "Cena en el Comedor con la aurora de la Tierra",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.9,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-dentro-principal": {
+  "titulo": "La Cabina Principal: la Tierra tapa el Sol",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-muelle": {
+  "titulo": "Acoplada al muelle de agua, con la Tierra entera",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.5,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-luna": {
+  "titulo": "Sobre la Luna: sale la Tierra",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.5,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-eclipse": {
+  "titulo": "El Sol asoma detrás de la Tierra",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.3,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-cometa": {
+  "titulo": "Un cometa cruza su camino",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.2,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-galaxia": {
+  "titulo": "La nave frente a la Vía Láctea entera",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.1,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-volteo": {
+  "titulo": "Giro con los propulsores, antes de partir",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.4,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-escudo": {
+  "titulo": "Tormenta solar: se enciende el escudo",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-fobos": {
+  "titulo": "Junto a Fobos, con Marte enorme",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.6,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-entrada": {
+  "titulo": "Entrada a la atmósfera de Marte",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.5,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
  }
 }

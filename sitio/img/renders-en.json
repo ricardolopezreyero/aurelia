@@ -375,5 +375,239 @@
   "mb": 2.0,
   "fecha": "2026-12-19 13h58",
   "foto": true
+ },
+ "mj-dentro-volteo": {
+  "titulo": "The Flip: floating before the Star Dome",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.3,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-dentro-mirador": {
+  "titulo": "A toast in the Mirador with the whole Earth",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.0,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-dentro-santuario": {
+  "titulo": "The Sanctuary beneath the star oculus",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.1,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-dentro-termas": {
+  "titulo": "The Thermal Baths with Mars on the wall",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.0,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-dentro-jardin": {
+  "titulo": "The Garden and tea house beneath a comet",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.5,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-dentro-suite": {
+  "titulo": "A suite with a bath facing the receding Earth",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.8,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-dentro-puente": {
+  "titulo": "The flight deck with Mars dead ahead",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-dentro-comedor": {
+  "titulo": "Dinner in the Dining Room under Earth's aurora",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.9,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-dentro-principal": {
+  "titulo": "The Owner's Cabin: Earth eclipses the Sun",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-muelle": {
+  "titulo": "Docked at the water depot, with the whole Earth",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.5,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-luna": {
+  "titulo": "Over the Moon: Earthrise",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.5,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-eclipse": {
+  "titulo": "The Sun rises behind the Earth",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.3,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-cometa": {
+  "titulo": "A comet crosses its path",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.2,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-galaxia": {
+  "titulo": "The ship before the entire Milky Way",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.1,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-volteo": {
+  "titulo": "Turning on thrusters before departure",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.4,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-escudo": {
+  "titulo": "Solar storm: the shield lights up",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-fobos": {
+  "titulo": "Past Phobos, with Mars filling the sky",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.6,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-entrada": {
+  "titulo": "Entering the atmosphere of Mars",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.5,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
  }
 }
