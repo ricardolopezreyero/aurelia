@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<!-- RLR · AURELIA-300 · Ricardo López Reyero -->
+<html lang="en" data-rev="181218">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Heart · the 1 g engine · AURELIA-300</title>
+<meta name="description" content="What AURELIA-300's fusion engine would have to be like to accelerate at 1 g for two straight days without burning the ship: seven assumptions, a heat budget that closes, and the engine described piece by piece.">
+<meta name="author" content="Ricardo López Reyero">
+<meta name="rev" content="181218">
+<meta name="theme-color" content="#050607">
+<link rel="canonical" href="https://aurelia.capitaltorreon.com/en/heart">
+<!--alternos-->
+<link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/corazon">
+<link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/heart">
+<link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/corazon">
+<!--/alternos-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AURELIA-300">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://aurelia.capitaltorreon.com/en/heart">
+<meta property="og:title" content="The Heart · the 1 g engine · AURELIA-300">
+<meta property="og:description" content="What AURELIA-300's fusion engine would have to be like to accelerate at 1 g for two straight days without burning the ship: seven assumptions, a heat budget that closes, and the engine described piece by piece.">
+<meta property="og:image" content="https://aurelia.capitaltorreon.com/img/tarjeta-aurelia-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Heart · the 1 g engine · AURELIA-300">
+<meta name="twitter:description" content="What AURELIA-300's fusion engine would have to be like to accelerate at 1 g for two straight days without burning the ship: seven assumptions, a heat budget that closes, and the engine described piece by piece.">
+<meta name="twitter:image" content="https://aurelia.capitaltorreon.com/img/tarjeta-aurelia-en.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fuentes/Jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+
+<!--barra-->
+<header class="barra" data-barra>
+  <a class="marca" href="/en/" aria-label="AURELIA-300, home">
+    <img src="/emblema.svg" alt="" width="28" height="28"><span>AURELIA-300</span>
+  </a>
+  <nav class="menu" aria-label="Sections">
+    <a href="/en/ship">The Ship</a>
+    <a href="/en/mission">Mission</a>
+    <a href="/en/engines">Engines</a>
+    <a href="/en/interior">Interior</a>
+    <a href="/en/gallery">Gallery</a>
+    <a href="/en/model">Print It</a>
+  </nav>
+  <div class="tam" role="group" aria-label="Language and text size">
+    <a class="idioma" href="/corazon" hreflang="es" lang="es" data-idioma="es" aria-label="Leer esta página en español">ES</a>
+    <button type="button" data-tam="-1" aria-label="Smaller text">A−</button>
+    <button type="button" data-tam="1" aria-label="Larger text">A+</button>
+  </div>
+</header>
+<!--/barra-->
+
+<main id="inicio">
+
+<!-- RLR · cabecera de página -->
+<section class="cabecera">
+  <picture>
+    <source type="image/webp" srcset="/img/mj-fusion-960.webp 960w, /img/mj-fusion-1600.webp 1600w, /img/mj-fusion-2560.webp 2560w" sizes="100vw">
+    <img width="1600" height="896" src="/img/mj-fusion-1600.webp" alt="The fusion rings firing over the night side of Earth" fetchpriority="high">
+  </picture>
+  <div class="cabecera-texto">
+    <p class="ceja">The 1 g engine</p>
+    <h1>The Heart</h1>
+    <p class="entrada">What the fusion engine would have to be like for AURELIA-300 to accelerate at 1&nbsp;g for two straight days without burning up. Whether it can be done today doesn’t matter here: we assume what it takes, say it with a number, and describe the engine that results.</p>
+  </div>
+</section>
+
+<!-- RLR · lo que se le pide -->
+<section id="pide" class="seccion">
+  <div class="ancho">
+    <p class="ceja">What it has to do</p>
+    <h2>Push 2,250 tonnes at 1&nbsp;g for two days without heating the ship</h2>
+    <p class="lede chico">The engine in <a href="/en/engine">The Engine in Depth</a> delivers the thrust and the electricity, but it throws 8,072 times more heat at the ship than the ship can shed. The Heart is the same engine, with seven assumptions that close that budget.</p>
+    <div class="cifras cuatro">
+      <div><b>22 MN</b><span class="u">of thrust from the pair</span><small>11 MN per engine: 2,250 t at 1 g</small></div>
+      <div><b>60 TW</b><span class="u">of exhaust</span><small>at 5,400 km/s, 4.1 kg of pellets per second</small></div>
+      <div><b>≤ 299 MW</b><span class="u">of heat on the ship</span><small>what the radiators on the back can shed</small></div>
+      <div><b>~1.5 billion</b><span class="u">pulses per engine</span><small>up to 10,000 per second, for 2.1 days</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · los siete supuestos -->
+<section id="supuestos" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">The seven assumptions</p>
+    <h2>What we take as given for it to work</h2>
+    <p class="lede chico">Every assumption has a number. The right-hand column says how far it is from what exists today.</p>
+    <div class="tabla-env">
+    <table class="tabla-supuestos">
+      <thead><tr><th>Assumption</th><th>What we assume</th><th>Today</th><th>Leap</th></tr></thead>
+      <tbody>
+        <tr><td><b>The pellet that swallows its light</b></td><td>Only 5 parts per million of the energy leave as light and X-rays. The rest is absorbed by a mantle on the pellet itself and becomes exhaust.</td><td>~19 %</td><td><b>~38,000×</b></td></tr>
+        <tr><td><b>A clean reaction</b></td><td>Only 5 parts per million of the energy in neutrons: ultra-pure boron-11 and a burn so fast the helium nuclei don’t have time to hit boron.</td><td>~0.1 %</td><td><b>~200×</b></td></tr>
+        <tr><td><b>Cascade ignition</b></td><td>A gain of one million: a tiny spark at the center of the pellet lights the rest like a wave.</td><td>Record ~4, with deuterium–tritium (2025)</td><td><b>~250,000×</b></td></tr>
+        <tr><td><b>Small, fast lasers</b></td><td>3.3 kJ per shot, 10,000 per second, and half of the electricity turned into light.</td><td>~100 J at 10 per second; 10–20 %</td><td><b>33× energy, 1,000× rate, 3× efficiency</b></td></tr>
+        <tr><td><b>A superconductor that withstands neutrons</b></td><td>The ring’s tape tolerates 4 × 10²⁰ neutrons per cm².</td><td>~3 × 10¹⁸</td><td><b>~130×</b></td></tr>
+        <tr><td><b>The cup lets go of the exhaust</b></td><td>91 % of the energy leaves backward, in a line. The other 9 % leaves in a wider cone, away from the ship.</td><td>Small magnetic nozzles</td><td><b>Scale</b></td></tr>
+        <tr><td><b>Hot armor with fins</b></td><td>The ring’s face runs at 1,660 K and sheds its own heat to space through 60 m² of fins.</td><td>Tungsten and carbon–carbon already handle those temperatures</td><td><b>Engineering</b></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · la cuenta -->
+<section id="cuenta" class="seccion">
+  <div class="ancho">
+    <p class="ceja">The budget</p>
+    <h2>The heat, now, fits</h2>
+    <p class="lede chico">With both engines in cruise. The same budget as in <a href="/en/engine#cuenta">The Engine in Depth</a>, with the assumptions applied.</p>
+    <div class="tabla-env">
+    <table class="tabla-cuenta">
+      <thead><tr><th>Where the heat comes from</th><th>The Engine in Depth</th><th>The Heart</th></tr></thead>
+      <tbody>
+        <tr><td>Light and X-rays on the ship</td><td>2,115 GW</td><td>49 MW</td></tr>
+        <tr><td>Neutrons on the ship</td><td>~11 GW (wasn’t in the sum)</td><td>49 MW</td></tr>
+        <tr><td>Lost by the lasers</td><td>224 GW</td><td>65 MW</td></tr>
+        <tr><td>Lost by the coil</td><td>75 GW</td><td>17 MW</td></tr>
+        <tr class="total"><td><b>Total to the radiators</b></td><td><b>2,414 GW</b></td><td><b>181 MW</b></td></tr>
+        <tr class="resultado"><td>The radiators shed 299 MW</td><td class="mal">8,072 times too much</td><td class="bien">Uses 60 %</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="cifras">
+      <div><b>65 TW</b><span class="u">of fusion from the pair</span><small>3.27 GJ per pulse: 780 kg of TNT</small></div>
+      <div><b>26 MW</b><span class="u">on each ring</span><small>2.2 MW/m² on its face; the limit is 10</small></div>
+      <div><b>100 trips</b><span class="u">is the life of the ring’s tape</span><small>4 × 10¹⁸ neutrons per cm² each trip, behind the armor</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · pieza por pieza -->
+<section id="piezas" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">What it looks like</p>
+    <h2>The engine, piece by piece</h2>
+    <p class="lede chico">What you would see floating next to it. Each engine is about 9 m from the root of the pylons to the focus and 7 m across with the fins. It weighs about 170 tonnes (estimate).</p>
+    <dl class="piezas">
+      <div><dt>The ring</dt><dd>4.6 m across, a 0.84 m tube, 20 tesla. Outside, mirror-polished gold: not decoration, it reflects heat. Inside, the face that looks at the focus is a hexagonal mosaic of graphite-grey tungsten tiles with boron carbide beneath: 25 cm of armor. About 63 t.</dd></div>
+      <div><dt>The crown of fins</dt><dd>48 radial fins on the back half of the ring, 1.2 m long, carbon–carbon with liquid-metal tubes. Off, they are matte graphite; on, they glow cherry red, almost orange, like a sunflower of embers around the gold.</dd></div>
+      <div><dt>The recovery coil</dt><dd>A thinner polished copper ring (25 cm), concentric outside the main ring, a hand’s width away. It takes 84 MW from each engine for the lasers and the ship.</dd></div>
+      <div><dt>The eight optics</dt><dd>Eight conical silver tubes, 3 m long, mounted around the ring every 45° and tilted inward: they converge on the focus like the ribs of an inside-out umbrella. At each tip, a metal mirror behind a black shutter that opens for an instant every pulse.</dd></div>
+      <div><dt>The needle</dt><dd>The pellet gun: a 12 cm tube that runs along the axis and through the center of the ring. The 7.5 mm pellet leaves at 2 km/s and travels 2.7 m to the focus.</dd></div>
+      <div><dt>The shadow shield</dt><dd>A faceted black cone 2 m long, on the axis in front of the ring, its tip toward the focus: tungsten, boron carbide and water. The ship’s tail lives in its shadow.</dd></div>
+      <div><dt>The focus</dt><dd>A point on the axis, 2.7 m behind the ring. Running, it is a white star with a violet edge: 10,000 flashes a second that the eye sees as steady. Out of it comes the exhaust, a perfectly straight violet thread.</dd></div>
+      <div><dt>Pylons and brain</dt><dd>Three Y-shaped titanium pylons with tuned cylindrical dampers carry the thrust to the tail. At their root, an armored vault with the electronics that decide every pulse.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- RLR · cómo lo veo -->
+<section id="veo" class="seccion">
+  <div class="ancho">
+    <p class="ceja">How I see it</p>
+    <h2>Three moments of the same engine</h2>
+    <ul class="tarjetas tres">
+      <li><h3>Off, at the dock</h3><p>It is a big jewel. The ring’s gold reflects the Earth; the fins are a dark matte crown; the eight optics shine silver, aimed at an empty point behind. A person beside it reaches the height of the tube: the ring is two and a half stories tall.</p></li>
+      <li><h3>At ignition</h3><p>First the laser flash, invisible. Then a star appears at the focus and stays. Within minutes the fins go from black to dark red and hold there, cherry. No smoke, no flames: just a steady white light and a violet thread fading behind.</p></li>
+      <li><h3>In cruise, from afar</h3><p>Twin stars at the tail of a white wing, each inside a gold hoop with its orange halo. The exhaust is barely visible; what you see is the ship lit from behind, as if it were towing the Sun.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- RLR · seis vistas -->
+<section id="vistas" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">Six views</p>
+    <h2>The same engine, from six angles</h2>
+    <p class="lede chico">The six views to be generated with Midjourney from this description:</p>
+    <ol class="tarjetas seis">
+      <li><h3>1 · Rear three-quarter, in cruise</h3><p>Firing, with the Milky Way behind.</p></li>
+      <li><h3>2 · Down the axis</h3><p>Off: the perfect hoop, the eight optics converging and the needle at the center.</p></li>
+      <li><h3>3 · In profile, in the orbital hangar</h3><p>Off, with two people seen from behind for scale.</p></li>
+      <li><h3>4 · Close up</h3><p>The armor tiles and one optic with its shutter open.</p></li>
+      <li><h3>5 · From above, the pair</h3><p>Both engines at the tail, firing, bound for Mars.</p></li>
+      <li><h3>6 · From below, at departure</h3><p>Ice-heavy pellets: pink plasma over the night side of Earth.</p></li>
+    </ol>
+    <p class="chico">This is an assumed design: the seven assumptions are far from what exists today, which is why this version is the 2110 one in <a href="/en/when">When could it exist?</a>. The other figures come from <a href="/en/engine">The Engine in Depth</a>.</p>
+  </div>
+</section>
+
+<!--siguiente-->
+<nav class="siguiente" aria-label="Keep reading">
+  <div class="ancho">
+    <a class="ant" href="/en/engine"><span>← Previous</span><b>The Engine in Depth</b></a>
+    <a class="sig" href="/en/when"><span>Next →</span><b>When Could It Exist?</b></a>
+  </div>
+</nav>
+<!--/siguiente-->
+
+</main>
+
+<!--pie-->
+<footer class="pie">
+  <div class="ancho">
+    <div class="pie-marca"><img src="/emblema.svg" alt="" width="40" height="40"><div><b>AURELIA-300</b><span>The Earth–Mars interplanetary aircraft · conceptual design, December 2026</span></div></div>
+    <nav class="pie-mapa" aria-label="Site map">
+      <div><h2>The Ship</h2><ul><li><a href="/en/ship">The Ship</a></li><li><a href="/en/ship#visor">3D Viewer</a></li><li><a href="/en/gallery">Gallery</a></li><li><a href="/en/inside">Inside · 20 scenes</a></li></ul></div>
+      <div><h2>The Trip</h2><ul><li><a href="/en/#trailer">Trailer</a></li><li><a href="/en/mission">Mission</a></li><li><a href="/en/engines">Engines</a></li><li><a href="/en/engine">The Engine in Depth</a></li><li><a href="/en/heart" aria-current="page">The Heart · 1 g Engine</a></li><li><a href="/en/when">When Could It Exist?</a></li></ul></div>
+      <div><h2>On Board</h2><ul><li><a href="/en/interior">Interior</a></li><li><a href="/en/interior#ritmo">The 84 hours</a></li><li><a href="/en/on-board">On Board</a></li><li><a href="/en/on-board#cuidado">Health and care</a></li></ul></div>
+      <div><h2>More</h2><ul><li><a href="/en/model">Print It in 3D</a></li><li><a href="/en/notes">Notes and Prompts</a></li><li><a href="/AURELIA-300.pdf" download="AURELIA-300 · La aeronave interplanetaria Tierra–Marte · 2026-12-06 11h44.pdf">Original document, in Spanish (PDF · 0.6 MB)</a></li><li><a href="/corazon" hreflang="es" lang="es" data-idioma="es">Versión en español</a></li></ul></div>
+    </nav>
+    <p class="pie-creditos">A project by Ricardo López Reyero. Earth and Mars textures: NASA. Jost typeface (SIL Open Font License). · <a href="https://capitaltorreon.com">capitaltorreon.com</a></p>
+  </div>
+</footer>
+<!--/pie-->
+
+<script src="/sitio.js" defer></script>
+<div data-login-ct style="position:fixed;top:12px;right:12px;z-index:9999"></div>
+<script src="https://login.capitaltorreon.com/login.js" defer></script>
+</body>
+</html>

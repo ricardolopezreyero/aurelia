@@ -293,7 +293,74 @@
    "title": "Entering the atmosphere of Mars",
    "prompt": "Dramatic photorealistic image of a Mars atmospheric entry, NOT Earth. {adn}. The ship glides into the thin Martian atmosphere belly-first at high speed, seen from the side and slightly below: a sheath of glowing plasma wraps the black ceramic belly and the needle nose and flows back in ribbons of incandescent orange, rose and violet, a long luminous wake trailing behind. Below, the surface of Mars stretches to a curved horizon: rust-red plains, the canyons of Valles Marineris, ochre dust and the thin salmon-pink haze of the atmosphere. The upper white hull stays cool and pearl, the gold rings catch the plasma glow. Black sky with stars above the haze. Fierce and beautiful, high-speed photography realism, {cola}",
    "opcion": 1
+  },
+  {
+   "id": "mj-corazon-crucero",
+   "grupo": "corazon",
+   "refs": [
+    "motor-crucero",
+    "cola"
+   ],
+   "titulo": "El corazón en crucero, con la Vía Láctea detrás",
+   "title": "The Heart in cruise, with the Milky Way behind",
+   "prompt": "Hyper-detailed photorealistic space photograph, hero shot of a single fusion engine, rear three-quarter view from slightly above and to the side, the ring large in frame. {adn_corazon}. When firing: at the focal point a tiny blinding white star with a violet rim, a pencil-thin perfectly straight violet-white plasma beam leaving backward along the axis, the fins glowing deep cherry-orange like embers, warm reflections of the star on the gold and copper; no smoke, no fire, no explosion, clean silent power. Behind it the full arc of the Milky Way with dense star clouds, dark dust lanes and soft pink nebulae; the white ceramic trailing edge of the ship's flying wing just visible at the frame edge. Cinematic, IMAX-grade clarity, deep blacks, high dynamic range, {cola}"
+  },
+  {
+   "id": "mj-corazon-eje",
+   "grupo": "corazon",
+   "refs": [
+    "motor-crucero",
+    "cola"
+   ],
+   "titulo": "Por el eje: el aro, las ocho ópticas y la aguja",
+   "title": "Down the axis: the hoop, the eight optics and the needle",
+   "prompt": "Hyper-detailed photorealistic space photograph, perfectly symmetrical view straight down the engine's central axis from behind, looking forward into the ring: the gold ring forms a perfect circle filling the frame, the eight silver laser tubes converge toward the camera like spokes, the needle-thin injector barrel in the exact center, the black faceted shadow cone behind it, the white tail of the ship beyond. {adn_corazon}. The engine is switched off and cold: no beam, no glow, the fins dark matte graphite, the focal point empty, docked at an orbital water depot. The blue Earth fills the background, crisp sunlight raking across the gold and the tungsten tile mosaic. Architectural symmetry, deep blacks, high dynamic range, {cola}"
+  },
+  {
+   "id": "mj-corazon-hangar",
+   "grupo": "corazon",
+   "refs": [
+    "motor-crucero",
+    "cola"
+   ],
+   "titulo": "De perfil, en el hangar orbital",
+   "title": "In profile, in the orbital hangar",
+   "prompt": "Hyper-detailed photorealistic photograph inside a vast pressurized orbital hangar, clean side profile of the engine at true scale, the ring two and a half stories tall. {adn_corazon}. The engine is switched off and cold: no beam, no glow, the fins dark matte graphite, the focal point empty. Two engineers in sleek white spacesuits float in the foreground seen from behind, small against the ring, one touching a laser tube with a gloved hand; soft white work lights, a few cool teal accent lights, faint reflections on a dark polished floor plate, large window to black space and the curve of Earth. Calm, majestic, museum-like, {cola}"
+  },
+  {
+   "id": "mj-corazon-detalle",
+   "grupo": "corazon",
+   "refs": [
+    "motor-crucero",
+    "cola"
+   ],
+   "titulo": "De cerca: la coraza y una óptica",
+   "title": "Close up: the armor and one optic",
+   "prompt": "Hyper-detailed macro photograph of the engine at the moment of firing, extreme close-up of the inner face of the ring: the hexagonal mosaic of graphite-grey tungsten tiles, each tile with fine micro-cracks and heat tint in blue and straw-gold, the mirror-gold outer skin curving away, and one silver laser tube's black mirror head with its shutter iris open, a thin bright laser glint. {adn_corazon}. In the out-of-focus background the white focal star blooms into soft bokeh and the radiator fins glow cherry-orange. Shallow depth of field, tactile materials, precision engineering, {cola}"
+  },
+  {
+   "id": "mj-corazon-pareja",
+   "grupo": "corazon",
+   "refs": [
+    "motor-crucero",
+    "cola"
+   ],
+   "titulo": "Desde arriba: los dos motores rumbo a Marte",
+   "title": "From above: both engines bound for Mars",
+   "prompt": "Hyper-detailed photorealistic space photograph, top-down view from high above the tail of the AURELIA-300 flying wing, showing two identical engines side by side at the trailing edge, both firing. {adn_corazon}. When firing: at the focal point a tiny blinding white star with a violet rim, a pencil-thin perfectly straight violet-white plasma beam leaving backward along the axis, the fins glowing deep cherry-orange like embers, warm reflections of the star on the gold and copper; no smoke, no fire, no explosion, clean silent power, two parallel violet threads stretching far behind into black space. The ship: {adn}. Far ahead beyond the nose, Mars as a small bright rust-red disc. Graceful symmetry, deep blacks, high dynamic range, {cola}"
+  },
+  {
+   "id": "mj-corazon-salida",
+   "grupo": "corazon",
+   "refs": [
+    "motor-crucero",
+    "cola"
+   ],
+   "titulo": "Desde abajo, en la salida sobre la Tierra",
+   "title": "From below, at departure over Earth",
+   "prompt": "Hyper-detailed photorealistic space photograph, low angle from below and slightly in front of the engine, looking back past the black shadow cone and the titanium pylons toward the ring, at the edge of space above the night side of Earth. {adn_corazon}. Departure mode with ice-heavy pellets: the plasma plume is denser and glows hydrogen pink-magenta, widening behind the ring, the fins glow red, gold and copper catch the pink light; below, city lights like gold dust and a green aurora curtain over the pole, thin blue limb of the atmosphere. Cinematic, deep blacks, high dynamic range, {cola}"
   }
  ],
- "adn_in": "inside AURELIA-300, a 300-passenger interplanetary spaceliner designed like a silent luxury hotel and spa: soft curved architecture with no hard corners, pearl-white and warm sand-colored surfaces, book-matched walnut wood, honed black basalt, brushed bronze details, slim glowing teal aurora light lines tracing floors and ceilings, warm indirect amber lighting"
+ "adn_in": "inside AURELIA-300, a 300-passenger interplanetary spaceliner designed like a silent luxury hotel and spa: soft curved architecture with no hard corners, pearl-white and warm sand-colored surfaces, book-matched walnut wood, honed black basalt, brushed bronze details, slim glowing teal aurora light lines tracing floors and ceilings, warm indirect amber lighting",
+ "adn_corazon": "THE HEART, the pulsed fusion engine of the AURELIA-300 spacecraft, one engine module about 9 meters long and 7 meters across: a single large upright ring 4.6 meters in diameter with a thick round tube, its outer skin flawless mirror-polished gold, its inner face armored with a precise hexagonal mosaic of dark graphite-grey tungsten tiles; a crown of 48 thin radial radiator fins fanning outward from the back half of the ring like a sunflower halo, matte graphite carbon-carbon with fine copper heat-pipe lines; a slimmer polished copper recovery coil ring running concentric just outside the gold ring with a hand-width gap; eight slender tapered satin-silver laser beam tubes, each 3 meters long, mounted evenly around the ring every 45 degrees and tilted inward so they all converge on one focal point on the central axis 2.7 meters behind the ring, like the ribs of an inside-out umbrella, each tube ending in a small black shuttered mirror head; a needle-thin pellet injector barrel running along the central axis through the exact center of the ring; a faceted matte-black conical shadow shield 2 meters long on the axis in front of the ring, its point aimed at the focus; three Y-shaped brushed titanium pylons with cylindrical tuned dampers holding the ring to the ship's tail, an armored control vault at their root"
 }

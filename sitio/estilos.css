@@ -596,3 +596,14 @@ html.estelar-abierto, html.estelar-abierto body { overflow: hidden; }
 .para-1 .para { background: rgba(201, 162, 74, .22); color: #6b5317; }
 .para-l .para { background: rgba(31, 181, 168, .18); color: var(--aurora-1); }
 @media (max-width: 760px) { .versiones { grid-template-columns: 1fr; } }
+
+/* RLR · El corazón — motor de 1 g */
+.cifras.cuatro { grid-template-columns: repeat(4, 1fr); }
+.tarjetas.tres { grid-template-columns: repeat(3, 1fr); }
+.tabla-supuestos td:first-child { min-width: 11rem; }
+.tabla-supuestos td:last-child b { white-space: nowrap; color: var(--oro); }
+.tabla-cuenta tr.total td { border-top: 2px solid currentColor; }
+.tabla-cuenta tr.resultado td { font-weight: 500; }
+.tabla-cuenta .mal { color: #a3361f; }
+.tabla-cuenta .bien { color: var(--aurora-1); }
+@media (max-width: 900px) { .cifras.cuatro { grid-template-columns: repeat(2, 1fr); } .tarjetas.tres { grid-template-columns: 1fr; } }
