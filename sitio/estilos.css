@@ -563,3 +563,36 @@ html.estelar-abierto, html.estelar-abierto body { overflow: hidden; }
   .estelar-escena img.sale { animation: none; }
   .cosmos .galeria button { transition: none; }
 }
+
+/* RLR · ¿Cuándo podría existir? — dos versiones y línea de tiempo */
+.versiones { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin: 2.2rem 0 1rem; }
+.version { border: 1px solid rgba(242, 240, 234, .14); border-radius: 14px; padding: 1.6rem 1.6rem 1rem; background: rgba(255, 255, 255, .025); }
+.version.v-1g { border-color: rgba(201, 162, 74, .55); }
+.version.v-lenta { border-color: rgba(31, 181, 168, .55); }
+.version-et { margin: 0 0 .3rem; font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 500; }
+.v-1g .version-et { color: var(--oro); }
+.v-lenta .version-et { color: var(--aurora); }
+.version h3 { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.3rem); margin-bottom: .8rem; }
+.version-datos > div { padding: .8rem 0; border-top: 1px solid rgba(242, 240, 234, .12); }
+.version-datos b { display: block; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-weight: 300; line-height: 1.1; margin: .15rem 0; }
+.version-datos small { display: block; color: var(--claro-2); font-size: .9rem; }
+.version-datos > div:last-child b { color: var(--claro); }
+.v-1g .version-datos > div:last-child b { color: var(--oro); }
+.v-lenta .version-datos > div:last-child b { color: var(--aurora); }
+.cal-seccion { padding-top: 0; }
+.calendario { background: #07080a; border-radius: 12px; padding: 1.2rem; overflow-x: auto; }
+.calendario svg { min-width: 640px; width: 100%; height: auto; font-family: "Jost", sans-serif; }
+.cal-red { stroke: rgba(242, 240, 234, .1); stroke-width: 1; }
+.cal-ano { fill: var(--claro-2); font-size: 14px; text-anchor: middle; }
+.cal-hoy { stroke: var(--claro); stroke-width: 1.5; stroke-dasharray: 3 4; }
+.cal-et { fill: var(--claro); font-size: 14px; }
+.cal-medio { text-anchor: middle; fill: var(--oro); }
+.cal-nom { fill: var(--claro-2); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+.cal-lenta { fill: var(--aurora); }
+.cal-1g { fill: rgba(201, 162, 74, .45); }
+.cal-centro { fill: var(--oro); stroke: #07080a; stroke-width: 3; }
+.tabla-cuando td:nth-child(3) b { white-space: nowrap; }
+.para { display: inline-block; font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 500; padding: .2rem .55rem; border-radius: 999px; white-space: nowrap; background: rgba(0, 0, 0, .06); }
+.para-1 .para { background: rgba(201, 162, 74, .22); color: #6b5317; }
+.para-l .para { background: rgba(31, 181, 168, .18); color: var(--aurora-1); }
+@media (max-width: 760px) { .versiones { grid-template-columns: 1fr; } }
