@@ -397,16 +397,13 @@ def paginas_404():
 
 def worker_rutas():
     """Las rutas de página pasan primero por el Worker (idioma, 301 a la forma limpia); el resto va directo."""
+    # Cloudflare acepta hasta 100 reglas: cada idioma va con un comodín (/pt/*) y el español página por página.
     rutas = ["/video/*"]
+    for lang in I.ORDEN[1:]:
+        rutas += [f"/{lang}", f"/{lang}/*"]
     for clave in G["ORDEN"]:
-        for lang in I.ORDEN:
-            r = G["P"][clave][lang]
-            f = "/" + G["P"][clave]["f_" + lang]
-            rutas += [r, f]
-            if r.endswith("/") and r != "/":
-                rutas.append(r[:-1])
-            elif r != "/":
-                rutas.append(r + "/")
+        r = G["P"][clave]["es"]
+        rutas += [r, "/" + G["P"][clave]["f_es"]] + ([r + "/"] if r != "/" else [])
     f = os.path.join(G["RAIZ"], "wrangler.jsonc")
     s = open(f, encoding="utf-8").read()
     s = re.sub(r'"run_worker_first": \[[^\]]*\]', '"run_worker_first": ' + json.dumps(list(dict.fromkeys(rutas)), ensure_ascii=False), s, count=1)
