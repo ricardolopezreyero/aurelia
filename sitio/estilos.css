@@ -607,3 +607,12 @@ html.estelar-abierto, html.estelar-abierto body { overflow: hidden; }
 .tabla-cuenta .mal { color: #a3361f; }
 .tabla-cuenta .bien { color: var(--aurora-1); }
 @media (max-width: 900px) { .cifras.cuatro { grid-template-columns: repeat(2, 1fr); } .tarjetas.tres { grid-template-columns: 1fr; } }
+
+/* RLR · Preguntas frecuentes */
+.preguntas { max-width: 54rem; }
+.indice-preguntas ol { columns: 2; column-gap: 2.4rem; padding-left: 1.2rem; margin: 0 0 3rem; font-size: .95rem; }
+.indice-preguntas li { margin: 0 0 .45rem; break-inside: avoid; }
+.pregunta { padding: 2rem 0 1rem; border-top: 1px solid rgba(0, 0, 0, .1); scroll-margin-top: calc(var(--barra) + 16px); }
+.pregunta h2 { font-size: clamp(1.35rem, 1.1rem + .8vw, 1.75rem); margin-bottom: .6rem; }
+.pregunta p { max-width: 62ch; }
+@media (max-width: 760px) { .indice-preguntas ol { columns: 1; } }

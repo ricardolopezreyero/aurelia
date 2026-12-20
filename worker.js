@@ -3,7 +3,8 @@
 //    navegador no está en español, va a la versión en inglés. Si ya eligió (cookie
 //    «idioma», la pone el botón ES/EN), se respeta siempre. Los robots y las vistas
 //    previas de ligas no se mueven.
-// 2. Video: los archivos estáticos de Workers no responden a «Range»; Safari y el
+// 2. Dirección única: las variantes .html, con diagonal final o index.html responden 301 a la ruta limpia.
+// 3. Video: los archivos estáticos de Workers no responden a «Range»; Safari y el
 //    iPhone no reproducen un video sin respuestas 206, y sin ellas no se puede saltar
 //    a un momento del tráiler. Aquí se corta el rango de /video/*.
 import MAPA from "./mapa_idiomas.json";
@@ -74,6 +75,10 @@ export default {
 
     const p = normal(url.pathname);
     const esEs = p in ES_EN, esEn = p in EN_ES;
+    // Una sola dirección por página, para siempre: /mision.html, /mision/ y /index.html van con 301 a la forma limpia.
+    if ((esEs || esEn) && url.pathname !== p) {
+      return new Response(null, { status: 301, headers: { Location: new URL(p + url.search, url.origin).toString(), "Cache-Control": "public, max-age=86400" } });
+    }
     if ((esEs || esEn) && (request.method === "GET" || request.method === "HEAD")) {
       const galleta = /(?:^|;\s*)idioma=(es|en)\b/.exec(request.headers.get("Cookie") || "");
       let quiere = galleta ? galleta[1] : null;
@@ -85,6 +90,7 @@ export default {
       const r = await env.ASSETS.fetch(request);
       const h = new Headers(r.headers);
       h.append("Vary", "Accept-Language, Cookie");
+      h.set("Content-Language", esEn ? "en" : "es-MX");
       return new Response(r.body, { status: r.status, statusText: r.statusText, headers: h });
     }
     return env.ASSETS.fetch(request);

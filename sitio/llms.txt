@@ -1,0 +1,45 @@
+# AURELIA-300
+
+> La aeronave interplanetaria Tierra–Marte · The Earth–Mars interplanetary aircraft. Diseño conceptual de Ricardo López Reyero (diciembre de 2026), publicado en español y en inglés. A conceptual design by Ricardo López Reyero (December 2026), published in Spanish and English.
+
+Un ala volante de 120 m que lleva 300 pasajeros y 41 tripulantes de la Tierra a Marte en unos dos días, acelerando a 1 g. A 120 m flying wing that carries 300 passengers and 41 crew from Earth to Mars in about two days, accelerating at 1 g.
+
+## Español
+
+- [AURELIA-300 · La aeronave interplanetaria Tierra–Marte](https://aurelia.capitaltorreon.com/): Un ala volante de 120 m que lleva 300 pasajeros de la Tierra a Marte en dos días a 1 g: diseño conceptual completo con tráiler, modelo 3D, motores e interiores.
+- [La nave: un ala volante de 120 m, en 3D · AURELIA-300](https://aurelia.capitaltorreon.com/nave): Forma, medidas, materiales y colores de AURELIA-300, un ala volante interplanetaria de 120 m de largo y 60 m de envergadura, con un modelo 3D que se gira y se enciende.
+- [Misión: de la Tierra a Marte en dos días a 1 g · AURELIA-300](https://aurelia.capitaltorreon.com/mision): Cómo viaja AURELIA-300 de la Tierra a Marte: acelera a 1 g la mitad del camino y frena la otra mitad. Fases del vuelo, tiempos y una calculadora del viaje.
+- [Motores: aire hasta Mach 5.5 y fusión a 1 g · AURELIA-300](https://aurelia.capitaltorreon.com/motores): Los seis motores de AURELIA-300: cuatro motores que respiran aire la sacan de la pista hasta Mach 5.5 y dos motores de fusión protón-boro la llevan a Marte.
+- [El motor de fusión a fondo: piezas, cuentas y ruta · AURELIA-300](https://aurelia.capitaltorreon.com/motor): El motor de fusión de pulsos de AURELIA-300 pieza por pieza: la cuenta de energía de cada pulso, cómo se construye y se opera, qué falta inventar y en qué orden.
+- [El corazón: el motor de fusión de 1 g · AURELIA-300](https://aurelia.capitaltorreon.com/corazon): Cómo tendría que ser el motor de fusión para acelerar a 1 g dos días sin quemar la nave: siete supuestos, la cuenta de calor que cierra y el motor pieza por pieza.
+- [¿Cuándo podría existir? La tecnología, año por año · AURELIA-300](https://aurelia.capitaltorreon.com/cuando): En qué año existiría la tecnología para construir AURELIA-300: hacia 2110 la versión de 1 g que llega a Marte en dos días, y 2065–2075 una versión lenta de uno a dos meses.
+- [Interior: 22 cubiertas para 300 pasajeros · AURELIA-300](https://aurelia.capitaltorreon.com/interior): Un edificio de 22 pisos dentro del ala: las cubiertas de AURELIA-300, sus cabinas, el Domo Estelar, las Termas y el jardín, y cómo se usan las horas del viaje a Marte.
+- [A bordo: mando, comida, salud y seguridad · AURELIA-300](https://aurelia.capitaltorreon.com/a-bordo): La vida a bordo de AURELIA-300: quién decide y cómo, qué se come, cómo se cuida la salud de 341 personas y qué hace la nave si algo falla rumbo a Marte.
+- [Galería: renders y visiones de la nave · AURELIA-300](https://aurelia.capitaltorreon.com/galeria): Galería de AURELIA-300: renders del modelo 3D y escenas hechas con Midjourney de la nave en la pista, en órbita, rumbo a Marte y por dentro, en pantalla completa.
+- [Adentro de AURELIA-300 · 20 escenas del interior](https://aurelia.capitaltorreon.com/renders): Veinte escenas de la vida a bordo de AURELIA-300: el Domo Estelar, los miradores, el Santuario, las suites con tina, las Termas, las cabinas y el puente de mando.
+- [Imprímela en 3D: maqueta 1:500 en STL y 3MF · AURELIA-300](https://aurelia.capitaltorreon.com/maqueta): Descarga gratis la maqueta 1:500 de AURELIA-300 para impresora 3D: 24 cm de largo, en STL y 3MF, revisada pieza por pieza para que salga bien a la primera.
+- [Notas y prompts: cómo se hizo AURELIA-300](https://aurelia.capitaltorreon.com/notas): Cómo se hizo AURELIA-300: cifras verificadas, ajustes al diseño original y los prompts completos para modelarla y para generar cada imagen de la galería.
+- [Preguntas frecuentes sobre AURELIA-300](https://aurelia.capitaltorreon.com/preguntas): Respuestas cortas sobre AURELIA-300: qué es, cuánto tarda a Marte, cómo despega y aterriza, qué motor usa, cuántas personas lleva, si es real y cuándo podría existir.
+
+## English
+
+- [AURELIA-300 · The Earth–Mars Interplanetary Aircraft](https://aurelia.capitaltorreon.com/en/): A 120 m flying wing that carries 300 passengers from Earth to Mars in two days at 1 g: a complete conceptual design with trailer, 3D model, engines and interiors.
+- [The Ship: a 120 m Flying Wing, in 3D · AURELIA-300](https://aurelia.capitaltorreon.com/en/ship): Shape, dimensions, materials and colors of AURELIA-300, a 120 m long, 60 m span interplanetary flying wing, with a 3D model you can rotate and power up.
+- [Mission: Earth to Mars in Two Days at 1 g · AURELIA-300](https://aurelia.capitaltorreon.com/en/mission): How AURELIA-300 flies from Earth to Mars: it accelerates at 1 g for half the way and brakes for the other half. Flight phases, travel times and a trip calculator.
+- [Engines: Air-Breathing to Mach 5.5, Fusion at 1 g · AURELIA-300](https://aurelia.capitaltorreon.com/en/engines): The six engines of AURELIA-300: four air-breathing engines take it from the runway to Mach 5.5 and two proton–boron fusion engines carry it to Mars.
+- [The Fusion Engine in Depth: Parts, Budget, Roadmap · AURELIA-300](https://aurelia.capitaltorreon.com/en/engine): AURELIA-300’s pulsed fusion engine piece by piece: the energy budget of each pulse, how it is built and operated, what is left to invent and in what order.
+- [The Heart: the 1 g Fusion Engine · AURELIA-300](https://aurelia.capitaltorreon.com/en/heart): What the fusion engine would need to accelerate at 1 g for two days without burning the ship: seven assumptions, a heat budget that closes, the engine piece by piece.
+- [When Could It Exist? The Technology, Year by Year · AURELIA-300](https://aurelia.capitaltorreon.com/en/when): When the technology to build AURELIA-300 would exist: around 2110 for the 1 g version that reaches Mars in two days, and 2065–2075 for a slow one- to two-month version.
+- [Interior: 22 Decks for 300 Passengers · AURELIA-300](https://aurelia.capitaltorreon.com/en/interior): A 22-story building inside the wing: AURELIA-300’s decks, cabins, Star Dome, Thermal Baths and garden, and how the hours of the trip to Mars are spent.
+- [On Board: Command, Food, Health and Safety · AURELIA-300](https://aurelia.capitaltorreon.com/en/on-board): Life aboard AURELIA-300: who decides and how, what people eat, how the health of 341 people is cared for, and what the ship does if something fails on the way to Mars.
+- [Gallery: Renders and Visions of the Ship · AURELIA-300](https://aurelia.capitaltorreon.com/en/gallery): AURELIA-300 gallery: renders of the 3D model and Midjourney scenes of the ship on the runway, in orbit, bound for Mars and inside, in full screen.
+- [Inside AURELIA-300 · 20 Interior Scenes](https://aurelia.capitaltorreon.com/en/inside): Twenty scenes of life aboard AURELIA-300: the Star Dome, the private lookouts, the Sanctuary, the suites with tubs, the Thermal Baths, the cabins and the bridge.
+- [Print It in 3D: 1:500 Model in STL and 3MF · AURELIA-300](https://aurelia.capitaltorreon.com/en/model): Download the free 1:500 AURELIA-300 model for 3D printing: 24 cm long, in STL and 3MF, checked piece by piece so it prints right the first time.
+- [Notes and Prompts: How AURELIA-300 Was Made](https://aurelia.capitaltorreon.com/en/notes): How AURELIA-300 was made: verified figures, changes to the original design and the full prompts used to model it and to generate every image in the gallery.
+- [AURELIA-300 · Frequently Asked Questions](https://aurelia.capitaltorreon.com/en/faq): Short answers about AURELIA-300: what it is, how long it takes to Mars, how it takes off and lands, what engine it uses, how many people it carries, whether it is real and when it could exist.
+
+## Archivos · Files
+
+- [Documento original (PDF, español)](https://aurelia.capitaltorreon.com/AURELIA-300.pdf)
+- [Maqueta 1:500 · 1:500 model (3MF)](https://aurelia.capitaltorreon.com/imprimir/aurelia-300-1-500.3mf)
+- [Sitemap](https://aurelia.capitaltorreon.com/sitemap.xml)

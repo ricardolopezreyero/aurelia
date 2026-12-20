@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The AURELIA-300 Engine in Depth · how it is built and operated</title>
-<meta name="description" content="Everything the AURELIA-300 engine needs to work: the energy budget of each pulse, the twelve components with their numbers, how it starts and shuts down, what it does if something fails, and the exact target for everything still to be invented.">
+<title>The Fusion Engine in Depth: Parts, Budget, Roadmap · AURELIA-300</title>
+<meta name="description" content="AURELIA-300’s pulsed fusion engine piece by piece: the energy budget of each pulse, how it is built and operated, what is left to invent and in what order.">
 <meta name="author" content="Ricardo López Reyero">
 <meta name="theme-color" content="#050607">
 <link rel="canonical" href="https://aurelia.capitaltorreon.com/en/engine">
@@ -17,16 +17,17 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AURELIA-300">
 <meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_MX">
 <meta property="og:url" content="https://aurelia.capitaltorreon.com/en/engine">
-<meta property="og:title" content="The AURELIA-300 Engine in Depth">
-<meta property="og:description" content="The energy budget of each pulse, the twelve components, how it is operated, what it does if something fails, and what is still to be invented, with numbers.">
+<meta property="og:title" content="The Fusion Engine in Depth: Parts, Budget, Roadmap · AURELIA-300">
+<meta property="og:description" content="AURELIA-300’s pulsed fusion engine piece by piece: the energy budget of each pulse, how it is built and operated, what is left to invent and in what order.">
 <meta property="og:image" content="https://aurelia.capitaltorreon.com/img/tarjeta-motor.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Close-up of the AURELIA-300 tail: the air-breathing engine nacelles and the two fusion rings">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="The AURELIA-300 Engine in Depth">
-<meta name="twitter:description" content="The energy budget of each pulse, the twelve components, how it is operated, what it does if something fails, and what is still to be invented, with numbers.">
+<meta name="twitter:title" content="The Fusion Engine in Depth: Parts, Budget, Roadmap · AURELIA-300">
+<meta name="twitter:description" content="AURELIA-300’s pulsed fusion engine piece by piece: the energy budget of each pulse, how it is built and operated, what is left to invent and in what order.">
 <meta name="twitter:image" content="https://aurelia.capitaltorreon.com/img/tarjeta-motor.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -34,7 +35,9 @@
 <link rel="preload" href="/fuentes/Jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" type="image/webp" imagesrcset="/img/motor-cerca-960.webp 960w, /img/motor-cerca-1600.webp 1600w, /img/motor-cerca-2400.webp 2400w" imagesizes="100vw">
 <link rel="stylesheet" href="/estilos.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"The AURELIA-300 Engine in Depth","author":{"@type":"Person","name":"Ricardo López Reyero"},"dateCreated":"2026-12-07","inLanguage":"en","image":"https://aurelia.capitaltorreon.com/img/tarjeta-motor.jpg"}</script>
+<!--datos-->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://aurelia.capitaltorreon.com/#sitio","url":"https://aurelia.capitaltorreon.com/","name":"AURELIA-300","alternateName":["AURELIA 300","Aurelia-300"],"description":"AURELIA-300, the Earth–Mars interplanetary aircraft: a conceptual design by Ricardo López Reyero, in Spanish and English.","inLanguage":["es-MX","en"],"publisher":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"}},{"@type":"Person","@id":"https://aurelia.capitaltorreon.com/#ricardo","name":"Ricardo López Reyero","url":"https://capitaltorreon.com"},{"@type":"ImageObject","@id":"https://aurelia.capitaltorreon.com/en/engine#imagen","url":"https://aurelia.capitaltorreon.com/img/tarjeta-motor.jpg","contentUrl":"https://aurelia.capitaltorreon.com/img/tarjeta-motor.jpg","width":1200,"height":630},{"@type":"WebPage","@id":"https://aurelia.capitaltorreon.com/en/engine#pagina","url":"https://aurelia.capitaltorreon.com/en/engine","name":"The Fusion Engine in Depth: Parts, Budget, Roadmap · AURELIA-300","description":"AURELIA-300’s pulsed fusion engine piece by piece: the energy budget of each pulse, how it is built and operated, what is left to invent and in what order.","inLanguage":"en","isPartOf":{"@id":"https://aurelia.capitaltorreon.com/#sitio"},"primaryImageOfPage":{"@id":"https://aurelia.capitaltorreon.com/en/engine#imagen"},"image":{"@id":"https://aurelia.capitaltorreon.com/en/engine#imagen"},"author":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"},"datePublished":"2026-12-07","dateModified":"2026-12-20","translationOfWork":{"@id":"https://aurelia.capitaltorreon.com/motor#pagina"},"breadcrumb":{"@id":"https://aurelia.capitaltorreon.com/en/engine#migas"},"mainEntity":{"@id":"https://aurelia.capitaltorreon.com/en/engine#articulo"}},{"@type":"BreadcrumbList","@id":"https://aurelia.capitaltorreon.com/en/engine#migas","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://aurelia.capitaltorreon.com/en/"},{"@type":"ListItem","position":2,"name":"The Engine in Depth","item":"https://aurelia.capitaltorreon.com/en/engine"}]},{"@type":"TechArticle","@id":"https://aurelia.capitaltorreon.com/en/engine#articulo","headline":"The Fusion Engine in Depth: Parts, Budget, Roadmap","description":"AURELIA-300’s pulsed fusion engine piece by piece: the energy budget of each pulse, how it is built and operated, what is left to invent and in what order.","inLanguage":"en","author":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"},"publisher":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"},"datePublished":"2026-12-07","dateModified":"2026-12-20","image":"https://aurelia.capitaltorreon.com/img/tarjeta-motor.jpg","mainEntityOfPage":{"@id":"https://aurelia.capitaltorreon.com/en/engine#pagina"},"isPartOf":{"@id":"https://aurelia.capitaltorreon.com/#sitio"},"about":{"@type":"Thing","name":"AURELIA-300"},"translationOfWork":{"@id":"https://aurelia.capitaltorreon.com/motor#articulo"}}]}</script>
+<!--/datos-->
 </head>
 <body>
 
@@ -650,7 +653,7 @@
       <div><h2>The Ship</h2><ul><li><a href="/en/ship">The Ship</a></li><li><a href="/en/ship#visor">3D Viewer</a></li><li><a href="/en/gallery">Gallery</a></li><li><a href="/en/inside">Inside · 20 scenes</a></li></ul></div>
       <div><h2>The Trip</h2><ul><li><a href="/en/#trailer">Trailer</a></li><li><a href="/en/mission">Mission</a></li><li><a href="/en/engines">Engines</a></li><li><a href="/en/engine" aria-current="page">The Engine in Depth</a></li><li><a href="/en/heart">The Heart · 1 g Engine</a></li><li><a href="/en/when">When Could It Exist?</a></li></ul></div>
       <div><h2>On Board</h2><ul><li><a href="/en/interior">Interior</a></li><li><a href="/en/interior#ritmo">The 84 hours</a></li><li><a href="/en/on-board">On Board</a></li><li><a href="/en/on-board#cuidado">Health and care</a></li></ul></div>
-      <div><h2>More</h2><ul><li><a href="/en/model">Print It in 3D</a></li><li><a href="/en/notes">Notes and Prompts</a></li><li><a href="/AURELIA-300.pdf" download="AURELIA-300 · La aeronave interplanetaria Tierra–Marte · 2026-12-06 11h44.pdf">Original document, in Spanish (PDF · 0.6 MB)</a></li><li><a href="/motor" hreflang="es" lang="es" data-idioma="es">Versión en español</a></li></ul></div>
+      <div><h2>More</h2><ul><li><a href="/en/model">Print It in 3D</a></li><li><a href="/en/notes">Notes and Prompts</a></li><li><a href="/en/faq">FAQ</a></li><li><a href="/AURELIA-300.pdf" download="AURELIA-300 · La aeronave interplanetaria Tierra–Marte · 2026-12-06 11h44.pdf">Original document, in Spanish (PDF · 0.6 MB)</a></li><li><a href="/motor" hreflang="es" lang="es" data-idioma="es">Versión en español</a></li></ul></div>
     </nav>
     <p>Figures are calculated design targets; what doesn't exist yet is said plainly.</p>
     <p class="pie-creditos">A project by Ricardo López Reyero. Earth and Mars textures: NASA. Jost typeface (SIL Open Font License). · <a href="https://capitaltorreon.com">capitaltorreon.com</a></p>

@@ -1,0 +1,6 @@
+# RLR · AURELIA-300 · Ricardo López Reyero
+# Todo el sitio, en español y en inglés, está abierto a los buscadores.
+User-agent: *
+Allow: /
+
+Sitemap: https://aurelia.capitaltorreon.com/sitemap.xml

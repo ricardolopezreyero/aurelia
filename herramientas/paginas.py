@@ -30,6 +30,7 @@ PAGINAS = [
     ("renders", "/renders", "/en/inside", "renders.html", "en/inside.html", "Adentro", "Inside"),
     ("maqueta", "/maqueta", "/en/model", "maqueta.html", "en/model.html", "Imprímela", "Print It"),
     ("notas", "/notas", "/en/notes", "notas.html", "en/notes.html", "Notas y prompts", "Notes and Prompts"),
+    ("preguntas", "/preguntas", "/en/faq", "preguntas.html", "en/faq.html", "Preguntas frecuentes", "FAQ"),
 ]
 P = {p[0]: dict(es=p[1], en=p[2], f_es=p[3], f_en=p[4], n_es=p[5], n_en=p[6]) for p in PAGINAS}
 ORDEN = [p[0] for p in PAGINAS]                       # el orden de lectura de «sigue»
@@ -46,7 +47,7 @@ T = {
                cols=[("La nave", [("nave", "La nave"), ("nave#visor", "Visor 3D"), ("galeria", "Galería"), ("renders", "Adentro · 20 escenas")]),
                      ("El viaje", [("inicio#trailer", "Tráiler"), ("mision", "Misión"), ("motores", "Motores"), ("motor", "El motor a fondo"), ("corazon", "El corazón · motor de 1 g"), ("cuando", "¿Cuándo existirá?")]),
                      ("A bordo", [("interior", "Interior"), ("interior#ritmo", "Las 84 horas"), ("a-bordo", "A bordo"), ("a-bordo#cuidado", "Salud y cuidado")]),
-                     ("Más", [("maqueta", "Imprímela en 3D"), ("notas", "Notas y prompts"), ("__pdf", ""), ("__idioma", "")])],
+                     ("Más", [("maqueta", "Imprímela en 3D"), ("notas", "Notas y prompts"), ("preguntas", "Preguntas frecuentes"), ("__pdf", ""), ("__idioma", "")])],
                notas={"motor": "Las cifras son metas de diseño calculadas; lo que no existe todavía está dicho como tal.",
                       "renders": "Escenas de diseño conceptual: personas, vistas y espacios ilustrativos."}),
     "en": dict(inicio="home", secciones="Sections", grupo="Language and text size", chico="Smaller text", grande="Larger text",
@@ -55,11 +56,13 @@ T = {
                lema="The Earth–Mars interplanetary aircraft · conceptual design, December 2026",
                creditos="A project by Ricardo López Reyero. Earth and Mars textures: NASA. Jost typeface (SIL Open Font License).",
                pdf="Original document, in Spanish (PDF · 0.6 MB)", pdf_nombre="AURELIA-300 · La aeronave interplanetaria Tierra–Marte · 2026-12-06 11h44.pdf",
+               pdf_propio="/AURELIA-300-en.pdf", pdf_propio_nombre="AURELIA-300 · The Earth–Mars Interplanetary Aircraft · 2026-12-06 (English).pdf",
+               pdf_propio_txt="Original document, in English (PDF · {mb} MB)",
                idioma="Versión en español",
                cols=[("The Ship", [("nave", "The Ship"), ("nave#visor", "3D Viewer"), ("galeria", "Gallery"), ("renders", "Inside · 20 scenes")]),
                      ("The Trip", [("inicio#trailer", "Trailer"), ("mision", "Mission"), ("motores", "Engines"), ("motor", "The Engine in Depth"), ("corazon", "The Heart · 1 g Engine"), ("cuando", "When Could It Exist?")]),
                      ("On Board", [("interior", "Interior"), ("interior#ritmo", "The 84 hours"), ("a-bordo", "On Board"), ("a-bordo#cuidado", "Health and care")]),
-                     ("More", [("maqueta", "Print It in 3D"), ("notas", "Notes and Prompts"), ("__pdf", ""), ("__idioma", "")])],
+                     ("More", [("maqueta", "Print It in 3D"), ("notas", "Notes and Prompts"), ("preguntas", "FAQ"), ("__pdf", ""), ("__idioma", "")])],
                notas={"motor": "Figures are calculated design targets; what doesn't exist yet is said plainly.",
                       "renders": "Conceptual design scenes: people, views and spaces are illustrative."}),
 }
@@ -99,7 +102,11 @@ def pie(clave, lang):
         lis = []
         for c, nombre in ligas:
             if c == "__pdf":
-                lis.append(f'<li><a href="/AURELIA-300.pdf" download="{t["pdf_nombre"]}">{t["pdf"]}</a></li>')
+                pdf, nombre, texto = "/AURELIA-300.pdf", t["pdf_nombre"], t["pdf"]
+                if t.get("pdf_propio") and os.path.exists(os.path.join(SITIO, t["pdf_propio"].lstrip("/"))):
+                    pdf, nombre = t["pdf_propio"], t["pdf_propio_nombre"]
+                    texto = t["pdf_propio_txt"].format(mb=round(os.path.getsize(os.path.join(SITIO, pdf.lstrip("/"))) / 1e6, 1))
+                lis.append(f'<li><a href="{pdf}" download="{nombre}">{texto}</a></li>')
             elif c == "__idioma":
                 otro = t["otro"]
                 lis.append(f'<li><a href="{url(clave, otro)}" hreflang="{otro}" lang="{otro}" data-idioma="{otro}">{t["idioma"]}</a></li>')
@@ -153,7 +160,11 @@ def poner(html, nombre, contenido):
     return patron.sub(lambda m: f"<!--{nombre}-->\n{contenido}\n<!--/{nombre}-->", html, count=1)
 
 
+import seo  # noqa: E402  (usa PAGINAS, P, url y T de este archivo)
+
+
 def main():
+    seo.preparar(globals())
     hechas, faltan = 0, []
     for clave in ORDEN:
         for lang in ("es", "en"):
@@ -166,11 +177,13 @@ def main():
             html = poner(html, "pie", pie(clave, lang))
             html = poner(html, "siguiente", siguiente(clave, lang))
             html = poner(html, "alternos", alternos(clave))
+            html = seo.aplicar(html, clave, lang)
             open(ruta, "w", encoding="utf-8").write(html)
             hechas += 1
     mapa = {P[c]["es"]: P[c]["en"] for c in ORDEN}
     with open(os.path.join(RAIZ, "mapa_idiomas.json"), "w", encoding="utf-8") as fh:
         json.dump(dict(_autor=_RLR, es_en=mapa), fh, ensure_ascii=False, indent=1)
+    seo.extras()
     print(f"{hechas} páginas listas" + (f" · faltan {len(faltan)}: " + ", ".join(os.path.relpath(f, RAIZ) for f in faltan) if faltan else ""))
 
 

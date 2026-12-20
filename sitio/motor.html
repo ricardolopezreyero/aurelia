@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>El motor de AURELIA-300, a fondo · cómo se construye y se opera</title>
-<meta name="description" content="Todo lo que necesita el motor de AURELIA-300 para funcionar: la cuenta de cada pulso, las doce piezas con sus números, cómo se enciende y se apaga, qué hace si algo falla y la meta exacta de cada cosa que falta inventar.">
+<title>El motor de fusión a fondo: piezas, cuentas y ruta · AURELIA-300</title>
+<meta name="description" content="El motor de fusión de pulsos de AURELIA-300 pieza por pieza: la cuenta de energía de cada pulso, cómo se construye y se opera, qué falta inventar y en qué orden.">
 <meta name="author" content="Ricardo López Reyero">
 <meta name="theme-color" content="#050607">
 <link rel="canonical" href="https://aurelia.capitaltorreon.com/motor">
@@ -17,16 +17,17 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AURELIA-300">
 <meta property="og:locale" content="es_MX">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:url" content="https://aurelia.capitaltorreon.com/motor">
-<meta property="og:title" content="El motor de AURELIA-300, a fondo">
-<meta property="og:description" content="La cuenta de cada pulso, las doce piezas, cómo se opera, qué hace si falla y qué falta inventar, con números.">
+<meta property="og:title" content="El motor de fusión a fondo: piezas, cuentas y ruta · AURELIA-300">
+<meta property="og:description" content="El motor de fusión de pulsos de AURELIA-300 pieza por pieza: la cuenta de energía de cada pulso, cómo se construye y se opera, qué falta inventar y en qué orden.">
 <meta property="og:image" content="https://aurelia.capitaltorreon.com/img/tarjeta-motor.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="La cola de AURELIA-300 de cerca: góndolas de los motores de aire y los dos anillos de fusión">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="El motor de AURELIA-300, a fondo">
-<meta name="twitter:description" content="La cuenta de cada pulso, las doce piezas, cómo se opera, qué hace si falla y qué falta inventar, con números.">
+<meta name="twitter:title" content="El motor de fusión a fondo: piezas, cuentas y ruta · AURELIA-300">
+<meta name="twitter:description" content="El motor de fusión de pulsos de AURELIA-300 pieza por pieza: la cuenta de energía de cada pulso, cómo se construye y se opera, qué falta inventar y en qué orden.">
 <meta name="twitter:image" content="https://aurelia.capitaltorreon.com/img/tarjeta-motor.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -34,7 +35,9 @@
 <link rel="preload" href="/fuentes/Jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" type="image/webp" imagesrcset="/img/motor-cerca-960.webp 960w, /img/motor-cerca-1600.webp 1600w, /img/motor-cerca-2400.webp 2400w" imagesizes="100vw">
 <link rel="stylesheet" href="/estilos.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"El motor de AURELIA-300, a fondo","author":{"@type":"Person","name":"Ricardo López Reyero"},"dateCreated":"2026-12-07","inLanguage":"es-MX","image":"https://aurelia.capitaltorreon.com/img/tarjeta-motor.jpg"}</script>
+<!--datos-->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://aurelia.capitaltorreon.com/#sitio","url":"https://aurelia.capitaltorreon.com/","name":"AURELIA-300","alternateName":["AURELIA 300","Aurelia-300"],"description":"AURELIA-300, la aeronave interplanetaria Tierra–Marte: un diseño conceptual de Ricardo López Reyero, en español y en inglés.","inLanguage":["es-MX","en"],"publisher":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"}},{"@type":"Person","@id":"https://aurelia.capitaltorreon.com/#ricardo","name":"Ricardo López Reyero","url":"https://capitaltorreon.com"},{"@type":"ImageObject","@id":"https://aurelia.capitaltorreon.com/motor#imagen","url":"https://aurelia.capitaltorreon.com/img/tarjeta-motor.jpg","contentUrl":"https://aurelia.capitaltorreon.com/img/tarjeta-motor.jpg","width":1200,"height":630},{"@type":"WebPage","@id":"https://aurelia.capitaltorreon.com/motor#pagina","url":"https://aurelia.capitaltorreon.com/motor","name":"El motor de fusión a fondo: piezas, cuentas y ruta · AURELIA-300","description":"El motor de fusión de pulsos de AURELIA-300 pieza por pieza: la cuenta de energía de cada pulso, cómo se construye y se opera, qué falta inventar y en qué orden.","inLanguage":"es-MX","isPartOf":{"@id":"https://aurelia.capitaltorreon.com/#sitio"},"primaryImageOfPage":{"@id":"https://aurelia.capitaltorreon.com/motor#imagen"},"image":{"@id":"https://aurelia.capitaltorreon.com/motor#imagen"},"author":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"},"datePublished":"2026-12-07","dateModified":"2026-12-20","workTranslation":{"@id":"https://aurelia.capitaltorreon.com/en/engine#pagina"},"breadcrumb":{"@id":"https://aurelia.capitaltorreon.com/motor#migas"},"mainEntity":{"@id":"https://aurelia.capitaltorreon.com/motor#articulo"}},{"@type":"BreadcrumbList","@id":"https://aurelia.capitaltorreon.com/motor#migas","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://aurelia.capitaltorreon.com/"},{"@type":"ListItem","position":2,"name":"El motor a fondo","item":"https://aurelia.capitaltorreon.com/motor"}]},{"@type":"TechArticle","@id":"https://aurelia.capitaltorreon.com/motor#articulo","headline":"El motor de fusión a fondo: piezas, cuentas y ruta","description":"El motor de fusión de pulsos de AURELIA-300 pieza por pieza: la cuenta de energía de cada pulso, cómo se construye y se opera, qué falta inventar y en qué orden.","inLanguage":"es-MX","author":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"},"publisher":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"},"datePublished":"2026-12-07","dateModified":"2026-12-20","image":"https://aurelia.capitaltorreon.com/img/tarjeta-motor.jpg","mainEntityOfPage":{"@id":"https://aurelia.capitaltorreon.com/motor#pagina"},"isPartOf":{"@id":"https://aurelia.capitaltorreon.com/#sitio"},"about":{"@type":"Thing","name":"AURELIA-300"},"workTranslation":{"@id":"https://aurelia.capitaltorreon.com/en/engine#articulo"}}]}</script>
+<!--/datos-->
 </head>
 <body>
 
@@ -650,7 +653,7 @@
       <div><h2>La nave</h2><ul><li><a href="/nave">La nave</a></li><li><a href="/nave#visor">Visor 3D</a></li><li><a href="/galeria">Galería</a></li><li><a href="/renders">Adentro · 20 escenas</a></li></ul></div>
       <div><h2>El viaje</h2><ul><li><a href="/#trailer">Tráiler</a></li><li><a href="/mision">Misión</a></li><li><a href="/motores">Motores</a></li><li><a href="/motor" aria-current="page">El motor a fondo</a></li><li><a href="/corazon">El corazón · motor de 1 g</a></li><li><a href="/cuando">¿Cuándo existirá?</a></li></ul></div>
       <div><h2>A bordo</h2><ul><li><a href="/interior">Interior</a></li><li><a href="/interior#ritmo">Las 84 horas</a></li><li><a href="/a-bordo">A bordo</a></li><li><a href="/a-bordo#cuidado">Salud y cuidado</a></li></ul></div>
-      <div><h2>Más</h2><ul><li><a href="/maqueta">Imprímela en 3D</a></li><li><a href="/notas">Notas y prompts</a></li><li><a href="/AURELIA-300.pdf" download="AURELIA-300 · La aeronave interplanetaria Tierra–Marte · 2026-12-06 11h44.pdf">Documento original (PDF · 0.6 MB)</a></li><li><a href="/en/engine" hreflang="en" lang="en" data-idioma="en">English version</a></li></ul></div>
+      <div><h2>Más</h2><ul><li><a href="/maqueta">Imprímela en 3D</a></li><li><a href="/notas">Notas y prompts</a></li><li><a href="/preguntas">Preguntas frecuentes</a></li><li><a href="/AURELIA-300.pdf" download="AURELIA-300 · La aeronave interplanetaria Tierra–Marte · 2026-12-06 11h44.pdf">Documento original (PDF · 0.6 MB)</a></li><li><a href="/en/engine" hreflang="en" lang="en" data-idioma="en">English version</a></li></ul></div>
     </nav>
     <p>Las cifras son metas de diseño calculadas; lo que no existe todavía está dicho como tal.</p>
     <p class="pie-creditos">Un proyecto de Ricardo López Reyero. Texturas de la Tierra y Marte: NASA. Tipografía Jost (SIL Open Font License). · <a href="https://capitaltorreon.com">capitaltorreon.com</a></p>
