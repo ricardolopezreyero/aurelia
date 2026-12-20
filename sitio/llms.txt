@@ -41,5 +41,6 @@ Un ala volante de 120 m que lleva 300 pasajeros y 41 tripulantes de la Tierra a 
 ## Archivos · Files
 
 - [Documento original (PDF, español)](https://aurelia.capitaltorreon.com/AURELIA-300.pdf)
+- [Original document (PDF, English)](https://aurelia.capitaltorreon.com/AURELIA-300-en.pdf)
 - [Maqueta 1:500 · 1:500 model (3MF)](https://aurelia.capitaltorreon.com/imprimir/aurelia-300-1-500.3mf)
 - [Sitemap](https://aurelia.capitaltorreon.com/sitemap.xml)
