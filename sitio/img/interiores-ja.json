@@ -1,0 +1,262 @@
+{
+ "interior-domo-salida": {
+  "titulo": "スタードーム：出発時の地球",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.6,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-domo-nino": {
+  "titulo": "初めてのスタードーム",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.5,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-domo-volteo": {
+  "titulo": "スタードーム：反転、10分間の無重量状態",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-domo-pareja": {
+  "titulo": "スタードーム：巡航中の天の川",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-domo-bar": {
+  "titulo": "夜のドームのバー",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-domo-llegada": {
+  "titulo": "スタードーム：到着時の火星",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.6,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-mirador-marte": {
+  "titulo": "2人用の専用展望室",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.5,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-mirador-lectura": {
+  "titulo": "専用展望室：星を前に読書",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-santuario": {
+  "titulo": "円形の天窓の下にあるサンクチュアリ",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.6,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-puente": {
+  "titulo": "ブリッジ",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.6,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-suite-tina-tierra": {
+  "titulo": "スイート：地球を望む2人用の浴槽",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-suite-tina-marte": {
+  "titulo": "スイート：朝のバスタブと火星",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.5,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-principal-bano": {
+  "titulo": "メインキャビン：浴槽とスチーム設備のある浴室",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-termas": {
+  "titulo": "温浴場",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-suite-recamara": {
+  "titulo": "スイート：目覚めると目の前に天の川",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-cabina-familia": {
+  "titulo": "ダブルキャビン：家族と窓",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-cabina-individual": {
+  "titulo": "シングルキャビン：宇宙で書く",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.6,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-asientos-cuna": {
+  "titulo": "上昇中のゆりかご型座席",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-comedor": {
+  "titulo": "食堂",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-ping-pong": {
+  "titulo": "デッキ17での卓球",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.6,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ }
+}

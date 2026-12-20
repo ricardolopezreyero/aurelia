@@ -6,6 +6,11 @@
     <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aurelia.capitaltorreon.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/"/>
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/portada-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/heroe-960.webp</image:loc></image:image>
@@ -20,6 +25,11 @@
     <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aurelia.capitaltorreon.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/"/>
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/portada-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/perfil-960.webp</image:loc></image:image>
@@ -30,10 +40,110 @@
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/noche-960.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://aurelia.capitaltorreon.com/pt/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aurelia.capitaltorreon.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/portada-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/heroe-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/marte-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-pista-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-santuario-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-comedor-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/noche-960.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/fr/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aurelia.capitaltorreon.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/portada-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/heroe-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/marte-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-pista-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-santuario-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-comedor-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/noche-960.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/de/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aurelia.capitaltorreon.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/portada-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/heroe-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/marte-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-pista-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-santuario-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-comedor-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/noche-960.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/ja/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aurelia.capitaltorreon.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/portada-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/heroe-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/marte-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-pista-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-santuario-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-comedor-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/noche-960.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/zh/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aurelia.capitaltorreon.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/portada-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/heroe-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/marte-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-pista-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-santuario-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-comedor-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/noche-960.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://aurelia.capitaltorreon.com/nave</loc>
     <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/nave"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/ship"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/nave"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/vaisseau"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/schiff"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aurelia.capitaltorreon.com/ja/ship"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/ship"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/nave"/>
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/perfil-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/planta-1600.webp</image:loc></image:image>
@@ -48,6 +158,106 @@
     <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/nave"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/ship"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/nave"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/vaisseau"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/schiff"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aurelia.capitaltorreon.com/ja/ship"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/ship"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/nave"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/perfil-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/planta-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/vientre-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/escala-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/nariz-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/puerto-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/noche-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/pt/nave</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/nave"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/ship"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/nave"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/vaisseau"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/schiff"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aurelia.capitaltorreon.com/ja/ship"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/ship"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/nave"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/perfil-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/planta-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/vientre-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/escala-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/nariz-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/puerto-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/noche-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/fr/vaisseau</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/nave"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/ship"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/nave"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/vaisseau"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/schiff"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aurelia.capitaltorreon.com/ja/ship"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/ship"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/nave"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/perfil-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/planta-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/vientre-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/escala-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/nariz-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/puerto-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/noche-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/de/schiff</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/nave"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/ship"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/nave"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/vaisseau"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/schiff"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aurelia.capitaltorreon.com/ja/ship"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/ship"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/nave"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/perfil-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/planta-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/vientre-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/escala-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/nariz-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/puerto-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/noche-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/ja/ship</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/nave"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/ship"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/nave"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/vaisseau"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/schiff"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aurelia.capitaltorreon.com/ja/ship"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/ship"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/nave"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/perfil-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/planta-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/vientre-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/escala-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/nariz-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/puerto-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/noche-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/zh/ship</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/nave"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/ship"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/nave"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/vaisseau"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/schiff"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aurelia.capitaltorreon.com/ja/ship"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/ship"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/nave"/>
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/perfil-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/planta-1600.webp</image:loc></image:image>
@@ -62,6 +272,11 @@
     <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/mision"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/mission"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/missao"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/mission"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/mission"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aurelia.capitaltorreon.com/ja/mission"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/mission"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/mision"/>
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/marte-1600.webp</image:loc></image:image>
   </url>
@@ -70,6 +285,76 @@
     <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/mision"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/mission"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/missao"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/mission"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/mission"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aurelia.capitaltorreon.com/ja/mission"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/mission"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/mision"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/marte-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/pt/missao</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/mision"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/mission"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/missao"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/mission"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/mission"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aurelia.capitaltorreon.com/ja/mission"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/mission"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/mision"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/marte-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/fr/mission</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/mision"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/mission"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/missao"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/mission"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/mission"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aurelia.capitaltorreon.com/ja/mission"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/mission"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/mision"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/marte-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/de/mission</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/mision"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/mission"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/missao"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/mission"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/mission"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aurelia.capitaltorreon.com/ja/mission"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/mission"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/mision"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/marte-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/ja/mission</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/mision"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/mission"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/missao"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/mission"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/mission"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aurelia.capitaltorreon.com/ja/mission"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/mission"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/mision"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/marte-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/zh/mission</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/mision"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/mission"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/missao"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/mission"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/mission"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aurelia.capitaltorreon.com/ja/mission"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/mission"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/mision"/>
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/marte-1600.webp</image:loc></image:image>
   </url>
@@ -78,6 +363,11 @@
     <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/motores"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/engines"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/motores"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/moteurs"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/triebwerke"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aurelia.capitaltorreon.com/ja/engines"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/engines"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/motores"/>
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-crucero-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-pista-1600.webp</image:loc></image:image>
@@ -90,6 +380,96 @@
     <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/motores"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/engines"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/motores"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/moteurs"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/triebwerke"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aurelia.capitaltorreon.com/ja/engines"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/engines"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/motores"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-crucero-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-pista-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-hipersonico-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-cerca-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-salida-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/pt/motores</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/motores"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/engines"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/motores"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/moteurs"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/triebwerke"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aurelia.capitaltorreon.com/ja/engines"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/engines"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/motores"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-crucero-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-pista-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-hipersonico-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-cerca-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-salida-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/fr/moteurs</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/motores"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/engines"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/motores"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/moteurs"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/triebwerke"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aurelia.capitaltorreon.com/ja/engines"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/engines"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/motores"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-crucero-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-pista-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-hipersonico-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-cerca-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-salida-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/de/triebwerke</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/motores"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/engines"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/motores"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/moteurs"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/triebwerke"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aurelia.capitaltorreon.com/ja/engines"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/engines"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/motores"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-crucero-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-pista-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-hipersonico-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-cerca-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-salida-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/ja/engines</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/motores"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/engines"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/motores"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/moteurs"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/triebwerke"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aurelia.capitaltorreon.com/ja/engines"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/engines"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/motores"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-crucero-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-pista-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-hipersonico-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-cerca-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-salida-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/zh/engines</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/motores"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/engines"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/motores"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/moteurs"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/triebwerke"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aurelia.capitaltorreon.com/ja/engines"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/engines"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/motores"/>
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-crucero-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-pista-1600.webp</image:loc></image:image>
@@ -102,6 +482,10 @@
     <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/motor"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/engine"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/motor"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/moteur"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/triebwerk"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/engine"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/motor"/>
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-cerca-1600.webp</image:loc></image:image>
   </url>
@@ -110,6 +494,58 @@
     <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/motor"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/engine"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/motor"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/moteur"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/triebwerk"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/engine"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/motor"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-cerca-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/pt/motor</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/motor"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/engine"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/motor"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/moteur"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/triebwerk"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/engine"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/motor"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-cerca-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/fr/moteur</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/motor"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/engine"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/motor"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/moteur"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/triebwerk"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/engine"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/motor"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-cerca-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/de/triebwerk</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/motor"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/engine"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/motor"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/moteur"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/triebwerk"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/engine"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/motor"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-cerca-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/zh/engine</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/motor"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/engine"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/motor"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/moteur"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/triebwerk"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/engine"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/motor"/>
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-cerca-1600.webp</image:loc></image:image>
   </url>
@@ -118,6 +554,10 @@
     <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/corazon"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/heart"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/coracao"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/coeur"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/herz"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/heart"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/corazon"/>
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-fusion-1600.webp</image:loc></image:image>
   </url>
@@ -126,6 +566,58 @@
     <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/corazon"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/heart"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/coracao"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/coeur"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/herz"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/heart"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/corazon"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-fusion-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/pt/coracao</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/corazon"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/heart"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/coracao"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/coeur"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/herz"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/heart"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/corazon"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-fusion-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/fr/coeur</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/corazon"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/heart"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/coracao"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/coeur"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/herz"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/heart"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/corazon"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-fusion-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/de/herz</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/corazon"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/heart"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/coracao"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/coeur"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/herz"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/heart"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/corazon"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-fusion-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/zh/heart</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/corazon"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/heart"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/coracao"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/coeur"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/herz"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/heart"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/corazon"/>
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-fusion-1600.webp</image:loc></image:image>
   </url>
@@ -134,6 +626,10 @@
     <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/cuando"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/when"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/quando"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/quand"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/wann"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/when"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/cuando"/>
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-galaxia-1600.webp</image:loc></image:image>
   </url>
@@ -142,6 +638,58 @@
     <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/cuando"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/when"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/quando"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/quand"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/wann"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/when"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/cuando"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-galaxia-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/pt/quando</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/cuando"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/when"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/quando"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/quand"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/wann"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/when"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/cuando"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-galaxia-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/fr/quand</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/cuando"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/when"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/quando"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/quand"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/wann"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/when"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/cuando"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-galaxia-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/de/wann</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/cuando"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/when"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/quando"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/quand"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/wann"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/when"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/cuando"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-galaxia-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/zh/when</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/cuando"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/when"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/quando"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/quand"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/wann"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/when"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/cuando"/>
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-galaxia-1600.webp</image:loc></image:image>
   </url>
@@ -150,6 +698,10 @@
     <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/interior"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/interior"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/interior"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/interieur"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/innenraum"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/interior"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/interior"/>
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-santuario-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/marte-1600.webp</image:loc></image:image>
@@ -159,6 +711,62 @@
     <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/interior"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/interior"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/interior"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/interieur"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/innenraum"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/interior"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/interior"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-santuario-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/marte-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/pt/interior</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/interior"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/interior"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/interior"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/interieur"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/innenraum"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/interior"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/interior"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-santuario-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/marte-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/fr/interieur</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/interior"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/interior"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/interior"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/interieur"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/innenraum"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/interior"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/interior"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-santuario-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/marte-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/de/innenraum</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/interior"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/interior"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/interior"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/interieur"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/innenraum"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/interior"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/interior"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-santuario-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/marte-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/zh/interior</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/interior"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/interior"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/interior"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/interieur"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/innenraum"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/interior"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/interior"/>
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-santuario-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/marte-1600.webp</image:loc></image:image>
@@ -168,6 +776,10 @@
     <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/a-bordo"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/on-board"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/a-bordo"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/a-bord"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/an-bord"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/on-board"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/a-bordo"/>
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-comedor-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/domo-1600.webp</image:loc></image:image>
@@ -177,6 +789,62 @@
     <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/a-bordo"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/on-board"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/a-bordo"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/a-bord"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/an-bord"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/on-board"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/a-bordo"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-comedor-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/domo-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/pt/a-bordo</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/a-bordo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/on-board"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/a-bordo"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/a-bord"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/an-bord"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/on-board"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/a-bordo"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-comedor-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/domo-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/fr/a-bord</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/a-bordo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/on-board"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/a-bordo"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/a-bord"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/an-bord"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/on-board"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/a-bordo"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-comedor-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/domo-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/de/an-bord</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/a-bordo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/on-board"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/a-bordo"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/a-bord"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/an-bord"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/on-board"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/a-bordo"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-comedor-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/domo-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/zh/on-board</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/a-bordo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/on-board"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/a-bordo"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/a-bord"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/an-bord"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/on-board"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/a-bordo"/>
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-comedor-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/domo-1600.webp</image:loc></image:image>
@@ -186,6 +854,10 @@
     <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/galeria"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/gallery"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/galeria"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/galerie"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/galerie"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/gallery"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/galeria"/>
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/heroe-full.jpg</image:loc></image:image>
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/noche-full.jpg</image:loc></image:image>
@@ -284,6 +956,418 @@
     <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/galeria"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/gallery"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/galeria"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/galerie"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/galerie"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/gallery"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/galeria"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/heroe-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/noche-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/marte-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/nariz-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/domo-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-pista-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-hipersonico-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-salida-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-crucero-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-cerca-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/cola-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/escala-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/puerto-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/maqueta-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/maqueta-cerca-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/planta-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/perfil-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/vientre-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-orbita-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-pista-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-despegue-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-hipersonico-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-fusion-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-crucero-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-domo-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-marte-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-jezero-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-volteo-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-mirador-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-santuario-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-termas-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-jardin-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-suite-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-puente-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-comedor-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-principal-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-muelle-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-luna-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-eclipse-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-cometa-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-galaxia-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-volteo-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-escudo-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-fobos-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-entrada-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/noche-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/heroe-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/noche-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/marte-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/nariz-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/domo-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-pista-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-hipersonico-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-salida-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-crucero-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-cerca-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/cola-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/escala-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/puerto-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/maqueta-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/maqueta-cerca-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/planta-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/perfil-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/vientre-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-orbita-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-pista-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-despegue-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-hipersonico-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-fusion-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-crucero-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-domo-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-marte-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-jezero-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-volteo-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-mirador-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-santuario-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-termas-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-jardin-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-suite-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-puente-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-comedor-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-principal-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-muelle-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-luna-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-eclipse-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-cometa-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-galaxia-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-volteo-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-escudo-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-fobos-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-entrada-960.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/pt/galeria</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/galeria"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/gallery"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/galeria"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/galerie"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/galerie"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/gallery"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/galeria"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/heroe-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/noche-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/marte-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/nariz-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/domo-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-pista-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-hipersonico-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-salida-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-crucero-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-cerca-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/cola-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/escala-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/puerto-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/maqueta-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/maqueta-cerca-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/planta-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/perfil-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/vientre-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-orbita-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-pista-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-despegue-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-hipersonico-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-fusion-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-crucero-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-domo-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-marte-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-jezero-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-volteo-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-mirador-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-santuario-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-termas-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-jardin-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-suite-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-puente-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-comedor-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-principal-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-muelle-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-luna-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-eclipse-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-cometa-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-galaxia-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-volteo-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-escudo-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-fobos-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-entrada-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/noche-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/heroe-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/noche-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/marte-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/nariz-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/domo-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-pista-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-hipersonico-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-salida-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-crucero-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-cerca-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/cola-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/escala-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/puerto-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/maqueta-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/maqueta-cerca-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/planta-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/perfil-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/vientre-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-orbita-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-pista-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-despegue-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-hipersonico-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-fusion-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-crucero-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-domo-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-marte-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-jezero-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-volteo-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-mirador-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-santuario-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-termas-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-jardin-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-suite-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-puente-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-comedor-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-principal-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-muelle-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-luna-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-eclipse-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-cometa-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-galaxia-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-volteo-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-escudo-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-fobos-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-entrada-960.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/fr/galerie</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/galeria"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/gallery"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/galeria"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/galerie"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/galerie"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/gallery"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/galeria"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/heroe-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/noche-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/marte-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/nariz-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/domo-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-pista-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-hipersonico-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-salida-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-crucero-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-cerca-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/cola-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/escala-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/puerto-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/maqueta-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/maqueta-cerca-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/planta-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/perfil-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/vientre-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-orbita-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-pista-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-despegue-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-hipersonico-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-fusion-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-crucero-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-domo-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-marte-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-jezero-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-volteo-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-mirador-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-santuario-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-termas-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-jardin-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-suite-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-puente-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-comedor-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-principal-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-muelle-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-luna-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-eclipse-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-cometa-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-galaxia-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-volteo-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-escudo-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-fobos-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-entrada-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/noche-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/heroe-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/noche-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/marte-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/nariz-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/domo-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-pista-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-hipersonico-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-salida-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-crucero-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-cerca-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/cola-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/escala-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/puerto-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/maqueta-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/maqueta-cerca-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/planta-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/perfil-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/vientre-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-orbita-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-pista-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-despegue-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-hipersonico-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-fusion-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-crucero-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-domo-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-marte-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-jezero-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-volteo-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-mirador-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-santuario-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-termas-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-jardin-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-suite-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-puente-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-comedor-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-principal-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-muelle-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-luna-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-eclipse-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-cometa-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-galaxia-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-volteo-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-escudo-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-fobos-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-entrada-960.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/de/galerie</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/galeria"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/gallery"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/galeria"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/galerie"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/galerie"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/gallery"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/galeria"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/heroe-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/noche-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/marte-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/nariz-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/domo-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-pista-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-hipersonico-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-salida-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-crucero-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-cerca-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/cola-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/escala-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/puerto-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/maqueta-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/maqueta-cerca-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/planta-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/perfil-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/vientre-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-orbita-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-pista-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-despegue-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-hipersonico-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-fusion-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-crucero-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-domo-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-marte-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-jezero-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-volteo-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-mirador-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-santuario-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-termas-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-jardin-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-suite-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-puente-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-comedor-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-principal-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-muelle-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-luna-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-eclipse-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-cometa-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-galaxia-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-volteo-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-escudo-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-fobos-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-entrada-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/noche-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/heroe-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/noche-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/marte-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/nariz-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/domo-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-pista-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-hipersonico-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-salida-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-crucero-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/motor-cerca-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/cola-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/escala-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/puerto-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/maqueta-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/maqueta-cerca-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/planta-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/perfil-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/vientre-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-orbita-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-pista-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-despegue-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-hipersonico-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-fusion-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-crucero-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-domo-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-marte-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-jezero-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-volteo-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-mirador-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-santuario-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-termas-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-jardin-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-suite-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-puente-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-comedor-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-dentro-principal-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-muelle-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-luna-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-eclipse-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-cometa-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-galaxia-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-volteo-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-escudo-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-fobos-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-entrada-960.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/zh/gallery</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/galeria"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/gallery"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/galeria"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/galerie"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/galerie"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/gallery"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/galeria"/>
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/heroe-full.jpg</image:loc></image:image>
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/noche-full.jpg</image:loc></image:image>
@@ -382,6 +1466,10 @@
     <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/renders"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/inside"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/por-dentro"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/scenes"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/einblicke"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/inside"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/renders"/>
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-salida-full.jpg</image:loc></image:image>
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-nino-full.jpg</image:loc></image:image>
@@ -429,6 +1517,214 @@
     <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/renders"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/inside"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/por-dentro"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/scenes"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/einblicke"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/inside"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/renders"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-salida-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-nino-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-pareja-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-volteo-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-bar-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-llegada-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-mirador-marte-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-mirador-lectura-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-santuario-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-puente-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-suite-tina-tierra-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-suite-tina-marte-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-principal-bano-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-termas-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-suite-recamara-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-cabina-familia-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-cabina-individual-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-asientos-cuna-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-comedor-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-ping-pong-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-salida-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-nino-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-pareja-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-volteo-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-bar-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-llegada-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-mirador-marte-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-mirador-lectura-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-santuario-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-puente-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-suite-tina-tierra-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-suite-tina-marte-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-principal-bano-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-termas-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-suite-recamara-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-cabina-familia-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-cabina-individual-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-asientos-cuna-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-comedor-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-ping-pong-960.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/pt/por-dentro</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/renders"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/inside"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/por-dentro"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/scenes"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/einblicke"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/inside"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/renders"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-salida-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-nino-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-pareja-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-volteo-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-bar-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-llegada-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-mirador-marte-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-mirador-lectura-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-santuario-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-puente-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-suite-tina-tierra-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-suite-tina-marte-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-principal-bano-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-termas-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-suite-recamara-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-cabina-familia-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-cabina-individual-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-asientos-cuna-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-comedor-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-ping-pong-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-salida-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-nino-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-pareja-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-volteo-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-bar-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-llegada-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-mirador-marte-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-mirador-lectura-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-santuario-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-puente-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-suite-tina-tierra-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-suite-tina-marte-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-principal-bano-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-termas-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-suite-recamara-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-cabina-familia-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-cabina-individual-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-asientos-cuna-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-comedor-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-ping-pong-960.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/fr/scenes</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/renders"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/inside"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/por-dentro"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/scenes"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/einblicke"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/inside"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/renders"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-salida-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-nino-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-pareja-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-volteo-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-bar-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-llegada-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-mirador-marte-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-mirador-lectura-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-santuario-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-puente-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-suite-tina-tierra-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-suite-tina-marte-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-principal-bano-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-termas-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-suite-recamara-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-cabina-familia-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-cabina-individual-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-asientos-cuna-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-comedor-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-ping-pong-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-salida-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-nino-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-pareja-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-volteo-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-bar-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-llegada-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-mirador-marte-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-mirador-lectura-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-santuario-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-puente-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-suite-tina-tierra-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-suite-tina-marte-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-principal-bano-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-termas-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-suite-recamara-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-cabina-familia-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-cabina-individual-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-asientos-cuna-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-comedor-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-ping-pong-960.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/de/einblicke</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/renders"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/inside"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/por-dentro"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/scenes"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/einblicke"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/inside"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/renders"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-salida-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-nino-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-pareja-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-volteo-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-bar-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-llegada-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-mirador-marte-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-mirador-lectura-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-santuario-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-puente-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-suite-tina-tierra-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-suite-tina-marte-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-principal-bano-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-termas-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-suite-recamara-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-cabina-familia-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-cabina-individual-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-asientos-cuna-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-comedor-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-ping-pong-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-salida-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-nino-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-pareja-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-volteo-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-bar-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-llegada-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-mirador-marte-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-mirador-lectura-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-santuario-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-puente-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-suite-tina-tierra-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-suite-tina-marte-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-principal-bano-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-termas-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-suite-recamara-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-cabina-familia-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-cabina-individual-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-asientos-cuna-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-comedor-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-ping-pong-960.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/zh/inside</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/renders"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/inside"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/por-dentro"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/scenes"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/einblicke"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/inside"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/renders"/>
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-salida-full.jpg</image:loc></image:image>
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/interior-domo-nino-full.jpg</image:loc></image:image>
@@ -476,6 +1772,10 @@
     <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/maqueta"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/model"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/maquete"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/maquette"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/modell"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/model"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/maqueta"/>
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/maqueta-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/maqueta-cerca-960.webp</image:loc></image:image>
@@ -486,6 +1786,66 @@
     <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/maqueta"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/model"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/maquete"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/maquette"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/modell"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/model"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/maqueta"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/maqueta-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/maqueta-cerca-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/maqueta-motores-960.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/pt/maquete</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/maqueta"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/model"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/maquete"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/maquette"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/modell"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/model"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/maqueta"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/maqueta-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/maqueta-cerca-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/maqueta-motores-960.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/fr/maquette</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/maqueta"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/model"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/maquete"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/maquette"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/modell"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/model"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/maqueta"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/maqueta-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/maqueta-cerca-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/maqueta-motores-960.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/de/modell</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/maqueta"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/model"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/maquete"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/maquette"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/modell"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/model"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/maqueta"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/maqueta-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/maqueta-cerca-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/maqueta-motores-960.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/zh/model</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/maqueta"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/model"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/maquete"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/maquette"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/modell"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/model"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/maqueta"/>
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/maqueta-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/maqueta-cerca-960.webp</image:loc></image:image>
@@ -496,6 +1856,10 @@
     <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/notas"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/notes"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/notas"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/notes"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/notizen"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/notes"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/notas"/>
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/planta-1600.webp</image:loc></image:image>
   </url>
@@ -504,6 +1868,58 @@
     <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/notas"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/notes"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/notas"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/notes"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/notizen"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/notes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/notas"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/planta-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/pt/notas</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/notas"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/notes"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/notas"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/notes"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/notizen"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/notes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/notas"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/planta-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/fr/notes</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/notas"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/notes"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/notas"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/notes"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/notizen"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/notes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/notas"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/planta-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/de/notizen</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/notas"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/notes"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/notas"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/notes"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/notizen"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/notes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/notas"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/planta-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/zh/notes</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/notas"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/notes"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/notas"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/notes"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/notizen"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/notes"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/notas"/>
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/planta-1600.webp</image:loc></image:image>
   </url>
@@ -512,6 +1928,10 @@
     <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/preguntas"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/faq"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/perguntas"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/faq"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/faq"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/faq"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/preguntas"/>
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-galaxia-1600.webp</image:loc></image:image>
   </url>
@@ -520,6 +1940,58 @@
     <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/preguntas"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/faq"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/perguntas"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/faq"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/faq"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/preguntas"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-galaxia-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/pt/perguntas</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/preguntas"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/faq"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/perguntas"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/faq"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/faq"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/preguntas"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-galaxia-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/fr/faq</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/preguntas"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/faq"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/perguntas"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/faq"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/faq"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/preguntas"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-galaxia-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/de/faq</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/preguntas"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/faq"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/perguntas"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/faq"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/faq"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/preguntas"/>
+    <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-galaxia-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aurelia.capitaltorreon.com/zh/faq</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/preguntas"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/faq"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/perguntas"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/faq"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/faq"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/faq"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/preguntas"/>
     <image:image><image:loc>https://aurelia.capitaltorreon.com/img/mj-galaxia-1600.webp</image:loc></image:image>
   </url>

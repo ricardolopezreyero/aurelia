@@ -1,0 +1,613 @@
+{
+ "portada": {
+  "titulo": "AURELIA-300 im niedrigen Orbit",
+  "w": 3200,
+  "h": 1800,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.4,
+  "fecha": "2026-12-12 22h10",
+  "foto": true
+ },
+ "heroe": {
+  "titulo": "Niedriger Orbit über dem Golf von Kalifornien",
+  "w": 3200,
+  "h": 1800,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.4,
+  "fecha": "2026-12-12 22h18",
+  "foto": true
+ },
+ "noche": {
+  "titulo": "Sonnenaufgang im Orbit",
+  "w": 3200,
+  "h": 1800,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.4,
+  "fecha": "2026-12-12 22h40",
+  "foto": true
+ },
+ "marte": {
+  "titulo": "Ankunft am Mars",
+  "w": 3200,
+  "h": 1800,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.3,
+  "fecha": "2026-12-12 22h43",
+  "foto": true
+ },
+ "nariz": {
+  "titulo": "Die Nase, geschliffen wie ein Edelstein",
+  "w": 2400,
+  "h": 1350,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.2,
+  "fecha": "2026-12-12 22h22",
+  "foto": true
+ },
+ "domo": {
+  "titulo": "Sternkuppel",
+  "w": 2400,
+  "h": 1350,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.3,
+  "fecha": "2026-12-12 22h25",
+  "foto": true
+ },
+ "cola": {
+  "titulo": "Fusionsringe und Laserschlitz",
+  "w": 2400,
+  "h": 1350,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.3,
+  "fecha": "2026-12-12 23h13",
+  "foto": true
+ },
+ "motor-pista": {
+  "titulo": "Start: die vier luftatmenden Triebwerke über dem Meer",
+  "w": 2400,
+  "h": 1350,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.3,
+  "fecha": "2026-12-12 23h07",
+  "foto": true
+ },
+ "motor-hipersonico": {
+  "titulo": "Mach 5,5 in 26 km Höhe",
+  "w": 2400,
+  "h": 1350,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.3,
+  "fecha": "2026-12-12 23h08",
+  "foto": true
+ },
+ "motor-salida": {
+  "titulo": "Abflug: Die Fusion zündet bei Nacht",
+  "w": 2400,
+  "h": 1350,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.3,
+  "fecha": "2026-12-12 21h59",
+  "foto": true
+ },
+ "motor-crucero": {
+  "titulo": "Reiseflug mit 1 g: der violette Faden",
+  "w": 2400,
+  "h": 1350,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.3,
+  "fecha": "2026-12-12 22h00",
+  "foto": true
+ },
+ "motor-cerca": {
+  "titulo": "Das Heck aus der Nähe: Düsen, Pylonen und Ringe",
+  "w": 2400,
+  "h": 1350,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.2,
+  "fecha": "2026-12-12 23h05",
+  "foto": true
+ },
+ "puerto": {
+  "titulo": "Der Name, das Emblem und der Heimathafen",
+  "w": 2400,
+  "h": 1350,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.3,
+  "fecha": "2026-12-12 22h32",
+  "foto": true
+ },
+ "escala": {
+  "titulo": "Am Boden: Fahrwerk, Treppe und eine Person als Maßstab",
+  "w": 3200,
+  "h": 1800,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.6,
+  "fecha": "2026-12-12 22h48",
+  "foto": true
+ },
+ "maqueta": {
+  "titulo": "Das gedruckte Modell im Maßstab 1:500",
+  "w": 2400,
+  "h": 1488,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.3,
+  "fecha": "2026-12-06 16h30",
+  "foto": true
+ },
+ "maqueta-cerca": {
+  "titulo": "Maßstabsmodell: Name, Emblem und Heimathafen eingraviert",
+  "w": 2400,
+  "h": 1488,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.4,
+  "fecha": "2026-12-06 16h33",
+  "foto": true
+ },
+ "maqueta-motores": {
+  "titulo": "Modell: Triebwerksgondeln, Düsen und Fusionsringe",
+  "w": 2400,
+  "h": 1488,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.2,
+  "fecha": "2026-12-06 16h31",
+  "foto": true
+ },
+ "planta": {
+  "titulo": "Draufsicht",
+  "w": 3200,
+  "h": 1792,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.0,
+  "fecha": "2026-12-12 22h33",
+  "foto": false
+ },
+ "perfil": {
+  "titulo": "Seitenansicht",
+  "w": 3200,
+  "h": 896,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.3,
+  "fecha": "2026-12-12 22h34",
+  "foto": false
+ },
+ "vientre": {
+  "titulo": "Untersicht",
+  "w": 3200,
+  "h": 1792,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 2.0,
+  "fecha": "2026-12-12 22h35",
+  "foto": false
+ },
+ "mj-orbita": {
+  "titulo": "Sonnenaufgang im Orbit über dem Golf von Kalifornien",
+  "w": 5888,
+  "h": 3296,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.9,
+  "fecha": "2026-12-19 13h06",
+  "foto": true
+ },
+ "mj-pista": {
+  "titulo": "Auf der Startbahn zur goldenen Stunde",
+  "w": 5888,
+  "h": 3296,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.7,
+  "fecha": "2026-12-19 13h06",
+  "foto": true
+ },
+ "mj-despegue": {
+  "titulo": "Start über dem Pazifik",
+  "w": 5888,
+  "h": 2781,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.0,
+  "fecha": "2026-12-19 13h06",
+  "foto": true
+ },
+ "mj-hipersonico": {
+  "titulo": "Mach 5,5 in 26 Kilometern Höhe",
+  "w": 5888,
+  "h": 3296,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.1,
+  "fecha": "2026-12-19 13h06",
+  "foto": true
+ },
+ "mj-fusion": {
+  "titulo": "Die Fusion zündet über der Nachtseite der Erde",
+  "w": 5888,
+  "h": 3296,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.5,
+  "fecha": "2026-12-19 13h06",
+  "foto": true
+ },
+ "mj-crucero": {
+  "titulo": "Reiseflug mit 1 g zwischen den Planeten",
+  "w": 5888,
+  "h": 3296,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 2.6,
+  "fecha": "2026-12-19 13h06",
+  "foto": true
+ },
+ "mj-domo": {
+  "titulo": "Die Nase und die Sternkuppel aus der Nähe",
+  "w": 5888,
+  "h": 3296,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.2,
+  "fecha": "2026-12-19 13h07",
+  "foto": true
+ },
+ "mj-marte": {
+  "titulo": "Ankunft am Mars über Valles Marineris",
+  "w": 5888,
+  "h": 3296,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.4,
+  "fecha": "2026-12-19 13h07",
+  "foto": true
+ },
+ "mj-jezero": {
+  "titulo": "Bei Sonnenuntergang, kurz nach der Landung auf dem Mars",
+  "w": 5888,
+  "h": 2414,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 2.0,
+  "fecha": "2026-12-19 13h58",
+  "foto": true
+ },
+ "mj-dentro-volteo": {
+  "titulo": "Das Wendemanöver: schwebend vor der Sternkuppel",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.3,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-dentro-mirador": {
+  "titulo": "Anstoßen im Aussichtsraum mit Blick auf die ganze Erde",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.0,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-dentro-santuario": {
+  "titulo": "Das Refugium unter dem Sternenokulus",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.1,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-dentro-termas": {
+  "titulo": "Die Thermen mit dem Mars an der Wand",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.0,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-dentro-jardin": {
+  "titulo": "Der Garten und das Teehaus unter einem Kometen",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.5,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-dentro-suite": {
+  "titulo": "Eine Suite mit Badewanne und Blick auf die sich entfernende Erde",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.8,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-dentro-puente": {
+  "titulo": "Die Kommandobrücke mit Mars direkt voraus",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-dentro-comedor": {
+  "titulo": "Abendessen im Speisesaal mit Blick auf das Polarlicht der Erde",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.9,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-dentro-principal": {
+  "titulo": "Die Hauptkabine: Die Erde verdeckt die Sonne",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-muelle": {
+  "titulo": "Am Wasserdock angekoppelt, mit der ganzen Erde im Blick",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.5,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-luna": {
+  "titulo": "Über dem Mond: Die Erde geht auf",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.5,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-eclipse": {
+  "titulo": "Die Sonne taucht hinter der Erde auf",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.3,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-cometa": {
+  "titulo": "Ein Komet kreuzt den Weg des Raumschiffs",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.2,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-galaxia": {
+  "titulo": "Das Raumschiff vor der gesamten Milchstraße",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.1,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-volteo": {
+  "titulo": "Drehung mit den Steuertriebwerken vor dem Abflug",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.4,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-escudo": {
+  "titulo": "Sonnensturm: Der Schutzschild leuchtet auf",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-fobos": {
+  "titulo": "Bei Phobos: Der Mars füllt den Himmel aus",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.6,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-entrada": {
+  "titulo": "Eintritt in die Marsatmosphäre",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.5,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ }
+}

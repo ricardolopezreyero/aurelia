@@ -10,6 +10,8 @@
 # Regla para los próximos 50 años: las rutas publicadas no se cambian nunca. Si una página se
 # mueve, la ruta vieja se queda en el Worker como redirección 301 a la nueva.
 import os, re, json, html as H, datetime, subprocess
+import idiomas as I
+import lenguas
 
 _RLR = "Ricardo López Reyero"  # RLR
 INDEXNOW = "31bc4bd6ceb99a6e8939e24cfcf063ab"
@@ -84,11 +86,31 @@ SEO = {
 ARTICULO = {"nave": "TechArticle", "mision": "TechArticle", "motores": "TechArticle", "motor": "TechArticle",
             "corazon": "TechArticle", "cuando": "Article", "interior": "Article", "a-bordo": "Article", "notas": "Article"}
 GALERIA = {"galeria", "renders"}
-SITIO_DESC = {"es": "AURELIA-300, la aeronave interplanetaria Tierra–Marte: un diseño conceptual de Ricardo López Reyero, en español y en inglés.",
-              "en": "AURELIA-300, the Earth–Mars interplanetary aircraft: a conceptual design by Ricardo López Reyero, in Spanish and English."}
 MIGA = {"es": "Inicio", "en": "Home"}
-LANG = {"es": "es-MX", "en": "en"}
-LOCALE = {"es": "es_MX", "en": "en_US"}
+# nombres para buscadores y la imagen que sale al compartir una liga
+EXTRA = {"es": dict(trailer="AURELIA-300 · Tráiler", modelo="AURELIA-300 · maqueta 1:500", tarjeta="La aeronave interplanetaria Tierra–Marte"),
+         "en": dict(trailer="AURELIA-300 · Trailer", modelo="AURELIA-300 · 1:500 model", tarjeta="The Earth–Mars interplanetary aircraft")}
+LANG = {l: v[1] for l, v in I.IDIOMAS.items()}
+LOCALE = {l: v[2] for l, v in I.IDIOMAS.items()}
+SITIO_DESC = {"es": "AURELIA-300, la aeronave interplanetaria Tierra–Marte: un diseño conceptual de Ricardo López Reyero, publicado en siete idiomas.",
+              "en": "AURELIA-300, the Earth–Mars interplanetary aircraft: a conceptual design by Ricardo López Reyero, published in seven languages."}
+
+
+def textos(clave, lang):
+    """(título, descripción) de una página en cualquier idioma."""
+    te, de, ti, di = SEO[clave]
+    if lang == "es":
+        return te, de
+    if lang == "en":
+        return ti, di
+    return lenguas.tr(lang, te, ti), lenguas.tr(lang, de, di)
+
+
+def dicc(d, lang):
+    """Un dict {es:…, en:…} en cualquier idioma."""
+    if lang in d:
+        return d[lang]
+    return lenguas.estructura(d["es"], d["en"], lang, {"otro_url"})
 
 
 def dom():
@@ -137,7 +159,7 @@ def _meta(s, attr, nombre, valor):
 
 
 def _renders(lang):
-    f = os.path.join(G["SITIO"], "img", "renders.json" if lang == "es" else "renders-en.json")
+    f = os.path.join(G["SITIO"], "img", "renders.json" if lang == "es" else f"renders-{lang}.json")
     try:
         return json.load(open(f, encoding="utf-8"))
     except Exception:
@@ -161,27 +183,34 @@ def imagenes(s, lang):
     return out
 
 
+def hay(clave, lang):
+    return G["hay"](clave, lang)
+
+
 def grafo(s, clave, lang, creada, modificada):
-    otro = "en" if lang == "es" else "es"
-    url, url_otro = abs_url(clave, lang), abs_url(clave, otro)
-    titulo, desc = (SEO[clave][0], SEO[clave][1]) if lang == "es" else (SEO[clave][2], SEO[clave][3])
+    url = abs_url(clave, lang)
+    titulo, desc = textos(clave, lang)
     nombre = re.split(r" · AURELIA-300$", titulo)[0]
     og = re.search(r'property="og:image" content="([^"]+)"', s)
     og = og.group(1) if og else dom() + "/img/tarjeta-aurelia.jpg"
     sitio = {"@type": "WebSite", "@id": dom() + "/#sitio", "url": dom() + "/", "name": "AURELIA-300",
-             "alternateName": ["AURELIA 300", "Aurelia-300"], "description": SITIO_DESC[lang],
-             "inLanguage": ["es-MX", "en"], "publisher": {"@id": dom() + "/#ricardo"}}
+             "alternateName": ["AURELIA 300", "Aurelia-300"], "description": dicc(SITIO_DESC, lang),
+             "inLanguage": [LANG[l] for l in I.ORDEN], "publisher": {"@id": dom() + "/#ricardo"}}
     persona = {"@type": "Person", "@id": dom() + "/#ricardo", "name": "Ricardo López Reyero", "url": "https://capitaltorreon.com"}
     imagen = {"@type": "ImageObject", "@id": url + "#imagen", "url": og, "contentUrl": og, "width": 1200, "height": 630}
     pagina = {"@type": "ImageGallery" if clave in GALERIA else "WebPage", "@id": url + "#pagina", "url": url, "name": titulo,
               "description": desc, "inLanguage": LANG[lang], "isPartOf": {"@id": sitio["@id"]},
               "primaryImageOfPage": {"@id": imagen["@id"]}, "image": {"@id": imagen["@id"]},
               "author": {"@id": persona["@id"]}, "datePublished": creada, "dateModified": modificada}
-    pagina["workTranslation" if lang == "es" else "translationOfWork"] = {"@id": url_otro + "#pagina"}
+    traducciones = [l for l in I.ORDEN if l != "es" and hay(clave, l)]
+    if lang == "es":
+        pagina["workTranslation"] = [{"@id": abs_url(clave, l) + "#pagina"} for l in traducciones]
+    else:
+        pagina["translationOfWork"] = {"@id": abs_url(clave, "es") + "#pagina"}
     nodos = [sitio, persona, imagen, pagina]
     if clave != "inicio":
         migas = {"@type": "BreadcrumbList", "@id": url + "#migas", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": MIGA[lang], "item": abs_url("inicio", lang)},
+            {"@type": "ListItem", "position": 1, "name": dicc(MIGA, lang), "item": abs_url("inicio", lang)},
             {"@type": "ListItem", "position": 2, "name": G["P"][clave]["n_" + lang], "item": url}]}
         pagina["breadcrumb"] = {"@id": migas["@id"]}
         nodos.append(migas)
@@ -191,7 +220,10 @@ def grafo(s, clave, lang, creada, modificada):
                "datePublished": creada, "dateModified": modificada, "image": og,
                "mainEntityOfPage": {"@id": pagina["@id"]}, "isPartOf": {"@id": sitio["@id"]},
                "about": {"@type": "Thing", "name": "AURELIA-300"}}
-        art["workTranslation" if lang == "es" else "translationOfWork"] = {"@id": url_otro + "#articulo"}
+        if lang == "es":
+            art["workTranslation"] = [{"@id": abs_url(clave, l) + "#articulo"} for l in traducciones]
+        else:
+            art["translationOfWork"] = {"@id": abs_url(clave, "es") + "#articulo"}
         pagina["mainEntity"] = {"@id": art["@id"]}
         nodos.append(art)
     if clave in GALERIA:
@@ -205,7 +237,7 @@ def grafo(s, clave, lang, creada, modificada):
         mp4 = re.search(r'<source src="(/video/[^"?]+)', s)
         if v and mp4:
             video = {"@type": "VideoObject", "@id": url + "#trailer",
-                     "name": "AURELIA-300 · Tráiler" if lang == "es" else "AURELIA-300 · Trailer",
+                     "name": dicc(EXTRA, lang)["trailer"],
                      "description": H.unescape(v.group(2)), "thumbnailUrl": dom() + v.group(1), "contentUrl": dom() + mp4.group(1),
                      "uploadDate": "2026-12-13", "duration": "PT1M12S", "inLanguage": LANG[lang],
                      "creator": {"@id": persona["@id"]}, "isPartOf": {"@id": pagina["@id"]}}
@@ -214,7 +246,7 @@ def grafo(s, clave, lang, creada, modificada):
         pagina["about"] = {"@type": "Thing", "name": "AURELIA-300", "description": desc}
     if clave == "maqueta":
         nodos.append({"@type": "3DModel", "@id": url + "#maqueta",
-                      "name": "AURELIA-300 · maqueta 1:500" if lang == "es" else "AURELIA-300 · 1:500 model",
+                      "name": dicc(EXTRA, lang)["modelo"],
                       "creator": {"@id": persona["@id"]}, "isAccessibleForFree": True, "inLanguage": LANG[lang],
                       "encoding": [{"@type": "MediaObject", "contentUrl": dom() + "/imprimir/aurelia-300-1-500.3mf", "encodingFormat": "model/3mf"},
                                    {"@type": "MediaObject", "contentUrl": dom() + "/imprimir/aurelia-300-stl.zip", "encodingFormat": "application/zip"}]})
@@ -225,7 +257,7 @@ def grafo(s, clave, lang, creada, modificada):
 
 
 def aplicar(s, clave, lang):
-    titulo, desc = (SEO[clave][0], SEO[clave][1]) if lang == "es" else (SEO[clave][2], SEO[clave][3])
+    titulo, desc = textos(clave, lang)
     s = re.sub(r"<title>.*?</title>", lambda m: f"<title>{H.escape(titulo, quote=False)}</title>", s, count=1, flags=re.S)
     s = _meta(s, "name", "description", desc)
     s = _meta(s, "property", "og:title", titulo)
@@ -234,8 +266,10 @@ def aplicar(s, clave, lang):
     s = _meta(s, "name", "twitter:description", desc)
     s = _meta(s, "property", "og:locale", LOCALE[lang])
     s = re.sub(r'<meta property="og:locale:alternate" content="[^"]*">\n?', "", s)
-    otro = "en" if lang == "es" else "es"
-    s = re.sub(r'(<meta property="og:locale" content="[^"]*">)', lambda m: m.group(1) + f'\n<meta property="og:locale:alternate" content="{LOCALE[otro]}">', s, count=1)
+    otros = "".join(f'\n<meta property="og:locale:alternate" content="{LOCALE[l]}">' for l in I.ORDEN if l != lang and hay(clave, l))
+    s = re.sub(r'(<meta property="og:locale" content="[^"]*">)', lambda m: m.group(1) + otros, s, count=1)
+    s = re.sub(r'(<link rel="canonical" href=")[^"]*(">)', lambda m: m.group(1) + abs_url(clave, lang) + m.group(2), s, count=1)
+    s = _meta(s, "property", "og:url", abs_url(clave, lang))
     # el JSON-LD viejo (suelto) se va; el de preguntas (id="faq") se queda
     s = re.sub(r'<script type="application/ld\+json">.*?</script>\n?', "", s, flags=re.S)
     if "<!--datos-->" not in s:
@@ -256,15 +290,14 @@ def sitemap():
          '<!-- RLR · AURELIA-300 · Ricardo López Reyero · lo genera herramientas/paginas.py -->',
          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
     for clave in G["ORDEN"]:
-        for lang in ("es", "en"):
-            if (clave, lang) not in _PAGINAS_LISTAS:
-                continue
+        hechas = [l for l in I.ORDEN if (clave, l) in _PAGINAS_LISTAS]
+        for lang in hechas:
             mod, imgs = _PAGINAS_LISTAS[(clave, lang)]
             x.append("  <url>")
             x.append(f"    <loc>{abs_url(clave, lang)}</loc>")
             x.append(f"    <lastmod>{mod}</lastmod>")
-            x.append(f'    <xhtml:link rel="alternate" hreflang="es" href="{abs_url(clave, "es")}"/>')
-            x.append(f'    <xhtml:link rel="alternate" hreflang="en" href="{abs_url(clave, "en")}"/>')
+            for l in hechas:
+                x.append(f'    <xhtml:link rel="alternate" hreflang="{I.IDIOMAS[l][3]}" href="{abs_url(clave, l)}"/>')
             x.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{abs_url(clave, "es")}"/>')
             for u, _n in imgs[:200]:
                 x.append(f"    <image:image><image:loc>{H.escape(u)}</image:loc></image:image>")
@@ -276,7 +309,7 @@ def sitemap():
 def robots():
     open(os.path.join(G["SITIO"], "robots.txt"), "w", encoding="utf-8").write(
         "# RLR · AURELIA-300 · Ricardo López Reyero\n"
-        "# Todo el sitio, en español y en inglés, está abierto a los buscadores.\n"
+        "# Todo el sitio, en sus siete idiomas, está abierto a los buscadores.\n"
         "User-agent: *\nAllow: /\n\n"
         f"Sitemap: {dom()}/sitemap.xml\n")
 
@@ -284,20 +317,26 @@ def robots():
 def llms():
     L = ["# AURELIA-300", "",
          "> La aeronave interplanetaria Tierra–Marte · The Earth–Mars interplanetary aircraft. "
-         "Diseño conceptual de Ricardo López Reyero (diciembre de 2026), publicado en español y en inglés. "
-         "A conceptual design by Ricardo López Reyero (December 2026), published in Spanish and English.", "",
+         "Diseño conceptual de Ricardo López Reyero (diciembre de 2026), publicado en español, inglés, portugués, francés, alemán, japonés y chino. "
+         "A conceptual design by Ricardo López Reyero (December 2026), published in Spanish, English, Portuguese, French, German, Japanese and Chinese.", "",
          "Un ala volante de 120 m que lleva 300 pasajeros y 41 tripulantes de la Tierra a Marte en unos dos días, acelerando a 1 g. "
          "A 120 m flying wing that carries 300 passengers and 41 crew from Earth to Mars in about two days, accelerating at 1 g.", "",
          "## Español", ""]
     for clave in G["ORDEN"]:
         L.append(f"- [{SEO[clave][0]}]({abs_url(clave, 'es')}): {SEO[clave][1]}")
-    L += ["", "## English", ""]
-    for clave in G["ORDEN"]:
-        L.append(f"- [{SEO[clave][2]}]({abs_url(clave, 'en')}): {SEO[clave][3]}")
+    for lang in I.ORDEN[1:]:
+        claves = [c for c in G["ORDEN"] if (c, lang) in _PAGINAS_LISTAS]
+        if not claves:
+            continue
+        L += ["", f"## {I.IDIOMAS[lang][0]}", ""]
+        for clave in claves:
+            t, d = textos(clave, lang)
+            L.append(f"- [{t}]({abs_url(clave, lang)}): {d}")
     L += ["", "## Archivos · Files", "",
           f"- [Documento original (PDF, español)]({dom()}/AURELIA-300.pdf)"]
-    if os.path.exists(os.path.join(G["SITIO"], "AURELIA-300-en.pdf")):
-        L.append(f"- [Original document (PDF, English)]({dom()}/AURELIA-300-en.pdf)")
+    for lang in I.ORDEN[1:]:
+        if os.path.exists(os.path.join(G["SITIO"], f"AURELIA-300-{lang}.pdf")):
+            L.append(f"- [PDF · {I.IDIOMAS[lang][0]}]({dom()}/AURELIA-300-{lang}.pdf)")
     L += [f"- [Maqueta 1:500 · 1:500 model (3MF)]({dom()}/imprimir/aurelia-300-1-500.3mf)",
           f"- [Sitemap]({dom()}/sitemap.xml)", ""]
     open(os.path.join(G["SITIO"], "llms.txt"), "w", encoding="utf-8").write("\n".join(L))
@@ -312,8 +351,13 @@ NO_ENCONTRADA = {
 
 
 def paginas_404():
-    for lang, ruta in (("es", "404.html"), ("en", "en/404.html")):
-        t = NO_ENCONTRADA[lang]
+    for lang in I.ORDEN:
+        ruta = "404.html" if lang == "es" else f"{lang}/404.html"
+        if lang not in ("es", "en") and not any((c, lang) in _PAGINAS_LISTAS for c in G["ORDEN"]):
+            continue
+        t = dict(dicc(NO_ENCONTRADA, lang))
+        if lang not in ("es", "en"):
+            t["otro"], t["otro_url"] = "Español", "/"
         ligas = "\n".join(f'      <li><a href="{G["url"](c, lang)}">{G["P"][c]["n_" + lang]}</a></li>' for c in G["ORDEN"])
         doc = f'''<!DOCTYPE html>
 <!-- RLR · AURELIA-300 · Ricardo López Reyero -->
@@ -355,12 +399,12 @@ def worker_rutas():
     """Las rutas de página pasan primero por el Worker (idioma, 301 a la forma limpia); el resto va directo."""
     rutas = ["/video/*"]
     for clave in G["ORDEN"]:
-        for lang in ("es", "en"):
+        for lang in I.ORDEN:
             r = G["P"][clave][lang]
             f = "/" + G["P"][clave]["f_" + lang]
             rutas += [r, f]
-            if r == "/en/":
-                rutas.append("/en")
+            if r.endswith("/") and r != "/":
+                rutas.append(r[:-1])
             elif r != "/":
                 rutas.append(r + "/")
     f = os.path.join(G["RAIZ"], "wrangler.jsonc")

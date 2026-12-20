@@ -1,0 +1,262 @@
+{
+ "interior-domo-salida": {
+  "titulo": "星空穹顶：出发时看到的地球",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.6,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-domo-nino": {
+  "titulo": "星空穹顶：初次体验",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.5,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-domo-volteo": {
+  "titulo": "星空穹顶：翻转机动，十分钟失重",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-domo-pareja": {
+  "titulo": "星空穹顶：巡航时看到的银河",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-domo-bar": {
+  "titulo": "夜晚的穹顶酒吧",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-domo-llegada": {
+  "titulo": "星空穹顶：抵达时看到的火星",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.6,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-mirador-marte": {
+  "titulo": "双人私人观景台",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.5,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-mirador-lectura": {
+  "titulo": "私人观景台：面对星空阅读",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-santuario": {
+  "titulo": "圆窗下的静修室",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.6,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-puente": {
+  "titulo": "驾驶舱",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.6,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-suite-tina-tierra": {
+  "titulo": "套房：双人浴缸，面向地球",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-suite-tina-marte": {
+  "titulo": "套房：浴缸与清晨的火星",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.5,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-principal-bano": {
+  "titulo": "主舱：配有浴缸和蒸汽浴设施的浴室",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-termas": {
+  "titulo": "温水浴区",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-suite-recamara": {
+  "titulo": "套房：在银河陪伴下醒来",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-cabina-familia": {
+  "titulo": "双人客舱：窗边的一家人",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-cabina-individual": {
+  "titulo": "单人客舱：在太空中书写",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.6,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-asientos-cuna": {
+  "titulo": "爬升阶段的摇篮式座椅",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-comedor": {
+  "titulo": "餐厅",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-ping-pong": {
+  "titulo": "在第17层甲板打乒乓球",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.6,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ }
+}

@@ -16,8 +16,11 @@ W, H, FPS = 1920, 1080, 24
 ORO = (201, 162, 74)
 FUENTE = R("herramientas", "fuentes", "Jost.ttf")
 PRUEBA = "--prueba" in sys.argv          # baja resolución y sin la versión web
-EN = "--en" in sys.argv                  # versión en inglés: mismos cuadros, títulos en inglés
-SUF = "-en" if EN else ""
+# idioma: --en (inglés) o --lang=pt|fr|de|ja|zh; mismos cuadros, títulos en ese idioma
+LANG = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--lang=")), "en" if "--en" in sys.argv else "es")
+EN = LANG == "en"
+SUF = "" if LANG == "es" else f"-{LANG}"
+CJK = {"ja": "/System/Library/Fonts/ヒラギノ角ゴシック W{w}.ttc", "zh": "/System/Library/Fonts/Hiragino Sans GB.ttc"}
 
 # ------------------------------------------------------------------ el guion
 # tipo: seq (cuadros de Blender) · foto (render fijo con movimiento) · negro
@@ -44,31 +47,21 @@ CLIPS = [
     dict(id="final", tipo="congelar", dur=5.8, entra=0.0),
 ]
 
-# títulos: (desde el clip, hasta el clip, número, título, línea)
-TITULOS = [
-    ("despegue", "despegue", 1, "Despega de una pista", "Cuatro motores que respiran aire · 350 km/h"),
-    ("pista", "hiper", 2, "Acelera", "Hasta Mach 5.5, a 26 km de altura"),
-    ("cuna", "fusion", 3, "Sale de la atmósfera", "Sube en arco hasta 119 km y ahí enciende la fusión"),
-    ("crucero", "volteo", 4, "Acelera a 1 g", "Dos días con peso como en casa; a la mitad, El Volteo"),
-    ("marte", "llegada", 5, "Llega a Marte", "Frena la segunda mitad del camino"),
-    ("entrada", "entrada", 6, "Baja", "Entra planeando en el aire de Marte"),
-    ("aterrizaje", "aterrizaje", 7, "Aterriza en pista", "Seis cohetes en el vientre la sostienen; toca a 180 km/h"),
-]
-TITULOS_EN = [
-    ("despegue", "despegue", 1, "Takes off from a runway", "Four air-breathing engines · 350 km/h"),
-    ("pista", "hiper", 2, "Speeds up", "Up to Mach 5.5, 26 km high"),
-    ("cuna", "fusion", 3, "Leaves the atmosphere", "Coasts up to 119 km, then lights the fusion engines"),
-    ("crucero", "volteo", 4, "Accelerates at 1 g", "Two days with weight like at home; halfway, The Flip"),
-    ("marte", "llegada", 5, "Reaches Mars", "Braking the second half of the way"),
-    ("entrada", "entrada", 6, "Descends", "Glides into the Martian air"),
-    ("aterrizaje", "aterrizaje", 7, "Lands on a runway", "Six belly rockets hold it up; touchdown at 180 km/h"),
-]
-TEXTOS = dict(portada=("De la Tierra a Marte, en siete momentos", "From Earth to Mars, in seven moments"),
-              cierre=("De la Tierra a Marte en unos dos días, cuando los planetas se acercan", "From Earth to Mars in about two days, when the planets are close"),
-              titulo=("AURELIA-300 · tráiler", "AURELIA-300 · trailer"))
-if EN:
-    TITULOS = TITULOS_EN
-TX = {k: v[1 if EN else 0] for k, v in TEXTOS.items()}
+# títulos: (desde el clip, hasta el clip, número); los textos viven en trailer_textos.py
+TIEMPOS = [("despegue", "despegue", 1), ("pista", "hiper", 2), ("cuna", "fusion", 3), ("crucero", "volteo", 4),
+           ("marte", "llegada", 5), ("entrada", "entrada", 6), ("aterrizaje", "aterrizaje", 7)]
+import trailer_textos as TT
+if LANG == "es":
+    X = TT.ES
+elif LANG == "en":
+    X = TT.EN
+else:                                     # los demás idiomas, de las traducciones revisadas en tres capas
+    import lenguas
+    X = lenguas.estructura(TT.ES, TT.EN, LANG)
+    if lenguas.PENDIENTES.get(LANG):
+        sys.exit(f"faltan traducciones para el tráiler en {LANG}: corre traducir.py")
+TITULOS = [(a, b, n, *X["titulos"][n]) for a, b, n in TIEMPOS]
+TX = {k: X[k] for k in ("portada", "cierre", "titulo")}
 
 
 # ------------------------------------------------------------------ tiempos
@@ -146,7 +139,11 @@ def cuadro_seq(c, u):
 
 
 # ------------------------------------------------------------------ textos
-def fuente(px, peso=300):
+def fuente(px, peso=300, latina=False):
+    if LANG in CJK and not latina:          # japonés y chino: Hiragino (W3 o W6 según el peso)
+        if LANG == "ja":
+            return ImageFont.truetype(CJK["ja"].format(w=6 if peso >= 500 else 3), px)
+        return ImageFont.truetype(CJK["zh"], px, index=1 if peso >= 500 else 0)
     f = ImageFont.truetype(FUENTE, px)
     try:
         f.set_variation_by_axes([peso])
@@ -174,7 +171,7 @@ def capa_titulo(num, titulo, linea):
     im = Image.fromarray(np.dstack([np.zeros((H, W, 3), np.uint8), g.astype(np.uint8)]), "RGBA")
     d = ImageDraw.Draw(im)
     x, y = 120, H - 250
-    f_n, f_t, f_l = fuente(26, 500), fuente(70, 300), fuente(30, 400)
+    f_n, f_t, f_l = fuente(26, 500, latina=True), fuente(70, 300), fuente(30, 400)
     texto_espaciado(d, (x, y), f"{num:02d}", f_n, (*ORO, 255), 6)
     d.line((x + 52, y + 16, x + 118, y + 16), fill=(*ORO, 200), width=2)
     texto_espaciado(d, (x, y + 34), titulo, f_t, (255, 255, 255, 255), 1.5)
@@ -198,7 +195,7 @@ def capa_portada(arriba, abajo):
     d = ImageDraw.Draw(im)
     e = emblema(110)
     im.alpha_composite(e, (W // 2 - 55, 712))
-    f_t, f_l = fuente(84, 300), fuente(32, 400)
+    f_t, f_l = fuente(84, 300, latina=True), fuente(32, 400)
     a = ancho_espaciado(arriba, f_t, 14)
     texto_espaciado(d, ((W - a) / 2, 836), arriba, f_t, (255, 255, 255, 255), 14)
     a = ancho_espaciado(abajo, f_l, 2)
@@ -217,7 +214,7 @@ def capa_cierre():
     d = ImageDraw.Draw(im)
     e = emblema(110)
     im.alpha_composite(e, (W // 2 - 55, H // 2 - 230))
-    f_t, f_l, f_u = fuente(84, 300), fuente(32, 400), fuente(30, 500)
+    f_t, f_l, f_u = fuente(84, 300, latina=True), fuente(32, 400), fuente(30, 500, latina=True)
     for txt, f, y, col, esp in (("AURELIA-300", f_t, H // 2 - 85, (255, 255, 255, 255), 14),
                                 (TX["cierre"], f_l, H // 2 + 32, (230, 230, 230, 240), 1.2),
                                 ("aurelia.capitaltorreon.com", f_u, H // 2 + 120, (*ORO, 255), 3)):

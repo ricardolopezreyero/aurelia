@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<!-- RLR · AURELIA-300 · Ricardo López Reyero -->
+<html lang="zh-Hans" data-rev="181218">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>心脏：1 g聚变发动机 · AURELIA-300</title>
+<meta name="description" content="聚变发动机要怎样才能以1 g持续加速两天而不烧毁飞船：七个假设、能够闭合的热量计算，以及逐部件解析。">
+<meta name="author" content="Ricardo López Reyero">
+<meta name="rev" content="181218">
+<meta name="theme-color" content="#050607">
+<link rel="canonical" href="https://aurelia.capitaltorreon.com/zh/heart">
+<!--alternos-->
+<link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/corazon">
+<link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/heart">
+<link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/coracao">
+<link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/coeur">
+<link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/herz">
+<link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/heart">
+<link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/corazon">
+<script>window.AURELIA_I18N={" horas":"小时"," % de la velocidad de la luz":"%光速","a ":"加速度为"," por segundo":"次/秒"," g para ":" g，飞船质量为"," en crucero":"（巡航时）"," cerca de la Tierra":"（近地时）","Cubierta ":"甲板","Copiado":"已复制","Interpretación artística con Midjourney v9":"使用Midjourney v9生成的艺术效果图","Plano del modelo 3D":"3D模型图纸","Render del modelo 3D":"3D模型渲染图","Pausa":"暂停","Presentación":"幻灯片放映","Salir de pantalla completa":"退出全屏","Pantalla completa":"全屏","Presentación: una imagen cada 7 segundos":"幻灯片放映：每7秒一张图片","Presentación en pausa":"幻灯片放映已暂停","Liga copiada":"链接已复制","Descargando en alta resolución…":"正在下载高分辨率版本……","Cargando la nave…":"正在加载飞船……","Preparando el cielo…":"正在加载天空……","120 m de largo":"长120 m","60 m de envergadura":"翼展60 m","12 m de espesor":"厚12 m","Silenciar":"静音","Activar sonido":"开启声音","Puliendo los materiales…":"正在打磨材质……","Listo":"就绪","Este navegador no pudo abrir el visor 3D.":"此浏览器无法打开3D查看器。"};</script>
+<!--/alternos-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AURELIA-300">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="es_MX">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:url" content="https://aurelia.capitaltorreon.com/zh/heart">
+<meta property="og:title" content="心脏：1 g聚变发动机 · AURELIA-300">
+<meta property="og:description" content="聚变发动机要怎样才能以1 g持续加速两天而不烧毁飞船：七个假设、能够闭合的热量计算，以及逐部件解析。">
+<meta property="og:image" content="https://aurelia.capitaltorreon.com/img/tarjeta-aurelia-zh.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="心脏：1 g聚变发动机 · AURELIA-300">
+<meta name="twitter:description" content="聚变发动机要怎样才能以1 g持续加速两天而不烧毁飞船：七个假设、能够闭合的热量计算，以及逐部件解析。">
+<meta name="twitter:image" content="https://aurelia.capitaltorreon.com/img/tarjeta-aurelia-zh.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fuentes/Jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/estilos.css">
+<!--datos-->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://aurelia.capitaltorreon.com/#sitio","url":"https://aurelia.capitaltorreon.com/","name":"AURELIA-300","alternateName":["AURELIA 300","Aurelia-300"],"description":"AURELIA-300是一种拟往返于地球与火星之间的行星际飞行器。其概念设计由Ricardo López Reyero提出，已用7种语言发布。","inLanguage":["es-MX","en","pt-BR","fr","de","ja","zh-Hans"],"publisher":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"}},{"@type":"Person","@id":"https://aurelia.capitaltorreon.com/#ricardo","name":"Ricardo López Reyero","url":"https://capitaltorreon.com"},{"@type":"ImageObject","@id":"https://aurelia.capitaltorreon.com/zh/heart#imagen","url":"https://aurelia.capitaltorreon.com/img/tarjeta-aurelia-zh.jpg","contentUrl":"https://aurelia.capitaltorreon.com/img/tarjeta-aurelia-zh.jpg","width":1200,"height":630},{"@type":"WebPage","@id":"https://aurelia.capitaltorreon.com/zh/heart#pagina","url":"https://aurelia.capitaltorreon.com/zh/heart","name":"心脏：1 g聚变发动机 · AURELIA-300","description":"聚变发动机要怎样才能以1 g持续加速两天而不烧毁飞船：七个假设、能够闭合的热量计算，以及逐部件解析。","inLanguage":"zh-Hans","isPartOf":{"@id":"https://aurelia.capitaltorreon.com/#sitio"},"primaryImageOfPage":{"@id":"https://aurelia.capitaltorreon.com/zh/heart#imagen"},"image":{"@id":"https://aurelia.capitaltorreon.com/zh/heart#imagen"},"author":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"},"datePublished":"2026-12-20","dateModified":"2026-12-20","translationOfWork":{"@id":"https://aurelia.capitaltorreon.com/corazon#pagina"},"breadcrumb":{"@id":"https://aurelia.capitaltorreon.com/zh/heart#migas"},"mainEntity":{"@id":"https://aurelia.capitaltorreon.com/zh/heart#articulo"}},{"@type":"BreadcrumbList","@id":"https://aurelia.capitaltorreon.com/zh/heart#migas","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://aurelia.capitaltorreon.com/zh/"},{"@type":"ListItem","position":2,"name":"心脏 · 1 g发动机","item":"https://aurelia.capitaltorreon.com/zh/heart"}]},{"@type":"TechArticle","@id":"https://aurelia.capitaltorreon.com/zh/heart#articulo","headline":"心脏：1 g聚变发动机","description":"聚变发动机要怎样才能以1 g持续加速两天而不烧毁飞船：七个假设、能够闭合的热量计算，以及逐部件解析。","inLanguage":"zh-Hans","author":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"},"publisher":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"},"datePublished":"2026-12-20","dateModified":"2026-12-20","image":"https://aurelia.capitaltorreon.com/img/tarjeta-aurelia-zh.jpg","mainEntityOfPage":{"@id":"https://aurelia.capitaltorreon.com/zh/heart#pagina"},"isPartOf":{"@id":"https://aurelia.capitaltorreon.com/#sitio"},"about":{"@type":"Thing","name":"AURELIA-300"},"translationOfWork":{"@id":"https://aurelia.capitaltorreon.com/corazon#articulo"}}]}</script>
+<!--/datos-->
+</head>
+<body>
+
+<!--barra-->
+<header class="barra" data-barra>
+  <a class="marca" href="/zh/" aria-label="AURELIA-300, 首页">
+    <img src="/emblema.svg" alt="" width="28" height="28"><span>AURELIA-300</span>
+  </a>
+  <nav class="menu" aria-label="栏目">
+    <a href="/zh/ship">飞船</a>
+    <a href="/zh/mission">任务</a>
+    <a href="/zh/engines">发动机</a>
+    <a href="/zh/interior">舱内布局</a>
+    <a href="/zh/gallery">图集</a>
+    <a href="/zh/model">打印飞船模型</a>
+  </nav>
+  <div class="tam" role="group" aria-label="语言与文字大小">
+    <details class="idiomas"><summary class="idioma" aria-label="选择语言 · 简体中文">ZH</summary><ul><li><a href="/corazon" hreflang="es" lang="es-MX" data-idioma="es">Español</a></li><li><a href="/en/heart" hreflang="en" lang="en" data-idioma="en">English</a></li><li><a href="/pt/coracao" hreflang="pt" lang="pt-BR" data-idioma="pt">Português</a></li><li><a href="/fr/coeur" hreflang="fr" lang="fr" data-idioma="fr">Français</a></li><li><a href="/de/herz" hreflang="de" lang="de" data-idioma="de">Deutsch</a></li><li><a href="/zh/heart" hreflang="zh-Hans" lang="zh-Hans" data-idioma="zh" aria-current="true">简体中文</a></li></ul></details>
+    <button type="button" data-tam="-1" aria-label="缩小字号">A−</button>
+    <button type="button" data-tam="1" aria-label="放大字号">A+</button>
+  </div>
+</header>
+<!--/barra-->
+
+<main id="inicio">
+
+<!-- RLR · cabecera de página -->
+<section class="cabecera">
+  <picture>
+    <source type="image/webp" srcset="/img/mj-fusion-960.webp 960w, /img/mj-fusion-1600.webp 1600w, /img/mj-fusion-2560.webp 2560w" sizes="100vw">
+    <img width="1600" height="896" src="/img/mj-fusion-1600.webp" alt="地球夜面上方正在工作的聚变环" fetchpriority="high">
+  </picture>
+  <div class="cabecera-texto">
+    <p class="ceja">1 g发动机</p>
+    <h1>心脏</h1>
+    <p class="entrada">为了让AURELIA-300连续两天以1&nbsp;g加速而不被烧毁，聚变发动机需要是什么样子。这里不讨论如今能否做到：所需条件一律假定，每项都给出具体数字，再描述由此得到的发动机。</p>
+  </div>
+</section>
+
+<!-- RLR · lo que se le pide -->
+<section id="pide" class="seccion">
+  <div class="ancho">
+    <p class="ceja">对它的要求</p>
+    <h2>以1&nbsp;g推动2,250吨，持续两天，且不使飞船升温</h2>
+    <p class="lede chico"><a href="/zh/engine">发动机详解</a>中的发动机能满足推力和电力要求，但它向飞船释放的热量是飞船可排散量的8,072倍。“心脏”就是同一台发动机，只是加上了七个假设，使这笔热量账得以平衡。</p>
+    <div class="cifras cuatro">
+      <div><b>22 MN</b><span class="u">两台合计推力</span><small>每台推力11 MN，合力可使质量为2,250 t的飞船以1 g加速</small></div>
+      <div><b>60 TW</b><span class="u">喷流功率</span><small>速度5,400 km/s，每秒消耗4.1 kg燃料靶丸</small></div>
+      <div><b>≤ 299 MW</b><span class="u">飞船承受的热负荷</span><small>机背散热器的散热能力</small></div>
+      <div><b>约15亿</b><span class="u">每台发动机的脉冲次数</span><small>最高每秒10,000次，持续2.1天</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · los siete supuestos -->
+<section id="supuestos" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">七个假设</p>
+    <h2>发动机要能工作，哪些条件必须成立</h2>
+    <p class="lede chico">每项假设都给出了具体数值。右栏说明各项假设与现有技术水平还有多大差距。</p>
+    <div class="tabla-env">
+    <table class="tabla-supuestos">
+      <thead><tr><th>假设</th><th>假设内容</th><th>目前</th><th>所需突破</th></tr></thead>
+      <tbody>
+        <tr><td><b>燃料靶丸吞下自己发出的光</b></td><td>每100万份能量中，只有5份以光和X射线的形式逸出。其余能量被燃料靶丸自身的包层吸收，并转化为喷流。</td><td>~19 %</td><td><b>~38,000×</b></td></tr>
+        <tr><td><b>清洁反应</b></td><td>每100万份能量中，中子只带走5份。这是因为采用了超纯硼-11，而且聚变燃烧速度极快，氦核来不及与硼核碰撞。</td><td>~0.1 %</td><td><b>~200×</b></td></tr>
+        <tr><td><b>级联点火</b></td><td>增益一百万：靶丸中心的一丝微小火花像波一样点燃其余部分。</td><td>纪录约为4，使用氘氚燃料（2025年）</td><td><b>~250,000×</b></td></tr>
+        <tr><td><b>小型高重复频率激光器</b></td><td>单次激光脉冲能量为3.3 kJ，每秒发射10,000次，一半的电能转化为光能。</td><td>约100 J，每秒10次；10%–20%</td><td><b>能量33倍，重复频率1,000倍，效率3倍</b></td></tr>
+        <tr><td><b>耐中子辐照的超导体</b></td><td>聚变环的超导带材可承受的中子注量为4 × 10²⁰个/cm²。</td><td>~3 × 10¹⁸</td><td><b>~130×</b></td></tr>
+        <tr><td><b>喷流脱离杯体</b></td><td>91%的能量沿直线向后射出。其余9%在更大的锥角范围内射出，远离飞船。</td><td>小型磁喷嘴</td><td><b>规模</b></td></tr>
+        <tr><td><b>带翅片的高温装甲</b></td><td>聚变环正面的工作温度为1,660 K，通过面积为60 m²的翅片将自身热量散向太空。</td><td>钨和碳-碳复合材料已能承受这样的高温</td><td><b>工程</b></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · la cuenta -->
+<section id="cuenta" class="seccion">
+  <div class="ancho">
+    <p class="ceja">热预算</p>
+    <h2>这一次，散热能力够用了</h2>
+    <p class="lede chico">两台发动机均处于巡航状态。与<a href="/zh/engine#cuenta">发动机详解</a>中是同一笔账，只是代入了上述假设。</p>
+    <div class="tabla-env">
+    <table class="tabla-cuenta">
+      <thead><tr><th>热量的来源</th><th>发动机详解</th><th>心脏</th></tr></thead>
+      <tbody>
+        <tr><td>照到飞船上的光和X射线</td><td>2,115 GW</td><td>49 MW</td></tr>
+        <tr><td>照射到飞船上的中子</td><td>约11 GW（原先未计入总和）</td><td>49 MW</td></tr>
+        <tr><td>激光器的损耗</td><td>224 GW</td><td>65 MW</td></tr>
+        <tr><td>线圈的损耗</td><td>75 GW</td><td>17 MW</td></tr>
+        <tr class="total"><td><b>散热器总热负荷</b></td><td><b>2,414 GW</b></td><td><b>181 MW</b></td></tr>
+        <tr class="resultado"><td>散热器的散热能力为299 MW</td><td class="mal">热负荷是散热能力的8,072倍</td><td class="bien">占散热能力的60%</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="cifras">
+      <div><b>65 TW</b><span class="u">两台合计聚变功率</span><small>每个脉冲3.27 GJ：相当于780 kg TNT</small></div>
+      <div><b>26 MW</b><span class="u">每个聚变环承受的热负荷</span><small>正面热流密度为2.2 MW/m²，上限为10</small></div>
+      <div><b>100次航行</b><span class="u">聚变环超导带材的使用寿命</span><small>每次航行中，装甲后方的中子注量为4 × 10¹⁸个/cm²</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · pieza por pieza -->
+<section id="piezas" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">外观</p>
+    <h2>发动机各部件详解</h2>
+    <p class="lede chico">漂浮在发动机旁边，看到的会是这样的景象。每台发动机从挂架根部到焦点长约9 m，算上翅片宽约7 m，重约170吨（估计值）。</p>
+    <dl class="piezas">
+      <div><dt>聚变环</dt><dd>直径4.6 m，管径0.84 m，磁感应强度为20特斯拉。外侧的黄金抛光如镜，不是为了装饰，而是为了反射热辐射。内侧朝向焦点的表面由石墨灰色的六边形钨瓦拼成，下衬碳化硼。装甲厚25 cm。重约63 t。</dd></div>
+      <div><dt>一圈散热翅片</dt><dd>聚变环后半部装有48片径向翅片，每片长1.2 m，由碳-碳复合材料制成，内有供液态金属流动的管道。发动机关闭时，翅片呈哑光石墨灰色；工作时，翅片发出近乎橙色的樱桃红光，宛如一朵由炭火组成的向日葵，环绕着金环。</dd></div>
+      <div><dt>回收线圈</dt><dd>一个较细的抛光铜环（25 cm），位于聚变环外侧，与其同心，相隔约一掌宽。线圈从每台发动机提取84 MW功率，为激光器和飞船供电。</dd></div>
+      <div><dt>八个光学组件</dt><dd>八个银色锥形管，长3 m，沿环周每隔45°安装一个，向内倾斜：它们汇聚于焦点，像一把被吹翻的雨伞的伞骨。每个尖端是一面金属反射镜，前面挡着一块黑色遮光板，每次脉冲时打开一瞬。</dd></div>
+      <div><dt>针</dt><dd>燃料靶丸发射器：一根12 cm的管子沿轴线延伸，穿过聚变环中心。7.5 mm的燃料靶丸以2 km/s的速度射出，飞行2.7 m后到达焦点。</dd></div>
+      <div><dt>阴影屏蔽层</dt><dd>一个长2 m的黑色多面锥体，位于聚变环前方的轴线上，尖端指向焦点。它由钨、碳化硼和水构成。飞船尾部处在它的阴影之中。</dd></div>
+      <div><dt>焦点</dt><dd>轴线上的一点，位于聚变环后方2.7 m处。发动机工作时，焦点看起来像一颗边缘泛紫的白星。它每秒闪光10,000次，肉眼看到的却是连续的光。喷流从这里射出，形成一条笔直的紫色细线。</dd></div>
+      <div><dt>挂架与控制中枢</dt><dd>三根Y形钛挂架配有调谐圆柱形阻尼器，把推力传到飞船尾部。挂架根部是一个装甲舱，里面是决定每次脉冲的电子设备。</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- RLR · cómo lo veo -->
+<section id="veo" class="seccion">
+  <div class="ancho">
+    <p class="ceja">我眼中的它</p>
+    <h2>同一台发动机的三个时刻</h2>
+    <ul class="tarjetas tres">
+      <li><h3>停靠码头，发动机关闭</h3><p>它是一件巨大的珠宝。环上的金色映出地球；翅片是一顶暗色哑光的冠；八个光学组件闪着银光，指向后方一个空无一物的点。站在旁边的人只有环管那么高：这个环有两层半楼高。</p></li>
+      <li><h3>点火时</h3><p>最先闪过的是肉眼看不见的激光。随后，焦点处出现一颗星，不再熄灭。几分钟内，翅片由黑转为暗红，最终稳定在樱桃红色。没有烟，也没有火焰，只有一团稳定的白光和一条向后延伸、逐渐隐去的紫色细线。</p></li>
+      <li><h3>巡航时，从远处看</h3><p>白色飞翼尾部有一对孪生星，各自位于一个金环内，周围泛着橙色光晕。喷流几乎看不见。能看到的是飞船被后方的光照亮，仿佛拖着太阳飞行。</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- RLR · seis vistas -->
+<section id="vistas" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">六幅视图</p>
+    <h2>同一台发动机，六个角度</h2>
+    <p class="lede chico">将由Midjourney根据这段描述生成的六幅视图：</p>
+    <ol class="tarjetas seis">
+      <li><h3>1 · 后四分之三视图，巡航中</h3><p>发动机工作中，背景是银河。</p></li>
+      <li><h3>2 · 沿轴线</h3><p>关闭：完美的圆环，八个光学组件向内汇聚，“针”位于中心。</p></li>
+      <li><h3>3 · 侧视图，在轨道机库中</h3><p>关闭状态，有两个人背对镜头以显示比例。</p></li>
+      <li><h3>4 · 特写</h3><p>装甲瓦片和一个打开了遮光板的光学组件。</p></li>
+      <li><h3>5 · 俯视图，双发动机</h3><p>尾部两台发动机，点火状态，飞向火星。</p></li>
+      <li><h3>6 · 仰视图，出发时</h3><p>含冰燃料靶丸：地球夜面上方的粉红色等离子体。</p></li>
+    </ol>
+    <p class="chico">这是一个假设性设计：这七项假设与现有技术相距甚远，因此这个版本是<a href="/zh/when">何时可能实现？</a>中的2110年版本。其余数据来自<a href="/zh/engine">发动机详解</a>。</p>
+  </div>
+</section>
+
+<!--siguiente-->
+<nav class="siguiente" aria-label="继续阅读">
+  <div class="ancho">
+    <a class="ant" href="/zh/engine"><span>← 上一页</span><b>发动机详解</b></a>
+    <a class="sig" href="/zh/when"><span>下一页 →</span><b>何时才能实现？</b></a>
+  </div>
+</nav>
+<!--/siguiente-->
+
+</main>
+
+<!--pie-->
+<footer class="pie">
+  <div class="ancho">
+    <div class="pie-marca"><img src="/emblema.svg" alt="" width="40" height="40"><div><b>AURELIA-300</b><span>地球–火星行星际飞行器 · 概念设计，2026年十二月</span></div></div>
+    <nav class="pie-mapa" aria-label="网站地图">
+      <div><h2>飞船</h2><ul><li><a href="/zh/ship">飞船</a></li><li><a href="/zh/ship#visor">3D查看器</a></li><li><a href="/zh/gallery">图集</a></li><li><a href="/zh/inside">走进舱内 · 20个场景</a></li></ul></div>
+      <div><h2>旅程</h2><ul><li><a href="/zh/#trailer">预告片</a></li><li><a href="/zh/mission">任务</a></li><li><a href="/zh/engines">发动机</a></li><li><a href="/zh/engine">发动机详解</a></li><li><a href="/zh/heart" aria-current="page">心脏 · 1 g发动机</a></li><li><a href="/zh/when">何时才能实现？</a></li></ul></div>
+      <div><h2>在飞船上</h2><ul><li><a href="/zh/interior">舱内布局</a></li><li><a href="/zh/interior#ritmo">84小时</a></li><li><a href="/zh/on-board">在飞船上</a></li><li><a href="/zh/on-board#cuidado">健康与护理</a></li></ul></div>
+      <div><h2>更多</h2><ul><li><a href="/zh/model">3D打印飞船模型</a></li><li><a href="/zh/notes">笔记与提示词</a></li><li><a href="/zh/faq">常见问题</a></li><li><a href="/AURELIA-300-zh.pdf" download="AURELIA-300 · 地球—火星行星际飞行器 · 2026-12-06 (简体中文).pdf">原始文档译本（PDF · 0.3 MB）</a></li><li class="pie-idiomas"><a href="/corazon" hreflang="es" lang="es-MX" data-idioma="es">Español</a> · <a href="/en/heart" hreflang="en" lang="en" data-idioma="en">English</a> · <a href="/pt/coracao" hreflang="pt" lang="pt-BR" data-idioma="pt">Português</a> · <a href="/fr/coeur" hreflang="fr" lang="fr" data-idioma="fr">Français</a> · <a href="/de/herz" hreflang="de" lang="de" data-idioma="de">Deutsch</a></li></ul></div>
+    </nav>
+    <p class="pie-creditos">项目作者：Ricardo López Reyero。地球与火星纹理：NASA。字体：Jost（SIL开放字体许可证）。 · <a href="https://capitaltorreon.com">capitaltorreon.com</a></p>
+  </div>
+</footer>
+<!--/pie-->
+
+<script src="/sitio.js" defer></script>
+<div data-login-ct style="position:fixed;top:12px;right:12px;z-index:9999"></div>
+<script src="https://login.capitaltorreon.com/login.js" defer></script>
+</body>
+</html>

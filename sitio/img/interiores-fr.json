@@ -1,0 +1,262 @@
+{
+ "interior-domo-salida": {
+  "titulo": "Dôme stellaire : la Terre au départ",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.6,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-domo-nino": {
+  "titulo": "Dôme stellaire : la première fois",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.5,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-domo-volteo": {
+  "titulo": "Dôme stellaire : le Retournement, dix minutes en apesanteur",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-domo-pareja": {
+  "titulo": "Dôme stellaire : la Voie lactée en croisière",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-domo-bar": {
+  "titulo": "Le bar du Dôme de nuit",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-domo-llegada": {
+  "titulo": "Dôme stellaire : Mars à l’arrivée",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.6,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-mirador-marte": {
+  "titulo": "Belvédère privé pour deux",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.5,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-mirador-lectura": {
+  "titulo": "Belvédère privé : lire face aux étoiles",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-santuario": {
+  "titulo": "Sanctuaire sous l’oculus",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.6,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-puente": {
+  "titulo": "Passerelle",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.6,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-suite-tina-tierra": {
+  "titulo": "Suite : baignoire pour deux face à la Terre",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-suite-tina-marte": {
+  "titulo": "Suite : la baignoire et Mars au matin",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.5,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-principal-bano": {
+  "titulo": "Cabine principale : salle de bains avec baignoire et bain de vapeur",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-termas": {
+  "titulo": "Les Thermes",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-suite-recamara": {
+  "titulo": "Suite : se réveiller face à la Voie lactée",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-cabina-familia": {
+  "titulo": "Cabine double : la famille et la fenêtre",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-cabina-individual": {
+  "titulo": "Cabine individuelle : écrire dans l’espace",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.6,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-asientos-cuna": {
+  "titulo": "Sièges-berceaux pendant la montée",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-comedor": {
+  "titulo": "La salle à manger",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-ping-pong": {
+  "titulo": "Ping-pong sur le pont 17",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.6,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ }
+}

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<!-- RLR · AURELIA-300 · Ricardo López Reyero -->
+<html lang="ja" data-rev="181218">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AURELIA-300 · 地球と火星を結ぶ惑星間航空機</title>
+<meta name="description" content="全長120 mの全翼機で、乗客300人を地球から火星まで2日で運ぶ構想です。目標とする加速度は1 gです。予告編や3Dモデルとともに、エンジンから機体内部まで、概念設計の全体像を紹介します。">
+<meta name="author" content="Ricardo López Reyero">
+<meta name="rev" content="181218">
+<meta name="theme-color" content="#050607">
+<link rel="canonical" href="https://aurelia.capitaltorreon.com/ja/">
+<!--alternos-->
+<link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/">
+<link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/">
+<link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/">
+<link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/">
+<link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/">
+<link rel="alternate" hreflang="ja" href="https://aurelia.capitaltorreon.com/ja/">
+<link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/">
+<link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/">
+<script>window.AURELIA_I18N={" horas":"時間"," % de la velocidad de la luz":"%（光速比）","a ":"加速度"," por segundo":"回/秒"," g para ":" g、質量"," en crucero":"（巡航中）"," cerca de la Tierra":"（地球近傍）","Cubierta ":"デッキ","Copiado":"コピーしました","Interpretación artística con Midjourney v9":"Midjourney v9で制作した想像図","Plano del modelo 3D":"3Dモデルの図面","Render del modelo 3D":"3Dモデルのレンダリング画像","Pausa":"一時停止","Presentación":"スライドショー","Salir de pantalla completa":"全画面表示を終了","Pantalla completa":"全画面表示","Presentación: una imagen cada 7 segundos":"スライドショー：7秒ごとに画像を切り替え","Presentación en pausa":"スライドショーは一時停止中","Liga copiada":"リンクをコピーしました","Descargando en alta resolución…":"高解像度でダウンロード中…","Cargando la nave…":"宇宙船を読み込んでいます…","Preparando el cielo…":"空を準備中…","120 m de largo":"長さ120 m","60 m de envergadura":"翼幅60 m","12 m de espesor":"厚さ12 m","Silenciar":"ミュート","Activar sonido":"音声をオン","Puliendo los materiales…":"マテリアルを調整中…","Listo":"完了","Este navegador no pudo abrir el visor 3D.":"このブラウザでは3Dビューアーを開けませんでした。"};</script>
+<!--/alternos-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AURELIA-300">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="es_MX">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:url" content="https://aurelia.capitaltorreon.com/ja/">
+<meta property="og:title" content="AURELIA-300 · 地球と火星を結ぶ惑星間航空機">
+<meta property="og:description" content="全長120 mの全翼機で、乗客300人を地球から火星まで2日で運ぶ構想です。目標とする加速度は1 gです。予告編や3Dモデルとともに、エンジンから機体内部まで、概念設計の全体像を紹介します。">
+<meta property="og:image" content="https://aurelia.capitaltorreon.com/img/tarjeta-aurelia-ja.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="カリフォルニア湾上空の軌道で夜明けを迎える宇宙船AURELIA-300">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AURELIA-300 · 地球と火星を結ぶ惑星間航空機">
+<meta name="twitter:description" content="全長120 mの全翼機で、乗客300人を地球から火星まで2日で運ぶ構想です。目標とする加速度は1 gです。予告編や3Dモデルとともに、エンジンから機体内部まで、概念設計の全体像を紹介します。">
+<meta name="twitter:image" content="https://aurelia.capitaltorreon.com/img/tarjeta-aurelia-ja.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fuentes/Jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" imagesrcset="/img/portada-960.webp 960w, /img/portada-1600.webp 1600w, /img/portada-2560.webp 2560w" imagesizes="100vw">
+<link rel="stylesheet" href="/estilos.css">
+<!--datos-->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://aurelia.capitaltorreon.com/#sitio","url":"https://aurelia.capitaltorreon.com/","name":"AURELIA-300","alternateName":["AURELIA 300","Aurelia-300"],"description":"AURELIA-300は地球と火星を結ぶ惑星間航空機です。Ricardo López Reyeroによる概念設計で、7言語で公開されています。","inLanguage":["es-MX","en","pt-BR","fr","de","ja","zh-Hans"],"publisher":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"}},{"@type":"Person","@id":"https://aurelia.capitaltorreon.com/#ricardo","name":"Ricardo López Reyero","url":"https://capitaltorreon.com"},{"@type":"ImageObject","@id":"https://aurelia.capitaltorreon.com/ja/#imagen","url":"https://aurelia.capitaltorreon.com/img/tarjeta-aurelia-ja.jpg","contentUrl":"https://aurelia.capitaltorreon.com/img/tarjeta-aurelia-ja.jpg","width":1200,"height":630},{"@type":"WebPage","@id":"https://aurelia.capitaltorreon.com/ja/#pagina","url":"https://aurelia.capitaltorreon.com/ja/","name":"AURELIA-300 · 地球と火星を結ぶ惑星間航空機","description":"全長120 mの全翼機で、乗客300人を地球から火星まで2日で運ぶ構想です。目標とする加速度は1 gです。予告編や3Dモデルとともに、エンジンから機体内部まで、概念設計の全体像を紹介します。","inLanguage":"ja","isPartOf":{"@id":"https://aurelia.capitaltorreon.com/#sitio"},"primaryImageOfPage":{"@id":"https://aurelia.capitaltorreon.com/ja/#imagen"},"image":{"@id":"https://aurelia.capitaltorreon.com/ja/#imagen"},"author":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"},"datePublished":"2026-12-20","dateModified":"2026-12-20","translationOfWork":{"@id":"https://aurelia.capitaltorreon.com/#pagina"},"video":{"@id":"https://aurelia.capitaltorreon.com/ja/#trailer"},"about":{"@type":"Thing","name":"AURELIA-300","description":"全長120 mの全翼機で、乗客300人を地球から火星まで2日で運ぶ構想です。目標とする加速度は1 gです。予告編や3Dモデルとともに、エンジンから機体内部まで、概念設計の全体像を紹介します。"}},{"@type":"VideoObject","@id":"https://aurelia.capitaltorreon.com/ja/#trailer","name":"AURELIA-300 · 予告編","description":"AURELIA-300の予告編：離陸、加速、大気圏離脱、1 gでの巡航、火星到着、降下、滑走路への着陸","thumbnailUrl":"https://aurelia.capitaltorreon.com/video/aurelia-trailer-ja.jpg","contentUrl":"https://aurelia.capitaltorreon.com/video/aurelia-trailer-ja.mp4","uploadDate":"2026-12-13","duration":"PT1M12S","inLanguage":"ja","creator":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"},"isPartOf":{"@id":"https://aurelia.capitaltorreon.com/ja/#pagina"}}]}</script>
+<!--/datos-->
+</head>
+<body>
+
+<!--barra-->
+<header class="barra" data-barra>
+  <a class="marca" href="/ja/" aria-label="AURELIA-300, ホーム">
+    <img src="/emblema.svg" alt="" width="28" height="28"><span>AURELIA-300</span>
+  </a>
+  <nav class="menu" aria-label="セクション">
+    <a href="/ja/ship">宇宙船</a>
+    <a href="/ja/mission">ミッション</a>
+    <a href="/ja/engines">エンジン</a>
+    <a href="/en/interior">内部</a>
+    <a href="/en/gallery">ギャラリー</a>
+    <a href="/en/model">3Dプリントする</a>
+  </nav>
+  <div class="tam" role="group" aria-label="言語と文字サイズ">
+    <details class="idiomas"><summary class="idioma" aria-label="言語を選択 · 日本語">JA</summary><ul><li><a href="/" hreflang="es" lang="es-MX" data-idioma="es">Español</a></li><li><a href="/en/" hreflang="en" lang="en" data-idioma="en">English</a></li><li><a href="/pt/" hreflang="pt" lang="pt-BR" data-idioma="pt">Português</a></li><li><a href="/fr/" hreflang="fr" lang="fr" data-idioma="fr">Français</a></li><li><a href="/de/" hreflang="de" lang="de" data-idioma="de">Deutsch</a></li><li><a href="/ja/" hreflang="ja" lang="ja" data-idioma="ja" aria-current="true">日本語</a></li><li><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans" data-idioma="zh">简体中文</a></li></ul></details>
+    <button type="button" data-tam="-1" aria-label="文字を小さく">A−</button>
+    <button type="button" data-tam="1" aria-label="文字を大きく">A+</button>
+  </div>
+</header>
+<!--/barra-->
+
+<main id="inicio">
+
+<!-- RLR · portada -->
+<section class="portada">
+  <picture>
+    <source type="image/webp" srcset="/img/portada-960.webp 960w, /img/portada-1600.webp 1600w, /img/portada-2560.webp 2560w" sizes="100vw">
+    <img width="1600" height="900" src="/img/portada-1600.webp" alt="低軌道上のAURELIA-300：地球の青い輪郭の上に白い全翼機、火星は赤い点として見える" fetchpriority="high">
+  </picture>
+  <div class="portada-texto">
+    <p class="ceja">惑星間全翼機 · 乗客300名</p>
+    <h1>AURELIA-300</h1>
+    <p class="entrada">地球から火星まで、両惑星が接近する時期なら1&nbsp;gで2日。</p>
+    <div class="acciones">
+      <a class="boton" href="#trailer">予告編を見る</a>
+      <a class="boton sec" href="/ja/ship#visor">3Dで探索する</a>
+      <a class="boton sec" href="/en/model">3Dプリントする</a>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · tráiler -->
+<section id="trailer" class="seccion oscura trailer">
+  <div class="ancho">
+    <p class="ceja">予告編 · 72秒</p>
+    <h2>滑走路から火星までの7つの場面</h2>
+    <div class="trailer-video">
+      <video data-trailer controls playsinline preload="none" poster="/video/aurelia-trailer-ja.jpg" width="1920" height="1080" aria-label="AURELIA-300の予告編：離陸、加速、大気圏離脱、1 gでの巡航、火星到着、降下、滑走路への着陸">
+        <source src="/video/aurelia-trailer-ja.mp4?v=3" type="video/mp4">
+      </video>
+    </div>
+    <ol class="momentos" aria-label="予告編の場面へ移動する">
+      <li><button type="button" data-t="6.6"><b>1</b>滑走路から離陸</button></li>
+      <li><button type="button" data-t="12.7"><b>2</b>加速</button></li>
+      <li><button type="button" data-t="20.1"><b>3</b>大気圏を離脱</button></li>
+      <li><button type="button" data-t="31.7"><b>4</b>1&nbsp;gで加速</button></li>
+      <li><button type="button" data-t="46.6"><b>5</b>火星に到着</button></li>
+      <li><button type="button" data-t="56.0"><b>6</b>降下</button></li>
+      <li><button type="button" data-t="60.4"><b>7</b>滑走路に着陸</button></li>
+    </ol>
+    <p class="chico">宇宙船が登場する場面はすべて、3Dモデルを使って1コマずつ制作したアニメーションです。地上の機体、着陸装置を格納しながらの離陸、マッハ5.5での飛行、軌道上でウィングレットが水平になる様子、核融合エンジンの点火、巡航、火星到着、大気圏突入、着陸を描いています。船内の映像は、本サイトのレンダリング画像にカメラの動きを加えたものです。音楽と音響はオリジナルです。 <a data-descarga-trailer href="/video/aurelia-trailer-ja.mp4?v=3" download="AURELIA-300 · Tráiler · 2026-12-13 15h44.mp4">予告編をダウンロード（MP4、1080p、24 MB）</a></p>
+  </div>
+</section>
+
+<!-- RLR · concepto -->
+<section id="concepto" class="seccion">
+  <div class="ancho">
+    <p class="ceja">コンセプトと設計思想</p>
+    <h2 class="grande">宇宙には空気がないので、「空気力学的」という言葉の意味も変わります。</h2>
+    <div class="dos">
+      <p class="lede">AURELIA-300は、全長<b>120 m</b>の全翼機です。左右の縁が弧を描いて先端で交わる、矢じりのような形をしています。地球と火星が接近する時期に、<b>乗客300人</b>と<b>乗組員41人</b>を地球から火星まで約2日で運ぶ設計です。4基の空気吸込式エンジンで滑走路から離陸し、2基の核融合エンジンを使って1&nbsp;gで巡航します。</p>
+      <p>この宇宙船には女性の名前が付けられています。Aureliaは、ラテン語で「金」を意味する<i>aurum</i>に由来します。機体の細部に使われている金色が、この宇宙船を際立たせています。Aureliaは短く、明るく、どの言語でも響きのよい名前です。飛行機のような形にしたのは、見た目のためではありません。実用上の理由が4つあります。</p>
+    </div>
+    <ol class="razones">
+      <li><h3>惑星間塵</h3><p>質量1ミリグラムの塵が875 km/sで衝突するときのエネルギーは約380 kJです。これはTNT火薬90 gの爆発に相当します。機首を鋭くとがらせ、前面投影面積を最小限に抑えると、衝突する粒の数が減ります。真空中では、針のような形そのものが装甲の役割を果たします。</p></li>
+      <li><h3>出発地にも到着地にも大気がある</h3><p>地球には濃い大気があり、火星には薄い大気があります（地球の約1%）。揚力体なら、滑走路からの離陸や滑空が可能です。空気抵抗を利用すれば、エネルギーを消費せずに減速できます。</p></li>
+      <li><h3>滑空できるプランB</h3><p>帰還時に核融合エンジンが故障しても、宇宙船は滑空し、飛行機のように地球に着陸できます。ロケット型の宇宙船にはできません。</p></li>
+      <li><h3>宇宙でも翼は働く</h3><p>翼の上面は、エンジンの熱を放出するラジエーターです。翼面積が大きいほど冷却能力が高まります。翼では形と機能が一体になっています。</p></li>
+    </ol>
+    <aside class="nota">
+      <h3>なぜ6人ではなく300人なのか</h3>
+      <p>旅が数か月ではなく数日で済むなら、最も費用がかかるのは食料ではなく宇宙船です。300人乗りなら、その費用を6人乗りの50倍の座席数で割ることができます。6人なら探検隊ですが、300人なら商業路線です。</p>
+    </aside>
+  </div>
+</section>
+
+<!-- RLR · recorrido -->
+<section id="recorrido" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">宇宙船を見学する</p>
+    <h2>プロジェクト全体をページごとに</h2>
+    <ul class="recorrido">
+      <li><a class="ruta" href="/ja/ship"><img width="640" height="360" src="/img/heroe-960.webp" alt="" loading="lazy"><span class="ceja">宇宙船</span><b>ひと続きの一体構造</b><span class="ruta-txt">形状、素材、色、そして回転させたりエンジンを始動させたりできる3Dモデル。</span></a></li>
+      <li><a class="ruta" href="/ja/mission"><img width="640" height="360" src="/img/marte-960.webp" alt="" loading="lazy"><span class="ceja">ミッション</span><b>1&nbsp;gで2日間</b><span class="ruta-txt">航程の前半は加速し、後半は減速します。旅にかかる時間を計算してみましょう。</span></a></li>
+      <li><a class="ruta" href="/ja/engines"><img width="640" height="360" src="/img/motor-pista-960.webp" alt="" loading="lazy"><span class="ceja">エンジン</span><b>近くでは空気、遠くでは核融合</b><span class="ruta-txt">空気吸込式エンジン4基、核融合エンジン2基、火星の滑走路に着陸するためのロケット6基。</span></a></li>
+      <li><a class="ruta" href="/en/interior"><img width="640" height="360" src="/img/interior-santuario-960.webp" alt="" loading="lazy"><span class="ceja">内部</span><b>翼の内部に22層</b><span class="ruta-txt">デッキ、乗客の旅、84時間の過ごし方。</span></a></li>
+      <li><a class="ruta" href="/en/on-board"><img width="640" height="360" src="/img/interior-comedor-960.webp" alt="" loading="lazy"><span class="ceja">船内</span><b>食事、健康管理、安全</b><span class="ruta-txt">意思決定の中枢、新鮮な食材を使った食事、医療、バックアップ体制。</span></a></li>
+      <li><a class="ruta" href="/en/gallery"><img width="640" height="360" src="/img/noche-960.webp" alt="" loading="lazy"><span class="ceja">ギャラリー</span><b>写真のようにリアルなレンダリング画像</b><span class="ruta-txt">宇宙船の外観を大きく表示し、高解像度でダウンロードできます。</span></a></li>
+    </ul>
+    <p class="acciones"><a class="boton sec" href="/en/engine">エンジン詳解</a> <a class="boton sec" href="/en/inside">船内へ：20シーン</a> <a class="boton sec" href="/en/model">3Dプリントする</a></p>
+  </div>
+</section>
+
+<!--siguiente-->
+<nav class="siguiente" aria-label="続きを読む">
+  <div class="ancho">
+    <a class="sig" href="/ja/ship"><span>次へ →</span><b>宇宙船</b></a>
+  </div>
+</nav>
+<!--/siguiente-->
+
+</main>
+
+<!--pie-->
+<footer class="pie">
+  <div class="ancho">
+    <div class="pie-marca"><img src="/emblema.svg" alt="" width="40" height="40"><div><b>AURELIA-300</b><span>地球と火星を結ぶ惑星間航空機 · 概念設計、2026年12月</span></div></div>
+    <nav class="pie-mapa" aria-label="サイトマップ">
+      <div><h2>宇宙船</h2><ul><li><a href="/ja/ship">宇宙船</a></li><li><a href="/ja/ship#visor">3Dビューアー</a></li><li><a href="/en/gallery">ギャラリー</a></li><li><a href="/en/inside">船内へ · 20シーン</a></li></ul></div>
+      <div><h2>旅</h2><ul><li><a href="/ja/#trailer">予告編</a></li><li><a href="/ja/mission">ミッション</a></li><li><a href="/ja/engines">エンジン</a></li><li><a href="/en/engine">エンジン詳解</a></li><li><a href="/en/heart">心臓部 · 1 gエンジン</a></li><li><a href="/en/when">いつ実現するのか</a></li></ul></div>
+      <div><h2>船内</h2><ul><li><a href="/en/interior">内部</a></li><li><a href="/en/interior#ritmo">84時間</a></li><li><a href="/en/on-board">船内</a></li><li><a href="/en/on-board#cuidado">健康とケア</a></li></ul></div>
+      <div><h2>もっと見る</h2><ul><li><a href="/en/model">3Dプリントする</a></li><li><a href="/en/notes">メモとプロンプト</a></li><li><a href="/en/faq">よくある質問</a></li><li><a href="/AURELIA-300-ja.pdf" download="AURELIA-300 · 地球と火星を結ぶ惑星間航空機 · 2026-12-06 (日本語).pdf">元の文書の翻訳版（PDF · 0.4 MB）</a></li><li class="pie-idiomas"><a href="/" hreflang="es" lang="es-MX" data-idioma="es">Español</a> · <a href="/en/" hreflang="en" lang="en" data-idioma="en">English</a> · <a href="/pt/" hreflang="pt" lang="pt-BR" data-idioma="pt">Português</a> · <a href="/fr/" hreflang="fr" lang="fr" data-idioma="fr">Français</a> · <a href="/de/" hreflang="de" lang="de" data-idioma="de">Deutsch</a> · <a href="/zh/" hreflang="zh-Hans" lang="zh-Hans" data-idioma="zh">简体中文</a></li></ul></div>
+    </nav>
+    <p class="pie-creditos">Ricardo López Reyeroによるプロジェクト。地球と火星のテクスチャ：NASA。書体：Jost（SIL Open Font License）。 · <a href="https://capitaltorreon.com">capitaltorreon.com</a></p>
+  </div>
+</footer>
+<!--/pie-->
+
+<script src="/sitio.js" defer></script>
+<div data-login-ct style="position:fixed;top:12px;right:12px;z-index:9999"></div>
+<script src="https://login.capitaltorreon.com/login.js" defer></script>
+</body>
+</html>
+<!-- RLR · Ricardo López Reyero -->

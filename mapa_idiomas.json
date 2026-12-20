@@ -1,19 +1,130 @@
 {
  "_autor": "Ricardo López Reyero",
- "es_en": {
-  "/": "/en/",
-  "/nave": "/en/ship",
-  "/mision": "/en/mission",
-  "/motores": "/en/engines",
-  "/motor": "/en/engine",
-  "/corazon": "/en/heart",
-  "/cuando": "/en/when",
-  "/interior": "/en/interior",
-  "/a-bordo": "/en/on-board",
-  "/galeria": "/en/gallery",
-  "/renders": "/en/inside",
-  "/maqueta": "/en/model",
-  "/notas": "/en/notes",
-  "/preguntas": "/en/faq"
+ "idiomas": {
+  "es": "es-MX",
+  "en": "en",
+  "pt": "pt-BR",
+  "fr": "fr",
+  "de": "de",
+  "ja": "ja",
+  "zh": "zh-Hans"
+ },
+ "paginas": {
+  "inicio": {
+   "es": "/",
+   "en": "/en/",
+   "pt": "/pt/",
+   "fr": "/fr/",
+   "de": "/de/",
+   "ja": "/ja/",
+   "zh": "/zh/"
+  },
+  "nave": {
+   "es": "/nave",
+   "en": "/en/ship",
+   "pt": "/pt/nave",
+   "fr": "/fr/vaisseau",
+   "de": "/de/schiff",
+   "ja": "/ja/ship",
+   "zh": "/zh/ship"
+  },
+  "mision": {
+   "es": "/mision",
+   "en": "/en/mission",
+   "pt": "/pt/missao",
+   "fr": "/fr/mission",
+   "de": "/de/mission",
+   "ja": "/ja/mission",
+   "zh": "/zh/mission"
+  },
+  "motores": {
+   "es": "/motores",
+   "en": "/en/engines",
+   "pt": "/pt/motores",
+   "fr": "/fr/moteurs",
+   "de": "/de/triebwerke",
+   "ja": "/ja/engines",
+   "zh": "/zh/engines"
+  },
+  "motor": {
+   "es": "/motor",
+   "en": "/en/engine",
+   "pt": "/pt/motor",
+   "fr": "/fr/moteur",
+   "de": "/de/triebwerk",
+   "zh": "/zh/engine"
+  },
+  "corazon": {
+   "es": "/corazon",
+   "en": "/en/heart",
+   "pt": "/pt/coracao",
+   "fr": "/fr/coeur",
+   "de": "/de/herz",
+   "zh": "/zh/heart"
+  },
+  "cuando": {
+   "es": "/cuando",
+   "en": "/en/when",
+   "pt": "/pt/quando",
+   "fr": "/fr/quand",
+   "de": "/de/wann",
+   "zh": "/zh/when"
+  },
+  "interior": {
+   "es": "/interior",
+   "en": "/en/interior",
+   "pt": "/pt/interior",
+   "fr": "/fr/interieur",
+   "de": "/de/innenraum",
+   "zh": "/zh/interior"
+  },
+  "a-bordo": {
+   "es": "/a-bordo",
+   "en": "/en/on-board",
+   "pt": "/pt/a-bordo",
+   "fr": "/fr/a-bord",
+   "de": "/de/an-bord",
+   "zh": "/zh/on-board"
+  },
+  "galeria": {
+   "es": "/galeria",
+   "en": "/en/gallery",
+   "pt": "/pt/galeria",
+   "fr": "/fr/galerie",
+   "de": "/de/galerie",
+   "zh": "/zh/gallery"
+  },
+  "renders": {
+   "es": "/renders",
+   "en": "/en/inside",
+   "pt": "/pt/por-dentro",
+   "fr": "/fr/scenes",
+   "de": "/de/einblicke",
+   "zh": "/zh/inside"
+  },
+  "maqueta": {
+   "es": "/maqueta",
+   "en": "/en/model",
+   "pt": "/pt/maquete",
+   "fr": "/fr/maquette",
+   "de": "/de/modell",
+   "zh": "/zh/model"
+  },
+  "notas": {
+   "es": "/notas",
+   "en": "/en/notes",
+   "pt": "/pt/notas",
+   "fr": "/fr/notes",
+   "de": "/de/notizen",
+   "zh": "/zh/notes"
+  },
+  "preguntas": {
+   "es": "/preguntas",
+   "en": "/en/faq",
+   "pt": "/pt/perguntas",
+   "fr": "/fr/faq",
+   "de": "/de/faq",
+   "zh": "/zh/faq"
+  }
  }
 }

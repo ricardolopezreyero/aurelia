@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<!-- RLR · AURELIA-300 · el motor a fondo · Ricardo López Reyero -->
+<html lang="fr" data-rev="181218">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moteur à fusion : pièces, bilan, feuille de route · AURELIA-300</title>
+<meta name="description" content="Le moteur à fusion pulsée d’AURELIA-300, pièce par pièce : bilan énergétique par impulsion, construction et utilisation. Que reste-t-il à inventer et dans quel ordre ?">
+<meta name="author" content="Ricardo López Reyero">
+<meta name="theme-color" content="#050607">
+<link rel="canonical" href="https://aurelia.capitaltorreon.com/fr/moteur">
+<!--alternos-->
+<link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/motor">
+<link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/engine">
+<link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/motor">
+<link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/moteur">
+<link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/triebwerk">
+<link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/engine">
+<link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/motor">
+<script>window.AURELIA_I18N={" horas":"  heures"," % de la velocidad de la luz":"  % de la vitesse de la lumière","a ":"à  "," por segundo":"  par seconde"," g para ":"  g pour  "," en crucero":"  en croisière"," cerca de la Tierra":"  près de la Terre","Cubierta ":"Pont  ","Copiado":"Copié","Interpretación artística con Midjourney v9":"Interprétation artistique avec Midjourney v9","Plano del modelo 3D":"Plan du modèle 3D","Render del modelo 3D":"Rendu du modèle 3D","Pausa":"Pause","Presentación":"Diaporama","Salir de pantalla completa":"Quitter le plein écran","Pantalla completa":"Plein écran","Presentación: una imagen cada 7 segundos":"Diaporama : une image toutes les 7 secondes","Presentación en pausa":"Diaporama en pause","Liga copiada":"Lien copié","Descargando en alta resolución…":"Téléchargement en haute résolution…","Cargando la nave…":"Chargement du vaisseau…","Preparando el cielo…":"Préparation du ciel…","120 m de largo":"120 m de long","60 m de envergadura":"60 m d’envergure","12 m de espesor":"12 m d’épaisseur","Silenciar":"Couper le son","Activar sonido":"Activer le son","Puliendo los materiales…":"Polissage des matériaux…","Listo":"Prêt","Este navegador no pudo abrir el visor 3D.":"Ce navigateur n’a pas pu ouvrir la visionneuse 3D."};</script>
+<!--/alternos-->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AURELIA-300">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="es_MX">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:url" content="https://aurelia.capitaltorreon.com/fr/moteur">
+<meta property="og:title" content="Moteur à fusion : pièces, bilan, feuille de route · AURELIA-300">
+<meta property="og:description" content="Le moteur à fusion pulsée d’AURELIA-300, pièce par pièce : bilan énergétique par impulsion, construction et utilisation. Que reste-t-il à inventer et dans quel ordre ?">
+<meta property="og:image" content="https://aurelia.capitaltorreon.com/img/tarjeta-motor.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="La queue d’AURELIA-300 de près : les nacelles des moteurs aérobies et les deux anneaux de fusion">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Moteur à fusion : pièces, bilan, feuille de route · AURELIA-300">
+<meta name="twitter:description" content="Le moteur à fusion pulsée d’AURELIA-300, pièce par pièce : bilan énergétique par impulsion, construction et utilisation. Que reste-t-il à inventer et dans quel ordre ?">
+<meta name="twitter:image" content="https://aurelia.capitaltorreon.com/img/tarjeta-motor.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fuentes/Jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" imagesrcset="/img/motor-cerca-960.webp 960w, /img/motor-cerca-1600.webp 1600w, /img/motor-cerca-2400.webp 2400w" imagesizes="100vw">
+<link rel="stylesheet" href="/estilos.css">
+<!--datos-->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://aurelia.capitaltorreon.com/#sitio","url":"https://aurelia.capitaltorreon.com/","name":"AURELIA-300","alternateName":["AURELIA 300","Aurelia-300"],"description":"AURELIA-300, l’aéronef interplanétaire Terre–Mars : un concept de Ricardo López Reyero, publié en sept langues.","inLanguage":["es-MX","en","pt-BR","fr","de","ja","zh-Hans"],"publisher":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"}},{"@type":"Person","@id":"https://aurelia.capitaltorreon.com/#ricardo","name":"Ricardo López Reyero","url":"https://capitaltorreon.com"},{"@type":"ImageObject","@id":"https://aurelia.capitaltorreon.com/fr/moteur#imagen","url":"https://aurelia.capitaltorreon.com/img/tarjeta-motor.jpg","contentUrl":"https://aurelia.capitaltorreon.com/img/tarjeta-motor.jpg","width":1200,"height":630},{"@type":"WebPage","@id":"https://aurelia.capitaltorreon.com/fr/moteur#pagina","url":"https://aurelia.capitaltorreon.com/fr/moteur","name":"Moteur à fusion : pièces, bilan, feuille de route · AURELIA-300","description":"Le moteur à fusion pulsée d’AURELIA-300, pièce par pièce : bilan énergétique par impulsion, construction et utilisation. Que reste-t-il à inventer et dans quel ordre ?","inLanguage":"fr","isPartOf":{"@id":"https://aurelia.capitaltorreon.com/#sitio"},"primaryImageOfPage":{"@id":"https://aurelia.capitaltorreon.com/fr/moteur#imagen"},"image":{"@id":"https://aurelia.capitaltorreon.com/fr/moteur#imagen"},"author":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"},"datePublished":"2026-12-20","dateModified":"2026-12-20","translationOfWork":{"@id":"https://aurelia.capitaltorreon.com/motor#pagina"},"breadcrumb":{"@id":"https://aurelia.capitaltorreon.com/fr/moteur#migas"},"mainEntity":{"@id":"https://aurelia.capitaltorreon.com/fr/moteur#articulo"}},{"@type":"BreadcrumbList","@id":"https://aurelia.capitaltorreon.com/fr/moteur#migas","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://aurelia.capitaltorreon.com/fr/"},{"@type":"ListItem","position":2,"name":"Le moteur en détail","item":"https://aurelia.capitaltorreon.com/fr/moteur"}]},{"@type":"TechArticle","@id":"https://aurelia.capitaltorreon.com/fr/moteur#articulo","headline":"Moteur à fusion : pièces, bilan, feuille de route","description":"Le moteur à fusion pulsée d’AURELIA-300, pièce par pièce : bilan énergétique par impulsion, construction et utilisation. Que reste-t-il à inventer et dans quel ordre ?","inLanguage":"fr","author":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"},"publisher":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"},"datePublished":"2026-12-20","dateModified":"2026-12-20","image":"https://aurelia.capitaltorreon.com/img/tarjeta-motor.jpg","mainEntityOfPage":{"@id":"https://aurelia.capitaltorreon.com/fr/moteur#pagina"},"isPartOf":{"@id":"https://aurelia.capitaltorreon.com/#sitio"},"about":{"@type":"Thing","name":"AURELIA-300"},"translationOfWork":{"@id":"https://aurelia.capitaltorreon.com/motor#articulo"}}]}</script>
+<!--/datos-->
+</head>
+<body>
+
+<!--barra-->
+<header class="barra" data-barra>
+  <a class="marca" href="/fr/" aria-label="AURELIA-300, accueil">
+    <img src="/emblema.svg" alt="" width="28" height="28"><span>AURELIA-300</span>
+  </a>
+  <nav class="menu" aria-label="Sections">
+    <a href="/fr/vaisseau">Le vaisseau</a>
+    <a href="/fr/mission">Mission</a>
+    <a href="/fr/moteurs">Moteurs</a>
+    <a href="/fr/interieur">Intérieur</a>
+    <a href="/fr/galerie">Galerie</a>
+    <a href="/fr/maquette">Imprimez la maquette</a>
+  </nav>
+  <div class="tam" role="group" aria-label="Langue et taille du texte">
+    <details class="idiomas"><summary class="idioma" aria-label="Choisir la langue · Français">FR</summary><ul><li><a href="/motor" hreflang="es" lang="es-MX" data-idioma="es">Español</a></li><li><a href="/en/engine" hreflang="en" lang="en" data-idioma="en">English</a></li><li><a href="/pt/motor" hreflang="pt" lang="pt-BR" data-idioma="pt">Português</a></li><li><a href="/fr/moteur" hreflang="fr" lang="fr" data-idioma="fr" aria-current="true">Français</a></li><li><a href="/de/triebwerk" hreflang="de" lang="de" data-idioma="de">Deutsch</a></li><li><a href="/zh/engine" hreflang="zh-Hans" lang="zh-Hans" data-idioma="zh">简体中文</a></li></ul></details>
+    <button type="button" data-tam="-1" aria-label="Texte plus petit">A−</button>
+    <button type="button" data-tam="1" aria-label="Texte plus grand">A+</button>
+  </div>
+</header>
+<!--/barra-->
+
+<main id="inicio">
+
+<!-- RLR · portada -->
+<section class="portada">
+  <picture>
+    <source type="image/webp" srcset="/img/motor-cerca-960.webp 960w, /img/motor-cerca-1600.webp 1600w, /img/motor-cerca-2400.webp 2400w" sizes="100vw">
+    <img width="1600" height="900" src="/img/motor-cerca-1600.webp" alt="La queue d’AURELIA-300 de près : deux nacelles avec quatre tuyères et les deux anneaux de fusion sur leurs pylônes" fetchpriority="high">
+  </picture>
+  <div class="portada-texto">
+    <p class="ceja">Le moteur en détail</p>
+    <h1>Comment il est construit et utilisé</h1>
+    <p class="entrada">Tout ce dont le moteur a besoin pour fonctionner : le bilan énergétique de chaque impulsion, les caractéristiques chiffrées de chaque pièce, la procédure d’allumage, la réaction du moteur en cas de panne et l’objectif précis à atteindre pour ce qui reste à inventer.</p>
+    <div class="acciones">
+      <a class="boton" href="#cuenta">Commencer par le bilan</a>
+      <a class="boton sec" href="/fr/moteurs">Les moteurs sur la page principale</a>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · resumen -->
+<section id="resumen" class="seccion">
+  <div class="ancho">
+    <p class="ceja">Sur une page</p>
+    <h2>Un moteur à petites explosions, 20 000 par seconde</h2>
+    <div class="dos">
+      <p class="lede chico">AURELIA-300 emporte deux types de moteurs. Quatre moteurs aérobies le font décoller et sortir de l’atmosphère ; deux moteurs à fusion pulsée l’emmènent jusqu’à Mars. Cette page sert de manuel pour les deux types de moteurs. Elle consacre plus de place au moteur à fusion, le plus difficile à réaliser.</p>
+      <p>Chaque moteur à fusion tire des pastilles de combustible de la taille d’un petit pois vers un foyer situé derrière un anneau supraconducteur. Des lasers les allument ; chacune explose avec l’énergie de près d’une tonne de TNT et le champ de l’anneau convertit cette explosion en poussée. En croisière, chaque moteur répète ce cycle 10 000 fois par seconde. <b>Sur le papier, le moteur fournit l’électricité et la poussée nécessaires, mais le bilan thermique ne s’équilibre pas :</b> avec la physique actuelle, le vaisseau recevrait 8 000 fois plus de chaleur qu’il ne peut en évacuer. Plus bas figurent le bilan complet et l’objectif précis qui permettrait de résoudre le problème.</p>
+    </div>
+    <div class="cifras">
+      <div><b>3,7 GJ</b><span class="u">par impulsion en croisière</span><small>892 kg de TNT toutes les 100 microsecondes par moteur</small></div>
+      <div><b>3,050</b><span class="u">millions de pastilles</span><small>sur les 2,1 jours de croisière : 624 t</small></div>
+      <div><b>15</b><span class="u">choses à inventer</span><small>chacune avec son objectif et ce qui existe aujourd’hui</small></div>
+    </div>
+    <ul class="indice">
+      <li><a href="#cuenta">Le bilan d’une impulsion</a></li>
+      <li><a href="#modos">Ce que demande chaque mode</a></li>
+      <li><a href="#piezas">Les douze pièces</a></li>
+      <li><a href="#pulso">100 microsecondes</a></li>
+      <li><a href="#operar">Comment utiliser le moteur</a></li>
+      <li><a href="#fallas">Si une panne survient</a></li>
+      <li><a href="#aire">Le moteur aérobie</a></li>
+      <li><a href="#logistica">Ce dont il a besoin au sol</a></li>
+      <li><a href="#ruta">La feuille de route pour le construire</a></li>
+      <li><a href="#inventar">Ce qu’il faut inventer</a></li>
+      <li><a href="#palancas">Si un objectif n’est pas atteint</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- RLR · la cuenta -->
+<section id="cuenta" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">Le bilan dont tout dépend</p>
+    <h2>Où va l’énergie d’une impulsion</h2>
+    <p class="lede chico">Toute la conception découle de ce bilan. Une impulsion de croisière libère 3,73 gigajoules. Si chaque part de l’énergie a une destination, le moteur fonctionne ; si une seule n’en a pas, il ne fonctionne pas.</p>
+    <div class="corte-svg" data-svg="/img/pulso-energia.svg" aria-live="polite"></div>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>Partie de l’impulsion</th><th>Combien</th><th>Où elle va</th></tr></thead>
+      <tbody>
+        <tr><td>Jet d’échappement</td><td>2,99 GJ · 80 %</td><td>Les noyaux d’hélium et la glace transformée en plasma sont propulsés par le champ de l’anneau. C’est ce qui produit la poussée.</td></tr>
+        <tr><td>Lumière et rayons X</td><td>0,71 GJ · 18,9 %</td><td>Ils partent du foyer dans toutes les directions. 15 % frappent les anneaux et la poupe ; le reste se perd dans l’espace.</td></tr>
+        <tr><td>Récupération</td><td>37 MJ · 1 %</td><td>La bobine convertit cette énergie en électricité pour les lasers de l’impulsion suivante.</td></tr>
+        <tr><td>Neutrons</td><td>3,7 MJ · 0,1 %</td><td>Le bouclier d’ombre les arrête. Leur part est faible, car il s’agit d’une réaction de fusion proton-bore.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="dos">
+      <div>
+        <h3>Le bilan électrique est excédentaire</h3>
+        <p>Pour allumer la pastille, les lasers fournissent 3,73 MJ d’énergie lumineuse au foyer. C’est un millième de l’énergie de l’impulsion : le gain visé est de 1 000. Avec des lasers qui convertissent 25 % de l’électricité en lumière, il faut prélever 14,9 MJ sur les condensateurs. La bobine restitue 37 MJ, dont 33,6 MJ atteignent les condensateurs. C’est plus du double du nécessaire. En réalité, il suffirait de prélever 0,44 % de l’énergie de chaque impulsion ; le reste resterait dans le jet d’échappement.</p>
+        <p class="chico">Avec les deux moteurs, cela représente 75 GW de lumière laser, 298 GW prélevés sur le réseau interne et 373 GW en excédent. Le vaisseau produit sa propre électricité tant que le moteur est allumé.</p>
+      </div>
+      <div>
+        <h3>Le bilan thermique ne s’équilibre pas</h3>
+        <p>Chaque seconde, avec les deux moteurs en croisière, le vaisseau reçoit 2 115 GW sous forme de lumière et de rayons X. S’y ajoutent les pertes des lasers, soit 224 GW, et celles de la bobine, soit 75 GW. Cela fait <b>2 414 GW</b>. Les radiateurs évacuent 0,3 GW. <b>C’est 8 072 fois trop.</b></p>
+        <p>Pour que les radiateurs suffisent, deux conditions doivent être remplies à la fois : la lumière qui s’échappe du foyer vers le vaisseau doit représenter au plus <b>13 parties par million</b> de l’énergie de l’impulsion, contre 19 % aujourd’hui, et le gain de la pastille doit atteindre <b>1,5 million</b>, à moins que les pertes des lasers ne diminuent considérablement. On est encore loin de remplir l’une ou l’autre de ces conditions. C’est l’invention numéro un de cette liste. Voici à quoi ressemblerait le moteur si l’on y parvenait, avec toutes les hypothèses retenues : <a href="/fr/coeur">Le cœur</a>.</p>
+      </div>
+    </div>
+    <p class="chico">Objectifs de conception retenus : gain de la pastille de 1 000 · rendement électro-optique du laser de 25 % · récupération par la bobine de 1 % de l’énergie de l’impulsion, dont 90 % parviennent aux condensateurs · le vaisseau reçoit 15 % de la lumière du foyer · jusqu’à 10 MW/m² sur la face de l’anneau · radiateurs de 299 MW à 1 250 K sur 2 400 m² de l’extrados.</p>
+  </div>
+</section>
+
+<!-- RLR · modos -->
+<section id="modos" class="seccion">
+  <div class="ancho">
+    <p class="ceja">Ce que demande chaque mode</p>
+    <h2>Un moteur, trois manières de l’utiliser</h2>
+    <p class="lede chico">La puissance, la cadence des impulsions et la taille de la pastille varient selon la phase du voyage. Le réglage se fait en faisant varier la quantité de glace : plus de glace donne plus de poussée et un jet plus lent ; moins de glace, un jet très rapide qui consomme très peu de propergol.</p>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th></th><th>Départ</th><th>Transfert</th><th>Croisière</th></tr></thead>
+      <tbody>
+        <tr><td>Objectif</td><td>De 119 km à l’orbite, au-dessus de l’océan</td><td>De l’orbite au quai à 100 000 km</td><td>Du quai à Mars</td></tr>
+        <tr><td>Accélération</td><td>1,2 g</td><td>0,3 g</td><td>1 g</td></tr>
+        <tr><td>Durée</td><td>8 min</td><td>3,2 h</td><td>2,1 jours</td></tr>
+        <tr><td>Vitesse du jet</td><td>200 km/s</td><td>1 000 km/s</td><td>5 400 km/s</td></tr>
+        <tr><td>Puissance du jet des deux moteurs réunis</td><td>1,7 TW</td><td>2,1 TW</td><td>60 → 43 TW</td></tr>
+        <tr><td>Poussée des deux moteurs réunis</td><td>17,1 MN</td><td>4,2 MN</td><td>22,1 MN</td></tr>
+        <tr><td>Impulsions par seconde et par moteur</td><td>2,000</td><td>3,000</td><td>10,000</td></tr>
+        <tr><td>Énergie de fusion par impulsion</td><td>0,54 GJ · 128 kg de TNT</td><td>0,43 GJ · 104 kg de TNT</td><td>3,73 GJ · 892 kg de TNT</td></tr>
+        <tr><td>Noyau de chaque pastille</td><td>15 mg</td><td>12 mg</td><td>107 mg</td></tr>
+        <tr><td>Glace de chaque pastille</td><td>21,4 g</td><td>0,68 g</td><td>0,10 g</td></tr>
+        <tr><td>Taille de la pastille</td><td>Ø 35 mm</td><td>Ø 11 mm</td><td>Ø 7,5 mm</td></tr>
+        <tr><td>Pastilles par seconde pour les deux moteurs réunis</td><td>4,000</td><td>6,000</td><td>20,000</td></tr>
+        <tr><td>Masse éjectée par seconde</td><td>85,7 kg</td><td>4,2 kg</td><td>4,1 kg</td></tr>
+        <tr><td>Pastilles sur l’ensemble du tronçon</td><td>1,95 million · 41 t</td><td>69 millions · 47 t</td><td>3 050 millions · 624 t</td></tr>
+        <tr><td>Lumière laser par impulsion</td><td>0,54 MJ</td><td>0,43 MJ</td><td>3,73 MJ</td></tr>
+        <tr><td>Électricité récupérée par impulsion</td><td>5,4 MJ</td><td>4,3 MJ</td><td>37 MJ</td></tr>
+        <tr><td>Quantité de mouvement transmise à l’anneau par impulsion</td><td>4 285 N·s</td><td>694 N·s</td><td>1 105 N·s</td></tr>
+        <tr><td>Espacement entre pastilles en vol</td><td>1 m</td><td>67 cm</td><td>20 cm</td></tr>
+        <tr><td>Charge thermique du vaisseau</td><td>69 GW · 232× la capacité des radiateurs</td><td>84 GW · 282×</td><td>2 414 GW · 8 072×</td></tr>
+        <tr><td>Flux thermique sur la face de l’anneau</td><td>134× la limite</td><td>162×</td><td>4,657×</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="chico">Le noyau ne change presque pas entre le départ et le transfert ; c’est la masse de glace qui passe de 21 grammes à moins d’un gramme. En croisière, le noyau est sept fois plus lourd parce que la puissance est trente fois plus élevée. La pastille de départ pèse plus qu’une balle de ping-pong (2,7 g) : elle est constituée presque entièrement de glace.</p>
+  </div>
+</section>
+
+<!-- RLR · piezas -->
+<section id="piezas" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">Pièce par pièce</p>
+    <h2>Les douze pièces du moteur à fusion</h2>
+    <p class="lede chico">Pour chaque pièce : sa fonction, ses caractéristiques chiffrées, la manière dont elle serait construite et ce qu’il reste à inventer. La barre indique son niveau de maturité, de 1 (idée sur le papier) à 9 (en vol).</p>
+    <div class="corte-svg" data-svg="/img/motor-fusion.svg" aria-live="polite"></div>
+
+    <article class="pieza" id="p-perla">
+      <h3><span class="pz-n">01</span>La pastille</h3>
+      <p>Le combustible, réparti en doses. Un noyau proton-bore entouré de glace. Le noyau fournit l’énergie ; la glace fournit la masse éjectée dans le jet.</p>
+      <div class="pz-grid">
+        <div><h4>Chiffres</h4><ul class="lista">
+          <li>Noyau : 107 mg en croisière, 15 mg au départ.</li>
+          <li>Glace : de 21,4 g à 0,1 g selon le mode.</li>
+          <li>Tolérance sur la masse : ±1 %. Une pastille plus lourde produit une poussée latérale.</li>
+          <li>Par aller-retour : environ 6 200 millions.</li></ul></div>
+        <div><h4>Comment elle est construite</h4><p>Le noyau est en décaborane (B₁₀H₁₄) fabriqué à partir de bore 11 : un solide stable qui réunit déjà l’hydrogène et le bore. Une fine capsule l’enveloppe et maintient la glace en place. Les noyaux sont fabriqués au sol et conditionnés par milliers dans des cartouches scellées ; la glace est ajoutée à bord, juste avant le tir.</p></div>
+        <div><h4>Ce qu’il reste à inventer</h4><p>Une pastille qui s’allume. Aucune pastille proton-bore n’a jamais été allumée. Il faut concevoir une pastille capable d’atteindre un gain de 1 000 à des températures environ dix fois plus élevées que celles requises pour le combustible deutérium-tritium.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:1"><i aria-hidden="true"></i>Maturité 1 sur 9</p>
+    </article>
+
+    <article class="pieza" id="p-fabrica">
+      <h3><span class="pz-n">02</span>L’usine de pastilles</h3>
+      <p>Elle prélève les noyaux dans les cartouches, les recouvre d’une couche de glace dont l’épaisseur correspond exactement au mode de vol, puis mesure les pastilles avant de les envoyer au canon.</p>
+      <div class="pz-grid">
+        <div><h4>Chiffres</h4><ul class="lista">
+          <li>20 000 pastilles par seconde en croisière, 10 000 par moteur.</li>
+          <li>2 kg de glace par seconde : il faut une puissance frigorifique de 1,3 MW.</li>
+          <li>Au départ, il faudrait produire 86 kg de glace par seconde, avec une puissance frigorifique de 57 MW.</li></ul></div>
+        <div><h4>Comment elle est construite</h4><p>Des moules rotatifs à −40 °C congèlent l’eau sur chaque noyau. Chaque pastille est pesée et celles dont la masse sort de la tolérance de ±1 % sont automatiquement écartées. <b>Les pastilles de départ et de transfert sont fabriquées au sol :</b> 71 millions, en cartouches réfrigérées. Ainsi, l’usine de bord ne fonctionne qu’en croisière, avec l’eau du quai.</p></div>
+        <div><h4>Ce qu’il reste à inventer</h4><p>La cadence. Dans les laboratoires de fusion, les pastilles sont fabriquées à la main, à raison de quelques-unes par jour ; les projets de centrales électriques en prévoient environ 10 par seconde. Ici, il en faut 20 000 : environ 2 000 fois plus.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:2"><i aria-hidden="true"></i>Maturité 2 sur 9</p>
+    </article>
+
+    <article class="pieza" id="p-canon">
+      <h3><span class="pz-n">03</span>Le canon à pastilles</h3>
+      <p>Un rail électromagnétique qui lance chaque pastille vers le foyer avec une précision d’une fraction de millimètre.</p>
+      <div class="pz-grid">
+        <div><h4>Chiffres</h4><ul class="lista">
+          <li>10 000 tirs par seconde par moteur, à 2 km/s.</li>
+          <li>Arrivée au foyer avec une erreur de ±20 micromètres.</li>
+          <li>Quand une pastille explose, la suivante est à 20 cm.</li></ul></div>
+        <div><h4>Comment elle est construite</h4><p>Des bobines en série propulsent un sabot léger qui se détache avant la sortie du canon. Des capteurs optiques suivent chaque pastille en vol et ajustent l’instant du tir laser, pas la trajectoire de la pastille. La pastille suivante reste dans un tube blindé jusqu’au dernier instant, afin que l’éclair de la précédente ne l’atteigne pas.</p></div>
+        <div><h4>Ce qu’il reste à inventer</h4><p>Les injecteurs d’essai lancent quelques pastilles par seconde à environ 400 m/s. Il faut multiplier la cadence par 10 000 et la vitesse par 5. La pastille doit aussi résister au passage à 20 cm d’une explosion : une raison de plus pour que les rayons X restent confinés au foyer.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:2"><i aria-hidden="true"></i>Maturité 2 sur 9</p>
+    </article>
+
+    <article class="pieza" id="p-laser">
+      <h3><span class="pz-n">04</span>Les lasers</h3>
+      <p>Ils allument la pastille. Ils compriment et chauffent le noyau en quelques milliardièmes de seconde.</p>
+      <div class="pz-grid">
+        <div><h4>Chiffres</h4><ul class="lista">
+          <li>3,73 MJ de lumière par impulsion en croisière ; 0,54 MJ au départ.</li>
+          <li>75 GW de lumière avec les deux moteurs, 298 GW prélevés sur le réseau interne.</li>
+          <li>Rendement électro-optique : 25 %.</li>
+          <li>Chaleur dissipée : 224 GW.</li></ul></div>
+        <div><h4>Comment elle est construite</h4><p>Lasers à solide pompés par diodes, constitués de modules identiques qui se remplacent comme des cartouches. Huit faisceaux par anneau. L’énergie provient de condensateurs rechargés par la bobine de récupération ; la première impulsion est déclenchée grâce à une batterie de condensateurs de démarrage chargée sur le réseau du vaisseau.</p></div>
+        <div><h4>Ce qu’il reste à inventer</h4><p>Trois choses à la fois. Énergie : le plus grand laser du monde délivre environ 2 MJ, mais ne tire que quelques fois par jour. Cadence : les lasers pompés par diodes atteignent 10 tirs par seconde à environ 100 J par tir. Rendement : aujourd’hui, de 10 % à 20 % en laboratoire. Il reste à multiplier la cadence par environ 1 000, l’énergie par tir par 10 000 et le rendement par deux.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:2"><i aria-hidden="true"></i>Maturité 2 sur 9</p>
+    </article>
+
+    <article class="pieza" id="p-optica">
+      <h3><span class="pz-n">05</span>Les optiques finales</h3>
+      <p>Les dernières pièces que rencontre la lumière avant d’atteindre le foyer. Ce sont les plus sollicitées : elles font directement face à chaque explosion.</p>
+      <div class="pz-grid">
+        <div><h4>Chiffres</h4><ul class="lista">
+          <li>Huit par anneau, pointées vers le foyer.</li>
+          <li>Environ 1 500 millions d’explosions par moteur à chaque croisière.</li></ul></div>
+        <div><h4>Comment elle est construite</h4><p>Elles ne peuvent pas être en verre : les neutrons l’assombriraient. Ce sont des miroirs métalliques qui reçoivent la lumière sous incidence rasante, comme ceux que l’on conçoit pour les centrales à fusion par laser. Un obturateur ne s’ouvre qu’au passage de l’impulsion. Les optiques sont remplacées à chaque escale, comme les plaquettes de frein d’une voiture.</p></div>
+        <div><h4>Ce qu’il reste à inventer</h4><p>Un miroir qui conserve sa précision de pointage après un milliard d’expositions aux rayons X, aux neutrons et aux débris de plasma. Ses éléments ont été testés séparément en laboratoire, mais pas l’ensemble.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:2"><i aria-hidden="true"></i>Maturité 2 sur 9</p>
+    </article>
+
+    <article class="pieza" id="p-anillo">
+      <h3><span class="pz-n">06</span>L’anneau supraconducteur</h3>
+      <p>Le cœur. Son champ forme la coupe magnétique qui reçoit l’explosion et la renvoie vers l’arrière. C’est la tuyère, et elle ne s’use pas.</p>
+      <div class="pz-grid">
+        <div><h4>Chiffres</h4><ul class="lista">
+          <li>20 teslas, 4,6 m de diamètre, tube de 0,84 m d’épaisseur.</li>
+          <li>Le champ exerce sur l’anneau une pression de 159 MPa, soit environ 1 600 atmosphères, qui tend à le dilater.</li>
+          <li>Il stocke environ 2,6 GJ d’énergie magnétique.</li>
+          <li>Il reçoit une impulsion mécanique de 1 105 N·s, 10 000 fois par seconde.</li>
+          <li>Le foyer se trouve à 3,5 m du tube.</li></ul></div>
+        <div><h4>Comment elle est construite</h4><p>Un ruban supraconducteur en oxyde de terres rares, identique à celui des aimants que le MIT et CFS ont testés à 20 T en 2021, est enroulé sur un tube en acier à haute résistance et refroidi à 20 K à l’hélium. L’anneau fonctionne en mode persistant : il est chargé une fois au sol et n’a besoin d’aucun apport de courant extérieur. À l’extérieur, un blindage en tungstène fait face au foyer.</p></div>
+        <div><h4>Ce qu’il reste à inventer</h4><p>Un anneau ouvert de cette taille qui résiste à la fatigue provoquée par un milliard de chocs par voyage. Il faut aussi compter avec les neutrons : à chaque voyage, l’anneau en reçoit 9 × 10²¹ par cm² ; les rubans actuels perdent leur supraconductivité à environ 3 × 10¹⁸. Il lui faut un bouclier propre à réduire cette exposition d’un facteur d’environ 3 000, ou un nouveau supraconducteur.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:3"><i aria-hidden="true"></i>Maturité 3 sur 9</p>
+    </article>
+
+    <article class="pieza" id="p-copa">
+      <h3><span class="pz-n">07</span>La coupe magnétique</h3>
+      <p>Ce n’est pas une pièce, c’est le champ de l’anneau. Le plasma de la pastille le comprime, rebondit et ressort par l’arrière.</p>
+      <div class="pz-grid">
+        <div><h4>Chiffres</h4><ul class="lista">
+          <li>80 % de l’énergie de l’impulsion finit dans le jet.</li>
+          <li>Le plasma sort à 5 400 km/s en croisière.</li></ul></div>
+        <div><h4>Comment elle est construite</h4><p>L’anneau détermine la forme du champ ; les lignes de champ de la page principale sont calculées, pas dessinées. Le réglage fin se fait en déplaçant le foyer de quelques millimètres : on peut orienter la poussée pour diriger le vaisseau sans pièces mobiles.</p></div>
+        <div><h4>Ce qu’il reste à inventer</h4><p>Faire en sorte que le plasma se détache du champ. Les lignes de champ se referment sur elles-mêmes, et un plasma qui les suivrait reviendrait vers le vaisseau. Le détachement a été observé lors d’expériences à petite échelle sur des tuyères magnétiques ; il n’a pas été testé à cette échelle.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:2"><i aria-hidden="true"></i>Maturité 2 sur 9</p>
+    </article>
+
+    <article class="pieza" id="p-bobina">
+      <h3><span class="pz-n">08</span>La bobine de récupération</h3>
+      <p>Le plasma, en comprimant le champ, induit un courant dans une bobine. Ce courant recharge les lasers pour l’impulsion suivante.</p>
+      <div class="pz-grid">
+        <div><h4>Chiffres</h4><ul class="lista">
+          <li>Conçue pour récupérer 1 % de l’énergie de l’impulsion : 37 MJ.</li>
+          <li>Il faut 0,44 % pour boucler le bilan électrique.</li>
+          <li>90 % de ce qu’elle reçoit arrive aux condensateurs.</li></ul></div>
+        <div><h4>Comment elle est construite</h4><p>Une bobine de cuivre refroidie entoure l’anneau sans le toucher. Des interrupteurs à semi-conducteurs ne la connectent que pendant la détente du plasma. Son réglage détermine la quantité d’énergie prélevée : chaque mégajoule supplémentaire, c’est un mégajoule de moins dans le jet et un peu plus de chaleur.</p></div>
+        <div><h4>Ce qu’il reste à inventer</h4><p>Échelle et cadence. La conversion directe du plasma en électricité a été testée dans de petites machines pulsées. Ici, c’est 37 MJ, 10 000 fois par seconde.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:3"><i aria-hidden="true"></i>Maturité 3 sur 9</p>
+    </article>
+
+    <article class="pieza" id="p-escudo">
+      <h3><span class="pz-n">09</span>Le bouclier d’ombre</h3>
+      <p>Un bouclier en forme de coin à la poupe, entre le foyer et les occupants du vaisseau. Tout ce qui se trouve devant lui reste dans son ombre.</p>
+      <div class="pz-grid">
+        <div><h4>Chiffres</h4><ul class="lista">
+          <li>Sans bouclier, à 20 m du foyer, la dose serait mortelle en quelques microsecondes.</li>
+          <li>Il faut la diviser par environ 10¹⁴ pour rester à 1 mSv par voyage.</li>
+          <li>Avec de l’eau seule : 3,2 m. Avec du tungstène, du carbure de bore et de l’eau : 2 m.</li></ul></div>
+        <div><h4>Comment elle est construite</h4><p>Plusieurs couches : du tungstène pour ralentir les neutrons rapides et atténuer les rayons gamma, du carbure de bore pour capturer les neutrons lents, et l’eau du vaisseau, qui entoure déjà les ponts. Ces principes physiques sont connus grâce aux réacteurs et aux projets de vaisseaux à propulsion nucléaire des années soixante.</p></div>
+        <div><h4>Ce qu’il reste à inventer</h4><p>Rien de nouveau ; il reste à le construire à cette échelle et à mesurer son efficacité avec un véritable moteur derrière lui.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:4"><i aria-hidden="true"></i>Maturité 4 sur 9</p>
+    </article>
+
+    <article class="pieza" id="p-radiador">
+      <h3><span class="pz-n">10</span>Les radiateurs</h3>
+      <p>L’extrados du vaisseau. Dans l’espace, il n’y a pas d’air : la chaleur ne s’évacue que sous forme de rayonnement infrarouge.</p>
+      <div class="pz-grid">
+        <div><h4>Chiffres</h4><ul class="lista">
+          <li>299 MW à 1 250 K sur 2 400 m².</li>
+          <li>Pour évacuer la chaleur prévue en croisière avec les techniques actuelles, il faudrait 19 km², soit environ 2 700 terrains de football.</li></ul></div>
+        <div><h4>Comment elle est construite</h4><p>Des panneaux en carbone-carbone parcourus de canaux où circule un métal liquide. Celui-ci recueille la chaleur des lasers, de la bobine et du blindage et la transporte jusqu’à l’extrados. Les panneaux sont divisés en segments indépendants : si l’un d’eux est percé, il est isolé et le moteur réduit sa puissance en fonction de la capacité de refroidissement restante.</p></div>
+        <div><h4>Ce qu’il reste à inventer</h4><p>La Station spatiale rejette environ 0,07 MW à environ 300 K. Ici, c’est 4 000 fois plus, à plus de 1 000 °C. Et même cela ne suffit pas : le radiateur ne sert que si le foyer cesse de chauffer le vaisseau.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:3"><i aria-hidden="true"></i>Maturité 3 sur 9</p>
+    </article>
+
+    <article class="pieza" id="p-pilones">
+      <h3><span class="pz-n">11</span>Pylônes et amortisseurs</h3>
+      <p>Ils transmettent la poussée de l’anneau à la structure. Trois pylônes en titane par anneau.</p>
+      <div class="pz-grid">
+        <div><h4>Chiffres</h4><ul class="lista">
+          <li>11 MN de poussée moyenne par moteur en croisière.</li>
+          <li>10 000 chocs par seconde ; au départ, 2 000 chocs par seconde, 4 fois plus forts.</li></ul></div>
+        <div><h4>Comment elle est construite</h4><p>À cette cadence, les chocs se perçoivent comme un bourdonnement. La masse de l’anneau les atténue et des amortisseurs accordés éliminent les fréquences qui feraient vibrer l’aile. Quand la cadence change d’un mode à l’autre, on franchit rapidement les fréquences dangereuses.</p></div>
+        <div><h4>Ce qu’il reste à inventer</h4><p>Pas de physique nouvelle : de l’ingénierie des vibrations et de la fatigue, avec de longs essais au sol.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:4"><i aria-hidden="true"></i>Maturité 4 sur 9</p>
+    </article>
+
+    <article class="pieza" id="p-control">
+      <h3><span class="pz-n">12</span>Le cerveau du moteur</h3>
+      <p>Le système qui décide de chaque impulsion : quand tirer, quelle quantité de glace ajouter, dans quelle direction pousser et quand ne pas tirer.</p>
+      <div class="pz-grid">
+        <div><h4>Chiffres</h4><ul class="lista">
+          <li>La pastille parcourt 20 micromètres en 10 nanosecondes : c’est la fenêtre de tir.</li>
+          <li>20 000 décisions par seconde.</li></ul></div>
+        <div><h4>Comment elle est construite</h4><p>Un système électronique dédié à proximité de chaque anneau, avec trois voies qui prennent les décisions par vote. Si la pastille n’arrive pas à l’endroit prévu, le laser ne tire pas et la pastille poursuit sa course. Le système répartit la poussée entre les deux moteurs pour faire tourner le vaisseau, mesure chaque impulsion et suit l’évolution de la fatigue de l’anneau et des optiques.</p></div>
+        <div><h4>Ce qu’il reste à inventer</h4><p>Peu de choses sur le fond : on sait déjà synchroniser des lasers à la nanoseconde près. La nouveauté, c’est de le faire avec de vraies pastilles, à cette cadence et à proximité immédiate du rayonnement du foyer.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:4"><i aria-hidden="true"></i>Maturité 4 sur 9</p>
+    </article>
+  </div>
+</section>
+
+<!-- RLR · ciclo del pulso -->
+<section id="pulso" class="seccion">
+  <div class="ancho">
+    <p class="ceja">100 microsecondes</p>
+    <h2>Ce qui se passe entre une impulsion et la suivante</h2>
+    <p class="lede chico">En croisière, chaque moteur répète ce cycle 10 000 fois par seconde, pendant deux jours.</p>
+    <div class="corte-svg" data-svg="/img/pulso-ciclo.svg" aria-live="polite"></div>
+    <ol class="leyenda">
+      <li><b>La pastille arrive.</b> Elle sort du canon à 2 km/s. Les capteurs la détectent sur les derniers centimètres de sa trajectoire et calculent sa position future.</li>
+      <li><b>Les lasers tirent.</b> Huit faisceaux, en quelques nanosecondes, dans la fenêtre de 10 ns que laisse la pastille.</li>
+      <li><b>Allumage.</b> Le noyau est comprimé et atteint la température de fusion proton-bore. Il libère 3,73 GJ.</li>
+      <li><b>La coupe magnétique.</b> Le plasma pousse le champ contre l’anneau en quelques microsecondes ; l’anneau encaisse le choc et le vaisseau avance.</li>
+      <li><b>La bobine récupère l’énergie.</b> Le champ comprimé induit un courant ; les condensateurs se rechargent.</li>
+      <li><b>Le plasma sort.</b> Il se détache du champ et part vers l’arrière à 5 400 km/s.</li>
+      <li><b>Le champ se rétablit.</b> L’anneau reprend sa forme, le foyer se dégage et la pastille suivante est déjà à 20 cm.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- RLR · operación -->
+<section id="operar" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">Comment utiliser le moteur</p>
+    <h2>Du hangar à Mars, étape par étape</h2>
+    <p class="lede chico">Le moteur passe par plusieurs états. Chaque transition est soumise à des conditions. Aucun état n’est omis.</p>
+    <div class="corte-svg" data-svg="/img/motor-estados.svg" aria-live="polite"></div>
+
+    <h3 class="sub">Au sol</h3>
+    <ol class="vuelo parejo">
+      <li><span class="vt">Hangar</span><b>Refroidir et charger les anneaux</b><p>Ils sont refroidis à 20 K et chargés à 20 T une seule fois ; ils restent ensuite en mode persistant. Tant qu’ils sont chargés, personne ne s’approche à moins de 58 m : c’est la distance à laquelle le champ tombe à 0,5 mT, la limite pour les stimulateurs cardiaques.</p></li>
+      <li><span class="vt">Hangar</span><b>Charger les cartouches</b><p>On charge les pastilles de départ (1,95 million, 41 t) et de transfert (69 millions, 47 t), fabriquées au sol, ainsi que les noyaux de réserve.</p></li>
+      <li><span class="vt">Plateforme</span><b>Hydrogène et eau</b><p>116 t d’hydrogène liquide (1 632 m³) et 106 t d’eau. Liquéfier cet hydrogène demande environ 1 274 MWh par vol.</p></li>
+      <li><span class="vt">Piste</span><b>Fusion à l’arrêt, système sécurisé</b><p>Lasers déchargés, canon verrouillé, anneaux chargés. Le vaisseau décolle avec les moteurs aérobies.</p></li>
+    </ol>
+
+    <h3 class="sub">Allumage en altitude</h3>
+    <ol class="vuelo parejo">
+      <li><span class="vt">119 km</span><b>Conditions</b><p>Plus de 100 km d’altitude, au-dessus de l’océan, aucune station habitée au-dessus de l’horizon, le jet orienté à l’opposé de la Terre et les passagers assis dans leurs cabines.</p></li>
+      <li><span class="vt">0 → 20 s</span><b>Montée en puissance</b><p>D’abord, 10 impulsions par seconde avec les pastilles de départ. À chaque impulsion, on vérifie la position, l’énergie et la quantité de mouvement transmise à l’anneau. Puis la cadence monte jusqu’à 2 000 impulsions par seconde.</p></li>
+      <li><span class="vt">8 min</span><b>Départ à 1,2 g</b><p>Pastilles de 21 g, presque uniquement de l’eau. Beaucoup de poussée, jet lent : 200 km/s.</p></li>
+      <li><span class="vt">3,2 h</span><b>Transfert à 0,3 g</b><p>On passe aux cartouches de pastilles de transfert. Le vaisseau monte jusqu’au quai, à 100 000 km.</p></li>
+    </ol>
+
+    <h3 class="sub">Quai et croisière</h3>
+    <ol class="vuelo parejo">
+      <li><span class="vt">Quai</span><b>Charger et inspecter</b><p>297 t d’eau, 326 t de noyaux, 214 t d’oxygène liquide et 36 t d’hydrogène liquide. On inspecte le blindage de l’anneau et les optiques ; les pièces usées sont remplacées.</p></li>
+      <li><span class="vt">Croisière</span><b>Montée en puissance jusqu’à 10 000</b><p>L’usine de bord commence à fabriquer des pastilles contenant chacune 0,1 g de glace. Chaque moteur monte à 10 000 impulsions par seconde.</p></li>
+      <li><span class="vt">À mi-parcours</span><b>Le Retournement</b><p>Les deux moteurs s’éteignent. Le vaisseau pivote de 180° en 8 minutes grâce à des propulseurs de manœuvre d’à peine 1 kN aux extrémités des ailes. Une dizaine de minutes en impesanteur. Les moteurs se rallument, cette fois pour freiner.</p></li>
+      <li><span class="vt">Avant Mars</span><b>Extinction loin de la planète</b><p>La fusion s’éteint loin de la planète. Lasers déchargés, canon verrouillé. Les anneaux restent chargés pour le retour.</p></li>
+    </ol>
+    <p class="chico">Le réglage en résumé : 21,4 g de glace au départ, 0,68 g en transfert et 0,1 g en croisière. Avec plus de glace, le jet est plus lent et la poussée plus forte ; avec moins, le jet est plus rapide et la consommation plus faible. Ce même réglage sert aussi en cas d’urgence, comme indiqué ci-dessous.</p>
+
+    <h3 class="sub">Maintenance</h3>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>À quelle fréquence</th><th>Quoi</th></tr></thead>
+      <tbody>
+        <tr><td>À chaque impulsion</td><td>Le cerveau du moteur mesure la position, l’énergie et la quantité de mouvement transmise à l’anneau. Si un paramètre sort des limites de tolérance, l’impulsion suivante n’est pas déclenchée.</td></tr>
+        <tr><td>À chaque escale au quai</td><td>Remplacement des optiques finales et des plaques de blindage les plus exposées. Inspection des pylônes et des amortisseurs.</td></tr>
+        <tr><td>À chaque aller-retour</td><td>Inspection des lasers module par module, du canon et de l’usine. Mesure de la fatigue et de la dose accumulée dans les anneaux.</td></tr>
+        <tr><td>Quand les chiffres l’exigent</td><td>Remplacement de l’anneau complet au sol, après décharge.</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · fallas -->
+<section id="fallas" class="seccion">
+  <div class="ancho">
+    <p class="ceja">Si une panne survient</p>
+    <h2>Ce que fait le vaisseau dans chaque cas</h2>
+    <p class="lede chico">Deux anneaux, quatre moteurs aérobies, six moteurs-fusées d’atterrissage et de l’eau en réserve. Le vaisseau est conçu pour qu’aucune défaillance isolée ne l’empêche d’atteindre sa destination.</p>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>Défaillance</th><th>Ce qui se passe</th><th>Ce que fait le vaisseau</th></tr></thead>
+      <tbody>
+        <tr><td>Une pastille ne s’allume pas</td><td>Une impulsion sur 10 000 est perdue.</td><td>La suivante arrive 100 µs plus tard. Si plusieurs pastilles de suite ne s’allument pas, le canon est arrêté et inspecté.</td></tr>
+        <tr><td>Une pastille n’arrive pas à l’endroit prévu</td><td>Elle pousserait latéralement.</td><td>Le laser ne tire pas ; la pastille poursuit sa course et ressort avec le jet.</td></tr>
+        <tr><td>L’un des huit faisceaux laser fait défaut</td><td>Moins d’énergie au foyer.</td><td>Les sept autres compensent ; s’il en manque davantage, le moteur réduit sa cadence.</td></tr>
+        <tr><td>L’anneau perd sa supraconductivité</td><td>Ses 2,6 GJ d’énergie magnétique doivent être évacués rapidement.</td><td>Ils sont dissipés dans des résistances en quelques secondes. Ce moteur s’éteint ; l’autre continue.</td></tr>
+        <tr><td>Un radiateur est percé</td><td>La capacité d’évacuation de la chaleur diminue.</td><td>Le segment est isolé et le moteur réduit sa puissance en fonction de la capacité de refroidissement restante.</td></tr>
+        <tr><td>La fusion ne s’amorce pas à 119 km</td><td>Sans fusion, le vaisseau n’atteint pas l’orbite.</td><td>Il redescend en planant, comme un avion sans moteur, vers la piste de retour.</td></tr>
+        <tr><td>Un moteur aérobie tombe en panne sur la piste</td><td>Il reste 75 % de la poussée.</td><td>Avec trois moteurs, le rapport poussée/poids est de 0,35 : c’est plus que celui d’un avion de ligne avec tous ses moteurs. Si la panne survient avant la vitesse de décision, le décollage est interrompu.</td></tr>
+        <tr><td>Un moteur-fusée ventral tombe en panne lors de l’atterrissage sur Mars</td><td>Il en reste cinq, et la poussée n’est plus équilibrée.</td><td>Le moteur opposé réduit sa poussée et les autres passent à 115 % pour maintenir le vaisseau à l’horizontale. Le vaisseau touche la piste à 180 km/h, quel que soit le moment de la défaillance.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 class="sub">Le cas critique : un moteur à fusion s’éteint à mi-croisière</h3>
+    <p>Au moment du Retournement, le vaisseau se déplace à 875 km/s et il ne reste qu’un moteur pour freiner. Trois solutions sont possibles :</p>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>Comment il freine</th><th>Freinage</th><th>Dépasse Mars de</th><th>Coût</th></tr></thead>
+      <tbody>
+        <tr><td>Un moteur, sans modifier le réglage</td><td>0,5 g</td><td>39 millions de km</td><td>Environ 50 h pour revenir</td></tr>
+        <tr><td>Un moteur, avec plus de glace dans chaque pastille</td><td>0,64 g pendant 39 h</td><td>21,8 millions de km</td><td>Davantage d’eau par seconde ; aucune réserve</td></tr>
+        <tr><td>Un moteur, avec plus de glace et 180 t d’eau du système de survie</td><td>0,95 g pendant 26 h</td><td>1,85 million de km</td><td>Il reste 20 t d’eau pour le système de survie ; cette eau est recyclée</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="chico">C’est pourquoi l’eau du système de survie sert aussi de réserve au moteur : avec la moitié de la puissance, le réglage de la quantité de glace permet d’obtenir presque la même poussée. Le vaisseau arrive avec plusieurs heures de retard, mais il n’est pas perdu.</p>
+  </div>
+</section>
+
+<!-- RLR · motor de aire -->
+<section id="aire" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">Le moteur aérobie</p>
+    <h2>Comment utiliser le moteur qui fonctionne à proximité des personnes</h2>
+    <p class="lede chico">Quatre moteurs à prérefroidissement de la famille SABRE, dans deux nacelles sous le ventre du vaisseau. Ils utilisent l’air ambiant jusqu’à Mach 5,5 ; sur Mars, ils fonctionnent comme des moteurs-fusées à hydrogène et à oxygène.</p>
+    <div class="corte-svg" data-svg="/img/motor-aire.svg" aria-live="polite"></div>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>Mode</th><th>Poussée par moteur</th><th>Impulsion spécifique</th><th>Quand</th></tr></thead>
+      <tbody>
+        <tr><td>Air, niveau de la mer</td><td>1,8 MN</td><td>3 500 s</td><td>Piste et premières minutes</td></tr>
+        <tr><td>Air, Mach 5,5</td><td>1,3 MN</td><td>3 500 s</td><td>À la fin de la montée, à 26 km</td></tr>
+        <tr><td>Fusée</td><td>2,0 MN</td><td>450 s</td><td>Sur Mars, déjà en vol après le décollage</td></tr>
+        <tr><td>Fusée à poussée accrue</td><td>2,6 MN</td><td>~450 s</td><td>Montée depuis Mars et urgences</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="chico">L’impulsion spécifique indique pendant combien de secondes 1 kg de propergol peut produire une poussée égale au poids d’une masse de 1 kg. En mode aérobie, le moteur est presque huit fois plus efficace qu’en mode fusée, car il n’emporte pas son propre oxygène.</p>
+    <div class="dos">
+      <div>
+        <h3>La séquence sur Terre</h3>
+        <ul class="lista">
+          <li><b>Piste.</b> 1 572 t, quatre moteurs à 1,8 MN : rapport poussée/poids de 0,47. Il consomme 210 kg d’hydrogène par seconde. Il décolle à 350 km/h après 1 476 m.</li>
+          <li><b>Montée.</b> Les rampes de la prise d’air se déplacent en fonction de la vitesse pour que les ondes de choc atteignent exactement la lèvre de la prise d’air.</li>
+          <li><b>Mach 5,5, 26 km.</b> L’air ne suffit plus. Les portes de la prise d’air se ferment et les moteurs s’éteignent.</li>
+          <li><b>Arc.</b> Le vaisseau relève le nez à 58° et monte par inertie jusqu’à 119 km. C’est là qu’il amorce la fusion.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Les points délicats</h3>
+        <ul class="lista">
+          <li><b>Le givre.</b> Le prérefroidisseur abaisse la température de l’air de 1 000 °C à −150 °C en un vingtième de seconde. La vapeur d’eau contenue dans l’air gèlerait dans les tubes en quelques secondes. On l’évite grâce à une fine pulvérisation d’antigel et à un refroidissement par étapes.</li>
+          <li><b>Le circuit d’hélium.</b> Circuit fermé et étanche : l’hélium entraîne la turbine du compresseur, puis l’hydrogène à −253 °C le refroidit de nouveau.</li>
+          <li><b>Le passage en mode fusée.</b> Uniquement sur Mars, avec la prise d’air fermée et l’oxygène liquide du réservoir arrière.</li>
+          <li><b>Cent vols entre deux révisions.</b> C’est l’objectif : le prérefroidisseur a été testé au sol à Mach 5 en 2019, mais le moteur complet n’a jamais été allumé.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sub">Mars : atterrir sur une piste et remonter</h3>
+    <div class="dos">
+      <div>
+      <p><b>La descente.</b> La densité de l’air martien ne représente que 1 % de celle de l’air terrestre : avec ses seules ailes, le vaisseau toucherait la piste à 1 390 km/h. C’est pourquoi il emporte six moteurs-fusées ventraux à hydrogène et à oxygène, de 1,8 MN chacun, disposés en deux rangées de trois autour du centre de masse : l’une devant les nacelles et l’autre entre elles. Leurs jets sont dirigés vers le bas, sous le ventre du vaisseau ; lorsque le nez est relevé, ils freinent le vaisseau et le soutiennent en même temps.</p>
+      <p>Le vaisseau plane et l’air le ralentit de 2 800 à 1 490 km/h. À 4,4 km d’altitude, les six moteurs-fusées s’allument. Avec le nez relevé jusqu’à 48°, ils ramènent la vitesse à celle d’un avion en deux minutes et demie. Dans les 100 derniers mètres, le vaisseau revient à l’horizontale, car au-delà de 6°, la queue toucherait la piste. Il se pose sur son train tricycle à 180 km/h, avec une vitesse de descente de 1,2 m/s, coupe les moteurs et s’arrête en 840 m grâce aux freins des roues. Il consomme 206 t sur les 250 t d’oxygène et d’hydrogène apportées du quai ; le reste suffit pour 37 secondes supplémentaires en vol stationnaire.</p>
+      </div>
+      <p><b>Redécoller de la même piste.</b> Sur Mars, le vaisseau embarque 630 t d’oxygène et d’hydrogène produits à partir de glace martienne, dont 90 t d’eau pour la fusion. Les six moteurs-fusées ventraux le soulèvent de la piste ; à mesure que le nez se relève, les quatre moteurs aérobies prennent le relais en mode fusée à poussée accrue. Quatre moteurs à 2,6 MN, rapport poussée/poids de 1,33 : extinction à 65 km d’altitude et à 582 m/s, puis montée par inertie jusqu’à 110 km. Là, une fois la colonie au-delà de l’horizon, la fusion s’amorce en douceur et le vaisseau rejoint le quai de Deimos, où l’attendent l’eau et les noyaux pour le retour.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · logística -->
+<section id="logistica" class="seccion">
+  <div class="ancho">
+    <p class="ceja">Les infrastructures nécessaires</p>
+    <h2>La chaîne qui alimente le moteur</h2>
+    <p class="lede chico">Un tel moteur ne fonctionne pas sans infrastructure. Voici ce qu’exige chaque aller-retour :</p>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>Où</th><th>Quoi</th><th>Combien par voyage</th></tr></thead>
+      <tbody>
+        <tr><td>Port spatial sur Terre</td><td>Longue piste en bord de mer, avec une zone dégagée pour les décollages interrompus</td><td>Le vaisseau décolle en 1,5 km</td></tr>
+        <tr><td></td><td>Usine d’hydrogène liquide</td><td>116 t · 1 274 MWh</td></tr>
+        <tr><td></td><td>Eau pour le départ</td><td>106 t</td></tr>
+        <tr><td></td><td>Usine de pastilles pour le départ et le transfert</td><td>71 millions de pastilles · 88 t</td></tr>
+        <tr><td></td><td>Hangar pour charger les anneaux</td><td>Zone dégagée de 58 m autour de chaque anneau</td></tr>
+        <tr><td>Quai à 100 000 km</td><td>Eau pour la croisière (d’origine lunaire)</td><td>297 t</td></tr>
+        <tr><td></td><td>Noyaux de décaborane-11 (d’origine terrestre)</td><td>326 t</td></tr>
+        <tr><td></td><td>Oxygène et hydrogène pour atterrir sur Mars</td><td>214 t et 36 t</td></tr>
+        <tr><td>Mars</td><td>Oxygène et hydrogène pour la remontée, produits à partir de glace martienne</td><td>630 t, dont 90 t d’eau pour la fusion</td></tr>
+        <tr><td>Quai de Deimos</td><td>Eau et noyaux pour le retour</td><td>297 t et 326 t</td></tr>
+        <tr><td>Industrie</td><td>Bore-11 pour les noyaux</td><td>578 t par aller-retour</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="chico">Le bore-11 représente 80 % du bore naturel. C’est ce qui reste lorsque l’industrie nucléaire en extrait le bore-10. Ce qui manque, c’est la capacité de production : aujourd’hui, la production de décaborane se compte en kilogrammes, alors qu’il en faudrait ici environ 650 tonnes par aller-retour.</p>
+  </div>
+</section>
+
+<!-- RLR · ruta -->
+<section id="ruta" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">La feuille de route</p>
+    <h2>L’ordre de construction</h2>
+    <p class="lede chico">Chaque étape valide un élément nécessaire à la suivante. Chacune suppose que la précédente ait réussi. Pour savoir vers quelle année l’ensemble pourrait être prêt et découvrir la version plus lente du vaisseau qui verrait le jour en premier, consultez <a href="/fr/quand">Quand pourrait-il exister ?</a></p>
+    <ol class="vuelo parejo">
+      <li><span class="vt">Étape 1</span><b>Une pastille à bilan énergétique positif</b><p>Dans un laboratoire au sol, une pastille proton-bore qui restitue plus d’énergie qu’elle n’en reçoit. Puis 100 fois. Puis 1 000.</p></li>
+      <li><span class="vt">Étape 2</span><b>Un foyer sans fuite</b><p>Une pastille qui retient ses propres rayons X : moins de 13 parties par million du rayonnement s’en échappent. Sans cela, pas de moteur.</p></li>
+      <li><span class="vt">Étape 3</span><b>Cadence</b><p>Des lasers de classe mégajoule à 10, puis 1 000, puis 10 000 tirs par seconde, avec un rendement de 25 %.</p></li>
+      <li><span class="vt">Étape 4</span><b>Usine et injecteur</b><p>20 000 pastilles par seconde, avec une tolérance de ±1 % sur la masse et de ±20 microns sur la position au foyer.</p></li>
+      <li><span class="vt">Étape 5</span><b>Anneau d’essai</b><p>Un anneau de 20 T et 4,6 m, sous vide, qui supporte les impacts et les neutrons pendant un milliard de cycles.</p></li>
+      <li><span class="vt">Étape 6</span><b>Petit moteur dans l’espace</b><p>Un moteur de démonstration développant un centième de la puissance prévue, à bord d’un vaisseau sans équipage, loin de la Terre.</p></li>
+      <li><span class="vt">Étape 7</span><b>Moteur aérobie en vol</b><p>Le moteur à cycle combiné complet, d’abord au banc d’essai, puis sur un avion d’essai.</p></li>
+      <li><span class="vt">Étape 8</span><b>La chaîne logistique</b><p>L’eau de la Lune, le quai à 100 000 km, le bore-11 industriel et l’usine sur Mars.</p></li>
+      <li><span class="vt">Étape 9</span><b>AURELIA sans équipage</b><p>Un aller-retour complet vers Mars, avec du fret.</p></li>
+      <li><span class="vt">Étape 10</span><b>AURELIA en vol habité</b><p>D’abord l’équipage, ensuite les passagers.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- RLR · qué inventar -->
+<section id="inventar" class="seccion">
+  <div class="ancho">
+    <p class="ceja">Ce qu’il faut inventer</p>
+    <h2>À chaque invention son objectif</h2>
+    <p class="lede chico">Voici ce qu’il reste à faire pour passer du projet à un vaisseau qui vole. Pour chaque élément : l’objectif imposé par la conception, ce qui existe de mieux aujourd’hui et l’écart à combler.</p>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>Quoi</th><th>Objectif</th><th>Aujourd’hui</th><th>Écart</th></tr></thead>
+      <tbody>
+        <tr><td><b>Lumière et rayons X qui s’échappent du foyer</b></td><td>≤ 13 parties par million de l’énergie</td><td>La conception actuelle laisse échapper ~19 %</td><td>~14,000×</td></tr>
+        <tr><td><b>Chaleur dissipée par les lasers</b></td><td>≤ 150 MW en croisière</td><td>224 GW avec un gain de 1 000 et des lasers d’un rendement de 25 %</td><td>Un gain d’environ 1,5 million ou des lasers bien plus efficaces</td></tr>
+        <tr><td><b>Gain d’une pastille proton-bore</b></td><td>1,000</td><td>Aucune n’a atteint l’ignition ; avec le mélange deutérium-tritium, le record est d’environ 4</td><td>&gt; 250×, avec un combustible bien plus difficile à faire fusionner</td></tr>
+        <tr><td><b>Tirs par seconde</b></td><td>10 000 par moteur</td><td>Le plus grand laser : quelques tirs par jour. Lasers pompés par diodes : 10 par seconde à ~100 J</td><td>~1 000× en cadence et ~10 000× en énergie par tir</td></tr>
+        <tr><td><b>Rendement du laser</b></td><td>25 %</td><td>Moins de 1 % pour le plus grand laser ; de 10 à 20 % en laboratoire</td><td>2× le meilleur rendement obtenu</td></tr>
+        <tr><td><b>Usine de pastilles</b></td><td>20 000 par seconde, tolérance sur la masse : ±1 %</td><td>À la main, quelques-unes par jour ; les projets de centrales prévoient ~10 par seconde</td><td>~2,000×</td></tr>
+        <tr><td><b>Injecteur de pastilles</b></td><td>20 000 par seconde, 2 km/s, ±20 µm</td><td>Quelques-unes par seconde à ~400 m/s</td><td>~10 000× en cadence, 5× en vitesse</td></tr>
+        <tr><td><b>Anneau supraconducteur ouvert</b></td><td>20 T, 4,6 m, 10 000 impacts par seconde, sous vide</td><td>20 T dans un aimant de fusion fermé, sur Terre (2021)</td><td>Nouvelle forme, nouvelles dimensions et nouvelles contraintes de fatigue</td></tr>
+        <tr><td><b>Anneau résistant à l’irradiation neutronique</b></td><td>9 × 10²¹ par cm² à chaque voyage</td><td>Les rubans supraconducteurs supportent ~3 × 10¹⁸</td><td>~3 000×, ou un bouclier dédié</td></tr>
+        <tr><td><b>Détachement du plasma</b></td><td>Que le jet se détache du champ</td><td>Observé dans de petites tuyères magnétiques</td><td>Échelle</td></tr>
+        <tr><td><b>Bobine de récupération</b></td><td>1 % de l’énergie de chaque impulsion, dont 90 % parviennent aux condensateurs</td><td>Conversion directe testée sur de petites machines fonctionnant en régime pulsé</td><td>Échelle et cadence</td></tr>
+        <tr><td><b>Radiateurs</b></td><td>299 MW à 1 250 K</td><td>Station spatiale : ~0,07 MW à ~300 K</td><td>~4,000×</td></tr>
+        <tr><td><b>Noyaux de décaborane-11</b></td><td>~650 t par aller-retour</td><td>Production à l’échelle du kilogramme</td><td>Nouvelle échelle industrielle</td></tr>
+        <tr><td><b>Quai d’eau à 100 000 km</b></td><td>~900 t d’eau, de noyaux et d’ergols par voyage</td><td>N’existe pas ; personne n’a extrait d’eau de la Lune</td><td>Tout</td></tr>
+        <tr><td><b>Moteurs-fusées ventraux</b></td><td>Six moteurs à hydrogène et à oxygène de 1,8 MN chacun, poussée réglable de 30 à 100 %</td><td>RS-25 : 2,3 MN, de 67 à 109 % ; les moteurs-fusées utilisés aujourd’hui pour l’atterrissage peuvent réduire leur poussée à ~40 %</td><td>Il existe des moteurs de cette taille ; il faut encore pouvoir réduire davantage leur poussée et éviter que leur jet n’endommage la piste</td></tr>
+        <tr><td><b>Moteur aérobie à cycle combiné</b></td><td>1,8 MN par moteur, 100 vols entre deux révisions</td><td>Prérefroidisseur testé au sol à Mach 5 (2019) ; moteur complet jamais mis à feu</td><td>Intégration et essais en vol</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 class="sub">Les rayons X, de près</h3>
+    <div class="dos">
+      <p>À l’allumage, les électrons du plasma proton-bore sont si chauds qu’ils émettent des rayons X durs d’une énergie de plusieurs centaines de milliers d’électronvolts. Ces rayons traversent presque tout : le peu de glace d’une pastille de croisière ne les arrête pas. C’est pourquoi, dans la conception actuelle, près d’un cinquième de l’énergie de chaque impulsion s’échappe sous forme de lumière. Environ 15 % de cette lumière atteint le vaisseau.</p>
+      <div>
+        <p><b>Les pistes envisagées et les chiffres correspondants :</b></p>
+        <ul class="lista">
+          <li><b>Un rideau de lithium</b> qui s’évaporerait et serait entraîné par le jet : il faudrait environ 85 tonnes de lithium par seconde. Non.</li>
+          <li><b>Éloigner l’anneau du foyer</b> jusqu’à ce que sa face exposée supporte le rayonnement : il faudrait le placer à environ 240 m. Non.</li>
+          <li><b>Une pastille qui avale sa propre lumière :</b> un plasma dont les électrons sont plus froids que les noyaux, ou une couverture qui convertit les rayons X en poussée. La question reste ouverte et c’est la seule voie qui reste.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · palancas -->
+<section id="palancas" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">Si un objectif n’est pas atteint</p>
+    <h2>Les compromis et leur coût</h2>
+    <p class="lede chico">Pour aucun de ces objectifs, la logique du tout ou rien ne s’applique. Si l’un d’eux n’est pas atteint, le voyage dure plus longtemps, sans que la sécurité en pâtisse.</p>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>Si…</th><th>Alors…</th></tr></thead>
+      <tbody>
+        <tr><td>La chaleur reste au niveau actuel</td><td>La capacité des radiateurs limite la puissance du jet à 7,4 GW au lieu de 60 TW. Dans la fenêtre favorable, avec une accélération de 2 millièmes de g, le voyage dure environ 44 jours au lieu de 2,1 jours. Aujourd’hui, il dure 7 mois.</td></tr>
+        <tr><td>Le gain atteint 100 et non 1 000</td><td>Les lasers demandent dix fois plus d’énergie. La bobine devrait prélever 4,4 % de l’énergie de chaque impulsion et la chaleur dissipée par les lasers serait multipliée par dix. Le bilan électrique reste équilibré ; le bilan thermique est encore plus difficile à équilibrer.</td></tr>
+        <tr><td>Les planètes sont éloignées</td><td>Sans rien changer au moteur : 5,5 jours à 0,4 g lorsque les planètes sont à leur distance moyenne l’une de l’autre, et 10 jours à 0,22 g lorsque Mars est de l’autre côté du Soleil.</td></tr>
+        <tr><td>Le quai à 100 000 km n’existe pas</td><td>Il faudrait emporter tous les ergols depuis la Terre : le vaisseau ne peut pas décoller avec 900 t de plus. Sans quai, pas de voyage à 1 g.</td></tr>
+        <tr><td>Le moteur aérobie n’atteint pas Mach 5,5</td><td>Il faudrait amorcer la fusion à plus basse altitude et plus près des populations, ou doter le vaisseau d’un second étage. La règle « près des populations, propulsion chimique » ne serait plus respectée.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="porque">
+      <p class="chico">Comment lire cette page : le moteur d’AURELIA-300 ne viole aucune loi de la physique et son bilan énergétique a été calculé dans son intégralité. Ce qui manque, c’est la technologie. Chaque composant a un objectif chiffré. C’est pour retenir la lumière dans le foyer qu’il reste le plus de chemin à parcourir. Si l’on y parvient, le reste relève de problèmes d’ingénierie très difficiles, mais connus.</p>
+    </div>
+    <p class="mas"><a class="boton" href="/fr/moteurs">Retour aux moteurs</a> <a class="boton sec" href="/fr/scenes">Voir l’intérieur du vaisseau</a></p>
+  </div>
+</section>
+
+<!--siguiente-->
+<nav class="siguiente" aria-label="Continuer la lecture">
+  <div class="ancho">
+    <a class="ant" href="/fr/moteurs"><span>← Précédent</span><b>Moteurs</b></a>
+    <a class="sig" href="/fr/coeur"><span>Suivant →</span><b>Le cœur · moteur à 1 g</b></a>
+  </div>
+</nav>
+<!--/siguiente-->
+
+</main>
+
+<!--pie-->
+<footer class="pie">
+  <div class="ancho">
+    <div class="pie-marca"><img src="/emblema.svg" alt="" width="40" height="40"><div><b>AURELIA-300</b><span>L’aéronef interplanétaire Terre–Mars · étude conceptuelle, décembre 2026</span></div></div>
+    <nav class="pie-mapa" aria-label="Plan du site">
+      <div><h2>Le vaisseau</h2><ul><li><a href="/fr/vaisseau">Le vaisseau</a></li><li><a href="/fr/vaisseau#visor">Visionneuse 3D</a></li><li><a href="/fr/galerie">Galerie</a></li><li><a href="/fr/scenes">À l’intérieur · 20 scènes</a></li></ul></div>
+      <div><h2>Le voyage</h2><ul><li><a href="/fr/#trailer">Bande-annonce</a></li><li><a href="/fr/mission">Mission</a></li><li><a href="/fr/moteurs">Moteurs</a></li><li><a href="/fr/moteur" aria-current="page">Le moteur en détail</a></li><li><a href="/fr/coeur">Le cœur · moteur à 1 g</a></li><li><a href="/fr/quand">Quand pourrait-il exister ?</a></li></ul></div>
+      <div><h2>À bord</h2><ul><li><a href="/fr/interieur">Intérieur</a></li><li><a href="/fr/interieur#ritmo">Les 84 heures</a></li><li><a href="/fr/a-bord">À bord</a></li><li><a href="/fr/a-bord#cuidado">Santé et soins</a></li></ul></div>
+      <div><h2>Plus</h2><ul><li><a href="/fr/maquette">Imprimez la maquette en 3D</a></li><li><a href="/fr/notes">Notes et prompts</a></li><li><a href="/fr/faq">Questions fréquentes</a></li><li><a href="/AURELIA-300-fr.pdf" download="AURELIA-300 · L’aéronef interplanétaire Terre–Mars · 2026-12-06 (Français).pdf">Document original, traduit (PDF · 0,1 Mo)</a></li><li class="pie-idiomas"><a href="/motor" hreflang="es" lang="es-MX" data-idioma="es">Español</a> · <a href="/en/engine" hreflang="en" lang="en" data-idioma="en">English</a> · <a href="/pt/motor" hreflang="pt" lang="pt-BR" data-idioma="pt">Português</a> · <a href="/de/triebwerk" hreflang="de" lang="de" data-idioma="de">Deutsch</a> · <a href="/zh/engine" hreflang="zh-Hans" lang="zh-Hans" data-idioma="zh">简体中文</a></li></ul></div>
+    </nav>
+    <p>Les chiffres sont des objectifs de conception calculés ; ce qui n’existe pas encore est présenté comme tel.</p>
+    <p class="pie-creditos">Un projet de Ricardo López Reyero. Textures de la Terre et de Mars : NASA. Police Jost (SIL Open Font License). · <a href="https://capitaltorreon.com">capitaltorreon.com</a></p>
+  </div>
+</footer>
+<!--/pie-->
+
+<script src="/sitio.js" defer></script>
+<div data-login-ct style="position:fixed;top:12px;right:12px;z-index:9999"></div>
+<script src="https://login.capitaltorreon.com/login.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+{
+ "interior-domo-salida": {
+  "titulo": "Sternkuppel: die Erde beim Abflug",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.6,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-domo-nino": {
+  "titulo": "Sternkuppel: das erste Mal",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.5,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-domo-volteo": {
+  "titulo": "Sternkuppel: Das Wendemanöver, zehn Minuten schwerelos",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-domo-pareja": {
+  "titulo": "Sternkuppel: Blick auf die Milchstraße im Reiseflug",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-domo-bar": {
+  "titulo": "Die Bar der Sternkuppel bei Nacht",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-domo-llegada": {
+  "titulo": "Sternkuppel: Mars bei der Ankunft",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.6,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-mirador-marte": {
+  "titulo": "Privater Aussichtsraum für zwei",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.5,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-mirador-lectura": {
+  "titulo": "Privater Aussichtsraum: Lesen unter den Sternen",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-santuario": {
+  "titulo": "Refugium unter dem Okulus",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.6,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-puente": {
+  "titulo": "Kommandobrücke",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.6,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-suite-tina-tierra": {
+  "titulo": "Suite: Wanne für zwei mit Blick auf die Erde",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-suite-tina-marte": {
+  "titulo": "Suite: die Wanne und Mars am Morgen",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.5,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-principal-bano": {
+  "titulo": "Hauptkabine: Bad mit Wanne und Dampfbad",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-termas": {
+  "titulo": "Die Thermen",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-suite-recamara": {
+  "titulo": "Suite: Aufwachen mit Blick auf die Milchstraße",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-cabina-familia": {
+  "titulo": "Doppelkabine: die Familie und das Fenster",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-cabina-individual": {
+  "titulo": "Einzelkabine: Schreiben im Weltraum",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.6,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-asientos-cuna": {
+  "titulo": "Wiegensitze während des Aufstiegs",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-comedor": {
+  "titulo": "Der Speisesaal",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ },
+ "interior-ping-pong": {
+  "titulo": "Pingpong auf Deck 17",
+  "w": 1920,
+  "h": 1072,
+  "anchos": [
+   960,
+   1600,
+   1920
+  ],
+  "mb": 0.6,
+  "fecha": "2026-12-06 19h08",
+  "foto": true
+ }
+}

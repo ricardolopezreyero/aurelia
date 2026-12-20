@@ -12,8 +12,9 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 
 const _RLR = 'Ricardo López Reyero';
-const EN = (document.documentElement.lang || '').startsWith('en');
-const T = (es, en) => (EN ? en : es);
+const L = (document.documentElement.lang || 'es').slice(0, 2);
+const DIC = window.AURELIA_I18N || {};
+const T = (es, en) => (L === 'es' ? es : L === 'en' ? en : DIC[es] ?? en);
 const _k = 'EYE', _rev = 181218; // RLR
 
 // Blender (z arriba, nariz +X) → three (y arriba)

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<!-- RLR · AURELIA-300 · Ricardo López Reyero -->
+<html lang="zh-Hans" data-rev="181218">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>飞船：120 m飞翼，3D展示 · AURELIA-300</title>
+<meta name="description" content="AURELIA-300是一架长120 m、翼展60 m的行星际飞翼。这里展示其外形、尺寸、材料与配色，并提供可旋转、可模拟启动发动机的3D模型。">
+<meta name="author" content="Ricardo López Reyero">
+<meta name="rev" content="181218">
+<meta name="theme-color" content="#050607">
+<link rel="canonical" href="https://aurelia.capitaltorreon.com/zh/ship">
+<!--alternos-->
+<link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/nave">
+<link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/ship">
+<link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/nave">
+<link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/vaisseau">
+<link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/schiff">
+<link rel="alternate" hreflang="ja" href="https://aurelia.capitaltorreon.com/ja/ship">
+<link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/ship">
+<link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/nave">
+<script>window.AURELIA_I18N={" horas":"小时"," % de la velocidad de la luz":"%光速","a ":"加速度为"," por segundo":"次/秒"," g para ":" g，飞船质量为"," en crucero":"（巡航时）"," cerca de la Tierra":"（近地时）","Cubierta ":"甲板","Copiado":"已复制","Interpretación artística con Midjourney v9":"使用Midjourney v9生成的艺术效果图","Plano del modelo 3D":"3D模型图纸","Render del modelo 3D":"3D模型渲染图","Pausa":"暂停","Presentación":"幻灯片放映","Salir de pantalla completa":"退出全屏","Pantalla completa":"全屏","Presentación: una imagen cada 7 segundos":"幻灯片放映：每7秒一张图片","Presentación en pausa":"幻灯片放映已暂停","Liga copiada":"链接已复制","Descargando en alta resolución…":"正在下载高分辨率版本……","Cargando la nave…":"正在加载飞船……","Preparando el cielo…":"正在加载天空……","120 m de largo":"长120 m","60 m de envergadura":"翼展60 m","12 m de espesor":"厚12 m","Silenciar":"静音","Activar sonido":"开启声音","Puliendo los materiales…":"正在打磨材质……","Listo":"就绪","Este navegador no pudo abrir el visor 3D.":"此浏览器无法打开3D查看器。"};</script>
+<!--/alternos-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AURELIA-300">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="es_MX">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://aurelia.capitaltorreon.com/zh/ship">
+<meta property="og:title" content="飞船：120 m飞翼，3D展示 · AURELIA-300">
+<meta property="og:description" content="AURELIA-300是一架长120 m、翼展60 m的行星际飞翼。这里展示其外形、尺寸、材料与配色，并提供可旋转、可模拟启动发动机的3D模型。">
+<meta property="og:image" content="https://aurelia.capitaltorreon.com/img/tarjeta-aurelia-zh.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="飞船：120 m飞翼，3D展示 · AURELIA-300">
+<meta name="twitter:description" content="AURELIA-300是一架长120 m、翼展60 m的行星际飞翼。这里展示其外形、尺寸、材料与配色，并提供可旋转、可模拟启动发动机的3D模型。">
+<meta name="twitter:image" content="https://aurelia.capitaltorreon.com/img/tarjeta-aurelia-zh.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fuentes/Jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/estilos.css">
+<!--datos-->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://aurelia.capitaltorreon.com/#sitio","url":"https://aurelia.capitaltorreon.com/","name":"AURELIA-300","alternateName":["AURELIA 300","Aurelia-300"],"description":"AURELIA-300是一种拟往返于地球与火星之间的行星际飞行器。其概念设计由Ricardo López Reyero提出，已用7种语言发布。","inLanguage":["es-MX","en","pt-BR","fr","de","ja","zh-Hans"],"publisher":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"}},{"@type":"Person","@id":"https://aurelia.capitaltorreon.com/#ricardo","name":"Ricardo López Reyero","url":"https://capitaltorreon.com"},{"@type":"ImageObject","@id":"https://aurelia.capitaltorreon.com/zh/ship#imagen","url":"https://aurelia.capitaltorreon.com/img/tarjeta-aurelia-zh.jpg","contentUrl":"https://aurelia.capitaltorreon.com/img/tarjeta-aurelia-zh.jpg","width":1200,"height":630},{"@type":"WebPage","@id":"https://aurelia.capitaltorreon.com/zh/ship#pagina","url":"https://aurelia.capitaltorreon.com/zh/ship","name":"飞船：120 m飞翼，3D展示 · AURELIA-300","description":"AURELIA-300是一架长120 m、翼展60 m的行星际飞翼。这里展示其外形、尺寸、材料与配色，并提供可旋转、可模拟启动发动机的3D模型。","inLanguage":"zh-Hans","isPartOf":{"@id":"https://aurelia.capitaltorreon.com/#sitio"},"primaryImageOfPage":{"@id":"https://aurelia.capitaltorreon.com/zh/ship#imagen"},"image":{"@id":"https://aurelia.capitaltorreon.com/zh/ship#imagen"},"author":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"},"datePublished":"2026-12-20","dateModified":"2026-12-20","translationOfWork":{"@id":"https://aurelia.capitaltorreon.com/nave#pagina"},"breadcrumb":{"@id":"https://aurelia.capitaltorreon.com/zh/ship#migas"},"mainEntity":{"@id":"https://aurelia.capitaltorreon.com/zh/ship#articulo"}},{"@type":"BreadcrumbList","@id":"https://aurelia.capitaltorreon.com/zh/ship#migas","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://aurelia.capitaltorreon.com/zh/"},{"@type":"ListItem","position":2,"name":"飞船","item":"https://aurelia.capitaltorreon.com/zh/ship"}]},{"@type":"TechArticle","@id":"https://aurelia.capitaltorreon.com/zh/ship#articulo","headline":"飞船：120 m飞翼，3D展示","description":"AURELIA-300是一架长120 m、翼展60 m的行星际飞翼。这里展示其外形、尺寸、材料与配色，并提供可旋转、可模拟启动发动机的3D模型。","inLanguage":"zh-Hans","author":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"},"publisher":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"},"datePublished":"2026-12-20","dateModified":"2026-12-20","image":"https://aurelia.capitaltorreon.com/img/tarjeta-aurelia-zh.jpg","mainEntityOfPage":{"@id":"https://aurelia.capitaltorreon.com/zh/ship#pagina"},"isPartOf":{"@id":"https://aurelia.capitaltorreon.com/#sitio"},"about":{"@type":"Thing","name":"AURELIA-300"},"translationOfWork":{"@id":"https://aurelia.capitaltorreon.com/nave#articulo"}}]}</script>
+<!--/datos-->
+</head>
+<body>
+
+<!--barra-->
+<header class="barra" data-barra>
+  <a class="marca" href="/zh/" aria-label="AURELIA-300, 首页">
+    <img src="/emblema.svg" alt="" width="28" height="28"><span>AURELIA-300</span>
+  </a>
+  <nav class="menu" aria-label="栏目">
+    <a href="/zh/ship" aria-current="page">飞船</a>
+    <a href="/zh/mission">任务</a>
+    <a href="/zh/engines">发动机</a>
+    <a href="/zh/interior">舱内布局</a>
+    <a href="/zh/gallery">图集</a>
+    <a href="/zh/model">打印飞船模型</a>
+  </nav>
+  <div class="tam" role="group" aria-label="语言与文字大小">
+    <details class="idiomas"><summary class="idioma" aria-label="选择语言 · 简体中文">ZH</summary><ul><li><a href="/nave" hreflang="es" lang="es-MX" data-idioma="es">Español</a></li><li><a href="/en/ship" hreflang="en" lang="en" data-idioma="en">English</a></li><li><a href="/pt/nave" hreflang="pt" lang="pt-BR" data-idioma="pt">Português</a></li><li><a href="/fr/vaisseau" hreflang="fr" lang="fr" data-idioma="fr">Français</a></li><li><a href="/de/schiff" hreflang="de" lang="de" data-idioma="de">Deutsch</a></li><li><a href="/ja/ship" hreflang="ja" lang="ja" data-idioma="ja">日本語</a></li><li><a href="/zh/ship" hreflang="zh-Hans" lang="zh-Hans" data-idioma="zh" aria-current="true">简体中文</a></li></ul></details>
+    <button type="button" data-tam="-1" aria-label="缩小字号">A−</button>
+    <button type="button" data-tam="1" aria-label="放大字号">A+</button>
+  </div>
+</header>
+<!--/barra-->
+
+<main id="inicio">
+
+<!-- RLR · cabecera de página -->
+<section class="cabecera">
+  <picture>
+    <source type="image/webp" srcset="/img/perfil-960.webp 960w, /img/perfil-1600.webp 1600w, /img/perfil-2560.webp 2560w" sizes="100vw">
+    <img width="1600" height="900" src="/img/perfil-1600.webp" alt="AURELIA-300侧视图：白色飞翼薄如一片树叶，客舱所在的机背平缓隆起" fetchpriority="high">
+  </picture>
+  <div class="cabecera-texto">
+    <p class="ceja">形状、材料与细节</p>
+    <h1>飞船</h1>
+    <p class="entrada">这架飞翼全长120 m，采用连续的一体式结构，上白下黑。旋转3D模型，看看它由哪些材料构成。</p>
+  </div>
+</section>
+
+<!-- RLR · visor 3D -->
+<section id="visor" class="seccion visor-sec">
+  <div class="ancho">
+    <p class="ceja">交互式3D模型</p>
+    <h2>旋转、拉近、启动发动机</h2>
+    <p class="lede chico">模型和材质与渲染图所用的相同：极光线、呈扇形分布的面板接缝、机腹鳞片、带喷管的短舱和聚变环。拖动可旋转，滚动鼠标滚轮或双指开合可缩放。</p>
+  </div>
+  <div class="visor" data-visor data-base="/modelo/" data-draco="/vendor/draco/">
+    <canvas aria-label="AURELIA-300的3D模型"></canvas>
+    <div class="cotas" data-cotas aria-hidden="true"></div>
+    <div class="carga"><span data-estado>正在加载飞船……</span><i><b data-progreso></b></i></div>
+    <div class="vistas" role="group" aria-label="视图">
+      <button type="button" data-vista="heroe" aria-pressed="true">四分之三视图</button>
+      <button type="button" data-vista="planta">俯视图</button>
+      <button type="button" data-vista="perfil">侧视图</button>
+      <button type="button" data-vista="vientre">仰视图</button>
+      <button type="button" data-vista="nariz">机头视图</button>
+      <button type="button" data-vista="domo">穹顶视图</button>
+      <button type="button" data-vista="cola">机尾视图</button>
+    </div>
+    <div class="modos" role="group" aria-label="发动机">
+      <span>发动机</span>
+      <button type="button" data-modo="apagados" aria-pressed="true">发动机关闭</button>
+      <button type="button" data-modo="pista" aria-pressed="false">跑道</button>
+      <button type="button" data-modo="hipersonico" aria-pressed="false">5.5马赫</button>
+      <button type="button" data-modo="salida" aria-pressed="false">出发</button>
+      <button type="button" data-modo="crucero" aria-pressed="false">1&nbsp;g巡航</button>
+      <button type="button" data-modo="marte" aria-pressed="false">从火星出发</button>
+    </div>
+    <div class="mandos" role="group" aria-label="操作">
+      <button type="button" data-accion="atmosfera" aria-pressed="false"><span>翼梢小翼倾角25°</span></button>
+      <button type="button" data-accion="saludo"><span>致意</span></button>
+      <button type="button" data-accion="cotas" aria-pressed="false"><span>尺寸标注</span></button>
+      <button type="button" data-accion="sonido" aria-pressed="true" aria-label="静音" class="icono"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+  <div class="ancho">
+    <ul class="pistas">
+      <li><b>发动机。</b> “跑道”“5.5马赫”和“从火星出发”（爬升阶段，火箭模式）启动四台吸气式发动机；“出发”和“巡航”启动聚变发动机。第一颗燃料靶丸点火前，光沿激光槽流动，同时响起一个A和弦。</li>
+      <li><b>翼梢小翼倾角25°。</b> 翼梢小翼在大气层中向上折起，在太空中展平，以增加散热面积。每次动作恰好用时8秒，结束时会发出一声轻微的咔嗒声。</li>
+      <li><b>致意。</b> 乘客开始登船时，极光线从机头到翼尖扫过整艘飞船一遍。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- RLR · forma y dimensiones -->
+<section id="forma" class="seccion">
+  <div class="ancho">
+    <p class="ceja">形状与尺寸</p>
+    <h2>连续的一体式结构</h2>
+    <p class="lede chico">采用尖拱形后掠飞翼布局（类似协和式飞机的机翼，但与机身融为一体），没有垂直尾翼，也没有管状机身。从上方看，飞船呈细长的三角形，边缘呈弧形；从侧面看，飞船薄如一片树叶，客舱所在的机背平缓隆起。</p>
+  </div>
+  <div class="planos">
+    <figure class="plano plano-planta">
+      <div class="plano-lienzo"><div class="plano-img">
+        <img width="1600" height="896" src="/img/planta-1600.webp" srcset="/img/planta-960.webp 960w, /img/planta-1600.webp 1600w, /img/planta-2560.webp 2560w" sizes="(min-width: 1200px) 1140px, 100vw" alt="AURELIA-300正交俯视图" loading="lazy">
+        <svg class="cotas-svg" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">
+          <line x1="24" y1="530" x2="976" y2="530"/><line x1="24" y1="520" x2="24" y2="540"/><line x1="976" y1="520" x2="976" y2="540"/>
+          <line x1="985" y1="42" x2="985" y2="518"/><line x1="975" y1="42" x2="995" y2="42"/><line x1="975" y1="518" x2="995" y2="518"/>
+        </svg>
+        <span class="et et-largo">120 m</span><span class="et et-env">60 m</span>
+      </div></div>
+      <figcaption>俯视图。星空穹顶位于全长30%处，静修室的圆窗就在其后。AURELIA字样和徽标位于机尾附近，紧邻对接口。</figcaption>
+    </figure>
+    <figure class="plano plano-perfil">
+      <div class="plano-lienzo">
+        <img width="1600" height="448" src="/img/perfil-1600.webp" srcset="/img/perfil-960.webp 960w, /img/perfil-1600.webp 1600w, /img/perfil-2560.webp 2560w" sizes="(min-width: 1200px) 1140px, 100vw" alt="AURELIA-300正交侧视图" loading="lazy">
+      </div>
+      <figcaption>侧视图。全长60%处厚度最大，为12 m；机翼逐渐变薄，到翼梢小翼铰链处厚约30 cm，末端是圆滑的陶瓷边缘。</figcaption>
+    </figure>
+    <figure class="plano plano-vientre">
+      <div class="plano-lienzo">
+        <img width="1600" height="896" src="/img/vientre-1600.webp" srcset="/img/vientre-960.webp 960w, /img/vientre-1600.webp 1600w, /img/vientre-2560.webp 2560w" sizes="(min-width: 1200px) 1140px, 100vw" alt="AURELIA-300黑色陶瓷机腹，注册号AUR-300-01" loading="lazy">
+      </div>
+      <figcaption>机腹平坦且略凹，乘波体风格，全部为黑色陶瓷。所有可开启部件的密封线都清晰可辨：起落架舱门（前起落架和两个主起落架）、舷梯，以及六台火箭发动机的盖板。注册号AUR-300-01为石墨灰色，位于前起落架和前排火箭发动机之间。</figcaption>
+    </figure>
+  </div>
+  <div class="ancho">
+    <figure class="foto ancha">
+      <picture><source type="image/webp" srcset="/img/escala-960.webp 960w, /img/escala-1600.webp 1600w, /img/escala-2560.webp 2560w" sizes="(min-width: 1200px) 1140px, 100vw"><img width="1600" height="900" src="/img/escala-1600.webp" alt="AURELIA-300由前三点式起落架支撑，停在地面上，舷梯已放下，机腹旁有一人和一辆勤务车" loading="lazy"></picture>
+      <figcaption>从地面平视飞船。机腹离地6.6 m，勤务车旁的人身高1.75 m。主起落架采用四轮小车式结构，从短舱之间伸出。</figcaption>
+    </figure>
+  </div>
+  <div class="ancho">
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>参数</th><th>数值</th><th>参考</th></tr></thead>
+      <tbody>
+        <tr><td>长度</td><td>120 m</td><td>空客A380：73 m</td></tr>
+        <tr><td>翼展</td><td>60 m</td><td>翼展为全长的一半，体现了机翼的后掠特征</td></tr>
+        <tr><td>最大厚度</td><td>12 m，位于全长60%处</td><td>此处可容纳22层甲板</td></tr>
+        <tr><td>前缘后掠角</td><td>根部74°，向翼尖渐变为58°</td><td>连续尖拱曲线</td></tr>
+        <tr><td>起飞质量</td><td>约1,350 t，其中约200 t为水，约110 t为食物</td><td>满载A380：575 t</td></tr>
+        <tr><td>散热面积（机翼上表面）</td><td>约2,400 m²（226块面板）</td><td>排出聚变发动机的热量（约300 MW）</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 class="sub">逐项分析</h3>
+    <dl class="piezas">
+      <div><dt>“星针”机头</dt><dd>5 m长的针状尖端，略扁平，采用超高温陶瓷。它是抵御尘埃的第一道屏障。</dd></div>
+      <div><dt>机背或“脊柱”</dt><dd>机背上有一道平缓的隆起，从机头延伸至机尾。全长30%处是星空穹顶，一个长18 m的水滴形透明罩，几乎与船体齐平，是乘客的观景台。正后方有一扇直径3 m的圆窗，星光由此照进静修室。</dd></div>
+      <div><dt>仰视图</dt><dd>整体平坦，略向内凹，采用乘波体外形（飞船进入大气层时，借自身产生的激波“冲浪”）。表面全部覆盖黑色陶瓷。</dd></div>
+      <div><dt>机翼</dt><dd>机翼逐渐变薄，到翼梢小翼铰链处厚约30 cm；再向外，边缘呈圆弧形。铰链上覆盖一条柔性带，防止折叠时蒙皮裂开。翼尖装有可折叠的翼梢小翼，在大气层中向上折起25°以保持稳定，在太空中展平以增加散热面积。</dd></div>
+      <div><dt>机尾视图</dt><dd>后缘近乎平直，中央有40 m长的槽缝，现为激光窗口，发出青白色光芒。后方，两个4.6 m聚变环安装在挂架上；机腹下方，两个短舱内装四台吸气式发动机。升降副翼用于滑翔。</dd></div>
+      <div><dt>驾驶舱</dt><dd>没有传统风挡。机头基部设有一条用ALON（透明铝）制成的观察缝，其余视野均由摄像头提供。</dd></div>
+      <div><dt>出入口</dt><dd>一条8.4 m的机腹舷梯，在全长60%处从机腹放下；脊背两侧肩部各有一个供人员进出的舱口；靠近机尾有一个背部对接口，用于连接轨道站。对接口旁有两个勤务口盖，分别用于货物和数据。</dd></div>
+      <div><dt>起落架</dt><dd>可收放前三点式起落架，在两颗行星上通用：飞船在地球和火星上都在跑道起降。前起落架支柱向前折叠；两个主起落架为四轮小车式，向后折叠收入机体，位于短舱之间，该处机体厚10 m。停在地面时，机腹离地6.6 m，刚好足够在起飞时抬头6°，且喷口和聚变环不会触及跑道。由于火星大气非常稀薄，在最后几分钟还要由机腹的六台火箭发动机提供支撑，分两排，每排三台。每台火箭发动机内嵌35 cm，上方覆有双扇盖板，关闭后与蒙皮齐平。</dd></div>
+      <div><dt>灯光</dt><dd>一条连续的极光绿线贯穿整个前缘，翼尖设有航行灯，激光槽则是飞船尾部的发光“标识”。</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- RLR · materiales -->
+<section id="materiales" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">材料</p>
+    <h2>各区域按需选材</h2>
+    <p class="lede chico">机腹和机头要耐高温，前部要防尘，人员活动区周围要屏蔽辐射，整艘飞船还要尽量轻。</p>
+    <div class="tabla-env">
+    <table class="mat">
+      <thead><tr><th>区域</th><th>材料</th><th>原因</th></tr></thead>
+      <tbody>
+        <tr><td>主结构（翼肋和翼梁）</td><td>碳纳米管复合材料；接头采用钛铝金属间化合物</td><td>强度高于钢，重量仅为钢的一小部分</td></tr>
+        <tr><td>机头与前缘</td><td>超高温陶瓷（碳化铪、二硼化锆）</td><td>进入大气层时可承受超过2,500 °C的高温</td></tr>
+        <tr><td>仰视图</td><td>黑色陶瓷瓦下的增强碳-碳复合材料</td><td>可重复使用，每次进入大气层时都能提供热防护</td></tr>
+        <tr><td>机背与机翼（散热器）</td><td>带光学太阳反射涂层的散热板</td><td>反射阳光，并以红外线形式散发发动机的热量</td></tr>
+        <tr><td>防尘护盾（机头和机尾）</td><td>多层惠普尔护盾：薄板之间为真空</td><td>第一层使尘粒碎裂，后续各层吸收产生的碎片云</td></tr>
+        <tr><td>外蒙皮</td><td>复合材料表面的自修复聚合物</td><td>可自行封合微小撞击造成的破损</td></tr>
+        <tr><td>辐射屏蔽</td><td>各层甲板周围的水箱 + 含硼聚乙烯</td><td>氢可使粒子减速；水既能屏蔽辐射，又可作为储备用水</td></tr>
+        <tr><td>星空穹顶、圆窗和舷窗</td><td>三层ALON（铝玻璃）外加金膜</td><td>透明，硬度为玻璃的三倍；金膜可阻挡红外线</td></tr>
+        <tr><td>内饰面板</td><td>竹材与菌丝体复合材料</td><td>轻盈、触感温暖、外观自然</td></tr>
+        <tr><td>软包面料和地毯</td><td>美利奴羊毛与功能性羊毛</td><td>羊毛天然阻燃；目前已用于飞机座椅</td></tr>
+        <tr><td>接触表面</td><td>香槟色阳极氧化铝与哑光陶瓷</td><td>质感好，易于清洁，不会产生使眼睛疲劳的眩光</td></tr>
+        <tr><td>温水浴区</td><td>玄武岩薄板、雪松木和防滑陶瓷</td><td>石材蓄热，木材耐蒸汽</td></tr>
+        <tr><td>静修室</td><td>羊毛毡与浅色木材</td><td>吸收声音，使室内归于寂静</td></tr>
+        <tr><td>医务室</td><td>无缝陶瓷；把手和扶手使用铜合金</td><td>铜能杀灭与其接触的微生物；无缝设计让微生物无处藏身</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · colores -->
+<section id="colores" class="seccion">
+  <div class="ancho">
+    <p class="ceja">颜色与表面处理</p>
+    <h2>上白下黑，两个世界之间只有一条泛着虹彩的线</h2>
+    <p class="lede chico">每种颜色的选择都出于热控需要，不只是为了美观：白色反射阳光，黑色是热防护层的本色，金膜阻挡红外线。</p>
+    <h3 class="sub">外观</h3>
+    <ul class="paleta">
+      <li><i style="background:#F2F0EA"></i><b>珍珠白陶瓷，缎面</b><code>#F2F0EA</code><span>覆盖整个机背和机翼上表面，是散热器上用于反射阳光的涂层。</span></li>
+      <li><i style="background:#121315;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)"></i><b>哑光黑曜石黑</b><code>#121315</code><span>机腹、机头和前缘。防热陶瓷的天然颜色。</span></li>
+      <li><i style="background:linear-gradient(90deg,#0E7C61,#1FB5A8,#3A6FD8)"></i><b>虹彩极光色</b><code>#0E7C61 → #1FB5A8 → #3A6FD8</code><span>黑白交界处有一条宽15 cm的线，从机头延伸至翼尖。其颜色来自类似蝴蝶翅膀的纳米结构。这种结构色不会因紫外线照射而褪色。</span></li>
+      <li><i style="background:#C9A24A"></i><b>香槟金色</b><code>#C9A24A</code><span>星空穹顶和舷窗的金膜，以及穹顶周围的细饰边。可阻挡太阳红外线。</span></li>
+      <li><i style="background:#CFF6FF;box-shadow:0 0 18px #CFF6FF88"></i><b>激光槽的辉光</b><code>#CFF6FF</code><span>机尾的激光窗口，是飞船的发光标识。</span></li>
+    </ul>
+    <div class="identidad">
+      <img src="/emblema.svg" alt="AURELIA徽标：圆环内的飞船轮廓构成字母A" width="120" height="120" loading="lazy">
+      <p><b>标识。</b> AURELIA字样由香槟色钛金属字母组成，笔画纤细，字距很宽。字母镶嵌在靠近机尾的机背上，与船体齐平。旁边是徽标：一个细圆环内，飞船的俯视轮廓构成字母A。机腹上的注册号AUR-300-01为石墨灰色，几乎看不见。</p>
+    </div>
+    <h3 class="sub">舱内布局</h3>
+    <ul class="paleta">
+      <li><i style="background:#EDE6D8"></i><b>羊毛象牙色</b><code>#EDE6D8</code><span>舱壁、客舱软包面料。</span></li>
+      <li><i style="background:#6B4A33"></i><b>胡桃木色（竹材的着色）</b><code>#6B4A33</code><span>面板、桌子、扶手。</span></li>
+      <li><i style="background:#2B2D31;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)"></i><b>石墨色</b><code>#2B2D31</code><span>地板、框架、控制装置。</span></li>
+      <li><i style="background:#1FB5A8"></i><b>极光色</b><code>#1FB5A8</code><span>少量点缀：靠垫、地面灯带、指示牌。</span></li>
+      <li><i style="background:#C9A24A"></i><b>香槟色</b><code>#C9A24A</code><span>金属部件、套房编号。</span></li>
+    </ul>
+    <p class="nota-luz"><b>照明：</b> LED照明模拟地球上一天的昼夜节律：“早晨”为5,000 K冷白光，“下午”为2,700 K暖光，夜间为微弱的琥珀色光。在没有日出的旅途中，光就是人体的生物钟。</p>
+  </div>
+</section>
+
+<!-- RLR · detalles -->
+<section id="detalles" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">外观细节</p>
+    <h2>每个细节都有其用意</h2>
+    <p class="lede chico">如同法拉利，每个细节都遵循三条规则：没有任何东西无故存在；看得见的一切都与某处对齐；看不见的部分与看得见的部分同样精工细作。每个部件都承担一项功能，同时做得好看。</p>
+    <figure class="foto ancha">
+      <picture><source type="image/webp" srcset="/img/nariz-960.webp 960w, /img/nariz-1600.webp 1600w, /img/nariz-2400.webp 2400w" sizes="(min-width: 1200px) 1140px, 100vw"><img width="1600" height="900" src="/img/nariz-1600.webp" alt="AURELIA-300的机头：黑色陶瓷制成的针状结构，尖端的刻面在阳光下闪光" loading="lazy"></picture>
+      <figcaption>机头如宝石般雕琢：24个抛光刻面，最先捕捉到阳光。</figcaption>
+    </figure>
+    <div class="tres">
+      <div>
+        <h3>机翼</h3>
+        <dl class="piezas compactas">
+          <div><dt>笔触般的极光线</dt><dd>极光线从机头起始，最初只有2 mm宽，到翼根处逐渐加宽至15 cm，再向两侧翼尖收窄至2 mm。从上方看，宛如一笔画成。</dd></div>
+          <div><dt>叶脉</dt><dd>散热器下方的传热管路像叶脉一样分叉，这是分配流体最高效的方式。在太空的阴影中，聚变发动机运行时，这些叶脉在白色背景上泛着微弱的金光。</dd></div>
+          <div><dt>鲨鱼皮</dt><dd>0.1 mm的微槽沿气流方向排列，可减小飞船在大气层中飞行时的摩擦阻力。远看察觉不到这些微槽；在掠射光下，表面会呈现细腻的缎面光泽，这是飞船的独特印记。</dd></div>
+          <div><dt>无缝隙后缘</dt><dd>升降副翼没有铰链，也没有缝隙，而是由可弯曲的柔性蒙皮构成（NASA已对这种“自适应机翼”进行过飞行试验）。即使升降副翼偏转，机翼看起来仍是一个整体。</dd></div>
+          <div><dt>仿猫头鹰羽毛的翼梢小翼</dt><dd>每个翼梢小翼的后缘都有3 mm的锯齿，仿照猫头鹰的羽毛设计。猫头鹰飞行时悄无声息。在大气层中，这些锯齿可减弱翼尖的气流啸声。</dd></div>
+          <div><dt>翼梢小翼的折叠</dt><dd>两侧翼梢小翼同步升起或展平，每次恰好用时8秒，折叠机构隐藏在内部。动作结束时会传来一声轻微、低闷的咔嗒声，音色经过专门调校。</dd></div>
+          <div><dt>玻璃翼尖</dt><dd>每侧翼尖都有一个40 cm的水滴形透明铝部件，极光线在此终止。内部装有航行灯，左红右绿，从外面看不到灯泡。</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3>船体</h3>
+        <dl class="piezas compactas">
+          <div><dt>接缝汇向同一点</dt><dd>所有面板接缝都从机头尖端向外呈放射状排列，如同扇骨。每块面板内部的间隙为0.8 mm，面板之间的间隙为1.6 mm。和真实飞机一样，每块面板的表面处理都与相邻面板略有不同。</dd></div>
+          <div><dt>逐渐变小的鳞片</dt><dd>机腹的黑色陶瓷瓦呈六边形，尺寸从机尾的30 cm逐渐缩小到机头的5 cm，因为机头受热最强。这种出于功能需要的尺寸变化形成了渐变效果，如同爬行动物的鳞片。</dd></div>
+          <div><dt>雕琢如宝石的机头</dt><dd>陶瓷尖端有24个抛光刻面，如同采用明亮式切工的钻石。最前端是一个半径为6 cm的可更换球冠。绝对尖锐的尖端并不存在，即使有，也无法承受高温。</dd></div>
+          <div><dt>穹顶环</dt><dd>由一整块钛金属加工而成，没有焊缝，表面呈香槟色。内侧刻有首次起飞的日期和坐标，从外面看不到。</dd></div>
+          <div><dt>镶嵌字母</dt><dd>AURELIA字样由钛金属镶嵌而成，与船体表面齐平，并非喷涂。Aurelia Sans字体专为这艘飞船设计，也用于所有舱内标识。</dd></div>
+          <div><dt>如腕表般的对接口</dt><dd>机背对接口的圆环上刻有12道标记，如同高档腕表的表圈。乘组在对接时借助这些标记对准位置。</dd></div>
+          <div><dt>起落架</dt><dd>轮辋采用锻造钛金属，减震器经镜面抛光。起落架舱门内侧有浮雕徽标，只有飞船停在地面时才能看到。</dd></div>
+          <div><dt>飞行印记</dt><dd>每次进入大气层时，高温都会使机翼前缘泛出带虹彩的青铜色，就像钛金属受热时一样。设计时就考虑到了这种变化，让飞船在逐渐老化的过程中依然美观。</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3>光与声</h3>
+        <dl class="piezas compactas">
+          <div><dt>呼吸</dt><dd>飞船静止时，激光槽的光缓缓脉动，每分钟12次，与人在平静时的呼吸节奏相同。</dd></div>
+          <div><dt>点火</dt><dd>第一颗燃料靶丸点火前，光从激光槽中央亮起，用3秒传至两端。舱内响起一个柔和的A和弦（A是Aurelia的首字母）。</dd></div>
+          <div><dt>致意</dt><dd>乘客开始登船时，极光线从机头到翼尖扫过整艘飞船一遍。</dd></div>
+          <div><dt>舷梯</dt><dd>每级台阶在脚踩上去的瞬间亮起极光绿色的光。胡桃木扶手保持在32 °C，与皮肤温度相同。</dd></div>
+          <div><dt>每台发动机一个签名</dt><dd>六台发动机（四台吸气式、两台聚变）各带一块铭牌，上面有校准该发动机的工程师的签名，如同知名制造商对其发动机的做法。</dd></div>
+        </dl>
+      </div>
+    </div>
+    <figure class="foto ancha">
+      <picture><source type="image/webp" srcset="/img/puerto-960.webp 960w, /img/puerto-1600.webp 1600w, /img/puerto-2400.webp 2400w" sizes="(min-width: 1200px) 1140px, 100vw"><img width="1600" height="900" src="/img/puerto-1600.webp" alt="机尾附近：镶嵌的钛金属AURELIA字样、徽标和对接口，对接口的外圈刻有12道标记" loading="lazy"></picture>
+      <figcaption>机尾附近：镶嵌的钛金属字样与船体齐平，旁边是徽标和对接口。对接口的外圈刻有12道标记，如同腕表的表圈。后方是散热器下的叶脉状管路。</figcaption>
+    </figure>
+    <figure class="foto ancha">
+      <picture><source type="image/webp" srcset="/img/noche-960.webp 960w, /img/noche-1600.webp 1600w, /img/noche-2560.webp 2560w" sizes="(min-width: 1200px) 1140px, 100vw"><img width="1600" height="900" src="/img/noche-1600.webp" alt="地球阴影中的AURELIA-300：在城市灯火上方，叶脉纹理泛着金光，极光线发出绿光" loading="lazy"></picture>
+      <figcaption>飞船处于地球的阴影中，地平线上正迎来轨道日出。叶脉纹理泛着微弱的金光，极光线勾勒出机翼前缘。</figcaption>
+    </figure>
+
+    <p class="ceja separada">舱内细节</p>
+    <h2>触手所及之处都温温的</h2>
+    <p class="lede chico">所有活动部件都无声运转，每件物品都有固定的位置。固定位置不只是为了整洁：每次航行中，地板有两次会变成墙壁；在弧段飞行、停靠码头和执行翻转机动时，一切都会漂浮起来。</p>
+    <div class="tres">
+      <div>
+        <h3>触感</h3>
+        <ul class="lista">
+          <li><b>手能触到的地方都不冰冷。</b> 栏杆扶手、把手和座椅扶手采用胡桃木、羊毛或恒温32 °C的金属。触感冰凉的材料（石材、陶瓷）只用在手不会碰到的地方。</li>
+          <li><b>贴合手掌的把手。</b> 每个把手都由香槟色铝材加工而成，形状贴合手掌握合时的轮廓，拇指处有一道小凹槽。整艘飞船上，手能触及的地方没有一处使用塑料。</li>
+          <li><b>精确计数的针脚。</b> 羊毛软包面料用极光色缝线形成撞色效果，针距恰好为4 mm。全部2,000个座椅和床头板的针距都相同。</li>
+          <li><b>木纹对称拼接。</b> 胡桃木面板成对切割，使一侧的木纹与另一侧对称，如同豪华汽车内饰的做法。</li>
+        </ul>
+        <h3>各归其位</h3>
+        <ul class="lista">
+          <li>每件物品都有专属的凹槽、磁铁或壁龛。地板翻转或处于失重状态时，任何物品都不会掉落，也不会飘走。</li>
+          <li>地毯和装饰面层的设计兼顾两种朝向下的美观：巡航时是地板，在大气层中飞行时则是墙壁。</li>
+          <li>摇篮式座椅无声旋转，整个过程用时12秒。开始旋转前5秒，一条光带会亮起提示。</li>
+          <li>餐具带有磁性底座，杯子内壁有凹槽，便于在零重力下喝水，原理与空间站已使用过的浓缩咖啡杯相同。</li>
+        </ul>
+      </div>
+      <div>
+        <h3>光、声与香气</h3>
+        <ul class="lista">
+          <li><b>无可见光源的照明。</b> 所有照明均为间接照明：乘客看不到任何光源，只看到被照亮的表面。紧急情况下，地面光带由极光色变为白色，指示前往最近逃生舱的路线。</li>
+          <li><b>各舱室分别进行声学调校。</b> 每个舱室的声学调校都不同。在餐厅，能听清同桌的谈话，却听不到邻桌的声音；静修室几乎完全消除了回声；在礼堂听音乐，效果如同置身音乐厅。</li>
+          <li><b>不会砰然关闭的门。</b> 所有舱门都配有磁阻尼器，能自动关闭。关门声低沉而厚实，像高档汽车的关门声一样，经过专门调校。</li>
+          <li><b>Aurelia的香气。</b> 公共区域有一股很淡的香气，由雪松、佛手柑和白茶调配而成，是飞船特有的香气。温水浴区有桉树的香气。客舱内默认没有任何气味，乘客也可自行选择香气。</li>
+        </ul>
+        <h3>隐藏的细节 <small>只为有心寻找者而设</small></h3>
+        <ul class="lista">
+          <li>核心区楼梯的胡桃木扶手贯穿22层甲板，沿途看不到一道接缝。</li>
+          <li>礼堂每个座位下都刻有星表中的一颗恒星及其名称，各不相同。</li>
+          <li>飞船在火星着陆时，点火时的A和弦会再次响起，声音轻得几乎听不见。</li>
+        </ul>
+      </div>
+      <div>
+        <h3>物品与仪式</h3>
+        <ul class="lista">
+          <li><b>玄武岩钥匙。</b> 每位乘客都会收到一块鹅卵石大小的抛光玄武岩，上面刻着客舱号。乘客用它打开自己的舱门、启用各项服务，旅程结束后还可将它带走留作纪念。</li>
+          <li><b>两个时钟。</b> 每间客舱都有两个表盘，分别显示地球时间和火星时间。火星上的一天为24小时39分钟。旅程过半时，火星时间表盘成为主表盘。</li>
+          <li><b>窗里的家乡天空。</b> 乘客首次进入客舱时，虚拟舷窗会显示其居住城市上空此刻的天空。随后，画面切换为飞船外的实时景象。</li>
+          <li><b>一小块火星。</b> 观景台的吧台上镶嵌着一片真正的火星陨石。乘客最先触摸到的来自火星的东西，就这样一路相伴。</li>
+          <li><b>床单与毛巾。</b> 采用有机棉和竹纤维。毛巾始终温热，水龙头一打开就是热水。</li>
+          <li><b>也考虑到儿童的需要。</b> 所有公共区域除了供成人使用的扶手和电灯开关，还在适合儿童的高度设有一套。</li>
+        </ul>
+        <h3>行政甲板</h3>
+        <ul class="lista">
+          <li><b>桌面就是地图。</b> 决策室的桌面嵌有玄武岩，上面用金线刻出从地球到火星的飞行轨迹。一个光点沿轨迹移动，实时显示飞船的位置。</li>
+          <li><b>取材于同一棵树的办公桌。</b> 两间办公室的桌面取自同一棵胡桃树的树干，采用对纹切割。木纹从一间办公室延伸出去，穿过决策室，一直延续到另一间办公室。</li>
+          <li><b>不露一根线缆。</b> 木质桌面下设有无线充电装置，连接端口藏在轻触即可打开的抽屉里。</li>
+          <li><b>实体隐私按钮</b> ，每间办公室各一个：轻触一下即可关闭摄像头和麦克风，琥珀色灯光亮起，确认无人监听。</li>
+          <li><b>舷窗。</b> 唯一一扇供私人使用的实体舷窗采用与星空穹顶相同的香槟色钛金属边框，内侧刻有首次起飞的日期。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--siguiente-->
+<nav class="siguiente" aria-label="继续阅读">
+  <div class="ancho">
+    <a class="ant" href="/zh/"><span>← 上一页</span><b>首页</b></a>
+    <a class="sig" href="/zh/mission"><span>下一页 →</span><b>任务</b></a>
+  </div>
+</nav>
+<!--/siguiente-->
+
+</main>
+
+<!--pie-->
+<footer class="pie">
+  <div class="ancho">
+    <div class="pie-marca"><img src="/emblema.svg" alt="" width="40" height="40"><div><b>AURELIA-300</b><span>地球–火星行星际飞行器 · 概念设计，2026年十二月</span></div></div>
+    <nav class="pie-mapa" aria-label="网站地图">
+      <div><h2>飞船</h2><ul><li><a href="/zh/ship" aria-current="page">飞船</a></li><li><a href="/zh/ship#visor">3D查看器</a></li><li><a href="/zh/gallery">图集</a></li><li><a href="/zh/inside">走进舱内 · 20个场景</a></li></ul></div>
+      <div><h2>旅程</h2><ul><li><a href="/zh/#trailer">预告片</a></li><li><a href="/zh/mission">任务</a></li><li><a href="/zh/engines">发动机</a></li><li><a href="/zh/engine">发动机详解</a></li><li><a href="/zh/heart">心脏 · 1 g发动机</a></li><li><a href="/zh/when">何时才能实现？</a></li></ul></div>
+      <div><h2>在飞船上</h2><ul><li><a href="/zh/interior">舱内布局</a></li><li><a href="/zh/interior#ritmo">84小时</a></li><li><a href="/zh/on-board">在飞船上</a></li><li><a href="/zh/on-board#cuidado">健康与护理</a></li></ul></div>
+      <div><h2>更多</h2><ul><li><a href="/zh/model">3D打印飞船模型</a></li><li><a href="/zh/notes">笔记与提示词</a></li><li><a href="/zh/faq">常见问题</a></li><li><a href="/AURELIA-300-zh.pdf" download="AURELIA-300 · 地球—火星行星际飞行器 · 2026-12-06 (简体中文).pdf">原始文档译本（PDF · 0.3 MB）</a></li><li class="pie-idiomas"><a href="/nave" hreflang="es" lang="es-MX" data-idioma="es">Español</a> · <a href="/en/ship" hreflang="en" lang="en" data-idioma="en">English</a> · <a href="/pt/nave" hreflang="pt" lang="pt-BR" data-idioma="pt">Português</a> · <a href="/fr/vaisseau" hreflang="fr" lang="fr" data-idioma="fr">Français</a> · <a href="/de/schiff" hreflang="de" lang="de" data-idioma="de">Deutsch</a> · <a href="/ja/ship" hreflang="ja" lang="ja" data-idioma="ja">日本語</a></li></ul></div>
+    </nav>
+    <p class="pie-creditos">项目作者：Ricardo López Reyero。地球与火星纹理：NASA。字体：Jost（SIL开放字体许可证）。 · <a href="https://capitaltorreon.com">capitaltorreon.com</a></p>
+  </div>
+</footer>
+<!--/pie-->
+
+<script src="/sitio.js" defer></script>
+<script type="module" src="/js/visor.js"></script>
+<div data-login-ct style="position:fixed;top:12px;right:12px;z-index:9999"></div>
+<script src="https://login.capitaltorreon.com/login.js" defer></script>
+</body>
+</html>
+<!-- RLR · Ricardo López Reyero -->

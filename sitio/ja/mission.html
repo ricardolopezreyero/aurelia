@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<!-- RLR · AURELIA-300 · Ricardo López Reyero -->
+<html lang="ja" data-rev="181218">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ミッション：1 gで地球から火星まで2日 · AURELIA-300</title>
+<meta name="description" content="AURELIA-300は地球から火星までの航程の前半は1 gで加速し、後半は減速します。飛行の各段階と所要時間を解説します。航行時間などを計算できるツールもあります。">
+<meta name="author" content="Ricardo López Reyero">
+<meta name="rev" content="181218">
+<meta name="theme-color" content="#050607">
+<link rel="canonical" href="https://aurelia.capitaltorreon.com/ja/mission">
+<!--alternos-->
+<link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/mision">
+<link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/mission">
+<link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/missao">
+<link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/mission">
+<link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/mission">
+<link rel="alternate" hreflang="ja" href="https://aurelia.capitaltorreon.com/ja/mission">
+<link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/mission">
+<link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/mision">
+<script>window.AURELIA_I18N={" horas":"時間"," % de la velocidad de la luz":"%（光速比）","a ":"加速度"," por segundo":"回/秒"," g para ":" g、質量"," en crucero":"（巡航中）"," cerca de la Tierra":"（地球近傍）","Cubierta ":"デッキ","Copiado":"コピーしました","Interpretación artística con Midjourney v9":"Midjourney v9で制作した想像図","Plano del modelo 3D":"3Dモデルの図面","Render del modelo 3D":"3Dモデルのレンダリング画像","Pausa":"一時停止","Presentación":"スライドショー","Salir de pantalla completa":"全画面表示を終了","Pantalla completa":"全画面表示","Presentación: una imagen cada 7 segundos":"スライドショー：7秒ごとに画像を切り替え","Presentación en pausa":"スライドショーは一時停止中","Liga copiada":"リンクをコピーしました","Descargando en alta resolución…":"高解像度でダウンロード中…","Cargando la nave…":"宇宙船を読み込んでいます…","Preparando el cielo…":"空を準備中…","120 m de largo":"長さ120 m","60 m de envergadura":"翼幅60 m","12 m de espesor":"厚さ12 m","Silenciar":"ミュート","Activar sonido":"音声をオン","Puliendo los materiales…":"マテリアルを調整中…","Listo":"完了","Este navegador no pudo abrir el visor 3D.":"このブラウザでは3Dビューアーを開けませんでした。"};</script>
+<!--/alternos-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AURELIA-300">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="es_MX">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:url" content="https://aurelia.capitaltorreon.com/ja/mission">
+<meta property="og:title" content="ミッション：1 gで地球から火星まで2日 · AURELIA-300">
+<meta property="og:description" content="AURELIA-300は地球から火星までの航程の前半は1 gで加速し、後半は減速します。飛行の各段階と所要時間を解説します。航行時間などを計算できるツールもあります。">
+<meta property="og:image" content="https://aurelia.capitaltorreon.com/img/tarjeta-aurelia-ja.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ミッション：1 gで地球から火星まで2日 · AURELIA-300">
+<meta name="twitter:description" content="AURELIA-300は地球から火星までの航程の前半は1 gで加速し、後半は減速します。飛行の各段階と所要時間を解説します。航行時間などを計算できるツールもあります。">
+<meta name="twitter:image" content="https://aurelia.capitaltorreon.com/img/tarjeta-aurelia-ja.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fuentes/Jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/estilos.css">
+<!--datos-->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://aurelia.capitaltorreon.com/#sitio","url":"https://aurelia.capitaltorreon.com/","name":"AURELIA-300","alternateName":["AURELIA 300","Aurelia-300"],"description":"AURELIA-300は地球と火星を結ぶ惑星間航空機です。Ricardo López Reyeroによる概念設計で、7言語で公開されています。","inLanguage":["es-MX","en","pt-BR","fr","de","ja","zh-Hans"],"publisher":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"}},{"@type":"Person","@id":"https://aurelia.capitaltorreon.com/#ricardo","name":"Ricardo López Reyero","url":"https://capitaltorreon.com"},{"@type":"ImageObject","@id":"https://aurelia.capitaltorreon.com/ja/mission#imagen","url":"https://aurelia.capitaltorreon.com/img/tarjeta-aurelia-ja.jpg","contentUrl":"https://aurelia.capitaltorreon.com/img/tarjeta-aurelia-ja.jpg","width":1200,"height":630},{"@type":"WebPage","@id":"https://aurelia.capitaltorreon.com/ja/mission#pagina","url":"https://aurelia.capitaltorreon.com/ja/mission","name":"ミッション：1 gで地球から火星まで2日 · AURELIA-300","description":"AURELIA-300は地球から火星までの航程の前半は1 gで加速し、後半は減速します。飛行の各段階と所要時間を解説します。航行時間などを計算できるツールもあります。","inLanguage":"ja","isPartOf":{"@id":"https://aurelia.capitaltorreon.com/#sitio"},"primaryImageOfPage":{"@id":"https://aurelia.capitaltorreon.com/ja/mission#imagen"},"image":{"@id":"https://aurelia.capitaltorreon.com/ja/mission#imagen"},"author":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"},"datePublished":"2026-12-20","dateModified":"2026-12-20","translationOfWork":{"@id":"https://aurelia.capitaltorreon.com/mision#pagina"},"breadcrumb":{"@id":"https://aurelia.capitaltorreon.com/ja/mission#migas"},"mainEntity":{"@id":"https://aurelia.capitaltorreon.com/ja/mission#articulo"}},{"@type":"BreadcrumbList","@id":"https://aurelia.capitaltorreon.com/ja/mission#migas","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://aurelia.capitaltorreon.com/ja/"},{"@type":"ListItem","position":2,"name":"ミッション","item":"https://aurelia.capitaltorreon.com/ja/mission"}]},{"@type":"TechArticle","@id":"https://aurelia.capitaltorreon.com/ja/mission#articulo","headline":"ミッション：1 gで地球から火星まで2日","description":"AURELIA-300は地球から火星までの航程の前半は1 gで加速し、後半は減速します。飛行の各段階と所要時間を解説します。航行時間などを計算できるツールもあります。","inLanguage":"ja","author":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"},"publisher":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"},"datePublished":"2026-12-20","dateModified":"2026-12-20","image":"https://aurelia.capitaltorreon.com/img/tarjeta-aurelia-ja.jpg","mainEntityOfPage":{"@id":"https://aurelia.capitaltorreon.com/ja/mission#pagina"},"isPartOf":{"@id":"https://aurelia.capitaltorreon.com/#sitio"},"about":{"@type":"Thing","name":"AURELIA-300"},"translationOfWork":{"@id":"https://aurelia.capitaltorreon.com/mision#articulo"}}]}</script>
+<!--/datos-->
+</head>
+<body>
+
+<!--barra-->
+<header class="barra" data-barra>
+  <a class="marca" href="/ja/" aria-label="AURELIA-300, ホーム">
+    <img src="/emblema.svg" alt="" width="28" height="28"><span>AURELIA-300</span>
+  </a>
+  <nav class="menu" aria-label="セクション">
+    <a href="/ja/ship">宇宙船</a>
+    <a href="/ja/mission" aria-current="page">ミッション</a>
+    <a href="/ja/engines">エンジン</a>
+    <a href="/en/interior">内部</a>
+    <a href="/en/gallery">ギャラリー</a>
+    <a href="/en/model">3Dプリントする</a>
+  </nav>
+  <div class="tam" role="group" aria-label="言語と文字サイズ">
+    <details class="idiomas"><summary class="idioma" aria-label="言語を選択 · 日本語">JA</summary><ul><li><a href="/mision" hreflang="es" lang="es-MX" data-idioma="es">Español</a></li><li><a href="/en/mission" hreflang="en" lang="en" data-idioma="en">English</a></li><li><a href="/pt/missao" hreflang="pt" lang="pt-BR" data-idioma="pt">Português</a></li><li><a href="/fr/mission" hreflang="fr" lang="fr" data-idioma="fr">Français</a></li><li><a href="/de/mission" hreflang="de" lang="de" data-idioma="de">Deutsch</a></li><li><a href="/ja/mission" hreflang="ja" lang="ja" data-idioma="ja" aria-current="true">日本語</a></li><li><a href="/zh/mission" hreflang="zh-Hans" lang="zh-Hans" data-idioma="zh">简体中文</a></li></ul></details>
+    <button type="button" data-tam="-1" aria-label="文字を小さく">A−</button>
+    <button type="button" data-tam="1" aria-label="文字を大きく">A+</button>
+  </div>
+</header>
+<!--/barra-->
+
+<main id="inicio">
+
+<!-- RLR · cabecera de página -->
+<section class="cabecera">
+  <picture>
+    <source type="image/webp" srcset="/img/marte-960.webp 960w, /img/marte-1600.webp 1600w, /img/marte-2560.webp 2560w" sizes="100vw">
+    <img width="1600" height="900" src="/img/marte-1600.webp" alt="到着時に宇宙船から見た火星" fetchpriority="high">
+  </picture>
+  <div class="cabecera-texto">
+    <p class="ceja">ミッション</p>
+    <h1>ミッション</h1>
+    <p class="entrada">行程の半分は1&nbsp;gで加速し、残りの半分は減速します。地球と火星が接近する時期に、地球から火星まで約2日で到達する計画です。</p>
+  </div>
+</section>
+
+<!-- RLR · misión -->
+<section id="mision" class="seccion">
+  <div class="ancho">
+    <p class="ceja">ミッションプロファイル</p>
+    <h2>行程の半分は1&nbsp;gで加速し、残りの半分は減速する</h2>
+    <p class="lede chico">この方法なら、現在の火星飛行では約7か月かかるところを、数日で移動できます。加速度がそのまま人工重力になるため、乗客はほぼ全行程で地上と同じように体の重みを感じます。</p>
+
+    <div class="calc">
+      <div class="calc-entrada">
+        <label for="dist">地球〜火星間の距離 <output id="dist-o">78</output><span class="u">百万 km</span></label>
+        <input id="dist" type="range" min="55" max="400" step="1" value="78">
+        <div class="marcas-r"><span>55</span><span>225</span><span>400</span></div>
+      </div>
+      <div class="calc-salida">
+        <div><span class="u">IMAでは、常に1&nbsp;g</span><b id="c-dias">2.1</b><span class="u">日</span><small id="c-horas">50時間</small></div>
+        <div><span class="u">実際のエンジンでは</span><b id="c-real">2.1</b><span class="u">日</span><small id="c-real-g">1.00 gで</small></div>
+        <div class="calc-ancho"><span class="u">IMAでの最高速度</span><b id="c-vel">875</b><span class="u">km/s</span><small id="c-luz">光速の0.29%</small></div>
+      </div>
+      <p class="formula">時間 = 2 × √(距離 ÷ 加速度) · 最高速度 = √(距離 × 加速度)（行程の中間点）。実際のエンジンは、航行距離が約8,500万 kmまでなら1&nbsp;gを維持できる設計です。それを超えると出力とペレットが不足します（<a href="/ja/engines#propulsion">エンジン</a>参照）。</p>
+    </div>
+
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>惑星の位置</th><th>距離</th><th>IMAでの所要時間（1&nbsp;g）</th><th>最高速度（中間地点）</th><th>本設計のエンジン</th></tr></thead>
+      <tbody>
+        <tr><td>最接近（まれ）</td><td>5,500万 km</td><td>1.7日</td><td>735 km/s</td><td>1&nbsp;gで1.7日</td></tr>
+        <tr><td>出発に適した時期</td><td>7,800万 km</td><td>2.1日</td><td>875 km/s</td><td>1&nbsp;gで2.1日</td></tr>
+        <tr><td>平均距離</td><td>2億2,500万 km</td><td>3.5日</td><td>1,485 km/s</td><td>0.40&nbsp;gで5.5日</td></tr>
+        <tr><td>太陽を挟んで反対側（太陽を回り込む経路）</td><td>約4億 km</td><td>4.7日</td><td>1,980 km/s</td><td>0.22&nbsp;gで10日</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="chico">宇宙船の速度が1,980 km/sに達しても、光速の0.7%未満です。そのため、設計上、相対論的効果を考慮する必要はありません。</p>
+
+    <h3 class="sub">飛行段階</h3>
+    <ol class="fases">
+      <li><b>水平離陸</b> 4基の空気吸込式エンジンで宇宙港の滑走路から離陸し、高度26 kmまで上昇しながらマッハ5.5まで加速します。その後はエンジンを停止し、洋上で慣性により高度119 kmまで上昇します。</li>
+      <li><b>核融合点火</b> 高度100 kmを超えたところで核融合に点火し、1.2&nbsp;gで出発します。その後、0.3&nbsp;gで10万 km先の給水ドックに向かい、そこで巡航用の水と燃料コアを積み込みます。</li>
+      <li><b>1&nbsp;gでの加速巡航。</b> 船内では尾部の方向が「下」になります。宇宙船は、いわば機首を先頭に飛ぶ22階建ての建物です。</li>
+      <li><b>反転</b> 行程の中間点で核融合を10分間停止し、その間に機体を180°反転させます。この10分間の無重量状態はあらかじめ計画されたもので、旅のハイライトになります。</li>
+      <li><b>1&nbsp;gでの減速巡航。</b> 尾部を進行方向に向けて飛行します。</li>
+      <li><b>火星用スロープ</b> （任意）：最後の12時間は、減速度を火星の重力と同じ0.38&nbsp;gに下げます。到着前に体を火星の重力に慣らすためです。所要時間は数時間延びます。</li>
+      <li><b>火星での大気圏突入と滑走路着陸：</b> 火星から遠く離れたところで核融合を停止し、宇宙船は滑空しながら火星の大気に入ります。高度4 kmで機体下面の6基のロケットに点火し、機体を減速させると同時に、その重さを支えます。火星の大気は非常に薄く、翼だけでは十分な揚力が得られないためです。機体はほぼ水平の姿勢で滑走路に着陸します。着陸装置が接地するときの速度は180 km/hです。</li>
+    </ol>
+    <p class="chico">以上が1&nbsp;g版のミッションプロファイルです。同じ宇宙船の低速版も構想されています。エンジンの大きさは1&nbsp;g版の6,000分の1で、所要時間は1～2か月です。低速版は1&nbsp;g版より数十年早く実現する可能性があります。 <a href="/en/when">いつ実現しうるか？</a></p>
+  </div>
+</section>
+
+<!--siguiente-->
+<nav class="siguiente" aria-label="続きを読む">
+  <div class="ancho">
+    <a class="ant" href="/ja/ship"><span>← 前へ</span><b>宇宙船</b></a>
+    <a class="sig" href="/ja/engines"><span>次へ →</span><b>エンジン</b></a>
+  </div>
+</nav>
+<!--/siguiente-->
+
+</main>
+
+<!--pie-->
+<footer class="pie">
+  <div class="ancho">
+    <div class="pie-marca"><img src="/emblema.svg" alt="" width="40" height="40"><div><b>AURELIA-300</b><span>地球と火星を結ぶ惑星間航空機 · 概念設計、2026年12月</span></div></div>
+    <nav class="pie-mapa" aria-label="サイトマップ">
+      <div><h2>宇宙船</h2><ul><li><a href="/ja/ship">宇宙船</a></li><li><a href="/ja/ship#visor">3Dビューアー</a></li><li><a href="/en/gallery">ギャラリー</a></li><li><a href="/en/inside">船内へ · 20シーン</a></li></ul></div>
+      <div><h2>旅</h2><ul><li><a href="/ja/#trailer">予告編</a></li><li><a href="/ja/mission" aria-current="page">ミッション</a></li><li><a href="/ja/engines">エンジン</a></li><li><a href="/en/engine">エンジン詳解</a></li><li><a href="/en/heart">心臓部 · 1 gエンジン</a></li><li><a href="/en/when">いつ実現するのか</a></li></ul></div>
+      <div><h2>船内</h2><ul><li><a href="/en/interior">内部</a></li><li><a href="/en/interior#ritmo">84時間</a></li><li><a href="/en/on-board">船内</a></li><li><a href="/en/on-board#cuidado">健康とケア</a></li></ul></div>
+      <div><h2>もっと見る</h2><ul><li><a href="/en/model">3Dプリントする</a></li><li><a href="/en/notes">メモとプロンプト</a></li><li><a href="/en/faq">よくある質問</a></li><li><a href="/AURELIA-300-ja.pdf" download="AURELIA-300 · 地球と火星を結ぶ惑星間航空機 · 2026-12-06 (日本語).pdf">元の文書の翻訳版（PDF · 0.4 MB）</a></li><li class="pie-idiomas"><a href="/mision" hreflang="es" lang="es-MX" data-idioma="es">Español</a> · <a href="/en/mission" hreflang="en" lang="en" data-idioma="en">English</a> · <a href="/pt/missao" hreflang="pt" lang="pt-BR" data-idioma="pt">Português</a> · <a href="/fr/mission" hreflang="fr" lang="fr" data-idioma="fr">Français</a> · <a href="/de/mission" hreflang="de" lang="de" data-idioma="de">Deutsch</a> · <a href="/zh/mission" hreflang="zh-Hans" lang="zh-Hans" data-idioma="zh">简体中文</a></li></ul></div>
+    </nav>
+    <p class="pie-creditos">Ricardo López Reyeroによるプロジェクト。地球と火星のテクスチャ：NASA。書体：Jost（SIL Open Font License）。 · <a href="https://capitaltorreon.com">capitaltorreon.com</a></p>
+  </div>
+</footer>
+<!--/pie-->
+
+<script src="/sitio.js" defer></script>
+<div data-login-ct style="position:fixed;top:12px;right:12px;z-index:9999"></div>
+<script src="https://login.capitaltorreon.com/login.js" defer></script>
+</body>
+</html>
+<!-- RLR · Ricardo López Reyero -->

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<!-- RLR · AURELIA-300 · Ricardo López Reyero -->
+<html lang="fr" data-rev="181218">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le cœur : le moteur à fusion à 1 g · AURELIA-300</title>
+<meta name="description" content="Quel moteur à fusion pour accélérer à 1 g pendant deux jours sans brûler le vaisseau ? Sept hypothèses, un bilan thermique équilibré et le moteur pièce par pièce.">
+<meta name="author" content="Ricardo López Reyero">
+<meta name="rev" content="181218">
+<meta name="theme-color" content="#050607">
+<link rel="canonical" href="https://aurelia.capitaltorreon.com/fr/coeur">
+<!--alternos-->
+<link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/corazon">
+<link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/heart">
+<link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/coracao">
+<link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/coeur">
+<link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/herz">
+<link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/heart">
+<link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/corazon">
+<script>window.AURELIA_I18N={" horas":"  heures"," % de la velocidad de la luz":"  % de la vitesse de la lumière","a ":"à  "," por segundo":"  par seconde"," g para ":"  g pour  "," en crucero":"  en croisière"," cerca de la Tierra":"  près de la Terre","Cubierta ":"Pont  ","Copiado":"Copié","Interpretación artística con Midjourney v9":"Interprétation artistique avec Midjourney v9","Plano del modelo 3D":"Plan du modèle 3D","Render del modelo 3D":"Rendu du modèle 3D","Pausa":"Pause","Presentación":"Diaporama","Salir de pantalla completa":"Quitter le plein écran","Pantalla completa":"Plein écran","Presentación: una imagen cada 7 segundos":"Diaporama : une image toutes les 7 secondes","Presentación en pausa":"Diaporama en pause","Liga copiada":"Lien copié","Descargando en alta resolución…":"Téléchargement en haute résolution…","Cargando la nave…":"Chargement du vaisseau…","Preparando el cielo…":"Préparation du ciel…","120 m de largo":"120 m de long","60 m de envergadura":"60 m d’envergure","12 m de espesor":"12 m d’épaisseur","Silenciar":"Couper le son","Activar sonido":"Activer le son","Puliendo los materiales…":"Polissage des matériaux…","Listo":"Prêt","Este navegador no pudo abrir el visor 3D.":"Ce navigateur n’a pas pu ouvrir la visionneuse 3D."};</script>
+<!--/alternos-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AURELIA-300">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="es_MX">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:url" content="https://aurelia.capitaltorreon.com/fr/coeur">
+<meta property="og:title" content="Le cœur : le moteur à fusion à 1 g · AURELIA-300">
+<meta property="og:description" content="Quel moteur à fusion pour accélérer à 1 g pendant deux jours sans brûler le vaisseau ? Sept hypothèses, un bilan thermique équilibré et le moteur pièce par pièce.">
+<meta property="og:image" content="https://aurelia.capitaltorreon.com/img/tarjeta-aurelia-fr.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Le cœur : le moteur à fusion à 1 g · AURELIA-300">
+<meta name="twitter:description" content="Quel moteur à fusion pour accélérer à 1 g pendant deux jours sans brûler le vaisseau ? Sept hypothèses, un bilan thermique équilibré et le moteur pièce par pièce.">
+<meta name="twitter:image" content="https://aurelia.capitaltorreon.com/img/tarjeta-aurelia-fr.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fuentes/Jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/estilos.css">
+<!--datos-->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://aurelia.capitaltorreon.com/#sitio","url":"https://aurelia.capitaltorreon.com/","name":"AURELIA-300","alternateName":["AURELIA 300","Aurelia-300"],"description":"AURELIA-300, l’aéronef interplanétaire Terre–Mars : un concept de Ricardo López Reyero, publié en sept langues.","inLanguage":["es-MX","en","pt-BR","fr","de","ja","zh-Hans"],"publisher":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"}},{"@type":"Person","@id":"https://aurelia.capitaltorreon.com/#ricardo","name":"Ricardo López Reyero","url":"https://capitaltorreon.com"},{"@type":"ImageObject","@id":"https://aurelia.capitaltorreon.com/fr/coeur#imagen","url":"https://aurelia.capitaltorreon.com/img/tarjeta-aurelia-fr.jpg","contentUrl":"https://aurelia.capitaltorreon.com/img/tarjeta-aurelia-fr.jpg","width":1200,"height":630},{"@type":"WebPage","@id":"https://aurelia.capitaltorreon.com/fr/coeur#pagina","url":"https://aurelia.capitaltorreon.com/fr/coeur","name":"Le cœur : le moteur à fusion à 1 g · AURELIA-300","description":"Quel moteur à fusion pour accélérer à 1 g pendant deux jours sans brûler le vaisseau ? Sept hypothèses, un bilan thermique équilibré et le moteur pièce par pièce.","inLanguage":"fr","isPartOf":{"@id":"https://aurelia.capitaltorreon.com/#sitio"},"primaryImageOfPage":{"@id":"https://aurelia.capitaltorreon.com/fr/coeur#imagen"},"image":{"@id":"https://aurelia.capitaltorreon.com/fr/coeur#imagen"},"author":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"},"datePublished":"2026-12-20","dateModified":"2026-12-20","translationOfWork":{"@id":"https://aurelia.capitaltorreon.com/corazon#pagina"},"breadcrumb":{"@id":"https://aurelia.capitaltorreon.com/fr/coeur#migas"},"mainEntity":{"@id":"https://aurelia.capitaltorreon.com/fr/coeur#articulo"}},{"@type":"BreadcrumbList","@id":"https://aurelia.capitaltorreon.com/fr/coeur#migas","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://aurelia.capitaltorreon.com/fr/"},{"@type":"ListItem","position":2,"name":"Le cœur · moteur à 1 g","item":"https://aurelia.capitaltorreon.com/fr/coeur"}]},{"@type":"TechArticle","@id":"https://aurelia.capitaltorreon.com/fr/coeur#articulo","headline":"Le cœur : le moteur à fusion à 1 g","description":"Quel moteur à fusion pour accélérer à 1 g pendant deux jours sans brûler le vaisseau ? Sept hypothèses, un bilan thermique équilibré et le moteur pièce par pièce.","inLanguage":"fr","author":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"},"publisher":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"},"datePublished":"2026-12-20","dateModified":"2026-12-20","image":"https://aurelia.capitaltorreon.com/img/tarjeta-aurelia-fr.jpg","mainEntityOfPage":{"@id":"https://aurelia.capitaltorreon.com/fr/coeur#pagina"},"isPartOf":{"@id":"https://aurelia.capitaltorreon.com/#sitio"},"about":{"@type":"Thing","name":"AURELIA-300"},"translationOfWork":{"@id":"https://aurelia.capitaltorreon.com/corazon#articulo"}}]}</script>
+<!--/datos-->
+</head>
+<body>
+
+<!--barra-->
+<header class="barra" data-barra>
+  <a class="marca" href="/fr/" aria-label="AURELIA-300, accueil">
+    <img src="/emblema.svg" alt="" width="28" height="28"><span>AURELIA-300</span>
+  </a>
+  <nav class="menu" aria-label="Sections">
+    <a href="/fr/vaisseau">Le vaisseau</a>
+    <a href="/fr/mission">Mission</a>
+    <a href="/fr/moteurs">Moteurs</a>
+    <a href="/fr/interieur">Intérieur</a>
+    <a href="/fr/galerie">Galerie</a>
+    <a href="/fr/maquette">Imprimez la maquette</a>
+  </nav>
+  <div class="tam" role="group" aria-label="Langue et taille du texte">
+    <details class="idiomas"><summary class="idioma" aria-label="Choisir la langue · Français">FR</summary><ul><li><a href="/corazon" hreflang="es" lang="es-MX" data-idioma="es">Español</a></li><li><a href="/en/heart" hreflang="en" lang="en" data-idioma="en">English</a></li><li><a href="/pt/coracao" hreflang="pt" lang="pt-BR" data-idioma="pt">Português</a></li><li><a href="/fr/coeur" hreflang="fr" lang="fr" data-idioma="fr" aria-current="true">Français</a></li><li><a href="/de/herz" hreflang="de" lang="de" data-idioma="de">Deutsch</a></li><li><a href="/zh/heart" hreflang="zh-Hans" lang="zh-Hans" data-idioma="zh">简体中文</a></li></ul></details>
+    <button type="button" data-tam="-1" aria-label="Texte plus petit">A−</button>
+    <button type="button" data-tam="1" aria-label="Texte plus grand">A+</button>
+  </div>
+</header>
+<!--/barra-->
+
+<main id="inicio">
+
+<!-- RLR · cabecera de página -->
+<section class="cabecera">
+  <picture>
+    <source type="image/webp" srcset="/img/mj-fusion-960.webp 960w, /img/mj-fusion-1600.webp 1600w, /img/mj-fusion-2560.webp 2560w" sizes="100vw">
+    <img width="1600" height="896" src="/img/mj-fusion-1600.webp" alt="Les anneaux de fusion allumés au-dessus de la face nocturne de la Terre" fetchpriority="high">
+  </picture>
+  <div class="cabecera-texto">
+    <p class="ceja">Le moteur à 1 g</p>
+    <h1>Le cœur</h1>
+    <p class="entrada">Ce que devrait être le moteur de fusion pour qu’AURELIA-300 accélère à 1&nbsp;g pendant deux jours d’affilée sans brûler. Peu importe ici que ce soit possible aujourd’hui : nous formulons les hypothèses nécessaires, nous les chiffrons et nous décrivons le moteur qui en résulte.</p>
+  </div>
+</section>
+
+<!-- RLR · lo que se le pide -->
+<section id="pide" class="seccion">
+  <div class="ancho">
+    <p class="ceja">Ce qui lui est demandé</p>
+    <h2>Accélérer une masse de 2 250 tonnes à 1&nbsp;g pendant deux jours sans échauffer le vaisseau</h2>
+    <p class="lede chico">Le moteur décrit dans <a href="/fr/moteur">Le moteur en détail</a> fournit la poussée et l’électricité requises, mais il transmet au vaisseau 8 072 fois plus de chaleur que celui-ci ne peut en évacuer. Le cœur, c’est le même moteur, avec sept hypothèses qui permettent d’équilibrer le bilan thermique.</p>
+    <div class="cifras cuatro">
+      <div><b>22 MN</b><span class="u">de poussée à eux deux</span><small>11 MN par moteur : 2 250 t à 1 g</small></div>
+      <div><b>60 TW</b><span class="u">de puissance dans le jet</span><small>à 5 400 km/s, 4,1 kg de pastilles par seconde</small></div>
+      <div><b>≤ 299 MW</b><span class="u">de chaleur transmise au vaisseau</span><small>ce que peuvent évacuer les radiateurs dorsaux</small></div>
+      <div><b>~1 500 millions</b><span class="u">d’impulsions par moteur</span><small>jusqu’à 10 000 par seconde, pendant 2,1 jours</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · los siete supuestos -->
+<section id="supuestos" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">Les sept hypothèses</p>
+    <h2>Ce que nous tenons pour acquis afin que cela fonctionne</h2>
+    <p class="lede chico">Chaque hypothèse est chiffrée. La colonne de droite indique l’écart entre cette hypothèse et les capacités actuelles.</p>
+    <div class="tabla-env">
+    <table class="tabla-supuestos">
+      <thead><tr><th>Hypothèse</th><th>Ce que nous supposons</th><th>Aujourd’hui</th><th>Écart à combler</th></tr></thead>
+      <tbody>
+        <tr><td><b>La pastille qui avale sa lumière</b></td><td>Seuls 5 millionièmes de l’énergie s’échappent sous forme de lumière et de rayons X. Le reste est absorbé par l’enveloppe de la pastille elle-même et converti en énergie du jet.</td><td>~19 %</td><td><b>~38,000×</b></td></tr>
+        <tr><td><b>Réaction propre</b></td><td>Les neutrons n’emportent que 5 millionièmes de l’énergie : du bore 11 ultrapur et une combustion si rapide que les noyaux d’hélium n’ont pas le temps de heurter ceux du bore.</td><td>~0.1 %</td><td><b>~200×</b></td></tr>
+        <tr><td><b>Allumage en cascade</b></td><td>Gain d’un million : une minuscule étincelle au centre de la pastille amorce la réaction, qui se propage comme une onde dans le reste de la pastille.</td><td>Record : ~4 avec un mélange deutérium-tritium (2025)</td><td><b>~250,000×</b></td></tr>
+        <tr><td><b>Petits lasers rapides</b></td><td>3,3 kJ par tir, 10 000 par seconde, et la moitié de l’électricité convertie en lumière.</td><td>~100 J par tir à 10 tirs par seconde ; 10–20 %</td><td><b>Énergie × 33, cadence × 1 000, rendement × 3</b></td></tr>
+        <tr><td><b>Supraconducteur qui résiste aux neutrons</b></td><td>Le ruban de l’anneau supporte 4 × 10²⁰ neutrons par cm².</td><td>~3 × 10¹⁸</td><td><b>~130×</b></td></tr>
+        <tr><td><b>La coupe libère le jet</b></td><td>91 % de l’énergie part vers l’arrière, dans l’axe. Les 9 % restants partent dans un cône plus ouvert, loin du vaisseau.</td><td>Petites tuyères magnétiques</td><td><b>Échelle</b></td></tr>
+        <tr><td><b>Blindage chaud avec ailettes</b></td><td>En fonctionnement, la face de l’anneau est à 1 660 K. Elle évacue sa propre chaleur dans l’espace grâce à 60 m² d’ailettes.</td><td>Le tungstène et le carbone-carbone supportent déjà ces températures</td><td><b>Ingénierie</b></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · la cuenta -->
+<section id="cuenta" class="seccion">
+  <div class="ancho">
+    <p class="ceja">Le bilan</p>
+    <h2>Cette fois, toute la chaleur peut être évacuée</h2>
+    <p class="lede chico">Avec les deux moteurs en régime de croisière. On reprend le bilan de <a href="/fr/moteur#cuenta">Le moteur en détail</a> en y intégrant ces hypothèses.</p>
+    <div class="tabla-env">
+    <table class="tabla-cuenta">
+      <thead><tr><th>D’où vient la chaleur</th><th>Le moteur en détail</th><th>Le cœur</th></tr></thead>
+      <tbody>
+        <tr><td>Lumière et rayons X sur le vaisseau</td><td>2 115 GW</td><td>49 MW</td></tr>
+        <tr><td>Neutrons sur le vaisseau</td><td>~11 GW (non comptabilisés dans le total)</td><td>49 MW</td></tr>
+        <tr><td>Ce que perdent les lasers</td><td>224 GW</td><td>65 MW</td></tr>
+        <tr><td>Ce que perd la bobine</td><td>75 GW</td><td>17 MW</td></tr>
+        <tr class="total"><td><b>Total vers les radiateurs</b></td><td><b>2 414 GW</b></td><td><b>181 MW</b></td></tr>
+        <tr class="resultado"><td>Les radiateurs évacuent 299 MW</td><td class="mal">C’est 8 072 fois trop</td><td class="bien">Capacité utilisée : 60 %</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="cifras">
+      <div><b>65 TW</b><span class="u">de puissance de fusion à eux deux</span><small>3,27 GJ par impulsion : 780 kg de TNT</small></div>
+      <div><b>26 MW</b><span class="u">sur chaque anneau</span><small>2,2 MW/m² sur sa face ; la limite est de 10</small></div>
+      <div><b>100 voyages</b><span class="u">durée de vie du ruban de l’anneau</span><small>4 × 10¹⁸ neutrons par cm² à chaque voyage, derrière le blindage</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · pieza por pieza -->
+<section id="piezas" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">À quoi il ressemble</p>
+    <h2>Le moteur, pièce par pièce</h2>
+    <p class="lede chico">Ce que vous verriez si vous flottiez à côté du moteur. Chaque moteur mesure environ 9 m de l’emplanture des pylônes au foyer et 7 m de large, ailettes comprises. Sa masse est estimée à environ 170 tonnes.</p>
+    <dl class="piezas">
+      <div><dt>L’anneau</dt><dd>4,6 m de diamètre, tube de 0,84 m, 20 teslas. À l’extérieur, l’or poli comme un miroir n’est pas là pour décorer : il réfléchit la chaleur. À l’intérieur, la face tournée vers le foyer est une mosaïque de tuiles hexagonales en tungstène gris graphite, sous lesquelles se trouve une couche de carbure de bore : 25 cm de blindage. Environ 63 t.</dd></div>
+      <div><dt>La couronne d’ailettes</dt><dd>Sur la moitié arrière de l’anneau, 48 ailettes radiales de 1,2 m de long, en carbone-carbone, avec des tubes où circule du métal liquide. Éteintes, elles sont d’un gris graphite mat ; allumées, elles brillent d’un rouge cerise, presque orange, comme un tournesol de braises autour de l’or.</dd></div>
+      <div><dt>La bobine de récupération</dt><dd>Un anneau de cuivre poli, plus mince (25 cm), entoure l’anneau principal. Les deux anneaux sont concentriques et séparés par une largeur de main. La bobine prélève 84 MW sur chaque moteur pour les lasers et le vaisseau.</dd></div>
+      <div><dt>Les huit optiques</dt><dd>Huit tubes argentés et coniques de 3 m, montés autour de l’anneau tous les 45° et inclinés vers l’intérieur : ils convergent vers le foyer comme les baleines d’un parapluie retourné. À la pointe, un miroir métallique derrière un volet noir qui s’ouvre un instant à chaque impulsion.</dd></div>
+      <div><dt>L’aiguille</dt><dd>Le canon à pastilles : un tube de 12 cm qui suit l’axe et traverse le centre de l’anneau. La pastille, de 7,5 mm, sort à 2 km/s et parcourt 2,7 m jusqu’au foyer.</dd></div>
+      <div><dt>Le bouclier d’ombre</dt><dd>Un cône noir à facettes de 2 m de long, placé dans l’axe devant l’anneau, la pointe tournée vers le foyer : tungstène, carbure de bore et eau. La queue du vaisseau reste dans son ombre.</dd></div>
+      <div><dt>Le foyer</dt><dd>Un point sur l’axe, à 2,7 m derrière l’anneau. Allumé, il ressemble à une étoile blanche bordée de violet : 10 000 éclairs par seconde que l’œil perçoit comme une lumière continue. Le jet qui en sort est un fil violet parfaitement droit.</dd></div>
+      <div><dt>Pylônes et cerveau</dt><dd>Trois pylônes en titane en forme de Y, munis d’amortisseurs cylindriques accordés, transmettent la poussée à la queue. À leur emplanture, un compartiment blindé abrite l’électronique qui commande chaque impulsion.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- RLR · cómo lo veo -->
+<section id="veo" class="seccion">
+  <div class="ancho">
+    <p class="ceja">Comment je le vois</p>
+    <h2>Le même moteur à trois moments différents</h2>
+    <ul class="tarjetas tres">
+      <li><h3>Éteint, à quai</h3><p>C’est un grand bijou. L’or de l’anneau reflète la Terre ; les ailettes forment une couronne sombre et mate ; les huit optiques brillent d’un éclat argenté, toutes dirigées vers un même point dans le vide derrière l’anneau. Une personne debout à côté arrive à hauteur du tube : l’anneau fait deux étages et demi de haut.</p></li>
+      <li><h3>À l’allumage</h3><p>D’abord l’éclair des lasers, invisible. Puis une étoile apparaît au foyer et ne s’éteint pas. En quelques minutes, les ailettes passent du noir au rouge sombre et gardent cette teinte rouge cerise. Pas de fumée ni de flammes : seulement une lumière blanche fixe et un fil violet qui se perd derrière.</p></li>
+      <li><h3>En croisière, de loin</h3><p>Deux étoiles jumelles à la queue d’une aile blanche, chacune dans un anneau d’or avec son halo orange. Le jet est à peine visible ; ce que l’on voit, c’est le vaisseau éclairé par l’arrière, comme s’il remorquait le Soleil.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- RLR · seis vistas -->
+<section id="vistas" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">Six vues</p>
+    <h2>Le même moteur, sous six angles</h2>
+    <p class="lede chico">Les six vues qui vont être générées avec Midjourney à partir de cette description :</p>
+    <ol class="tarjetas seis">
+      <li><h3>1 · Trois quarts arrière, en croisière</h3><p>Allumé, avec la Voie lactée derrière.</p></li>
+      <li><h3>2 · Dans l’axe</h3><p>Éteint : l’anneau parfait, les huit optiques qui convergent et l’aiguille au centre.</p></li>
+      <li><h3>3 · De profil, dans le hangar orbital</h3><p>Éteint, avec deux personnes de dos pour donner l’échelle.</p></li>
+      <li><h3>4 · En gros plan</h3><p>Les tuiles du blindage et une optique au volet ouvert.</p></li>
+      <li><h3>5 · Les deux moteurs vus de dessus</h3><p>Les deux moteurs à la queue, allumés, en route vers Mars.</p></li>
+      <li><h3>6 · Vue de dessous, au départ</h3><p>Pastilles riches en glace : plasma rose au-dessus de la face nocturne de la Terre.</p></li>
+    </ol>
+    <p class="chico">Ce projet est hypothétique : les sept hypothèses sont loin de ce qui est réalisable aujourd’hui. C’est pourquoi cette version correspond à celle de 2110 sur la page <a href="/fr/quand">Quand pourrait-il exister ?</a>. Les autres chiffres proviennent de la page <a href="/fr/moteur">Le moteur en détail</a>.</p>
+  </div>
+</section>
+
+<!--siguiente-->
+<nav class="siguiente" aria-label="Continuer la lecture">
+  <div class="ancho">
+    <a class="ant" href="/fr/moteur"><span>← Précédent</span><b>Le moteur en détail</b></a>
+    <a class="sig" href="/fr/quand"><span>Suivant →</span><b>Quand pourrait-il exister ?</b></a>
+  </div>
+</nav>
+<!--/siguiente-->
+
+</main>
+
+<!--pie-->
+<footer class="pie">
+  <div class="ancho">
+    <div class="pie-marca"><img src="/emblema.svg" alt="" width="40" height="40"><div><b>AURELIA-300</b><span>L’aéronef interplanétaire Terre–Mars · étude conceptuelle, décembre 2026</span></div></div>
+    <nav class="pie-mapa" aria-label="Plan du site">
+      <div><h2>Le vaisseau</h2><ul><li><a href="/fr/vaisseau">Le vaisseau</a></li><li><a href="/fr/vaisseau#visor">Visionneuse 3D</a></li><li><a href="/fr/galerie">Galerie</a></li><li><a href="/fr/scenes">À l’intérieur · 20 scènes</a></li></ul></div>
+      <div><h2>Le voyage</h2><ul><li><a href="/fr/#trailer">Bande-annonce</a></li><li><a href="/fr/mission">Mission</a></li><li><a href="/fr/moteurs">Moteurs</a></li><li><a href="/fr/moteur">Le moteur en détail</a></li><li><a href="/fr/coeur" aria-current="page">Le cœur · moteur à 1 g</a></li><li><a href="/fr/quand">Quand pourrait-il exister ?</a></li></ul></div>
+      <div><h2>À bord</h2><ul><li><a href="/fr/interieur">Intérieur</a></li><li><a href="/fr/interieur#ritmo">Les 84 heures</a></li><li><a href="/fr/a-bord">À bord</a></li><li><a href="/fr/a-bord#cuidado">Santé et soins</a></li></ul></div>
+      <div><h2>Plus</h2><ul><li><a href="/fr/maquette">Imprimez la maquette en 3D</a></li><li><a href="/fr/notes">Notes et prompts</a></li><li><a href="/fr/faq">Questions fréquentes</a></li><li><a href="/AURELIA-300-fr.pdf" download="AURELIA-300 · L’aéronef interplanétaire Terre–Mars · 2026-12-06 (Français).pdf">Document original, traduit (PDF · 0,1 Mo)</a></li><li class="pie-idiomas"><a href="/corazon" hreflang="es" lang="es-MX" data-idioma="es">Español</a> · <a href="/en/heart" hreflang="en" lang="en" data-idioma="en">English</a> · <a href="/pt/coracao" hreflang="pt" lang="pt-BR" data-idioma="pt">Português</a> · <a href="/de/herz" hreflang="de" lang="de" data-idioma="de">Deutsch</a> · <a href="/zh/heart" hreflang="zh-Hans" lang="zh-Hans" data-idioma="zh">简体中文</a></li></ul></div>
+    </nav>
+    <p class="pie-creditos">Un projet de Ricardo López Reyero. Textures de la Terre et de Mars : NASA. Police Jost (SIL Open Font License). · <a href="https://capitaltorreon.com">capitaltorreon.com</a></p>
+  </div>
+</footer>
+<!--/pie-->
+
+<script src="/sitio.js" defer></script>
+<div data-login-ct style="position:fixed;top:12px;right:12px;z-index:9999"></div>
+<script src="https://login.capitaltorreon.com/login.js" defer></script>
+</body>
+</html>

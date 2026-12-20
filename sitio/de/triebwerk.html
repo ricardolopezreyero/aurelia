@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<!-- RLR · AURELIA-300 · el motor a fondo · Ricardo López Reyero -->
+<html lang="de" data-rev="181218">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fusionstriebwerk im Detail: Teile, Bilanz, Fahrplan · AURELIA-300</title>
+<meta name="description" content="Das gepulste Fusionstriebwerk der AURELIA-300 im Detail: Bauteile, Energiebilanz pro Puls, Bau und Betrieb. Was muss noch in welcher Reihenfolge erfunden werden?">
+<meta name="author" content="Ricardo López Reyero">
+<meta name="theme-color" content="#050607">
+<link rel="canonical" href="https://aurelia.capitaltorreon.com/de/triebwerk">
+<!--alternos-->
+<link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/motor">
+<link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/engine">
+<link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/motor">
+<link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/moteur">
+<link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/triebwerk">
+<link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/engine">
+<link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/motor">
+<script>window.AURELIA_I18N={" horas":"  Stunden"," % de la velocidad de la luz":"  % der Lichtgeschwindigkeit","a ":"mit  "," por segundo":"  pro Sekunde"," g para ":"  g bei  "," en crucero":"  im Reiseflug"," cerca de la Tierra":"  in Erdnähe","Cubierta ":"Deck ","Copiado":"Kopiert","Interpretación artística con Midjourney v9":"Künstlerische Interpretation mit Midjourney v9","Plano del modelo 3D":"Zeichnung des 3D-Modells","Render del modelo 3D":"Rendering des 3D-Modells","Pausa":"Pause","Presentación":"Diashow","Salir de pantalla completa":"Vollbild verlassen","Pantalla completa":"Vollbild","Presentación: una imagen cada 7 segundos":"Diashow: alle 7 Sekunden ein Bild","Presentación en pausa":"Diashow pausiert","Liga copiada":"Link kopiert","Descargando en alta resolución…":"Wird in hoher Auflösung heruntergeladen …","Cargando la nave…":"Das Raumschiff wird geladen …","Preparando el cielo…":"Der Himmel wird vorbereitet …","120 m de largo":"120 m lang","60 m de envergadura":"60 m Spannweite","12 m de espesor":"12 m dick","Silenciar":"Stummschalten","Activar sonido":"Ton einschalten","Puliendo los materiales…":"Materialien werden poliert …","Listo":"Fertig","Este navegador no pudo abrir el visor 3D.":"Dieser Browser konnte den 3D-Betrachter nicht öffnen."};</script>
+<!--/alternos-->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AURELIA-300">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="es_MX">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:url" content="https://aurelia.capitaltorreon.com/de/triebwerk">
+<meta property="og:title" content="Fusionstriebwerk im Detail: Teile, Bilanz, Fahrplan · AURELIA-300">
+<meta property="og:description" content="Das gepulste Fusionstriebwerk der AURELIA-300 im Detail: Bauteile, Energiebilanz pro Puls, Bau und Betrieb. Was muss noch in welcher Reihenfolge erfunden werden?">
+<meta property="og:image" content="https://aurelia.capitaltorreon.com/img/tarjeta-motor.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Das Heck der AURELIA-300 aus der Nähe: Triebwerksgondeln der luftatmenden Triebwerke und die zwei Fusionsringe">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fusionstriebwerk im Detail: Teile, Bilanz, Fahrplan · AURELIA-300">
+<meta name="twitter:description" content="Das gepulste Fusionstriebwerk der AURELIA-300 im Detail: Bauteile, Energiebilanz pro Puls, Bau und Betrieb. Was muss noch in welcher Reihenfolge erfunden werden?">
+<meta name="twitter:image" content="https://aurelia.capitaltorreon.com/img/tarjeta-motor.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fuentes/Jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" imagesrcset="/img/motor-cerca-960.webp 960w, /img/motor-cerca-1600.webp 1600w, /img/motor-cerca-2400.webp 2400w" imagesizes="100vw">
+<link rel="stylesheet" href="/estilos.css">
+<!--datos-->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://aurelia.capitaltorreon.com/#sitio","url":"https://aurelia.capitaltorreon.com/","name":"AURELIA-300","alternateName":["AURELIA 300","Aurelia-300"],"description":"AURELIA-300, das interplanetare Raumschiff für Flüge zwischen Erde und Mars: ein konzeptioneller Entwurf von Ricardo López Reyero, veröffentlicht in sieben Sprachen.","inLanguage":["es-MX","en","pt-BR","fr","de","ja","zh-Hans"],"publisher":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"}},{"@type":"Person","@id":"https://aurelia.capitaltorreon.com/#ricardo","name":"Ricardo López Reyero","url":"https://capitaltorreon.com"},{"@type":"ImageObject","@id":"https://aurelia.capitaltorreon.com/de/triebwerk#imagen","url":"https://aurelia.capitaltorreon.com/img/tarjeta-motor.jpg","contentUrl":"https://aurelia.capitaltorreon.com/img/tarjeta-motor.jpg","width":1200,"height":630},{"@type":"WebPage","@id":"https://aurelia.capitaltorreon.com/de/triebwerk#pagina","url":"https://aurelia.capitaltorreon.com/de/triebwerk","name":"Fusionstriebwerk im Detail: Teile, Bilanz, Fahrplan · AURELIA-300","description":"Das gepulste Fusionstriebwerk der AURELIA-300 im Detail: Bauteile, Energiebilanz pro Puls, Bau und Betrieb. Was muss noch in welcher Reihenfolge erfunden werden?","inLanguage":"de","isPartOf":{"@id":"https://aurelia.capitaltorreon.com/#sitio"},"primaryImageOfPage":{"@id":"https://aurelia.capitaltorreon.com/de/triebwerk#imagen"},"image":{"@id":"https://aurelia.capitaltorreon.com/de/triebwerk#imagen"},"author":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"},"datePublished":"2026-12-20","dateModified":"2026-12-20","translationOfWork":{"@id":"https://aurelia.capitaltorreon.com/motor#pagina"},"breadcrumb":{"@id":"https://aurelia.capitaltorreon.com/de/triebwerk#migas"},"mainEntity":{"@id":"https://aurelia.capitaltorreon.com/de/triebwerk#articulo"}},{"@type":"BreadcrumbList","@id":"https://aurelia.capitaltorreon.com/de/triebwerk#migas","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://aurelia.capitaltorreon.com/de/"},{"@type":"ListItem","position":2,"name":"Das Triebwerk im Detail","item":"https://aurelia.capitaltorreon.com/de/triebwerk"}]},{"@type":"TechArticle","@id":"https://aurelia.capitaltorreon.com/de/triebwerk#articulo","headline":"Fusionstriebwerk im Detail: Teile, Bilanz, Fahrplan","description":"Das gepulste Fusionstriebwerk der AURELIA-300 im Detail: Bauteile, Energiebilanz pro Puls, Bau und Betrieb. Was muss noch in welcher Reihenfolge erfunden werden?","inLanguage":"de","author":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"},"publisher":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"},"datePublished":"2026-12-20","dateModified":"2026-12-20","image":"https://aurelia.capitaltorreon.com/img/tarjeta-motor.jpg","mainEntityOfPage":{"@id":"https://aurelia.capitaltorreon.com/de/triebwerk#pagina"},"isPartOf":{"@id":"https://aurelia.capitaltorreon.com/#sitio"},"about":{"@type":"Thing","name":"AURELIA-300"},"translationOfWork":{"@id":"https://aurelia.capitaltorreon.com/motor#articulo"}}]}</script>
+<!--/datos-->
+</head>
+<body>
+
+<!--barra-->
+<header class="barra" data-barra>
+  <a class="marca" href="/de/" aria-label="AURELIA-300, Startseite">
+    <img src="/emblema.svg" alt="" width="28" height="28"><span>AURELIA-300</span>
+  </a>
+  <nav class="menu" aria-label="Abschnitte">
+    <a href="/de/schiff">Das Raumschiff</a>
+    <a href="/de/mission">Mission</a>
+    <a href="/de/triebwerke">Triebwerke</a>
+    <a href="/de/innenraum">Innenraum</a>
+    <a href="/de/galerie">Galerie</a>
+    <a href="/de/modell">Selbst drucken</a>
+  </nav>
+  <div class="tam" role="group" aria-label="Sprache und Textgröße">
+    <details class="idiomas"><summary class="idioma" aria-label="Sprache wählen · Deutsch">DE</summary><ul><li><a href="/motor" hreflang="es" lang="es-MX" data-idioma="es">Español</a></li><li><a href="/en/engine" hreflang="en" lang="en" data-idioma="en">English</a></li><li><a href="/pt/motor" hreflang="pt" lang="pt-BR" data-idioma="pt">Português</a></li><li><a href="/fr/moteur" hreflang="fr" lang="fr" data-idioma="fr">Français</a></li><li><a href="/de/triebwerk" hreflang="de" lang="de" data-idioma="de" aria-current="true">Deutsch</a></li><li><a href="/zh/engine" hreflang="zh-Hans" lang="zh-Hans" data-idioma="zh">简体中文</a></li></ul></details>
+    <button type="button" data-tam="-1" aria-label="Kleinerer Text">A−</button>
+    <button type="button" data-tam="1" aria-label="Größerer Text">A+</button>
+  </div>
+</header>
+<!--/barra-->
+
+<main id="inicio">
+
+<!-- RLR · portada -->
+<section class="portada">
+  <picture>
+    <source type="image/webp" srcset="/img/motor-cerca-960.webp 960w, /img/motor-cerca-1600.webp 1600w, /img/motor-cerca-2400.webp 2400w" sizes="100vw">
+    <img width="1600" height="900" src="/img/motor-cerca-1600.webp" alt="Das Heck der AURELIA-300 aus der Nähe: zwei Triebwerksgondeln mit vier Düsen und die zwei Fusionsringe auf ihren Pylonen" fetchpriority="high">
+  </picture>
+  <div class="portada-texto">
+    <p class="ceja">Das Triebwerk im Detail</p>
+    <h1>Wie es gebaut und betrieben wird</h1>
+    <p class="entrada">Alles, was das Triebwerk für den Betrieb braucht: die Energiebilanz jedes Pulses, die Kenndaten aller Bauteile, der Ablauf der Zündung, die Reaktion auf Ausfälle und die genauen Zielvorgaben für das, was noch erfunden werden muss.</p>
+    <div class="acciones">
+      <a class="boton" href="#cuenta">Mit der Bilanz beginnen</a>
+      <a class="boton sec" href="/de/triebwerke">Die Triebwerke auf der Hauptseite</a>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · resumen -->
+<section id="resumen" class="seccion">
+  <div class="ancho">
+    <p class="ceja">Auf einer Seite</p>
+    <h2>Ein Triebwerk mit 20.000 kleinen Explosionen pro Sekunde</h2>
+    <div class="dos">
+      <p class="lede chico">AURELIA-300 hat zwei verschiedene Triebwerksarten. Vier luftatmende Triebwerke lassen das Raumschiff von der Startbahn abheben und bringen es aus der Atmosphäre. Zwei Triebwerke mit gepulster Fusion bringen es zum Mars. Diese Seite ist das Handbuch für beide. Der Schwerpunkt liegt auf dem Fusionstriebwerk, dem schwierigeren der beiden.</p>
+      <p>Jedes Fusionstriebwerk schießt erbsengroße Brennstoffpellets in einen Fokus hinter einem supraleitenden Ring. Laser zünden sie. Jedes Pellet explodiert mit der Energie von fast einer Tonne TNT, und das Feld des Rings wandelt diese Explosion in Schub um. Im Reiseflug wiederholt sich dieser Vorgang bei jedem Triebwerk 10.000-mal pro Sekunde. <b>Auf dem Papier geht die Rechnung für Strom und Schub auf, nicht aber für die Wärme:</b> Nach heutigem Stand der Physik würde das Raumschiff 8.000-mal so viel Wärme aufnehmen, wie es abgeben kann. Unten stehen die vollständige Bilanz und der genaue Zielwert, mit dem sich das Problem lösen ließe.</p>
+    </div>
+    <div class="cifras">
+      <div><b>3,7 GJ</b><span class="u">pro Puls im Reiseflug</span><small>892 kg TNT, alle 100 Mikrosekunden pro Triebwerk</small></div>
+      <div><b>3,050</b><span class="u">Millionen Pellets</span><small>während des 2,1 Tage langen Reiseflugs: 624 t</small></div>
+      <div><b>15</b><span class="u">noch ausstehende Erfindungen</span><small>jeweils mit Zielvorgabe und heutigem Entwicklungsstand</small></div>
+    </div>
+    <ul class="indice">
+      <li><a href="#cuenta">Die Bilanz eines Pulses</a></li>
+      <li><a href="#modos">Was jeder Modus verlangt</a></li>
+      <li><a href="#piezas">Die zwölf Bauteile</a></li>
+      <li><a href="#pulso">100 Mikrosekunden</a></li>
+      <li><a href="#operar">Wie es betrieben wird</a></li>
+      <li><a href="#fallas">Wenn etwas ausfällt</a></li>
+      <li><a href="#aire">Das luftatmende Triebwerk</a></li>
+      <li><a href="#logistica">Was es am Boden braucht</a></li>
+      <li><a href="#ruta">Der Fahrplan zum Bau</a></li>
+      <li><a href="#inventar">Was erfunden werden muss</a></li>
+      <li><a href="#palancas">Wenn ein Ziel nicht erreicht wird</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- RLR · la cuenta -->
+<section id="cuenta" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">Die entscheidende Bilanz</p>
+    <h2>Wohin die Energie eines Pulses geht</h2>
+    <p class="lede chico">Der gesamte Entwurf ergibt sich aus dieser Bilanz. Ein Puls im Reiseflug setzt 3,73 Gigajoule frei. Lässt sich jeder Anteil dieser Energie nutzen oder abführen, funktioniert das Triebwerk. Ist das auch nur bei einem Anteil nicht möglich, funktioniert es nicht.</p>
+    <div class="corte-svg" data-svg="/img/pulso-energia.svg" aria-live="polite"></div>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>Anteil an der Pulsenergie</th><th>Wie viel</th><th>Wohin er geht</th></tr></thead>
+      <tbody>
+        <tr><td>Abgasstrahl</td><td>2,99 GJ · 80 %</td><td>Das Feld des Rings beschleunigt die Heliumkerne und das aus dem Eis entstandene Plasma. So entsteht der Schub.</td></tr>
+        <tr><td>Licht und Röntgenstrahlen</td><td>0,71 GJ · 18,9 %</td><td>Vom Fokus breiten sie sich in alle Richtungen aus. 15 % davon treffen auf die Ringe und das Heck; der Rest geht im Weltraum verloren.</td></tr>
+        <tr><td>Rückgewinnung</td><td>37 MJ · 1 %</td><td>Die Spule wandelt diesen Energieanteil in Strom für die Laser des nächsten Pulses um.</td></tr>
+        <tr><td>Neutronen</td><td>3,7 MJ · 0,1 %</td><td>Der Schattenschild bremst sie ab. Der Anteil ist gering, weil es sich um eine Proton-Bor-Reaktion handelt.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="dos">
+      <div>
+        <h3>Die elektrische Bilanz geht auf</h3>
+        <p>Um das Pellet zu zünden, liefern die Laser 3,73 MJ Lichtenergie an den Fokus. Das ist ein Tausendstel der Pulsenergie. Der Zielwert für die Pelletverstärkung beträgt 1.000. Wenn die Laser 25 % der elektrischen Energie in Licht umwandeln, benötigen sie dafür 14,9 MJ aus den Kondensatoren. Die Spule gibt 37 MJ zurück, davon erreichen 33,6 MJ die Kondensatoren. Das ist mehr als das Doppelte des Bedarfs. Tatsächlich würde es genügen, 0,44 % der Energie jedes Pulses zu entnehmen; der Rest bleibt im Abgasstrahl.</p>
+        <p class="chico">Für beide Triebwerke zusammen sind das 75 GW Laserleistung, 298 GW aus dem Bordnetz und 373 GW Überschuss. Das Raumschiff erzeugt seinen eigenen Strom, solange das Triebwerk läuft.</p>
+      </div>
+      <div>
+        <h3>Die Wärmebilanz geht nicht auf</h3>
+        <p>Im Reiseflug mit beiden Triebwerken treffen jede Sekunde Licht und Röntgenstrahlen mit einer Leistung von 2.115 GW auf das Raumschiff. Hinzu kommen 224 GW Verlustleistung der Laser und 75 GW der Spule. Das sind <b>2.414 GW</b>. Die Radiatoren geben 0,3 GW ab. <b>Die Wärmelast ist 8.072-mal so hoch wie die Leistung der Radiatoren.</b></p>
+        <p>Damit die Wärmebilanz aufgeht, müssen zwei Bedingungen gleichzeitig erfüllt sein. Der Anteil der Pulsenergie, der als Licht aus dem Fokus in Richtung des Raumschiffs entweicht, darf höchstens <b>13 Millionstel</b> betragen statt der heutigen 19 %. Außerdem muss die Pelletverstärkung <b>1,5 Millionen</b> erreichen oder die Verlustleistung der Laser deutlich sinken. Keine der beiden Bedingungen ist auch nur annähernd erfüllt. Das ist die erste Erfindung auf dieser Liste. Wie das Triebwerk aussehen würde, wenn beides gelänge, und welche Annahmen dem Entwurf zugrunde liegen: <a href="/de/herz">Das Herz</a>.</p>
+      </div>
+    </div>
+    <p class="chico">Verwendete Entwurfsziele: Pelletverstärkung 1.000 · Wirkungsgrad der Laser bei der Umwandlung von Strom in Licht 25 % · Spule 1 % der Pulsenergie, davon gelangen 90 % zu den Kondensatoren · 15 % des Lichts aus dem Fokus treffen auf das Raumschiff · bis zu 10 MW/m² auf der dem Fokus zugewandten Ringfläche · Radiatoren mit 299 MW bei 1.250 K auf 2.400 m² der Oberseite des Raumschiffs.</p>
+  </div>
+</section>
+
+<!-- RLR · modos -->
+<section id="modos" class="seccion">
+  <div class="ancho">
+    <p class="ceja">Was jeder Modus verlangt</p>
+    <h2>Ein Triebwerk, drei Betriebsarten</h2>
+    <p class="lede chico">Leistung, Pulsrate und Pelletgröße ändern sich je nach Flugphase. Die Stellgröße ist die Eismenge: Mehr Eis sorgt für mehr Schub und einen langsameren Abgasstrahl. Bei weniger Eis ist der Abgasstrahl sehr schnell und der Treibstoffverbrauch gering.</p>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th></th><th>Abflug</th><th>Transfer</th><th>Reiseflug</th></tr></thead>
+      <tbody>
+        <tr><td>Zweck</td><td>Von 119 km Höhe in den Orbit, über dem Ozean</td><td>Vom Orbit zum Dock in 100.000 km Höhe</td><td>Vom Dock zum Mars</td></tr>
+        <tr><td>Beschleunigung</td><td>1,2 g</td><td>0,3 g</td><td>1 g</td></tr>
+        <tr><td>Dauer</td><td>8 min</td><td>3,2 h</td><td>2,1 Tage</td></tr>
+        <tr><td>Strahlgeschwindigkeit</td><td>200 km/s</td><td>1.000 km/s</td><td>5.400 km/s</td></tr>
+        <tr><td>Strahlleistung, beide Triebwerke</td><td>1,7 TW</td><td>2,1 TW</td><td>60 → 43 TW</td></tr>
+        <tr><td>Schub, beide Triebwerke</td><td>17,1 MN</td><td>4,2 MN</td><td>22,1 MN</td></tr>
+        <tr><td>Pulse pro Sekunde, je Triebwerk</td><td>2,000</td><td>3,000</td><td>10,000</td></tr>
+        <tr><td>Fusionsenergie pro Puls</td><td>0,54 GJ · 128 kg TNT</td><td>0,43 GJ · 104 kg TNT</td><td>3,73 GJ · 892 kg TNT</td></tr>
+        <tr><td>Masse des Pelletkerns</td><td>15 mg</td><td>12 mg</td><td>107 mg</td></tr>
+        <tr><td>Eis pro Pellet</td><td>21,4 g</td><td>0,68 g</td><td>0,10 g</td></tr>
+        <tr><td>Pelletgröße</td><td>Ø 35 mm</td><td>Ø 11 mm</td><td>Ø 7,5 mm</td></tr>
+        <tr><td>Pellets pro Sekunde, beide Triebwerke</td><td>4,000</td><td>6,000</td><td>20,000</td></tr>
+        <tr><td>Ausgestoßene Masse pro Sekunde</td><td>85,7 kg</td><td>4,2 kg</td><td>4,1 kg</td></tr>
+        <tr><td>Pellets für den gesamten Abschnitt</td><td>1,95 Millionen · 41 t</td><td>69 Millionen · 47 t</td><td>3.050 Millionen · 624 t</td></tr>
+        <tr><td>Laserlicht pro Puls</td><td>0,54 MJ</td><td>0,43 MJ</td><td>3,73 MJ</td></tr>
+        <tr><td>Rückgewonnene elektrische Energie pro Puls</td><td>5,4 MJ</td><td>4,3 MJ</td><td>37 MJ</td></tr>
+        <tr><td>Pro Puls auf den Ring übertragener Impuls</td><td>4.285 N·s</td><td>694 N·s</td><td>1.105 N·s</td></tr>
+        <tr><td>Abstand zwischen den Pellets im Flug</td><td>1 m</td><td>67 cm</td><td>20 cm</td></tr>
+        <tr><td>Wärmelast des Raumschiffs</td><td>69 GW · 232× die Radiatorleistung</td><td>84 GW · 282×</td><td>2.414 GW · 8.072×</td></tr>
+        <tr><td>Wärmelast auf der Ringfläche</td><td>134× der Grenzwert</td><td>162×</td><td>4,657×</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="chico">Der Kern ändert sich zwischen Abflug und Transfer kaum. Die Eismenge dagegen sinkt von 21 Gramm auf weniger als ein Gramm. Im Reiseflug ist der Kern siebenmal größer, weil die Leistung dreißigmal so hoch ist. Das Abflugpellet wiegt mehr als ein Pingpongball (2,7 g): Es besteht fast nur aus Eis.</p>
+  </div>
+</section>
+
+<!-- RLR · piezas -->
+<section id="piezas" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">Bauteil für Bauteil</p>
+    <h2>Die zwölf Bauteile des Fusionstriebwerks</h2>
+    <p class="lede chico">Für jedes Bauteil: Funktion, Kenndaten, mögliche Bauweise und was noch erfunden werden muss. Der Balken zeigt den Reifegrad: von 1 (Idee auf dem Papier) bis 9 (im Flugeinsatz).</p>
+    <div class="corte-svg" data-svg="/img/motor-fusion.svg" aria-live="polite"></div>
+
+    <article class="pieza" id="p-perla">
+      <h3><span class="pz-n">01</span>Das Pellet</h3>
+      <p>Treibstoff in Einzeldosen. Ein Proton-Bor-Kern, umgeben von Eis. Der Kern liefert die Energie; das Eis liefert die Masse, die der Abgasstrahl beschleunigt.</p>
+      <div class="pz-grid">
+        <div><h4>Zahlen</h4><ul class="lista">
+          <li>Kern: 107 mg im Reiseflug, 15 mg beim Abflug.</li>
+          <li>Eis: von 21,4 g bis 0,1 g je nach Modus.</li>
+          <li>Massentoleranz: ±1 %. Ein schwereres Pellet erzeugt seitlichen Schub.</li>
+          <li>Pro Hin- und Rückflug: rund 6.200 Millionen.</li></ul></div>
+        <div><h4>Wie es gebaut wird</h4><p>Der Kern besteht aus Decaboran (B₁₀H₁₄), das mit Bor-11 hergestellt wird. In diesem stabilen Feststoff sind Wasserstoff und Bor bereits miteinander verbunden. Eine dünne Kapsel umhüllt den Kern und hält das Eis. Die Kerne werden am Boden gefertigt und zu Tausenden in Kartuschen versiegelt. Das Eis kommt erst an Bord hinzu, kurz vor dem Abschuss.</p></div>
+        <div><h4>Was noch zu erfinden ist</h4><p>Ein Pellet, das zündet. Noch nie wurde ein Proton-Bor-Pellet gezündet. Gesucht ist ein Pellet, das eine Verstärkung von 1.000 erreicht. Die dafür nötigen Temperaturen sind etwa zehnmal so hoch wie bei Deuterium-Tritium-Brennstoff.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:1"><i aria-hidden="true"></i>Reifegrad 1 von 9</p>
+    </article>
+
+    <article class="pieza" id="p-fabrica">
+      <h3><span class="pz-n">02</span>Die Pelletfabrik</h3>
+      <p>Sie entnimmt die Kerne aus den Kartuschen, überzieht sie mit einer Eisschicht in der für den jeweiligen Flugmodus erforderlichen Dicke und übergibt die vermessenen Pellets an den Pelletinjektor.</p>
+      <div class="pz-grid">
+        <div><h4>Zahlen</h4><ul class="lista">
+          <li>20.000 Pellets pro Sekunde im Reiseflug, 10.000 pro Triebwerk.</li>
+          <li>2 kg Eis pro Sekunde: Dafür sind 1,3 MW Kälteleistung nötig.</li>
+          <li>Beim Abflug wären es 86 kg Eis pro Sekunde und 57 MW Kälteleistung.</li></ul></div>
+        <div><h4>Wie es gebaut wird</h4><p>In rotierenden Formen gefriert bei −40 °C Wasser auf jedem Kern. Für jedes Pellet gibt es eine Waage. Liegt die Masse außerhalb der Toleranz von ±1 %, wird das Pellet automatisch aussortiert. <b>Abflug- und Transferpellets werden am Boden hergestellt:</b> 71 Millionen in gekühlten Kartuschen. So arbeitet die Fabrik an Bord nur im Reiseflug und verwendet dafür Wasser vom Dock.</p></div>
+        <div><h4>Was noch zu erfinden ist</h4><p>Die Produktionsrate. In Fusionslaboren werden die Pellets von Hand hergestellt, einige wenige pro Tag. Kraftwerksentwürfe sehen etwa 10 pro Sekunde vor. Hier wären es 20.000, also rund 2.000-mal so viele.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:2"><i aria-hidden="true"></i>Reifegrad 2 von 9</p>
+    </article>
+
+    <article class="pieza" id="p-canon">
+      <h3><span class="pz-n">03</span>Der Pelletinjektor</h3>
+      <p>Ein elektromagnetischer Schienenbeschleuniger, der jedes Pellet mit einer Zielgenauigkeit von einem Bruchteil eines Millimeters in den Fokus schießt.</p>
+      <div class="pz-grid">
+        <div><h4>Zahlen</h4><ul class="lista">
+          <li>10.000 Schuss pro Sekunde und Triebwerk bei 2 km/s.</li>
+          <li>Zulässige Abweichung im Fokus: ±20 Mikrometer.</li>
+          <li>Wenn ein Pellet explodiert, ist das nächste 20 cm entfernt.</li></ul></div>
+        <div><h4>Wie es gebaut wird</h4><p>Eine Reihe von Spulen beschleunigt einen leichten Treibspiegel, der sich vor dem Austritt löst. Optische Sensoren verfolgen jedes Pellet im Flug. Sie korrigieren den Zeitpunkt des Laserschusses, nicht die Flugbahn des Pellets. Das nachfolgende Pellet fliegt bis zum letzten Moment in einem abgeschirmten Rohr, damit es der Lichtblitz des vorherigen Pellets nicht erreicht.</p></div>
+        <div><h4>Was noch zu erfinden ist</h4><p>Testinjektoren verschießen einige Pellets pro Sekunde mit etwa 400 m/s. Nötig sind die 10.000-fache Schussrate und die 5-fache Geschwindigkeit. Außerdem muss das Pellet den Vorbeiflug an einer Explosion in 20 cm Abstand überstehen. Das ist ein weiterer Grund, warum die Röntgenstrahlen im Fokus bleiben müssen.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:2"><i aria-hidden="true"></i>Reifegrad 2 von 9</p>
+    </article>
+
+    <article class="pieza" id="p-laser">
+      <h3><span class="pz-n">04</span>Die Laser</h3>
+      <p>Sie zünden das Pellet. Sie verdichten und erhitzen den Kern in Milliardstelsekunden.</p>
+      <div class="pz-grid">
+        <div><h4>Zahlen</h4><ul class="lista">
+          <li>3,73 MJ Lichtenergie pro Puls im Reiseflug; 0,54 MJ beim Abflug.</li>
+          <li>75 GW optische Leistung für beide Triebwerke zusammen, 298 GW aus dem Bordnetz.</li>
+          <li>Wirkungsgrad bei der Umwandlung von Strom in Licht: 25 %.</li>
+          <li>Abwärme: 224 GW.</li></ul></div>
+        <div><h4>Wie es gebaut wird</h4><p>Diodengepumpte Festkörperlaser in identischen Modulen, die wie Kartuschen gewechselt werden. Acht Strahlen pro Ring. Die Energie kommt aus Kondensatoren, die von der Rückgewinnungsspule nachgeladen werden; der erste Puls wird mit einer Startkondensatorbank ausgelöst, die aus dem Bordnetz geladen wird.</p></div>
+        <div><h4>Was noch zu erfinden ist</h4><p>Drei Anforderungen müssen gleichzeitig erfüllt sein. Energie: Der größte Laser der Welt liefert rund 2 MJ, schafft aber nur wenige Schüsse pro Tag. Pulsrate: Diodengepumpte Laser erreichen 10 Schüsse pro Sekunde mit etwa 100 J. Wirkungsgrad: heute im Labor 10 % bis 20 %. Nötig sind etwa die 1.000-fache Pulsrate, die 10.000-fache Energie pro Schuss und der doppelte Wirkungsgrad.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:2"><i aria-hidden="true"></i>Reifegrad 2 von 9</p>
+    </article>
+
+    <article class="pieza" id="p-optica">
+      <h3><span class="pz-n">05</span>Die Endoptiken</h3>
+      <p>Die letzten Bauteile, auf die das Licht vor dem Fokus trifft. Sie sind am stärksten belastet, weil sie jeder Explosion direkt ausgesetzt sind.</p>
+      <div class="pz-grid">
+        <div><h4>Zahlen</h4><ul class="lista">
+          <li>Acht pro Ring, auf den Fokus ausgerichtet.</li>
+          <li>Rund 1.500 Millionen Explosionen pro Triebwerk und Reiseflug.</li></ul></div>
+        <div><h4>Wie es gebaut wird</h4><p>Die Optiken können nicht aus Glas bestehen: Unter Neutronenbeschuss würde es sich verdunkeln. Vorgesehen sind Metallspiegel für streifenden Lichteinfall, wie sie für Laserfusionsanlagen entwickelt werden. Ein Schutzverschluss öffnet sich nur für die Dauer des Pulses. Die Spiegel werden bei jedem Zwischenstopp gewechselt, wie die Bremsbeläge eines Autos.</p></div>
+        <div><h4>Was noch zu erfinden ist</h4><p>Ein Spiegel, der seine Ausrichtung nach einer Milliarde Treffern durch Röntgenstrahlen, Neutronen und Plasmareste beibehält. Er wurde im Labor in Teilen getestet, nicht als Ganzes.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:2"><i aria-hidden="true"></i>Reifegrad 2 von 9</p>
+    </article>
+
+    <article class="pieza" id="p-anillo">
+      <h3><span class="pz-n">06</span>Der supraleitende Ring</h3>
+      <p>Das Herz. Sein Feld bildet die magnetische Schale, die die Explosion auffängt und nach hinten zurückwirft. Das Feld ist die Düse, und es nutzt sich nicht ab.</p>
+      <div class="pz-grid">
+        <div><h4>Zahlen</h4><ul class="lista">
+          <li>20 Tesla, 4,6 m Durchmesser, ein 0,84 m dickes Rohr.</li>
+          <li>Das Feld drückt den Ring auseinander. Der Druck beträgt 159 MPa, etwa 1.600 Atmosphären.</li>
+          <li>Er speichert rund 2,6 GJ magnetische Energie.</li>
+          <li>Er nimmt einen Impuls von 1.105 N·s auf, 10.000-mal pro Sekunde.</li>
+          <li>Der Fokus liegt 3,5 m vom Rohr entfernt.</li></ul></div>
+        <div><h4>Wie es gebaut wird</h4><p>Das supraleitende Band aus Seltenerdoxid ist vom selben Typ wie das in den Magneten, die MIT und CFS 2021 bei 20 T getestet haben. Es wird auf ein hochfestes Stahlrohr gewickelt und mit Helium auf 20 K gekühlt. Der Ring arbeitet im Dauerstrombetrieb: Er wird einmal am Boden aufgeladen und benötigt keinen Strom von außen. Außen liegt die dem Fokus zugewandte Wolframpanzerung.</p></div>
+        <div><h4>Was noch zu erfinden ist</h4><p>Ein offener Fusionsring dieser Größe, der einer Milliarde Stößen pro Reise standhält, ohne zu ermüden. Hinzu kommt die Neutronenbelastung: Bei jeder Reise treffen 9 × 10²¹ Neutronen pro cm² auf den Ring. Heutige Bänder verlieren ihre Supraleitfähigkeit bei etwa 3 × 10¹⁸. Nötig ist eine eigene Abschirmung, die die Belastung um etwa den Faktor 3.000 reduziert, oder ein neuer Supraleiter.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:3"><i aria-hidden="true"></i>Reifegrad 3 von 9</p>
+    </article>
+
+    <article class="pieza" id="p-copa">
+      <h3><span class="pz-n">07</span>Die magnetische Schale</h3>
+      <p>Sie ist kein Bauteil, sondern das Feld des Fusionsrings. Das Plasma des Pellets komprimiert es, prallt ab und tritt hinten aus.</p>
+      <div class="pz-grid">
+        <div><h4>Zahlen</h4><ul class="lista">
+          <li>80 % der Pulsenergie entfallen auf den Abgasstrahl.</li>
+          <li>Das Plasma tritt im Reiseflug mit 5.400 km/s aus.</li></ul></div>
+        <div><h4>Wie es gebaut wird</h4><p>Die Form des Feldes wird vom Fusionsring vorgegeben. Die Feldlinien auf der Hauptseite sind berechnet, nicht gezeichnet. Zur Feinabstimmung wird der Fokus um wenige Millimeter verschoben. So lässt sich die Schubrichtung ändern und das Raumschiff ohne bewegliche Teile steuern.</p></div>
+        <div><h4>Was noch zu erfinden ist</h4><p>Das Plasma muss sich vom Feld lösen. Die Feldlinien sind in sich geschlossen. Würde das Plasma ihnen folgen, kehrte es zum Raumschiff zurück. In kleinen Versuchen mit magnetischen Düsen wurde die Ablösung bereits beobachtet. In diesem Maßstab wurde sie noch nicht erprobt.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:2"><i aria-hidden="true"></i>Reifegrad 2 von 9</p>
+    </article>
+
+    <article class="pieza" id="p-bobina">
+      <h3><span class="pz-n">08</span>Die Rückgewinnungsspule</h3>
+      <p>Das Plasma induziert beim Komprimieren des Feldes Strom in einer Spule. Dieser Strom lädt die Laser für den nächsten Puls wieder auf.</p>
+      <div class="pz-grid">
+        <div><h4>Zahlen</h4><ul class="lista">
+          <li>Ausgelegt für 1 % des Pulses: 37 MJ.</li>
+          <li>Damit die elektrische Bilanz aufgeht, sind 0,44 % nötig.</li>
+          <li>90 % der aufgenommenen Energie gelangen zu den Kondensatoren.</li></ul></div>
+        <div><h4>Wie es gebaut wird</h4><p>Eine gekühlte Kupferspule umgibt den Fusionsring, ist aber von ihm getrennt. Halbleiterschalter schalten sie nur während der Expansion zu. Die Einstellung der Spule bestimmt, wie viel Energie entnommen wird. Jedes zusätzlich entnommene Megajoule bedeutet ein Megajoule weniger im Abgasstrahl und etwas mehr Wärme.</p></div>
+        <div><h4>Was noch zu erfinden ist</h4><p>Maßstab und Pulsrate. Die direkte Umwandlung von Plasmaenergie in elektrische Energie wurde in kleinen Anlagen mit gepulstem Betrieb erprobt. Hier sind es 37 MJ, 10.000-mal pro Sekunde.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:3"><i aria-hidden="true"></i>Reifegrad 3 von 9</p>
+    </article>
+
+    <article class="pieza" id="p-escudo">
+      <h3><span class="pz-n">09</span>Der Schattenschild</h3>
+      <p>Ein Keil im Heck zwischen dem Fokus und den Menschen. Alles davor liegt in seinem Schatten.</p>
+      <div class="pz-grid">
+        <div><h4>Zahlen</h4><ul class="lista">
+          <li>Ohne Schild wäre die Dosis in 20 m Entfernung vom Fokus innerhalb von Mikrosekunden tödlich.</li>
+          <li>Sie muss etwa um den Faktor 10¹⁴ verringert werden, um bei 1 mSv pro Reise zu bleiben.</li>
+          <li>Mit Wasser allein: 3,2 m. Mit Wolfram, Borcarbid und Wasser: 2 m.</li></ul></div>
+        <div><h4>Wie es gebaut wird</h4><p>Die Schichten: Wolfram zum Abbremsen schneller Neutronen und zur Abschwächung der Gammastrahlung, Borcarbid zum Einfangen langsamer Neutronen und das Wasser des Raumschiffs, das bereits die Decks umgibt. Die physikalischen Grundlagen sind aus Reaktoren und den Entwürfen für Raumschiffe mit Kernenergieantrieb aus den sechziger Jahren bekannt.</p></div>
+        <div><h4>Was noch zu erfinden ist</h4><p>Nichts Neues. Der Schild muss noch in diesem Maßstab gebaut und seine Schutzwirkung mit einem echten Triebwerk dahinter gemessen werden.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:4"><i aria-hidden="true"></i>Reifegrad 4 von 9</p>
+    </article>
+
+    <article class="pieza" id="p-radiador">
+      <h3><span class="pz-n">10</span>Die Radiatoren</h3>
+      <p>Die Oberseite des Raumschiffs. Im Weltraum gibt es keine Luft: Wärme kann nur als Infrarotstrahlung abgegeben werden.</p>
+      <div class="pz-grid">
+        <div><h4>Zahlen</h4><ul class="lista">
+          <li>299 MW bei 1.250 K auf 2.400 m².</li>
+          <li>Für die heutige Wärmelast im Reiseflug wären 19 km² nötig, etwa 2.700 Fußballfelder.</li></ul></div>
+        <div><h4>Wie es gebaut wird</h4><p>Paneele aus kohlenstofffaserverstärktem Kohlenstoff mit Flüssigmetallkanälen. Das Flüssigmetall nimmt die Wärme der Laser, der Spule und der Panzerung auf und transportiert sie zur Oberseite des Raumschiffs. Die Paneele sind in unabhängige Segmente unterteilt. Wird ein Segment durchschlagen, wird es vom Kühlkreislauf getrennt. Das Triebwerk drosselt seine Leistung entsprechend der verbleibenden Kühlleistung.</p></div>
+        <div><h4>Was noch zu erfinden ist</h4><p>Die Raumstation gibt etwa 0,07 MW bei rund 300 K ab. Hier wären es 4.000-mal so viel bei über 1.000 °C. Und selbst das reicht nicht: Der Radiator genügt nur, wenn der Fokus das Raumschiff nicht mehr aufheizt.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:3"><i aria-hidden="true"></i>Reifegrad 3 von 9</p>
+    </article>
+
+    <article class="pieza" id="p-pilones">
+      <h3><span class="pz-n">11</span>Pylonen und Dämpfer</h3>
+      <p>Sie leiten den Schub des Fusionsrings in die Struktur. Drei Titanpylonen pro Fusionsring.</p>
+      <div class="pz-grid">
+        <div><h4>Zahlen</h4><ul class="lista">
+          <li>11 MN mittlerer Schub pro Triebwerk im Reiseflug.</li>
+          <li>10.000 Stöße pro Sekunde; beim Abflug 2.000 Stöße, die 4-mal stärker sind.</li></ul></div>
+        <div><h4>Wie es gebaut wird</h4><p>Bei dieser Frequenz sind die Stöße als Summen wahrnehmbar. Die Masse des Fusionsrings schwächt sie ab. Abgestimmte Dämpfer unterdrücken die Frequenzen, die den Flügel in Schwingung versetzen würden. Wenn sich beim Moduswechsel die Pulsrate ändert, werden die gefährlichen Frequenzbereiche schnell durchlaufen.</p></div>
+        <div><h4>Was noch zu erfinden ist</h4><p>Keine neue Physik. Es geht um Schwingungen und Materialermüdung. Dafür sind Langzeitversuche am Boden nötig.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:4"><i aria-hidden="true"></i>Reifegrad 4 von 9</p>
+    </article>
+
+    <article class="pieza" id="p-control">
+      <h3><span class="pz-n">12</span>Das Gehirn des Triebwerks</h3>
+      <p>Das System, das über jeden Puls entscheidet: wann geschossen wird, wie viel Eis zugeführt wird, in welche Richtung der Schub wirkt und wann nicht geschossen wird.</p>
+      <div class="pz-grid">
+        <div><h4>Zahlen</h4><ul class="lista">
+          <li>Das Pellet legt in 10 Nanosekunden 20 Mikrometer zurück. Das ist das Zeitfenster für den Laserschuss.</li>
+          <li>20.000 Entscheidungen pro Sekunde.</li></ul></div>
+        <div><h4>Wie es gebaut wird</h4><p>An jedem Fusionsring sitzt eine eigene Steuerelektronik mit drei Kanälen, die über die Auslösung abstimmen. Erreicht das Pellet nicht die vorgesehene Position, feuert der Laser nicht und das Pellet fliegt weiter. Die Elektronik verteilt den Schub auf die beiden Triebwerke, um das Raumschiff zu drehen. Sie misst jeden Puls und protokolliert die Materialermüdung des Fusionsrings und der Optiken.</p></div>
+        <div><h4>Was noch zu erfinden ist</h4><p>Im Grunde wenig Neues: Laser werden schon heute auf Nanosekunden genau synchronisiert. Neu ist die Synchronisation mit echten Pellets bei dieser Pulsrate und unter der Strahlenbelastung in unmittelbarer Nähe des Fokus.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:4"><i aria-hidden="true"></i>Reifegrad 4 von 9</p>
+    </article>
+  </div>
+</section>
+
+<!-- RLR · ciclo del pulso -->
+<section id="pulso" class="seccion">
+  <div class="ancho">
+    <p class="ceja">100 Mikrosekunden</p>
+    <h2>Was zwischen einem Puls und dem nächsten geschieht</h2>
+    <p class="lede chico">Im Reiseflug wiederholt jedes Triebwerk diesen Zyklus zwei Tage lang 10.000-mal pro Sekunde.</p>
+    <div class="corte-svg" data-svg="/img/pulso-ciclo.svg" aria-live="polite"></div>
+    <ol class="leyenda">
+      <li><b>Das Pellet kommt an.</b> Es verlässt den Pelletinjektor mit 2 km/s. Die Sensoren erfassen es auf den letzten Zentimetern und berechnen, wo es sein wird.</li>
+      <li><b>Die Laser feuern.</b> Acht Strahlen in wenigen Nanosekunden, innerhalb des vom Pellet vorgegebenen 10-ns-Fensters.</li>
+      <li><b>Zündung.</b> Der Kern wird komprimiert und erreicht die Proton-Bor-Fusionstemperatur. Dabei werden 3,73 GJ freigesetzt.</li>
+      <li><b>Die magnetische Schale.</b> Das Plasma drückt das Feld innerhalb weniger Mikrosekunden gegen den Ring; dieser nimmt den Impuls auf, und das Raumschiff bewegt sich vorwärts.</li>
+      <li><b>Die Spule sammelt Energie.</b> Das komprimierte Feld induziert Strom; die Kondensatoren werden wieder aufgeladen.</li>
+      <li><b>Das Plasma tritt aus.</b> Es löst sich vom Feld und strömt mit 5.400 km/s nach hinten.</li>
+      <li><b>Das Feld nimmt wieder seine ursprüngliche Form an.</b> Der Fusionsring nimmt wieder seine Form an, der Fokus wird frei, und das nächste Pellet ist bereits 20 cm entfernt.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- RLR · operación -->
+<section id="operar" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">Wie es betrieben wird</p>
+    <h2>Vom Hangar zum Mars, Schritt für Schritt</h2>
+    <p class="lede chico">Das Triebwerk durchläuft mehrere Betriebszustände. Jeder Wechsel ist an Bedingungen geknüpft. Kein Zustand wird übersprungen.</p>
+    <div class="corte-svg" data-svg="/img/motor-estados.svg" aria-live="polite"></div>
+
+    <h3 class="sub">Am Boden</h3>
+    <ol class="vuelo parejo">
+      <li><span class="vt">Hangar</span><b>Fusionsringe kühlen und aufladen</b><p>Sie werden auf 20 K gekühlt und ein einziges Mal auf 20 T geladen; danach bleiben sie im Dauerstrombetrieb. Solange sie geladen sind, nähert sich niemand auf weniger als 58 m: Dort fällt das Feld auf 0,5 mT, den Grenzwert für Herzschrittmacher.</p></li>
+      <li><span class="vt">Hangar</span><b>Kartuschen laden</b><p>Geladen werden die Abflugpellets (1,95 Millionen, 41 t) und die Transferpellets (69 Millionen, 47 t), die am Boden gefertigt wurden, sowie die Reservekerne.</p></li>
+      <li><span class="vt">Vorfeld</span><b>Wasserstoff und Wasser</b><p>116 t flüssiger Wasserstoff (1.632 m³) und 106 t Wasser. Das Verflüssigen dieses Wasserstoffs erfordert etwa 1.274 MWh pro Flug.</p></li>
+      <li><span class="vt">Startbahn</span><b>Fusion abgeschaltet und sicher</b><p>Laser ungeladen, Injektor verriegelt, Fusionsringe geladen. Das Raumschiff startet mit den luftatmenden Triebwerken.</p></li>
+    </ol>
+
+    <h3 class="sub">Zündung in großer Höhe</h3>
+    <ol class="vuelo parejo">
+      <li><span class="vt">119 km</span><b>Bedingungen</b><p>In mehr als 100 km Höhe über dem Ozean, keine bemannte Station über dem Horizont, der Abgasstrahl von der Erde weggerichtet und die Passagiere auf ihren Plätzen in den Kabinen.</p></li>
+      <li><span class="vt">0 → 20 s</span><b>Hochfahren</b><p>Zunächst 10 Pulse pro Sekunde mit den Abflugpellets. Jeder Puls wird geprüft: Position, Energie, Impuls auf den Ring. Danach steigt die Rate auf 2.000 pro Sekunde.</p></li>
+      <li><span class="vt">8 min</span><b>Abflug mit 1,2 g</b><p>Pellets von 21 g, fast nur Wasser. Viel Schub, langsamer Abgasstrahl: 200 km/s.</p></li>
+      <li><span class="vt">3,2 h</span><b>Transfer mit 0,3 g</b><p>Die Kartuschen mit den Abflugpellets werden durch Kartuschen mit Transferpellets ersetzt. Das Raumschiff steigt zum Dock in 100.000 km Höhe auf.</p></li>
+    </ol>
+
+    <h3 class="sub">Dock und Reiseflug</h3>
+    <ol class="vuelo parejo">
+      <li><span class="vt">Dock</span><b>Beladen und prüfen</b><p>297 t Wasser, 326 t Kerne, 214 t flüssiger Sauerstoff und 36 t flüssiger Wasserstoff. Die Ringpanzerung und die Optiken werden geprüft; verschlissene Teile werden ausgetauscht.</p></li>
+      <li><span class="vt">Reiseflug</span><b>Hochfahren auf 10.000</b><p>Die Fabrik an Bord beginnt, Pellets mit 0,1 g Eis herzustellen. Jedes Triebwerk fährt auf 10.000 Pulse pro Sekunde hoch.</p></li>
+      <li><span class="vt">Auf halber Strecke</span><b>Das Wendemanöver</b><p>Beide Triebwerke werden abgeschaltet. Mit den Manövriertriebwerken an den Flügelspitzen dreht sich das Raumschiff in 8 Minuten um 180°. Ihr Schub beträgt nur 1 kN. Etwa zehn Minuten Schwerelosigkeit. Dann werden die Fusionstriebwerke wieder gezündet, diesmal zum Bremsen.</p></li>
+      <li><span class="vt">Vor dem Mars</span><b>Abschaltung weit draußen</b><p>Die Fusion wird weit entfernt vom Planeten abgeschaltet. Laser entladen, Injektor verriegelt. Die Ringe bleiben für den Rückflug geladen.</p></li>
+    </ol>
+    <p class="chico">Die Eismenge als Stellgröße, kurz gefasst: 21,4 g beim Abflug, 0,68 g beim Transfer und 0,1 g im Reiseflug. Mehr Eis bedeutet einen langsameren Abgasstrahl und mehr Schub. Weniger Eis bedeutet einen schnelleren Abgasstrahl und geringeren Treibstoffverbrauch. Auch im Notfall lässt sich die Eismenge anpassen, wie unten gezeigt.</p>
+
+    <h3 class="sub">Wartung</h3>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>Wie oft</th><th>Was</th></tr></thead>
+      <tbody>
+        <tr><td>Bei jedem Puls</td><td>Das Gehirn des Triebwerks misst Position, Energie und Impuls. Wenn etwas außerhalb des Toleranzbereichs liegt, wird der nächste Puls nicht ausgelöst.</td></tr>
+        <tr><td>Bei jedem Aufenthalt am Dock</td><td>Austausch der Endoptiken und der am stärksten beanspruchten Panzerplatten. Prüfung von Pylonen und Dämpfern.</td></tr>
+        <tr><td>Bei jedem Hin- und Rückflug</td><td>Modulweise Prüfung der Laser sowie Prüfung des Injektors und der Fabrik. Messung der Ermüdung und der akkumulierten Dosis in den Ringen.</td></tr>
+        <tr><td>Wenn die Messwerte es erfordern</td><td>Am Boden wird der Fusionsring entladen und vollständig ausgetauscht.</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · fallas -->
+<section id="fallas" class="seccion">
+  <div class="ancho">
+    <p class="ceja">Wenn etwas ausfällt</p>
+    <h2>Wie das Raumschiff im jeweiligen Fall reagiert</h2>
+    <p class="lede chico">Zwei Fusionsringe, vier luftatmende Triebwerke, sechs Raketentriebwerke für die Landung und reichlich Wasser. Das Raumschiff ist so ausgelegt, dass es sein Ziel auch beim Ausfall einer einzelnen Komponente noch erreichen kann.</p>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>Ausfall</th><th>Was passiert</th><th>Was das Raumschiff tut</th></tr></thead>
+      <tbody>
+        <tr><td>Ein Pellet zündet nicht</td><td>Einer von 10.000 Pulsen geht verloren.</td><td>Das nächste Pellet trifft nach 100 µs ein. Zünden mehrere nacheinander nicht, stoppt der Injektor und wird geprüft.</td></tr>
+        <tr><td>Ein Pellet kommt nicht an der vorgesehenen Position an</td><td>Es würde seitlichen Schub erzeugen.</td><td>Der Laser feuert nicht; das Pellet fliegt weiter und verlässt das Triebwerk mit dem Abgasstrahl.</td></tr>
+        <tr><td>Einer von acht Laserstrahlen fällt aus</td><td>Weniger Energie im Fokus.</td><td>Die anderen sieben gleichen das aus; fehlen weitere, senkt das Triebwerk die Pulsfrequenz.</td></tr>
+        <tr><td>Der Ring verliert seine Supraleitfähigkeit</td><td>Die im Ring gespeicherte magnetische Energie von 2,6 GJ muss schnell abgeführt werden.</td><td>Der Ring wird innerhalb weniger Sekunden über Widerstände entladen. Das betroffene Triebwerk wird abgeschaltet, das andere läuft weiter.</td></tr>
+        <tr><td>Ein Radiator wird durchschlagen</td><td>Weniger Kapazität zur Wärmeabfuhr.</td><td>Das Segment wird vom Kühlkreislauf getrennt. Das Triebwerk drosselt seine Leistung entsprechend der verbleibenden Kühlleistung.</td></tr>
+        <tr><td>Die Fusion zündet in 119 km Höhe nicht</td><td>Ohne Fusion erreicht das Raumschiff keine Umlaufbahn.</td><td>Es gleitet wie ein Flugzeug ohne Antrieb zurück zur Landebahn.</td></tr>
+        <tr><td>Ein luftatmendes Triebwerk fällt auf der Startbahn aus</td><td>75 % des Schubs bleiben.</td><td>Mit drei Triebwerken beträgt das Schub-Gewichts-Verhältnis 0,35: mehr als bei einem Passagierflugzeug mit allen Triebwerken. Tritt der Ausfall vor Erreichen der Entscheidungsgeschwindigkeit ein, wird der Start abgebrochen und das Raumschiff abgebremst.</td></tr>
+        <tr><td>Ein Raketentriebwerk an der Unterseite fällt bei der Landung auf dem Mars aus</td><td>Fünf Triebwerke bleiben in Betrieb. Der Schub ist nicht mehr gleichmäßig verteilt.</td><td>Das gegenüberliegende Triebwerk wird gedrosselt, die übrigen werden auf 115 % hochgefahren: Sie halten das Raumschiff weiterhin waagerecht. Es setzt trotzdem mit 180 km/h auf der Landebahn auf, wann auch immer der Ausfall eintritt.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 class="sub">Der kritische Fall: Ein Fusionstriebwerk schaltet sich mitten im Reiseflug ab</h3>
+    <p>Beim Wendemanöver fliegt das Raumschiff mit 875 km/s. Zum Bremsen bleibt nur ein Triebwerk. Dafür gibt es drei Möglichkeiten:</p>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>Wie es bremst</th><th>Bremsverzögerung</th><th>Wie weit es über den Mars hinausfliegt</th><th>Was es kostet</th></tr></thead>
+      <tbody>
+        <tr><td>Ein Triebwerk, unveränderte Eismenge pro Pellet</td><td>0,5 g</td><td>39 Millionen km</td><td>Etwa 50 h für die Rückkehr</td></tr>
+        <tr><td>Ein Triebwerk, mit mehr Eis pro Pellet</td><td>0,64 g für 39 h</td><td>21,8 Millionen km</td><td>Mehr Wasser pro Sekunde; keine Reserve</td></tr>
+        <tr><td>Ein Triebwerk, mehr Eis und 180 t Wasser aus dem Lebenserhaltungssystem</td><td>0,95 g für 26 h</td><td>1,85 Millionen km</td><td>Für die Lebenserhaltung bleiben 20 t Wasser, das wiederaufbereitet wird</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="chico">Deshalb dient das Wasser des Lebenserhaltungssystems zugleich als Reserve für das Triebwerk. Mit mehr Eis pro Pellet lässt sich bei halber Leistung nahezu derselbe Schub erzielen. Das Raumschiff kommt mit einigen Stunden Verspätung an, geht aber nicht verloren.</p>
+  </div>
+</section>
+
+<!-- RLR · motor de aire -->
+<section id="aire" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">Das luftatmende Triebwerk</p>
+    <h2>Betrieb des Triebwerks, das in der Nähe von Menschen läuft</h2>
+    <p class="lede chico">Vier Triebwerke der SABRE-Familie mit Luftvorkühlung in zwei Triebwerksgondeln an der Unterseite. Bis Mach 5,5 arbeiten sie mit Umgebungsluft, auf dem Mars als Wasserstoff-Sauerstoff-Raketentriebwerke.</p>
+    <div class="corte-svg" data-svg="/img/motor-aire.svg" aria-live="polite"></div>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>Modus</th><th>Schub je Triebwerk</th><th>Spezifischer Impuls</th><th>Wann</th></tr></thead>
+      <tbody>
+        <tr><td>Luftatmender Betrieb auf Meereshöhe</td><td>1,8 MN</td><td>3.500 s</td><td>Startbahn und erste Minuten</td></tr>
+        <tr><td>Luftatmender Betrieb bei Mach 5,5</td><td>1,3 MN</td><td>3.500 s</td><td>Am Ende des Steigflugs, in 26 km Höhe</td></tr>
+        <tr><td>Raketenmodus</td><td>2,0 MN</td><td>450 s</td><td>Auf dem Mars nach dem Abheben, wenn das Raumschiff bereits in der Luft ist</td></tr>
+        <tr><td>Verstärkter Raketenmodus</td><td>2,6 MN</td><td>~450 s</td><td>Aufstieg vom Mars und Notfälle</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="chico">Der spezifische Impuls gibt an, wie viele Sekunden lang 1 kg Treibstoff einen Schub erzeugen kann, der der Gewichtskraft von 1 kg entspricht. Im luftatmenden Betrieb ist das Triebwerk fast achtmal so effizient wie im Raketenmodus, weil es den Sauerstoff nicht mitführen muss.</p>
+    <div class="dos">
+      <div>
+        <h3>Der Ablauf auf der Erde</h3>
+        <ul class="lista">
+          <li><b>Startbahn.</b> 1.572 t, vier Triebwerke mit je 1,8 MN: Schub-Gewichts-Verhältnis von 0,47. Verbrauch: 210 kg Wasserstoff pro Sekunde. Abheben bei 350 km/h nach 1.476 m.</li>
+          <li><b>Aufstieg.</b> Die Einlauframpen verstellen sich mit der Geschwindigkeit, damit die Verdichtungsstöße genau an der Einlauflippe liegen.</li>
+          <li><b>Mach 5,5, 26 km.</b> Die Luft reicht nicht mehr aus. Die Einlaufklappen schließen sich und die Triebwerke werden abgeschaltet.</li>
+          <li><b>Bogen.</b> Das Raumschiff hebt die Nase auf 58° an und steigt antriebslos bis auf 119 km Höhe. Dort zündet es die Fusion.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Die heiklen Punkte</h3>
+        <ul class="lista">
+          <li><b>Reifbildung.</b> Der Vorkühler kühlt die Luft in einem Zwanzigstel einer Sekunde von 1.000 °C auf −150 °C ab. Der Wasserdampf in der Luft würde innerhalb von Sekunden in den Rohren gefrieren. Das lässt sich durch fein versprühtes Frostschutzmittel und stufenweise Kühlung verhindern.</li>
+          <li><b>Der Heliumkreislauf.</b> Der Kreislauf ist geschlossen und dicht. Das Helium treibt die Turbine des Verdichters an und wird anschließend mit dem −253 °C kalten Wasserstoff wieder abgekühlt.</li>
+          <li><b>Der Wechsel in den Raketenmodus.</b> Nur auf dem Mars, mit geschlossenem Lufteinlauf und flüssigem Sauerstoff aus dem Hecktank.</li>
+          <li><b>Hundert Flüge zwischen Überholungen.</b> Das ist das Ziel: Der Vorkühler wurde 2019 am Boden bei Mach 5 getestet, aber das vollständige Triebwerk ist noch nie gezündet worden.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sub">Mars: auf einer Landebahn aufsetzen und wieder aufsteigen</h3>
+    <div class="dos">
+      <div>
+      <p><b>Abstieg.</b> Die Dichte der Marsluft beträgt nur 1 % der Dichte der Luft auf der Erde. Allein mit den Flügeln würde das Raumschiff mit 1.390 km/h auf der Landebahn aufsetzen. Deshalb hat es an der Unterseite sechs Wasserstoff-Sauerstoff-Raketentriebwerke mit je 1,8 MN Schub. Sie sind in zwei Dreierreihen um den Schwerpunkt angeordnet: eine vor den Triebwerksgondeln und eine zwischen ihnen. Die Abgasstrahlen sind nach unten gerichtet. Bei angehobener Nase bremsen die Triebwerke das Raumschiff und halten es zugleich in der Luft.</p>
+      <p>Das Raumschiff gleitet, und die Luft bremst es von 2.800 auf 1.490 km/h ab. In 4,4 km Höhe zünden alle sechs Raketentriebwerke. Bei einer um bis zu 48° angehobenen Nase verringern sie die Geschwindigkeit in zweieinhalb Minuten auf die eines Flugzeugs. Auf den letzten 100 m senkt das Raumschiff die Nase, denn bei mehr als 6° würde das Heck die Landebahn berühren. Es setzt mit 180 km/h und einer Sinkgeschwindigkeit von 1,2 m/s auf dem Dreibeinfahrwerk auf. Die Triebwerke werden abgeschaltet, und die Radbremsen bringen das Raumschiff nach 840 m zum Stillstand. Es verbraucht 206 t der 250 t Sauerstoff und Wasserstoff, die es vom Dock mitgebracht hat. Der Rest reicht für 37 weitere Sekunden Schwebeflug.</p>
+      </div>
+      <p><b>Aufstieg von derselben Startbahn.</b> Auf dem Mars nimmt das Raumschiff 630 t Sauerstoff und Wasserstoff aus Marseis auf. Darin enthalten sind 90 t Wasser für die Fusion. Die sechs Raketentriebwerke an der Unterseite heben das Raumschiff von der Startbahn ab. Während sich die Nase hebt, übernehmen die vier luftatmenden Triebwerke im verstärkten Raketenmodus den Schub. Vier Triebwerke mit je 2,6 MN ergeben ein Schub-Gewichts-Verhältnis von 1,33. Bei 65 km Höhe und 582 m/s werden sie abgeschaltet. Das Raumschiff steigt antriebslos weiter bis auf 110 km Höhe. Dort liegt die Kolonie hinter dem Horizont. Die Fusionstriebwerke starten mit geringer Leistung und bringen das Raumschiff zum Deimos-Dock, wo Wasser und Kerne für den Rückflug bereitstehen.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · logística -->
+<section id="logistica" class="seccion">
+  <div class="ancho">
+    <p class="ceja">Die nötige Infrastruktur</p>
+    <h2>Die Versorgungskette für das Triebwerk</h2>
+    <p class="lede chico">Ein solches Triebwerk braucht eine Versorgungsinfrastruktur. Für jeden Hin- und Rückflug ist Folgendes nötig:</p>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>Wo</th><th>Was</th><th>Menge pro Reise</th></tr></thead>
+      <tbody>
+        <tr><td>Raumhafen auf der Erde</td><td>Lange Startbahn am Meer, mit Sicherheitszone für abgebrochene Starts</td><td>Das Raumschiff hebt nach 1,5 km ab</td></tr>
+        <tr><td></td><td>Flüssigwasserstoffanlage</td><td>116 t · 1.274 MWh</td></tr>
+        <tr><td></td><td>Wasser für den Abflug</td><td>106 t</td></tr>
+        <tr><td></td><td>Fabrik für Abflug- und Transferpellets</td><td>71 Millionen Pellets · 88 t</td></tr>
+        <tr><td></td><td>Hangar zum Aufladen der Ringe</td><td>Freihaltezone von 58 m um jeden Ring</td></tr>
+        <tr><td>Dock in 100.000 km Entfernung</td><td>Wasser für den Reiseflug (vom Mond)</td><td>297 t</td></tr>
+        <tr><td></td><td>Decaboran-11-Kerne (von der Erde)</td><td>326 t</td></tr>
+        <tr><td></td><td>Sauerstoff und Wasserstoff für die Landung auf dem Mars</td><td>214 t und 36 t</td></tr>
+        <tr><td>Mars</td><td>Sauerstoff und Wasserstoff für den Aufstieg, hergestellt aus Mars-Eis</td><td>630 t, davon 90 t Wasser für die Fusion</td></tr>
+        <tr><td>Deimos-Dock</td><td>Wasser und Kerne für die Rückkehr</td><td>297 t und 326 t</td></tr>
+        <tr><td>Industrie</td><td>Bor-11 für die Kerne</td><td>578 t pro Hin- und Rückflug</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="chico">Bor-11 macht 80 % des natürlichen Bors aus und fällt als Überschuss an, wenn die Nuklearindustrie Bor-10 abtrennt. Was es nicht gibt, ist die Produktion in diesem Maßstab: Heute wird Decaboran kilogrammweise hergestellt, hier werden rund 650 Tonnen pro Hin- und Rückflug benötigt.</p>
+  </div>
+</section>
+
+<!-- RLR · ruta -->
+<section id="ruta" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">Der Weg</p>
+    <h2>In welcher Reihenfolge gebaut wird</h2>
+    <p class="lede chico">Jeder Schritt weist nach, dass eine Voraussetzung für den nächsten erfüllt ist. Jeder setzt voraus, dass der vorherige gelingt. Eine Schätzung, in welchem Jahr all das verfügbar wäre, und eine Beschreibung der langsameren Version des Raumschiffs, die schon früher fliegen könnte, finden sich in <a href="/de/wann">Wann könnte es existieren?</a></p>
+    <ol class="vuelo parejo">
+      <li><span class="vt">Schritt 1</span><b>Ein Pellet mit Energiegewinn</b><p>In einem Labor auf der Erde soll ein Proton-Bor-Pellet mehr Energie abgeben, als es aufnimmt. Dann das 100-Fache. Dann das 1.000-Fache.</p></li>
+      <li><span class="vt">Schritt 2</span><b>Ein Fokus, der sein Licht zurückhält</b><p>Ein Pellet, das seine eigene Röntgenstrahlung zurückhält: Weniger als 13 Millionstel dringen nach außen. Ohne das gibt es kein Triebwerk.</p></li>
+      <li><span class="vt">Schritt 3</span><b>Takt</b><p>Megajoule-Laser mit 10, dann 1.000, dann 10.000 Schüssen pro Sekunde bei einem Wirkungsgrad von 25 %.</p></li>
+      <li><span class="vt">Schritt 4</span><b>Fabrik und Injektor</b><p>20.000 Pellets pro Sekunde. Zulässige Abweichungen: ±1 % bei der Masse und ±20 Mikrometer bei der Position im Fokus.</p></li>
+      <li><span class="vt">Schritt 5</span><b>Testring</b><p>Ein Ring mit 20 T und 4,6 m, der im Vakuum eine Milliarde Zyklen lang Stößen und Neutronenbeschuss standhält.</p></li>
+      <li><span class="vt">Schritt 6</span><b>Kleines Triebwerk im Weltraum</b><p>Ein Demonstrationstriebwerk mit einem Hundertstel der Leistung an Bord eines unbemannten Raumschiffs, weit von der Erde entfernt.</p></li>
+      <li><span class="vt">Schritt 7</span><b>Luftatmendes Triebwerk im Flug</b><p>Das kombinierte Triebwerk als Ganzes, zuerst auf dem Prüfstand und dann in einem Testflugzeug.</p></li>
+      <li><span class="vt">Schritt 8</span><b>Die Versorgungskette</b><p>Wasser vom Mond, das Dock in 100.000 km Entfernung, Bor-11 aus industrieller Produktion und die Anlage auf dem Mars.</p></li>
+      <li><span class="vt">Schritt 9</span><b>AURELIA unbemannt</b><p>Ein vollständiger Flug zum Mars und zurück, mit Fracht.</p></li>
+      <li><span class="vt">Schritt 10</span><b>AURELIA mit Menschen an Bord</b><p>Zuerst Besatzung, dann Passagiere.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- RLR · qué inventar -->
+<section id="inventar" class="seccion">
+  <div class="ancho">
+    <p class="ceja">Was erfunden werden muss</p>
+    <h2>Für jede Erfindung ein Zielwert</h2>
+    <p class="lede chico">Das fehlt noch, damit aus dem Entwurf ein flugfähiges Raumschiff wird. Für jeden Punkt: der Zielwert laut Entwurf, der heutige Bestwert und der Abstand zum Ziel.</p>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>Was</th><th>Ziel</th><th>Heute</th><th>Abstand zum Ziel</th></tr></thead>
+      <tbody>
+        <tr><td><b>Licht und Röntgenstrahlen, die aus dem Fokus entweichen</b></td><td>≤ 13 Millionstel der Energie</td><td>Der heutige Entwurf lässt ~19 % entweichen</td><td>~14,000×</td></tr>
+        <tr><td><b>Laserabwärme</b></td><td>≤ 150 MW im Reiseflug</td><td>224 GW bei einem Gewinnfaktor von 1.000 und einem Laserwirkungsgrad von 25 %</td><td>Gewinnfaktor ~1,5 Millionen oder viel effizientere Laser</td></tr>
+        <tr><td><b>Gewinnfaktor eines Proton-Bor-Pellets</b></td><td>1,000</td><td>Bisher hat keines gezündet; mit Deuterium-Tritium liegt der Rekord bei etwa 4</td><td>&gt; 250×, mit einem viel schwerer zu zündenden Brennstoff</td></tr>
+        <tr><td><b>Schüsse pro Sekunde</b></td><td>10.000 pro Triebwerk</td><td>Der größte Laser: einige wenige pro Tag. Diodengepumpte Laser: 10 pro Sekunde mit ~100 J</td><td>~1.000× bei der Frequenz und ~10.000× bei der Energie pro Schuss</td></tr>
+        <tr><td><b>Laserwirkungsgrad</b></td><td>25 %</td><td>Unter 1 % beim größten Laser; 10 bis 20 % im Labor</td><td>2× so hoch wie der bisherige Bestwert</td></tr>
+        <tr><td><b>Pelletfabrik</b></td><td>20.000 pro Sekunde, Massentoleranz ±1 %</td><td>Von Hand: einige wenige pro Tag. Anlagenentwürfe sehen ~10 pro Sekunde vor</td><td>~2,000×</td></tr>
+        <tr><td><b>Pelletinjektor</b></td><td>20.000 pro Sekunde, 2 km/s, ±20 µm</td><td>Einige pro Sekunde bei ~400 m/s</td><td>~10.000× bei der Frequenz, 5× bei der Geschwindigkeit</td></tr>
+        <tr><td><b>Offener supraleitender Ring</b></td><td>20 T, 4,6 m, 10.000 Stöße pro Sekunde im Vakuum</td><td>20 T in einem geschlossenen Fusionsmagneten am Boden (2021)</td><td>Neue Anforderungen an Form, Größe und Ermüdungsfestigkeit</td></tr>
+        <tr><td><b>Neutronenresistenter Ring</b></td><td>9 × 10²¹ pro cm² bei jedem Flug</td><td>Supraleitende Bänder halten ~3 × 10¹⁸ aus</td><td>~3.000× oder eine eigene Abschirmung</td></tr>
+        <tr><td><b>Plasmaablösung</b></td><td>Der Strahl muss sich vom Feld lösen</td><td>In kleinen Magnetdüsen beobachtet</td><td>Skalierung</td></tr>
+        <tr><td><b>Rückgewinnungsspule</b></td><td>1 % der Energie jedes Pulses, davon gelangen 90 % zu den Kondensatoren</td><td>Direkte Energieumwandlung an kleinen Anlagen im Pulsbetrieb erprobt</td><td>Skalierung und Frequenz</td></tr>
+        <tr><td><b>Radiatoren</b></td><td>299 MW bei 1.250 K</td><td>Raumstation: ~0,07 MW bei ~300 K</td><td>~4,000×</td></tr>
+        <tr><td><b>Decaboran-11-Kerne</b></td><td>~650 t pro Hin- und Rückflug</td><td>Wird kilogrammweise hergestellt</td><td>Neue industrielle Größenordnung</td></tr>
+        <tr><td><b>Wasserdock in 100.000 km Entfernung</b></td><td>Wasser, Kerne und Treibstoffe: insgesamt ~900 t pro Flug</td><td>Existiert nicht; niemand hat bisher Wasser auf dem Mond gewonnen</td><td>Alles</td></tr>
+        <tr><td><b>Raketentriebwerke an der Unterseite</b></td><td>Sechs Wasserstoff-Sauerstoff-Triebwerke mit je 1,8 MN Schub, regelbar von 30 bis 100 %</td><td>RS-25: 2,3 MN, 67 bis 109 %; heutige Raketen drosseln den Schub bei der Landung bis auf ~40 %</td><td>Triebwerke dieser Größe gibt es bereits. Ihr Schub muss sich noch weiter drosseln lassen, und ihr Abgasstrahl darf die Landebahn nicht beschädigen</td></tr>
+        <tr><td><b>Kombiniertes luftatmendes Triebwerk</b></td><td>1,8 MN pro Triebwerk, 100 Flüge zwischen den Überholungen</td><td>Vorkühler am Boden bei Mach 5 getestet (2019); das vollständige Triebwerk wurde nie gezündet</td><td>Integrieren und fliegen</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 class="sub">Röntgenstrahlung im Detail</h3>
+    <div class="dos">
+      <p>Bei der Zündung sind die Elektronen im Proton-Bor-Plasma so heiß, dass sie harte Röntgenstrahlung mit Photonenenergien von mehreren hunderttausend Elektronenvolt aussenden. Diese Strahlung durchdringt fast alles: Das wenige Eis eines Pellets für den Reiseflug hält sie nicht auf. Im heutigen Entwurf entweicht deshalb fast ein Fünftel der Energie jedes Pulses als Licht. Etwa 15 % dieses Lichts treffen auf das Raumschiff.</p>
+      <div>
+        <p><b>Die bisher erwogenen Ansätze in Zahlen:</b></p>
+        <ul class="lista">
+          <li><b>Ein Lithiumvorhang,</b> der verdampft und mit dem Abgasstrahl austritt: Dafür wären etwa 85 Tonnen Lithium pro Sekunde nötig. Nein.</li>
+          <li><b>Den Ring so weit vom Fokus entfernen,</b> bis seine Stirnseite der Belastung standhält: Er müsste etwa 240 m entfernt sein. Nein.</li>
+          <li><b>Ein Pellet, das sein eigenes Licht schluckt:</b> Plasma mit Elektronen, die kälter sind als die Kerne, oder ein Mantel, der die Röntgenstrahlung in Schub umwandelt. Wie das gelingen kann, ist noch eine offene Forschungsfrage. Das ist der einzige verbleibende Ansatz.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · palancas -->
+<section id="palancas" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">Wenn ein Ziel nicht erreicht wird</p>
+    <h2>Wo Abstriche nötig sind und in welchem Maß</h2>
+    <p class="lede chico">Bei keinem Ziel geht es um alles oder nichts. Wird ein Ziel verfehlt, verlängert sich die Reisezeit. Die Sicherheit bleibt unverändert.</p>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>Wenn …</th><th>Dann …</th></tr></thead>
+      <tbody>
+        <tr><td>Die Abwärme bleibt auf heutigem Niveau</td><td>Das Triebwerk kann nur die Leistung nutzen, die die Radiatoren verkraften: 7,4 GW Strahlleistung statt 60 TW. Bei einer Beschleunigung von 2 Tausendstel g dauert der Flug im günstigen Startfenster etwa 44 statt 2,1 Tage. Heute sind es 7 Monate.</td></tr>
+        <tr><td>Der Gewinnfaktor erreicht 100 statt 1.000</td><td>Die Laser benötigen zehnmal so viel Energie. Die Spule müsste 4,4 % der Energie jedes Pulses aufnehmen. Die Abwärme der Laser steigt auf das Zehnfache. Die Strombilanz geht noch auf, die Wärmebilanz kaum.</td></tr>
+        <tr><td>Die Planeten stehen weit auseinander</td><td>Ohne Änderungen am Triebwerk: 5,5 Tage mit 0,4 g bei mittlerer Entfernung und 10 Tage mit 0,22 g, wenn der Mars von der Erde aus gesehen auf der anderen Seite der Sonne steht.</td></tr>
+        <tr><td>Das Dock in 100.000 km Entfernung existiert nicht</td><td>Der gesamte Treibstoff müsste von der Erde mitgenommen werden. Mit zusätzlichen 900 t kann das Raumschiff nicht abheben. Ohne Dock gibt es keinen Flug mit 1 g.</td></tr>
+        <tr><td>Das luftatmende Triebwerk erreicht Mach 5,5 nicht</td><td>Die Fusion müsste in geringerer Höhe und näher an den Menschen gezündet werden, oder das Raumschiff bräuchte eine zweite Stufe. Das verstößt gegen die Regel „In der Nähe von Menschen nur chemischer Antrieb“.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="porque">
+      <p class="chico">So ist diese Seite zu lesen: Das Triebwerk von AURELIA-300 verstößt gegen kein Gesetz der Physik, und seine Energiebilanz ist vollständig durchgerechnet. Was fehlt, ist die Technik. Für jede Komponente ist ein Zielwert festgelegt. Am weitesten von der Umsetzung entfernt ist das Ziel, das Licht im Fokus zurückzuhalten. Wenn das gelingt, bleibt sehr schwierige Ingenieurarbeit, für die aber die Verfahren bekannt sind.</p>
+    </div>
+    <p class="mas"><a class="boton" href="/de/triebwerke">Zurück zu den Triebwerken</a> <a class="boton sec" href="/de/einblicke">Das Raumschiff von innen ansehen</a></p>
+  </div>
+</section>
+
+<!--siguiente-->
+<nav class="siguiente" aria-label="Weiterlesen">
+  <div class="ancho">
+    <a class="ant" href="/de/triebwerke"><span>← Zurück</span><b>Triebwerke</b></a>
+    <a class="sig" href="/de/herz"><span>Weiter →</span><b>Das Herz · 1-g-Triebwerk</b></a>
+  </div>
+</nav>
+<!--/siguiente-->
+
+</main>
+
+<!--pie-->
+<footer class="pie">
+  <div class="ancho">
+    <div class="pie-marca"><img src="/emblema.svg" alt="" width="40" height="40"><div><b>AURELIA-300</b><span>Das interplanetare Raumschiff Erde–Mars · Konzeptentwurf, Dezember 2026</span></div></div>
+    <nav class="pie-mapa" aria-label="Sitemap">
+      <div><h2>Das Raumschiff</h2><ul><li><a href="/de/schiff">Das Raumschiff</a></li><li><a href="/de/schiff#visor">3D-Betrachter</a></li><li><a href="/de/galerie">Galerie</a></li><li><a href="/de/einblicke">Im Inneren · 20 Szenen</a></li></ul></div>
+      <div><h2>Die Reise</h2><ul><li><a href="/de/#trailer">Trailer</a></li><li><a href="/de/mission">Mission</a></li><li><a href="/de/triebwerke">Triebwerke</a></li><li><a href="/de/triebwerk" aria-current="page">Das Triebwerk im Detail</a></li><li><a href="/de/herz">Das Herz · 1-g-Triebwerk</a></li><li><a href="/de/wann">Wann könnte es das Raumschiff geben?</a></li></ul></div>
+      <div><h2>An Bord</h2><ul><li><a href="/de/innenraum">Innenraum</a></li><li><a href="/de/innenraum#ritmo">Die 84 Stunden</a></li><li><a href="/de/an-bord">An Bord</a></li><li><a href="/de/an-bord#cuidado">Gesundheit und Pflege</a></li></ul></div>
+      <div><h2>Mehr</h2><ul><li><a href="/de/modell">Selbst in 3D drucken</a></li><li><a href="/de/notizen">Notizen und Prompts</a></li><li><a href="/de/faq">Häufig gestellte Fragen</a></li><li><a href="/AURELIA-300-de.pdf" download="AURELIA-300 · Das interplanetare Raumschiff Erde–Mars · 2026-12-06 (Deutsch).pdf">Übersetzung des Originaldokuments (PDF · 0,1 MB)</a></li><li class="pie-idiomas"><a href="/motor" hreflang="es" lang="es-MX" data-idioma="es">Español</a> · <a href="/en/engine" hreflang="en" lang="en" data-idioma="en">English</a> · <a href="/pt/motor" hreflang="pt" lang="pt-BR" data-idioma="pt">Português</a> · <a href="/fr/moteur" hreflang="fr" lang="fr" data-idioma="fr">Français</a> · <a href="/zh/engine" hreflang="zh-Hans" lang="zh-Hans" data-idioma="zh">简体中文</a></li></ul></div>
+    </nav>
+    <p>Die Zahlen sind berechnete Entwurfsziele; was noch nicht existiert, wird klar benannt.</p>
+    <p class="pie-creditos">Ein Projekt von Ricardo López Reyero. Texturen der Erde und des Mars: NASA. Schriftart Jost (SIL Open Font License). · <a href="https://capitaltorreon.com">capitaltorreon.com</a></p>
+  </div>
+</footer>
+<!--/pie-->
+
+<script src="/sitio.js" defer></script>
+<div data-login-ct style="position:fixed;top:12px;right:12px;z-index:9999"></div>
+<script src="https://login.capitaltorreon.com/login.js" defer></script>
+</body>
+</html>

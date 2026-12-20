@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="Diagramm: Zustände des Fusionstriebwerks vom Hangar bis zum Abschalten und Reaktion auf Störungen" data-author="RLR" data-rev="181218" font-family="Jost, Futura, Avenir Next, system-ui, sans-serif">
+<title>Zustände des Fusionstriebwerks</title>
+<!-- RLR · Ricardo López Reyero -->
+<defs><marker id="fl-ebe8e1" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#ebe8e1"/></marker><marker id="fl-a9acb2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a9acb2"/></marker></defs>
+<rect width="1200" height="520" fill="#0a0b0d"/>
+<rect x="60" y="70" width="250" height="86" rx="12" fill="#121419" stroke="#a9acb2" stroke-width="1.4"/>
+<text x="78" y="104" font-size="17" fill="#ebe8e1" text-anchor="start" font-weight="500" >Kalt</text>
+<text x="78" y="130" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >Ringe ungeladen · im Hangar</text>
+<rect x="330" y="70" width="250" height="86" rx="12" fill="#121419" stroke="#1fb5a8" stroke-width="1.4"/>
+<text x="348" y="104" font-size="17" fill="#ebe8e1" text-anchor="start" font-weight="500" >Geladen</text>
+<text x="348" y="130" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >Ringe bei 20 T · Abflugpellets</text>
+<rect x="600" y="70" width="250" height="86" rx="12" fill="#121419" stroke="#1fb5a8" stroke-width="1.4"/>
+<text x="618" y="104" font-size="17" fill="#ebe8e1" text-anchor="start" font-weight="500" >Scharf</text>
+<text x="618" y="130" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >über 100 km · Abgaskegel frei</text>
+<rect x="870" y="70" width="250" height="86" rx="12" fill="#121419" stroke="#a98bff" stroke-width="1.4"/>
+<text x="888" y="104" font-size="17" fill="#ebe8e1" text-anchor="start" font-weight="500" >Probelauf</text>
+<text x="888" y="130" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >10 → 2.000 Pulse/s in 30 s</text>
+<rect x="870" y="250" width="250" height="86" rx="12" fill="#121419" stroke="#a98bff" stroke-width="1.4"/>
+<text x="888" y="284" font-size="17" fill="#ebe8e1" text-anchor="start" font-weight="500" >Schub</text>
+<text x="888" y="310" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >Regler für Eismenge, Pulsrate und Energie</text>
+<rect x="600" y="250" width="250" height="86" rx="12" fill="#121419" stroke="#1fb5a8" stroke-width="1.4"/>
+<text x="618" y="284" font-size="17" fill="#ebe8e1" text-anchor="start" font-weight="500" >Das Wendemanöver</text>
+<text x="618" y="310" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >10 min aus · Schiff dreht sich um 180°</text>
+<rect x="330" y="250" width="250" height="86" rx="12" fill="#121419" stroke="#a9acb2" stroke-width="1.4"/>
+<text x="348" y="284" font-size="17" fill="#ebe8e1" text-anchor="start" font-weight="500" >Aus</text>
+<text x="348" y="310" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >fern vom Mars · Ringe in Bereitschaft</text>
+<rect x="60" y="250" width="250" height="86" rx="12" fill="#121419" stroke="#a9acb2" stroke-width="1.4"/>
+<text x="78" y="284" font-size="17" fill="#ebe8e1" text-anchor="start" font-weight="500" >Sicher</text>
+<text x="78" y="310" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >Ringe entladen · Prüfung</text>
+<path d="M314,113 324,113" fill="none" stroke="#ebe8e1" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#fl-ebe8e1)" />
+<path d="M584,113 594,113" fill="none" stroke="#ebe8e1" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#fl-ebe8e1)" />
+<path d="M854,113 864,113" fill="none" stroke="#ebe8e1" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#fl-ebe8e1)" />
+<path d="M995,160 995,244" fill="none" stroke="#ebe8e1" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#fl-ebe8e1)" />
+<path d="M866,293 856,293" fill="none" stroke="#ebe8e1" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#fl-ebe8e1)" />
+<path d="M596,293 586,293" fill="none" stroke="#ebe8e1" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#fl-ebe8e1)" />
+<path d="M326,293 316,293" fill="none" stroke="#ebe8e1" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#fl-ebe8e1)" />
+<path d="M765,340 765,370 930,370 930,342" fill="none" stroke="#a9acb2" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#fl-a9acb2)" />
+<text x="890" y="390" font-size="12" fill="#a9acb2" text-anchor="middle" font-weight="400" >und zündet erneut zum Bremsen</text>
+<text x="60" y="436" font-size="15" fill="#ffb36b" text-anchor="start" font-weight="500" >Wenn etwas ausfällt</text>
+<text x="60" y="456" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >· Pellet gebrochen oder falsch positioniert → keine Zündung; ein Puls entfällt (an Bord nicht spürbar)</text>
+<text x="60" y="474" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >· Ein Laserstrahl fällt aus → die anderen 7 liefern zum Ausgleich mehr Energie; Modultausch im Flug</text>
+<text x="60" y="492" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >· Ein Triebwerk schaltet ab → das andere bremst mit weniger Schub. Reserve: Wasser der Lebenserhaltung</text>
+<text x="60" y="510" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >· Ein Ring verliert die Supraleitung → das Triebwerk schaltet automatisch ab und führt die Energie über Widerstände ab</text>
+</svg>

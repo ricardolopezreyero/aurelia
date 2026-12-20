@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="聚变发动机状态图：从机库冷态到关机，以及故障处理" data-author="RLR" data-rev="181218" font-family="Jost, Futura, Avenir Next, system-ui, sans-serif">
+<title>聚变发动机状态</title>
+<!-- RLR · Ricardo López Reyero -->
+<defs><marker id="fl-ebe8e1" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#ebe8e1"/></marker><marker id="fl-a9acb2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a9acb2"/></marker></defs>
+<rect width="1200" height="520" fill="#0a0b0d"/>
+<rect x="60" y="70" width="250" height="86" rx="12" fill="#121419" stroke="#a9acb2" stroke-width="1.4"/>
+<text x="78" y="104" font-size="17" fill="#ebe8e1" text-anchor="start" font-weight="500" >冷态</text>
+<text x="78" y="130" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >聚变环未充能 · 位于机库</text>
+<rect x="330" y="70" width="250" height="86" rx="12" fill="#121419" stroke="#1fb5a8" stroke-width="1.4"/>
+<text x="348" y="104" font-size="17" fill="#ebe8e1" text-anchor="start" font-weight="500" >已充能</text>
+<text x="348" y="130" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >聚变环磁场20 T · 出发用燃料靶丸</text>
+<rect x="600" y="70" width="250" height="86" rx="12" fill="#121419" stroke="#1fb5a8" stroke-width="1.4"/>
+<text x="618" y="104" font-size="17" fill="#ebe8e1" text-anchor="start" font-weight="500" >待发</text>
+<text x="618" y="130" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >100 km以上 · 喷流锥内净空</text>
+<rect x="870" y="70" width="250" height="86" rx="12" fill="#121419" stroke="#a98bff" stroke-width="1.4"/>
+<text x="888" y="104" font-size="17" fill="#ebe8e1" text-anchor="start" font-weight="500" >升频测试</text>
+<text x="888" y="130" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >30 s内脉冲频率从10升至2,000次/秒</text>
+<rect x="870" y="250" width="250" height="86" rx="12" fill="#121419" stroke="#a98bff" stroke-width="1.4"/>
+<text x="888" y="284" font-size="17" fill="#ebe8e1" text-anchor="start" font-weight="500" >推力</text>
+<text x="888" y="310" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >油门调节冰量、脉冲频率和能量</text>
+<rect x="600" y="250" width="250" height="86" rx="12" fill="#121419" stroke="#1fb5a8" stroke-width="1.4"/>
+<text x="618" y="284" font-size="17" fill="#ebe8e1" text-anchor="start" font-weight="500" >翻转机动</text>
+<text x="618" y="310" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >发动机关机10 min · 飞船翻转180°</text>
+<rect x="330" y="250" width="250" height="86" rx="12" fill="#121419" stroke="#a9acb2" stroke-width="1.4"/>
+<text x="348" y="284" font-size="17" fill="#ebe8e1" text-anchor="start" font-weight="500" >关机</text>
+<text x="348" y="310" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >距火星尚远 · 聚变环待命</text>
+<rect x="60" y="250" width="250" height="86" rx="12" fill="#121419" stroke="#a9acb2" stroke-width="1.4"/>
+<text x="78" y="284" font-size="17" fill="#ebe8e1" text-anchor="start" font-weight="500" >安全</text>
+<text x="78" y="310" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >聚变环已放电 · 检查</text>
+<path d="M314,113 324,113" fill="none" stroke="#ebe8e1" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#fl-ebe8e1)" />
+<path d="M584,113 594,113" fill="none" stroke="#ebe8e1" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#fl-ebe8e1)" />
+<path d="M854,113 864,113" fill="none" stroke="#ebe8e1" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#fl-ebe8e1)" />
+<path d="M995,160 995,244" fill="none" stroke="#ebe8e1" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#fl-ebe8e1)" />
+<path d="M866,293 856,293" fill="none" stroke="#ebe8e1" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#fl-ebe8e1)" />
+<path d="M596,293 586,293" fill="none" stroke="#ebe8e1" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#fl-ebe8e1)" />
+<path d="M326,293 316,293" fill="none" stroke="#ebe8e1" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#fl-ebe8e1)" />
+<path d="M765,340 765,370 930,370 930,342" fill="none" stroke="#a9acb2" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#fl-a9acb2)" />
+<text x="890" y="390" font-size="12" fill="#a9acb2" text-anchor="middle" font-weight="400" >随后再次点火制动</text>
+<text x="60" y="436" font-size="15" fill="#ffb36b" text-anchor="start" font-weight="500" >如果出现故障</text>
+<text x="60" y="456" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >· 燃料靶丸破裂或错位 → 不点火，跳过该脉冲（飞船几乎不受影响）</text>
+<text x="60" y="474" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >· 一束激光失效 → 其余7束加大能量补足；模块可在飞行中更换</text>
+<text x="60" y="492" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >· 一台发动机关闭 → 另一台收油门并制动，用生命保障水作储备</text>
+<text x="60" y="510" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >· 聚变环失去超导性 → 对应发动机自动关机，通过电阻器耗散储能</text>
+</svg>

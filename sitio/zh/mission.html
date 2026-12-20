@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<!-- RLR · AURELIA-300 · Ricardo López Reyero -->
+<html lang="zh-Hans" data-rev="181218">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>任务：以1 g在两天内从地球到火星 · AURELIA-300</title>
+<meta name="description" content="AURELIA-300如何从地球飞往火星：前半程以1 g加速，后半程减速。飞行阶段、时间以及航程计算器。">
+<meta name="author" content="Ricardo López Reyero">
+<meta name="rev" content="181218">
+<meta name="theme-color" content="#050607">
+<link rel="canonical" href="https://aurelia.capitaltorreon.com/zh/mission">
+<!--alternos-->
+<link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/mision">
+<link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/mission">
+<link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/missao">
+<link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/mission">
+<link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/mission">
+<link rel="alternate" hreflang="ja" href="https://aurelia.capitaltorreon.com/ja/mission">
+<link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/mission">
+<link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/mision">
+<script>window.AURELIA_I18N={" horas":"小时"," % de la velocidad de la luz":"%光速","a ":"加速度为"," por segundo":"次/秒"," g para ":" g，飞船质量为"," en crucero":"（巡航时）"," cerca de la Tierra":"（近地时）","Cubierta ":"甲板","Copiado":"已复制","Interpretación artística con Midjourney v9":"使用Midjourney v9生成的艺术效果图","Plano del modelo 3D":"3D模型图纸","Render del modelo 3D":"3D模型渲染图","Pausa":"暂停","Presentación":"幻灯片放映","Salir de pantalla completa":"退出全屏","Pantalla completa":"全屏","Presentación: una imagen cada 7 segundos":"幻灯片放映：每7秒一张图片","Presentación en pausa":"幻灯片放映已暂停","Liga copiada":"链接已复制","Descargando en alta resolución…":"正在下载高分辨率版本……","Cargando la nave…":"正在加载飞船……","Preparando el cielo…":"正在加载天空……","120 m de largo":"长120 m","60 m de envergadura":"翼展60 m","12 m de espesor":"厚12 m","Silenciar":"静音","Activar sonido":"开启声音","Puliendo los materiales…":"正在打磨材质……","Listo":"就绪","Este navegador no pudo abrir el visor 3D.":"此浏览器无法打开3D查看器。"};</script>
+<!--/alternos-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AURELIA-300">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="es_MX">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://aurelia.capitaltorreon.com/zh/mission">
+<meta property="og:title" content="任务：以1 g在两天内从地球到火星 · AURELIA-300">
+<meta property="og:description" content="AURELIA-300如何从地球飞往火星：前半程以1 g加速，后半程减速。飞行阶段、时间以及航程计算器。">
+<meta property="og:image" content="https://aurelia.capitaltorreon.com/img/tarjeta-aurelia-zh.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="任务：以1 g在两天内从地球到火星 · AURELIA-300">
+<meta name="twitter:description" content="AURELIA-300如何从地球飞往火星：前半程以1 g加速，后半程减速。飞行阶段、时间以及航程计算器。">
+<meta name="twitter:image" content="https://aurelia.capitaltorreon.com/img/tarjeta-aurelia-zh.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fuentes/Jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/estilos.css">
+<!--datos-->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://aurelia.capitaltorreon.com/#sitio","url":"https://aurelia.capitaltorreon.com/","name":"AURELIA-300","alternateName":["AURELIA 300","Aurelia-300"],"description":"AURELIA-300是一种拟往返于地球与火星之间的行星际飞行器。其概念设计由Ricardo López Reyero提出，已用7种语言发布。","inLanguage":["es-MX","en","pt-BR","fr","de","ja","zh-Hans"],"publisher":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"}},{"@type":"Person","@id":"https://aurelia.capitaltorreon.com/#ricardo","name":"Ricardo López Reyero","url":"https://capitaltorreon.com"},{"@type":"ImageObject","@id":"https://aurelia.capitaltorreon.com/zh/mission#imagen","url":"https://aurelia.capitaltorreon.com/img/tarjeta-aurelia-zh.jpg","contentUrl":"https://aurelia.capitaltorreon.com/img/tarjeta-aurelia-zh.jpg","width":1200,"height":630},{"@type":"WebPage","@id":"https://aurelia.capitaltorreon.com/zh/mission#pagina","url":"https://aurelia.capitaltorreon.com/zh/mission","name":"任务：以1 g在两天内从地球到火星 · AURELIA-300","description":"AURELIA-300如何从地球飞往火星：前半程以1 g加速，后半程减速。飞行阶段、时间以及航程计算器。","inLanguage":"zh-Hans","isPartOf":{"@id":"https://aurelia.capitaltorreon.com/#sitio"},"primaryImageOfPage":{"@id":"https://aurelia.capitaltorreon.com/zh/mission#imagen"},"image":{"@id":"https://aurelia.capitaltorreon.com/zh/mission#imagen"},"author":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"},"datePublished":"2026-12-20","dateModified":"2026-12-20","translationOfWork":{"@id":"https://aurelia.capitaltorreon.com/mision#pagina"},"breadcrumb":{"@id":"https://aurelia.capitaltorreon.com/zh/mission#migas"},"mainEntity":{"@id":"https://aurelia.capitaltorreon.com/zh/mission#articulo"}},{"@type":"BreadcrumbList","@id":"https://aurelia.capitaltorreon.com/zh/mission#migas","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://aurelia.capitaltorreon.com/zh/"},{"@type":"ListItem","position":2,"name":"任务","item":"https://aurelia.capitaltorreon.com/zh/mission"}]},{"@type":"TechArticle","@id":"https://aurelia.capitaltorreon.com/zh/mission#articulo","headline":"任务：以1 g在两天内从地球到火星","description":"AURELIA-300如何从地球飞往火星：前半程以1 g加速，后半程减速。飞行阶段、时间以及航程计算器。","inLanguage":"zh-Hans","author":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"},"publisher":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"},"datePublished":"2026-12-20","dateModified":"2026-12-20","image":"https://aurelia.capitaltorreon.com/img/tarjeta-aurelia-zh.jpg","mainEntityOfPage":{"@id":"https://aurelia.capitaltorreon.com/zh/mission#pagina"},"isPartOf":{"@id":"https://aurelia.capitaltorreon.com/#sitio"},"about":{"@type":"Thing","name":"AURELIA-300"},"translationOfWork":{"@id":"https://aurelia.capitaltorreon.com/mision#articulo"}}]}</script>
+<!--/datos-->
+</head>
+<body>
+
+<!--barra-->
+<header class="barra" data-barra>
+  <a class="marca" href="/zh/" aria-label="AURELIA-300, 首页">
+    <img src="/emblema.svg" alt="" width="28" height="28"><span>AURELIA-300</span>
+  </a>
+  <nav class="menu" aria-label="栏目">
+    <a href="/zh/ship">飞船</a>
+    <a href="/zh/mission" aria-current="page">任务</a>
+    <a href="/zh/engines">发动机</a>
+    <a href="/zh/interior">舱内布局</a>
+    <a href="/zh/gallery">图集</a>
+    <a href="/zh/model">打印飞船模型</a>
+  </nav>
+  <div class="tam" role="group" aria-label="语言与文字大小">
+    <details class="idiomas"><summary class="idioma" aria-label="选择语言 · 简体中文">ZH</summary><ul><li><a href="/mision" hreflang="es" lang="es-MX" data-idioma="es">Español</a></li><li><a href="/en/mission" hreflang="en" lang="en" data-idioma="en">English</a></li><li><a href="/pt/missao" hreflang="pt" lang="pt-BR" data-idioma="pt">Português</a></li><li><a href="/fr/mission" hreflang="fr" lang="fr" data-idioma="fr">Français</a></li><li><a href="/de/mission" hreflang="de" lang="de" data-idioma="de">Deutsch</a></li><li><a href="/ja/mission" hreflang="ja" lang="ja" data-idioma="ja">日本語</a></li><li><a href="/zh/mission" hreflang="zh-Hans" lang="zh-Hans" data-idioma="zh" aria-current="true">简体中文</a></li></ul></details>
+    <button type="button" data-tam="-1" aria-label="缩小字号">A−</button>
+    <button type="button" data-tam="1" aria-label="放大字号">A+</button>
+  </div>
+</header>
+<!--/barra-->
+
+<main id="inicio">
+
+<!-- RLR · cabecera de página -->
+<section class="cabecera">
+  <picture>
+    <source type="image/webp" srcset="/img/marte-960.webp 960w, /img/marte-1600.webp 1600w, /img/marte-2560.webp 2560w" sizes="100vw">
+    <img width="1600" height="900" src="/img/marte-1600.webp" alt="抵达时从飞船看到的火星" fetchpriority="high">
+  </picture>
+  <div class="cabecera-texto">
+    <p class="ceja">任务</p>
+    <h1>任务</h1>
+    <p class="entrada">前半程以1&nbsp;g加速，后半程制动：在行星靠近时，从地球到火星约需两天。</p>
+  </div>
+</section>
+
+<!-- RLR · misión -->
+<section id="mision" class="seccion">
+  <div class="ancho">
+    <p class="ceja">任务剖面</p>
+    <h2>前半程以1&nbsp;g加速，后半程制动</h2>
+    <p class="lede chico">目前飞往火星约需7个月，按这一方案只需几天。乘客几乎全程都能感受到与地球重力相当的人造重力。这种人造重力来自飞船的加速度。</p>
+
+    <div class="calc">
+      <div class="calc-entrada">
+        <label for="dist">地球与火星之间的距离 <output id="dist-o">78</output><span class="u">百万km</span></label>
+        <input id="dist" type="range" min="55" max="400" step="1" value="78">
+        <div class="marcas-r"><span>55</span><span>225</span><span>400</span></div>
+      </div>
+      <div class="calc-salida">
+        <div><span class="u">使用IMA，全程1&nbsp;g</span><b id="c-dias">2.1</b><span class="u">天</span><small id="c-horas">50小时</small></div>
+        <div><span class="u">使用实际发动机</span><b id="c-real">2.1</b><span class="u">天</span><small id="c-real-g">加速度为1.00 g</small></div>
+        <div class="calc-ancho"><span class="u">使用IMA时的最大速度</span><b id="c-vel">875</b><span class="u">km/s</span><small id="c-luz">光速的0.29%</small></div>
+      </div>
+      <p class="formula">时间 = 2 × √(距离 ÷ 加速度) · 最大速度 = √(距离 × 加速度)，出现在中点。真实发动机可维持1&nbsp;g至约85百万公里；更远处功率和燃料靶丸不足（参见<a href="/zh/engines#propulsion">发动机</a>）。</p>
+    </div>
+
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>行星位置</th><th>距离</th><th>使用IMA时的航行时间（1&nbsp;g）</th><th>最大速度（在路程中点）</th><th>本方案的发动机</th></tr></thead>
+      <tbody>
+        <tr><td>最近距离（罕见）</td><td>55百万km</td><td>1.7天</td><td>735 km/s</td><td>1.7天（1&nbsp;g）</td></tr>
+        <tr><td>有利窗口</td><td>78百万km</td><td>2.1天</td><td>875 km/s</td><td>2.1天（1&nbsp;g）</td></tr>
+        <tr><td>平均距离</td><td>2.25亿km</td><td>3.5天</td><td>1,485 km/s</td><td>5.5天（0.40&nbsp;g）</td></tr>
+        <tr><td>位于太阳两侧（需绕过太阳）</td><td>约400百万km</td><td>4.7天</td><td>1,980 km/s</td><td>10天（0.22&nbsp;g）</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="chico">即使以1,980 km/s飞行，飞船速度也不到光速的0.7%，因此设计时无需考虑相对论效应。</p>
+
+    <h3 class="sub">飞行阶段</h3>
+    <ol class="fases">
+      <li><b>水平起飞</b> 从跑道（太空机场）使用四台吸气式发动机起飞，爬升至5.5马赫和26 km高度，然后无动力跃升至海洋上空119 km。</li>
+      <li><b>聚变点火</b> 在100 km以上的高空点火。飞船以1.2&nbsp;g的加速度出发，随后以0.3&nbsp;g的加速度飞往100,000 km处的补水码头，在那里装载巡航所需的水和燃料芯体。</li>
+      <li><b>以1&nbsp;g加速巡航。</b> 朝机尾的方向就是“下方”。飞船就像一栋22层的大楼，飞行时机头朝前。</li>
+      <li><b>翻转机动</b> 航程中点：聚变反应暂停10分钟，飞船翻转180°。这10分钟的失重体验是事先安排好的，将成为旅程中最精彩的时刻。</li>
+      <li><b>以1&nbsp;g制动巡航，</b> 机尾朝前。</li>
+      <li><b>火星坡道</b> （可选）：最后12小时，飞船的减速度降至0.38&nbsp;g，与火星表面的重力加速度相同，让身体在抵达前就适应火星重力。这会使航行时间增加几小时。</li>
+      <li><b>进入火星大气并在跑道上着陆：</b> 聚变发动机在远离行星时关闭，飞船以滑翔方式进入火星大气。在4 km高度，机腹的六台火箭发动机点火，为飞船减速并提供支撑，因为火星空气极为稀薄，仅靠机翼无法维持。飞船以近乎水平的姿态、180 km/h的速度，靠起落架在跑道上着陆。</li>
+    </ol>
+    <p class="chico">这是1&nbsp;g版本的任务剖面。同一艘飞船还有一个慢速版本，其发动机小6,000倍，航程需要一至两个月，可能早数十年实现： <a href="/zh/when">何时可能实现？</a></p>
+  </div>
+</section>
+
+<!--siguiente-->
+<nav class="siguiente" aria-label="继续阅读">
+  <div class="ancho">
+    <a class="ant" href="/zh/ship"><span>← 上一页</span><b>飞船</b></a>
+    <a class="sig" href="/zh/engines"><span>下一页 →</span><b>发动机</b></a>
+  </div>
+</nav>
+<!--/siguiente-->
+
+</main>
+
+<!--pie-->
+<footer class="pie">
+  <div class="ancho">
+    <div class="pie-marca"><img src="/emblema.svg" alt="" width="40" height="40"><div><b>AURELIA-300</b><span>地球–火星行星际飞行器 · 概念设计，2026年十二月</span></div></div>
+    <nav class="pie-mapa" aria-label="网站地图">
+      <div><h2>飞船</h2><ul><li><a href="/zh/ship">飞船</a></li><li><a href="/zh/ship#visor">3D查看器</a></li><li><a href="/zh/gallery">图集</a></li><li><a href="/zh/inside">走进舱内 · 20个场景</a></li></ul></div>
+      <div><h2>旅程</h2><ul><li><a href="/zh/#trailer">预告片</a></li><li><a href="/zh/mission" aria-current="page">任务</a></li><li><a href="/zh/engines">发动机</a></li><li><a href="/zh/engine">发动机详解</a></li><li><a href="/zh/heart">心脏 · 1 g发动机</a></li><li><a href="/zh/when">何时才能实现？</a></li></ul></div>
+      <div><h2>在飞船上</h2><ul><li><a href="/zh/interior">舱内布局</a></li><li><a href="/zh/interior#ritmo">84小时</a></li><li><a href="/zh/on-board">在飞船上</a></li><li><a href="/zh/on-board#cuidado">健康与护理</a></li></ul></div>
+      <div><h2>更多</h2><ul><li><a href="/zh/model">3D打印飞船模型</a></li><li><a href="/zh/notes">笔记与提示词</a></li><li><a href="/zh/faq">常见问题</a></li><li><a href="/AURELIA-300-zh.pdf" download="AURELIA-300 · 地球—火星行星际飞行器 · 2026-12-06 (简体中文).pdf">原始文档译本（PDF · 0.3 MB）</a></li><li class="pie-idiomas"><a href="/mision" hreflang="es" lang="es-MX" data-idioma="es">Español</a> · <a href="/en/mission" hreflang="en" lang="en" data-idioma="en">English</a> · <a href="/pt/missao" hreflang="pt" lang="pt-BR" data-idioma="pt">Português</a> · <a href="/fr/mission" hreflang="fr" lang="fr" data-idioma="fr">Français</a> · <a href="/de/mission" hreflang="de" lang="de" data-idioma="de">Deutsch</a> · <a href="/ja/mission" hreflang="ja" lang="ja" data-idioma="ja">日本語</a></li></ul></div>
+    </nav>
+    <p class="pie-creditos">项目作者：Ricardo López Reyero。地球与火星纹理：NASA。字体：Jost（SIL开放字体许可证）。 · <a href="https://capitaltorreon.com">capitaltorreon.com</a></p>
+  </div>
+</footer>
+<!--/pie-->
+
+<script src="/sitio.js" defer></script>
+<div data-login-ct style="position:fixed;top:12px;right:12px;z-index:9999"></div>
+<script src="https://login.capitaltorreon.com/login.js" defer></script>
+</body>
+</html>
+<!-- RLR · Ricardo López Reyero -->

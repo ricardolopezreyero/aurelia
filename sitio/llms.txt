@@ -1,6 +1,6 @@
 # AURELIA-300
 
-> La aeronave interplanetaria Tierra–Marte · The Earth–Mars interplanetary aircraft. Diseño conceptual de Ricardo López Reyero (diciembre de 2026), publicado en español y en inglés. A conceptual design by Ricardo López Reyero (December 2026), published in Spanish and English.
+> La aeronave interplanetaria Tierra–Marte · The Earth–Mars interplanetary aircraft. Diseño conceptual de Ricardo López Reyero (diciembre de 2026), publicado en español, inglés, portugués, francés, alemán, japonés y chino. A conceptual design by Ricardo López Reyero (December 2026), published in Spanish, English, Portuguese, French, German, Japanese and Chinese.
 
 Un ala volante de 120 m que lleva 300 pasajeros y 41 tripulantes de la Tierra a Marte en unos dos días, acelerando a 1 g. A 120 m flying wing that carries 300 passengers and 41 crew from Earth to Mars in about two days, accelerating at 1 g.
 
@@ -38,9 +38,89 @@ Un ala volante de 120 m que lleva 300 pasajeros y 41 tripulantes de la Tierra a 
 - [Notes and Prompts: How AURELIA-300 Was Made](https://aurelia.capitaltorreon.com/en/notes): How AURELIA-300 was made: verified figures, changes to the original design and the full prompts used to model it and to generate every image in the gallery.
 - [AURELIA-300 · Frequently Asked Questions](https://aurelia.capitaltorreon.com/en/faq): Short answers about AURELIA-300: what it is, how long it takes to Mars, how it takes off and lands, what engine it uses, how many people it carries, whether it is real and when it could exist.
 
+## Português
+
+- [AURELIA-300 · A aeronave interplanetária Terra–Marte](https://aurelia.capitaltorreon.com/pt/): Uma asa voadora de 120 m que leva 300 passageiros da Terra a Marte em dois dias a 1 g: projeto conceitual completo com trailer, modelo 3D, motores e interiores.
+- [A nave: uma asa voadora de 120 m, em 3D · AURELIA-300](https://aurelia.capitaltorreon.com/pt/nave): Forma, dimensões, materiais e cores da AURELIA-300, asa voadora interplanetária de 120 m de comprimento e 60 m de envergadura. Modelo 3D para girar e ligar.
+- [Missão: da Terra a Marte em dois dias a 1 g · AURELIA-300](https://aurelia.capitaltorreon.com/pt/missao): Como a AURELIA-300 viaja da Terra a Marte: acelera a 1 g durante metade do caminho e freia na outra metade. Fases do voo, tempos e uma calculadora de viagem.
+- [Motores: ar até Mach 5,5 e fusão a 1 g · AURELIA-300](https://aurelia.capitaltorreon.com/pt/motores): Dos seis motores da AURELIA-300, quatro com admissão de ar atmosférico a impulsionam da pista até Mach 5,5 e dois de fusão próton-boro a levam a Marte.
+- [Motor de fusão: peças, cálculos e etapas · AURELIA-300](https://aurelia.capitaltorreon.com/pt/motor): O motor de fusão pulsada da AURELIA-300 peça por peça: o balanço de energia de cada pulso, como construí-lo e operá-lo, o que falta inventar e em que ordem.
+- [O coração: o motor de fusão de 1 g · AURELIA-300](https://aurelia.capitaltorreon.com/pt/coracao): Como teria de ser o motor de fusão para acelerar a 1 g por dois dias sem queimar a nave: sete premissas, um balanço térmico que fecha e o motor peça por peça.
+- [Quando poderia existir? A tecnologia, ano a ano · AURELIA-300](https://aurelia.capitaltorreon.com/pt/quando): Quando haveria tecnologia para construir a AURELIA-300? Por volta de 2110 para a versão de 1 g (dois dias até Marte) e entre 2065 e 2075 para a mais lenta (um a dois meses).
+- [Interior: 22 conveses para 300 passageiros · AURELIA-300](https://aurelia.capitaltorreon.com/pt/interior): Um prédio de 22 andares dentro da asa: conveses e cabines da AURELIA-300, Domo Estelar, Termas e jardim. Como se passam as horas na viagem a Marte.
+- [A bordo: comando, comida, saúde e segurança · AURELIA-300](https://aurelia.capitaltorreon.com/pt/a-bordo): A vida a bordo da AURELIA-300: quem decide e como, o que se come, como se cuida da saúde de 341 pessoas e o que a nave faz se algo falhar rumo a Marte.
+- [Galeria: renders e visões da nave · AURELIA-300](https://aurelia.capitaltorreon.com/pt/galeria): Galeria da AURELIA-300 em tela cheia: renders do modelo 3D e cenas feitas com Midjourney mostram a nave na pista, em órbita, rumo a Marte e por dentro.
+- [Por dentro da AURELIA-300 · 20 cenas do interior](https://aurelia.capitaltorreon.com/pt/por-dentro): Vinte cenas da vida a bordo da AURELIA-300: o Domo Estelar, os mirantes, o Santuário, as suítes com banheira, as Termas, as cabines e a ponte de comando.
+- [Imprima a nave em 3D: maquete 1:500 em STL e 3MF · AURELIA-300](https://aurelia.capitaltorreon.com/pt/maquete): Baixe grátis a maquete 1:500 da AURELIA-300 para impressora 3D: 24 cm de comprimento, em STL e 3MF, revisada peça por peça para sair bem de primeira.
+- [Notas e prompts: como a AURELIA-300 foi feita](https://aurelia.capitaltorreon.com/pt/notas): Como a AURELIA-300 foi feita: números verificados, ajustes ao projeto original e os prompts completos para modelá-la e para gerar cada imagem da galeria.
+- [Perguntas frequentes sobre a AURELIA-300](https://aurelia.capitaltorreon.com/pt/perguntas): AURELIA-300 em respostas curtas: o que é, quanto tempo leva até Marte, como decola e pousa, que motor usa, quantas pessoas leva, se é real e quando poderia existir.
+
+## Français
+
+- [AURELIA-300 · L’aéronef interplanétaire Terre–Mars](https://aurelia.capitaltorreon.com/fr/): Une aile volante de 120 m pour 300 passagers. Terre–Mars en deux jours à 1 g : étude conceptuelle complète avec bande-annonce, modèle 3D, moteurs et intérieurs.
+- [Le vaisseau : une aile volante de 120 m en 3D · AURELIA-300](https://aurelia.capitaltorreon.com/fr/vaisseau): AURELIA-300, aile volante interplanétaire de 120 m de long et 60 m d’envergure : forme, cotes, matériaux et couleurs. Modèle 3D à faire pivoter et à allumer.
+- [Mission : Terre–Mars en deux jours à 1 g · AURELIA-300](https://aurelia.capitaltorreon.com/fr/mission): De la Terre à Mars, AURELIA-300 accélère à 1 g sur la moitié du trajet et freine sur l’autre moitié. Phases de vol, durées et calculateur de trajet.
+- [Moteurs aérobies jusqu’à Mach 5,5, fusion à 1 g · AURELIA-300](https://aurelia.capitaltorreon.com/fr/moteurs): Les six moteurs d’AURELIA-300 : quatre moteurs aérobies le propulsent de la piste jusqu’à Mach 5,5 et deux moteurs à fusion proton-bore l’emmènent sur Mars.
+- [Moteur à fusion : pièces, bilan, feuille de route · AURELIA-300](https://aurelia.capitaltorreon.com/fr/moteur): Le moteur à fusion pulsée d’AURELIA-300, pièce par pièce : bilan énergétique par impulsion, construction et utilisation. Que reste-t-il à inventer et dans quel ordre ?
+- [Le cœur : le moteur à fusion à 1 g · AURELIA-300](https://aurelia.capitaltorreon.com/fr/coeur): Quel moteur à fusion pour accélérer à 1 g pendant deux jours sans brûler le vaisseau ? Sept hypothèses, un bilan thermique équilibré et le moteur pièce par pièce.
+- [Quand ? Les avancées techniques année par année · AURELIA-300](https://aurelia.capitaltorreon.com/fr/quand): Quand la technologie permettrait-elle de construire AURELIA-300 ? Vers 2110 pour Mars en deux jours à 1 g, entre 2065 et 2075 pour la version lente (un à deux mois).
+- [Intérieur : 22 ponts pour 300 passagers · AURELIA-300](https://aurelia.capitaltorreon.com/fr/interieur): Un bâtiment de 22 étages dans l’aile : les ponts d’AURELIA-300, ses cabines, le Dôme stellaire, les Thermes, le jardin et l’emploi du temps du voyage vers Mars.
+- [À bord : commandement, repas, santé et sécurité · AURELIA-300](https://aurelia.capitaltorreon.com/fr/a-bord): À bord d’AURELIA-300 : qui décide et comment, les repas, les soins aux 341 personnes et la réaction du vaisseau en cas de panne sur le trajet vers Mars.
+- [Galerie : rendus et visions du vaisseau · AURELIA-300](https://aurelia.capitaltorreon.com/fr/galerie): Galerie d’AURELIA-300 en plein écran : rendus du modèle 3D et scènes créées avec Midjourney. Le vaisseau sur la piste, en orbite, en route vers Mars et vu de l’intérieur.
+- [À l’intérieur d’AURELIA-300 · 20 scènes intérieures](https://aurelia.capitaltorreon.com/fr/scenes): Vingt scènes à bord d’AURELIA-300 : Dôme stellaire, belvédères privés, Sanctuaire, suites avec baignoire, Thermes, cabines et passerelle de commandement.
+- [Imprimez la maquette 3D au 1/500 (STL et 3MF) · AURELIA-300](https://aurelia.capitaltorreon.com/fr/maquette): Téléchargez gratuitement la maquette d’AURELIA-300 au 1/500 pour impression 3D : 24 cm de long, en STL et 3MF. Chaque pièce a été vérifiée pour réussir l’impression du premier coup.
+- [Notes et prompts : comment AURELIA-300 a été conçu](https://aurelia.capitaltorreon.com/fr/notes): Conception d’AURELIA-300 : chiffres vérifiés, modifications du projet initial et prompts complets pour modéliser le vaisseau et générer chaque image de la galerie.
+- [Questions fréquentes sur AURELIA-300](https://aurelia.capitaltorreon.com/fr/faq): AURELIA-300 en bref : type de vaisseau, durée du trajet vers Mars, décollage, atterrissage, moteurs et capacité. Existe-t-il déjà ? Sinon, quand pourrait-il exister ?
+
+## Deutsch
+
+- [AURELIA-300 · Das interplanetare Raumschiff Erde–Mars](https://aurelia.capitaltorreon.com/de/): Ein Nurflügler (120 m) für 300 Passagiere: mit 1 g in zwei Tagen von der Erde zum Mars. Gesamtentwurf mit Trailer, 3D-Modell, Triebwerken und Innenräumen.
+- [Das Raumschiff: 120 m langer Nurflügler in 3D · AURELIA-300](https://aurelia.capitaltorreon.com/de/schiff): AURELIA-300: Form, Maße, Materialien und Farben des interplanetaren Nurflüglers. 120 m lang, 60 m Spannweite. Das 3D-Modell lässt sich drehen und einschalten.
+- [Mission: Erde–Mars in zwei Tagen mit 1 g · AURELIA-300](https://aurelia.capitaltorreon.com/de/mission): AURELIA-300 auf dem Weg von der Erde zum Mars: Auf der ersten Streckenhälfte beschleunigt sie mit 1 g, auf der zweiten bremst sie. Flugphasen, Zeiten und Reiserechner.
+- [Triebwerke: luftatmend bis Mach 5,5, Fusion mit 1 g · AURELIA-300](https://aurelia.capitaltorreon.com/de/triebwerke): Die sechs Triebwerke der AURELIA-300: Vier luftatmende Triebwerke bringen sie von der Startbahn auf Mach 5,5, zwei Proton-Bor-Fusionstriebwerke bis zum Mars.
+- [Fusionstriebwerk im Detail: Teile, Bilanz, Fahrplan · AURELIA-300](https://aurelia.capitaltorreon.com/de/triebwerk): Das gepulste Fusionstriebwerk der AURELIA-300 im Detail: Bauteile, Energiebilanz pro Puls, Bau und Betrieb. Was muss noch in welcher Reihenfolge erfunden werden?
+- [Das Herz: das 1-g-Fusionstriebwerk · AURELIA-300](https://aurelia.capitaltorreon.com/de/herz): Zwei Tage mit 1 g, ohne dass das Schiff verbrennt: Was müsste das Fusionstriebwerk leisten? Sieben Annahmen, eine Wärmebilanz, die aufgeht, und alle Bauteile.
+- [Wann wäre es machbar? Technik Jahr für Jahr · AURELIA-300](https://aurelia.capitaltorreon.com/de/wann): Wann wäre AURELIA-300 technisch machbar? Die 1-g-Version (zwei Tage zum Mars) etwa 2110, die langsamere Variante (ein bis zwei Monate) 2065–2075.
+- [Innenraum: 22 Decks für 300 Passagiere · AURELIA-300](https://aurelia.capitaltorreon.com/de/innenraum): Ein 22-stöckiges Gebäude im Flügel: Decks, Kabinen, Sternkuppel, Thermen und Garten der AURELIA-300. So verbringen die Passagiere die Zeit auf dem Flug zum Mars.
+- [An Bord: Kommando, Essen, Gesundheit und Sicherheit · AURELIA-300](https://aurelia.capitaltorreon.com/de/an-bord): AURELIA-300: Wer entscheidet wie an Bord? Was gibt es zu essen? Wie sorgt man für die Gesundheit von 341 Menschen? Was tut das Schiff bei Ausfällen auf dem Marsflug?
+- [Galerie: Renderings und Visionen vom Raumschiff · AURELIA-300](https://aurelia.capitaltorreon.com/de/galerie): Galerie der AURELIA-300 im Vollbild: Renderings des 3D-Modells und Midjourney-Szenen von der Startbahn, aus dem Orbit, vom Flug zum Mars und aus dem Innenraum.
+- [Im Inneren der AURELIA-300 · 20 Innenraumszenen](https://aurelia.capitaltorreon.com/de/einblicke): Zwanzig Szenen aus dem Leben an Bord der AURELIA-300: Sternkuppel, private Aussichtsräume, Refugium, Suiten mit Badewanne, Thermen, Kabinen und Kommandobrücke.
+- [Selbst in 3D drucken: Modell 1:500 in STL und 3MF · AURELIA-300](https://aurelia.capitaltorreon.com/de/modell): Laden Sie das 1:500-Modell der AURELIA-300 kostenlos herunter: 24 cm lang, in STL und 3MF. Jedes Teil wurde geprüft, damit der 3D-Druck auf Anhieb gelingt.
+- [Notizen und Prompts: Wie AURELIA-300 entstand](https://aurelia.capitaltorreon.com/de/notizen): Wie AURELIA-300 entstand: geprüfte Zahlen, Anpassungen am ursprünglichen Entwurf und die vollständigen Prompts zum Modellieren und zum Erzeugen jedes Galeriebilds.
+- [Häufig gestellte Fragen zu AURELIA-300](https://aurelia.capitaltorreon.com/de/faq): AURELIA-300 kurz erklärt: Konzept, Flugzeit zum Mars, Start, Landung, Triebwerke und Personenzahl. Gibt es das Raumschiff schon? Wenn nicht, wann wäre es möglich?
+
+## 日本語
+
+- [AURELIA-300 · 地球と火星を結ぶ惑星間航空機](https://aurelia.capitaltorreon.com/ja/): 全長120 mの全翼機で、乗客300人を地球から火星まで2日で運ぶ構想です。目標とする加速度は1 gです。予告編や3Dモデルとともに、エンジンから機体内部まで、概念設計の全体像を紹介します。
+- [宇宙船：120 mの全翼機を3Dで · AURELIA-300](https://aurelia.capitaltorreon.com/ja/ship): AURELIA-300は全長120 m、翼幅60 mの惑星間飛行用の全翼機です。形状、寸法、素材、色を紹介します。3Dモデルを回転させたり、エンジンを始動させたりできます。
+- [ミッション：1 gで地球から火星まで2日 · AURELIA-300](https://aurelia.capitaltorreon.com/ja/mission): AURELIA-300は地球から火星までの航程の前半は1 gで加速し、後半は減速します。飛行の各段階と所要時間を解説します。航行時間などを計算できるツールもあります。
+- [エンジン：空気吸込式でマッハ5.5まで加速、核融合で1 g巡航 · AURELIA-300](https://aurelia.capitaltorreon.com/ja/engines): AURELIA-300のエンジンは6基です。4基の空気吸込式エンジンで滑走路から離陸し、マッハ5.5まで加速します。火星への飛行には2基の陽子-ホウ素核融合エンジンを使います。
+
+## 简体中文
+
+- [AURELIA-300 · 地球—火星行星际飞行器](https://aurelia.capitaltorreon.com/zh/): 一架长120 m的飞翼，以1 g加速度在两天内将300名乘客从地球送往火星：完整的概念设计，包含预告片、3D模型、发动机与舱内布局。
+- [飞船：120 m飞翼，3D展示 · AURELIA-300](https://aurelia.capitaltorreon.com/zh/ship): AURELIA-300是一架长120 m、翼展60 m的行星际飞翼。这里展示其外形、尺寸、材料与配色，并提供可旋转、可模拟启动发动机的3D模型。
+- [任务：以1 g在两天内从地球到火星 · AURELIA-300](https://aurelia.capitaltorreon.com/zh/mission): AURELIA-300如何从地球飞往火星：前半程以1 g加速，后半程减速。飞行阶段、时间以及航程计算器。
+- [发动机：吸气式发动机加速至5.5马赫，聚变发动机提供1 g加速度 · AURELIA-300](https://aurelia.capitaltorreon.com/zh/engines): AURELIA-300的六台发动机：四台吸气式发动机将其从跑道推进至5.5马赫，两台质子-硼聚变发动机将其送往火星。
+- [聚变发动机详解：部件、能量收支与研发路线 · AURELIA-300](https://aurelia.capitaltorreon.com/zh/engine): 逐一解析AURELIA-300脉冲聚变发动机的各个部件：每个脉冲的能量收支、发动机的制造与运行方式，以及尚需开发哪些技术、先后顺序如何。
+- [心脏：1 g聚变发动机 · AURELIA-300](https://aurelia.capitaltorreon.com/zh/heart): 聚变发动机要怎样才能以1 g持续加速两天而不烧毁飞船：七个假设、能够闭合的热量计算，以及逐部件解析。
+- [何时可能实现？逐年看技术进展 · AURELIA-300](https://aurelia.capitaltorreon.com/zh/when): 建造AURELIA-300所需技术将于何时实现：约2110年实现1 g版本，两天抵达火星；2065–2075年实现一至两个月的慢速版本。
+- [舱内布局：22层甲板，可容纳300名乘客 · AURELIA-300](https://aurelia.capitaltorreon.com/zh/interior): 飞翼内部如同一座22层建筑。这里介绍AURELIA-300的甲板、客舱、星空穹顶、温水浴区与花园，以及前往火星途中如何安排时间。
+- [在飞船上：指挥、饮食、健康与安全 · AURELIA-300](https://aurelia.capitaltorreon.com/zh/on-board): AURELIA-300上的生活：由谁决策及如何决策、吃什么、如何保障341人的健康，以及前往火星途中出现故障时飞船如何应对。
+- [图集：飞船渲染图与构想图 · AURELIA-300](https://aurelia.capitaltorreon.com/zh/gallery): AURELIA-300图集：3D模型渲染图，以及用Midjourney生成的飞船在跑道上、在轨道上和飞往火星途中的场景与舱内景象，均可全屏查看。
+- [走进AURELIA-300 · 20个舱内场景](https://aurelia.capitaltorreon.com/zh/inside): AURELIA-300上生活的二十个场景：星空穹顶、观景台、静修室、带浴缸的套房、温水浴区、客舱和驾驶舱。
+- [3D打印飞船模型：1:500缩比模型，STL与3MF格式 · AURELIA-300](https://aurelia.capitaltorreon.com/zh/model): 免费下载用于3D打印的AURELIA-300 1:500缩比模型。模型长24 cm，提供STL和3MF格式。所有部件均已逐一检查，以便一次打印成功。
+- [笔记与提示词：AURELIA-300是如何制作的](https://aurelia.capitaltorreon.com/zh/notes): AURELIA-300是如何制作的：经过验证的数据、对原始设计的调整，以及用于建模和生成图集中每张图像的完整提示词。
+- [AURELIA-300常见问题](https://aurelia.capitaltorreon.com/zh/faq): 关于AURELIA-300的简短解答：它是什么、前往火星需要多久、如何起飞与着陆、使用何种发动机、可搭载多少人、是否已实际存在以及何时可能实现。
+
 ## Archivos · Files
 
 - [Documento original (PDF, español)](https://aurelia.capitaltorreon.com/AURELIA-300.pdf)
-- [Original document (PDF, English)](https://aurelia.capitaltorreon.com/AURELIA-300-en.pdf)
+- [PDF · English](https://aurelia.capitaltorreon.com/AURELIA-300-en.pdf)
+- [PDF · Português](https://aurelia.capitaltorreon.com/AURELIA-300-pt.pdf)
+- [PDF · Français](https://aurelia.capitaltorreon.com/AURELIA-300-fr.pdf)
+- [PDF · Deutsch](https://aurelia.capitaltorreon.com/AURELIA-300-de.pdf)
+- [PDF · 日本語](https://aurelia.capitaltorreon.com/AURELIA-300-ja.pdf)
+- [PDF · 简体中文](https://aurelia.capitaltorreon.com/AURELIA-300-zh.pdf)
 - [Maqueta 1:500 · 1:500 model (3MF)](https://aurelia.capitaltorreon.com/imprimir/aurelia-300-1-500.3mf)
 - [Sitemap](https://aurelia.capitaltorreon.com/sitemap.xml)

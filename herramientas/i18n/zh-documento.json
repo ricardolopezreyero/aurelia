@@ -1,0 +1,3798 @@
+{
+ "_autor": "Ricardo López Reyero",
+ "glosario": {
+  "c1": {
+   "notas": "使用书面、客观、克制的简体中文，面向有科学工程背景的普通读者；保持短句，不加夸张或营销性修饰。避免使用第二人称“你/您”，可用无主句或客观表述；界面按钮等可保留祈使语气。数字用阿拉伯数字，单位与原文一致且数字与单位之间不加空格；中文标点使用全角；专有名词（AURELIA-300、IMA、Midjourney、NASA、Jost、Blender）不译。",
+   "terminos": {
+    "A bordo": "舱内",
+    "Adentro": "深入内部",
+    "Apagados": "关闭",
+    "Cola": "尾部视图",
+    "Cotas": "尺寸",
+    "Crucero 1 g": "1g巡航",
+    "Desde Marte": "从火星出发",
+    "Domo": "穹顶视图",
+    "Domo Estelar": "星空穹顶",
+    "El Volteo": "翻转机动",
+    "El motor a fondo": "发动机详解",
+    "El saludo": "问候",
+    "Galería": "图库",
+    "Imprímela": "打印",
+    "Interior": "内部空间",
+    "La nave": "飞船",
+    "Mach 5.5": "马赫5.5",
+    "Mirador": "观景台",
+    "Misión": "任务",
+    "Motores": "发动机",
+    "Nariz": "机头视图",
+    "Notas y prompts": "注释与提示",
+    "Perfil": "侧视图",
+    "Pista": "跑道",
+    "Plan B que planea": "滑翔的B计划",
+    "Planta": "俯视图",
+    "Rampa marciana": "火星坡道",
+    "Salida": "出发",
+    "Santuario": "静修室",
+    "Termas": "温泉浴场",
+    "Tres cuartos": "四分之三视图",
+    "Tráiler": "预告片",
+    "Vientre": "腹部视图",
+    "Visor 3D": "3D查看器",
+    "Winglets a 25°": "25°翼梢小翼",
+    "ala volante": "飞翼",
+    "anillo(s) de fusión": "聚变环",
+    "asientos-cuna": "摇篮座椅",
+    "cohetes del vientre": "腹部火箭",
+    "cubierta": "甲板",
+    "empuje entre peso": "推重比",
+    "foco": "焦点",
+    "fusión de pulsos": "脉冲聚变",
+    "góndola(s)": "短舱",
+    "la nave": "飞船",
+    "línea aurora": "极光带",
+    "maqueta": "比例模型",
+    "miradores privados": "私人观景台",
+    "modo cohete": "火箭模式",
+    "motor(es) de aire": "吸气式发动机",
+    "muelle de agua": "水上码头",
+    "perla(s)": "燃料颗粒",
+    "ping pong": "乒乓球",
+    "puente de mando": "舰桥",
+    "regolito sinterizado": "烧结风化层",
+    "ventana favorable": "有利窗口"
+   }
+  },
+  "c2": {
+   "notas": "使用书面、客观、克制的简体中文，面向有科学或工程兴趣的普通读者。句子要短，不加夸张或营销性修饰。设计目标或尚不存在的技术要如实写明，例如“设计目标为……”“目前尚不存在”。避免使用第二人称“你/您”，可用无主句或客观表述；按钮等界面文字可保留祈使语气。数字用阿拉伯数字；数字与单位之间的空格按原文保留（如 120 m、1 g、300 t），汉字与数字或拉丁字母之间不另加空格。标点使用全角中文标点（，。：；“”（）），引号用“”。专有名词不译：AURELIA-300、IMA、Midjourney、NASA、Jost、Blender。术语说明：“perla(s)”指聚变燃料颗粒，统一译“燃料靶丸”（惯性约束聚变的标准译法），不要译作“珍珠”。“Termas”指船上的温水浴区，不译“温泉”，因为“温泉”暗示天然泉水。“línea aurora”译“极光线”，不用“极光带”，以免与地球物理学术语“极光带”混淆。“puente de mando”指民用飞行器的指挥驾驶位置，译“驾驶舱”，不用带军舰含义的“舰桥”。“Vientre”视图按航空制图惯例译“仰视图”。“prompts”指 AI 生成图像的提示词，译“提示词”。“maqueta”按工程惯例译“缩比模型”。“El Volteo”作标题时用“翻转机动”，正文中可简称“翻转”。“muelle de agua”默认译“水上码头”；如上下文表明是给飞船加水的设施，请统一改为“补水码头”，并在所有页面一致使用。“ping pong”默认指乒乓球（如用于比较尺寸）；如上下文指来回往返，可译“乒乓式往返”。导航名称“Interior／A bordo／Adentro”须区分清楚，分别固定为“内部布局／船上／走进内部”。",
+   "terminos": {
+    "A bordo": "船上",
+    "Adentro": "走进内部",
+    "Apagados": "关机",
+    "Cola": "机尾视图",
+    "Cotas": "尺寸",
+    "Crucero 1 g": "1 g巡航",
+    "Desde Marte": "离开火星",
+    "Domo": "穹顶视图",
+    "Domo Estelar": "星空穹顶",
+    "El Volteo": "翻转机动",
+    "El motor a fondo": "发动机详解",
+    "El saludo": "问候",
+    "Galería": "图集",
+    "Imprímela": "打印出来",
+    "Interior": "内部布局",
+    "La nave": "飞船",
+    "Mach 5.5": "5.5马赫",
+    "Mirador": "观景台",
+    "Misión": "任务",
+    "Motores": "发动机",
+    "Nariz": "机头视图",
+    "Notas y prompts": "笔记与提示词",
+    "Perfil": "侧视图",
+    "Pista": "跑道",
+    "Plan B que planea": "能滑翔的B计划",
+    "Planta": "俯视图",
+    "Rampa marciana": "火星坡道",
+    "Salida": "出发",
+    "Santuario": "静修室",
+    "Termas": "温浴池",
+    "Tres cuartos": "四分之三视图",
+    "Tráiler": "预告片",
+    "Vientre": "仰视图",
+    "Visor 3D": "3D查看器",
+    "Winglets a 25°": "翼梢小翼倾角25°",
+    "ala volante": "飞翼",
+    "anillo(s) de fusión": "聚变环",
+    "asientos-cuna": "摇篮式座椅",
+    "cohetes del vientre": "腹部火箭",
+    "cubierta": "甲板",
+    "empuje entre peso": "推重比",
+    "foco": "焦点",
+    "fusión de pulsos": "脉冲聚变",
+    "góndola(s)": "短舱",
+    "la nave": "飞船",
+    "línea aurora": "极光线",
+    "maqueta": "缩比模型",
+    "miradores privados": "私人观景台",
+    "modo cohete": "火箭模式",
+    "motor(es) de aire": "吸气式发动机",
+    "muelle de agua": "水上码头",
+    "perla(s)": "燃料靶丸",
+    "ping pong": "乒乓球",
+    "puente de mando": "驾驶舱",
+    "regolito sinterizado": "烧结风化层",
+    "ventana favorable": "有利窗口"
+   }
+  },
+  "c3": {
+   "notas": "使用自然、准确、克制的简体中文书面语，面向对科学和工程感兴趣的普通读者。句子宜短，不添加夸张或营销性修饰。明确区分设计目标与现有技术，如实说明尚未实现的设计或尚不存在的技术，例如“设计目标为……”“目前尚不存在”。尽量避免使用第二人称“你”或“您”，可采用无主句或客观表述；按钮等界面文字可保留祈使语气。数字使用阿拉伯数字，数字与计量单位之间的空格按原文保留（如120 m、1 g、300 t），汉字与数字或拉丁字母之间不另加空格。使用中文全角标点（，。；：！？），引号用“”，括号用（）。以下名称保留原文：AURELIA-300、IMA、Midjourney、NASA、Jost、Blender。术语说明：“ala volante”指飞翼式布局的飞行器，统一译为“飞翼”；描述气动布局时用“飞翼布局”。“perla(s)”指聚变燃料靶丸，统一译为“燃料靶丸”，不译为“珍珠”。“Termas”指飞船上的温水浴区，不译为“温泉”，以免暗示水源为天然温泉。“línea aurora”译为“极光线”，不用“极光带”，以免与地球物理学术语混淆。“puente de mando”指飞船的驾驶和指挥场所，统一译为“驾驶舱”。“góndola(s)”指容纳发动机等设备的短舱，不译为“吊舱”。“Vientre”作为视图名称译为“仰视图”，指飞船底部时译为“机腹”。“prompts”指用于生成AI图像的提示词，统一译为“提示词”。“maqueta”按工程惯例译为“缩比模型”。“El Volteo”作为标题时用“翻转机动”，正文中指代该机动时可简称“翻转”。“muelle de agua”译为“水上码头”；若原文明确指为飞船补充用水的设施，则统一改为“补水码头”，所有页面保持一致。“regolito sinterizado”指由行星表面的松散风化层物质烧结而成的材料，译为“烧结风化层材料”。“ping pong”指球类运动或用于比较尺寸的球体时译为“乒乓球”；若用于比喻反复往返的运动，则按语境译为“乒乓式往返”。导航名称“Interior／A bordo／Adentro”须明确区分，分别固定为“舱内布局／在飞船上／走进舱内”。",
+   "terminos": {
+    "A bordo": "在飞船上",
+    "Adentro": "走进舱内",
+    "Apagados": "发动机关闭",
+    "Cola": "机尾视图",
+    "Cotas": "尺寸标注",
+    "Crucero 1 g": "1 g巡航",
+    "Desde Marte": "从火星出发",
+    "Domo": "穹顶视图",
+    "Domo Estelar": "星空穹顶",
+    "El Volteo": "翻转机动",
+    "El motor a fondo": "发动机详解",
+    "El saludo": "致意",
+    "Galería": "图集",
+    "Imprímela": "打印飞船模型",
+    "Interior": "舱内布局",
+    "La nave": "飞船",
+    "Mach 5.5": "5.5马赫",
+    "Mirador": "观景台",
+    "Misión": "任务",
+    "Motores": "发动机",
+    "Nariz": "机头视图",
+    "Notas y prompts": "笔记与提示词",
+    "Perfil": "侧视图",
+    "Pista": "跑道",
+    "Plan B que planea": "能滑翔的B计划",
+    "Planta": "俯视图",
+    "Rampa marciana": "火星坡道",
+    "Salida": "出发",
+    "Santuario": "静修室",
+    "Termas": "温水浴区",
+    "Tres cuartos": "四分之三视图",
+    "Tráiler": "预告片",
+    "Vientre": "仰视图",
+    "Visor 3D": "3D查看器",
+    "Winglets a 25°": "翼梢小翼倾角25°",
+    "ala volante": "飞翼",
+    "anillo(s) de fusión": "聚变环",
+    "asientos-cuna": "摇篮式座椅",
+    "cohetes del vientre": "机腹火箭发动机",
+    "cubierta": "甲板",
+    "empuje entre peso": "推重比",
+    "foco": "焦点",
+    "fusión de pulsos": "脉冲聚变",
+    "góndola(s)": "短舱",
+    "la nave": "飞船",
+    "línea aurora": "极光线",
+    "maqueta": "缩比模型",
+    "miradores privados": "私人观景台",
+    "modo cohete": "火箭模式",
+    "motor(es) de aire": "吸气式发动机",
+    "muelle de agua": "水上码头",
+    "perla(s)": "燃料靶丸",
+    "ping pong": "乒乓球",
+    "puente de mando": "驾驶舱",
+    "regolito sinterizado": "烧结风化层材料",
+    "ventana favorable": "有利窗口"
+   }
+  }
+ },
+ "idioma": "zh",
+ "piezas": {
+  "00ae1ef1621d": {
+   "c1": "85 m²",
+   "c2": "85 m²",
+   "c3": "85 m²",
+   "es": "85 m²"
+  },
+  "0187509e2995": {
+   "c1": "一位AI秘书，负责记录会议纪要，将每项协议与负责人和日期一并记录，并跟踪进展。",
+   "c2": "一位AI秘书，负责记录会议纪要，为每项议定事项登记负责人和日期，并跟进落实。",
+   "c3": "AI秘书负责编写会议纪要，逐项记录议定事项、负责人和日期，并跟进落实。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "An AI secretary that takes the minutes, records each agreement with an owner and a date, and follows up on it."
+  },
+  "01ee9aed32e3": {
+   "c1": "双人客舱",
+   "c2": "双人客舱",
+   "c3": "双人客舱",
+   "es": "Double cabin"
+  },
+  "026b15f512f0": {
+   "c1": "**第3天：**舷窗中火星逐渐变大。上午在温水浴区度过，在礼堂听取抵达简报，在静修室观看飞船的日落。",
+   "c2": "**第3天：** 舷窗中火星逐渐变大。上午在温水浴区度过，在礼堂听取抵达简报，在静修室观看飞船的日落。",
+   "c3": "**第3天：** 舷窗里的火星逐渐变大。上午在温水浴区度过，随后在礼堂听取抵达简报，在静修室欣赏船上模拟的日落。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**Day 3:** Mars grows in the window. A morning in the Thermal Baths, an arrival talk in the Auditorium, and the ship's sunset in the Sanctuary."
+  },
+  "03cda6821161": {
+   "c1": "薄玄武岩板、雪松木和防滑陶瓷",
+   "c2": "薄玄武岩板、雪松木和防滑陶瓷",
+   "c3": "玄武岩薄板、雪松木和防滑陶瓷",
+   "cambios": [
+    3
+   ],
+   "es": "Thin slabs of basalt, cedar and non-slip ceramic"
+  },
+  "05ce99775daf": {
+   "c1": "利用反应器能量将二氧化碳和氢气转化为蛋白质的微生物",
+   "c2": "利用反应堆能量将二氧化碳和氢气转化为蛋白质的微生物",
+   "c3": "微生物利用反应堆提供的能量，将CO₂和氢气转化为蛋白质",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "Microbes that turn CO₂ and hydrogen into protein, using the reactor's energy"
+  },
+  "07124e0243d8": {
+   "c1": "船体每个区域都采用最能解决其主要问题的材料：机腹和机头承受高温，前部抵御尘埃，人员周围防辐射，所有地方都追求轻质。",
+   "c2": "船体每个区域都采用最能解决其主要问题的材料：机腹和机头承受高温，前部抵御尘埃，人员周围防辐射，所有地方都追求轻质。",
+   "c3": "船体各区域根据主要需求选用最合适的材料：机腹和机头要耐高温，前部要抵御尘埃撞击，人员活动区周围要防辐射。所有部位都要尽量减轻重量。",
+   "cambios": [
+    3
+   ],
+   "es": "Each zone of the hull uses the material that best solves its main problem: heat on the belly and nose, dust at the front, radiation around the people, and lightness everywhere."
+  },
+  "073bc04e029d": {
+   "c1": "决策室",
+   "c2": "决策室",
+   "c3": "决策室",
+   "es": "Decision Room"
+  },
+  "075cfa6d4685": {
+   "c1": "**节能模式：** 发动机关闭，所有人处于失重状态，使用束缚床和座椅，每日进行健身，食物为零重力包装。",
+   "c2": "**节能模式：** 发动机关闭，所有人处于失重状态，使用束缚床和座椅，每日进行健身，食物为零重力包装。",
+   "c3": "**节能模式：** 推进器关闭，所有人都在失重状态下生活。床和座椅配有约束装置，所有人每天都要锻炼，食物采用适合失重环境的包装。",
+   "cambios": [
+    3
+   ],
+   "es": "**In power-saving mode:** the drive shuts off and everyone lives in weightlessness, with restraint beds and seats, a daily gym session, and food packaged for zero gravity."
+  },
+  "07da6d7166e9": {
+   "c1": "水回收率98%，这是国际空间站目前已经达到的水平。船上约有200 t水，淋浴和温水浴区不会把水用尽：水会循环使用。",
+   "c2": "水回收率98%，这是国际空间站目前已经达到的水平。船上约有200 t水，淋浴和温水浴区不会把水用尽：水会循环使用。",
+   "c3": "水回收率98%，这是国际空间站目前已经达到的水平。船上约有200 t水，淋浴和温水浴区不会把水用尽：水会循环使用。",
+   "es": "98% water recycling, the level the International Space Station already reaches today. With ~200 t of water on board, the showers and the Thermal Baths do not use it up: they recirculate it."
+  },
+  "083dc3581c5b": {
+   "c1": "质感高级、易于清洁、没有刺眼眩光",
+   "c2": "质感高级、易于清洁、没有刺眼眩光",
+   "c3": "质感好，易清洁，无眩光，眼睛不易疲劳",
+   "cambios": [
+    3
+   ],
+   "es": "Premium, easy to clean, with no glare to tire the eyes"
+  },
+  "08633d7bff56": {
+   "c1": "材料",
+   "c2": "材料",
+   "c3": "材料",
+   "es": "Materials"
+  },
+  "08734d170f07": {
+   "c1": "星空穹顶、圆窗和舷窗",
+   "c2": "星空穹顶、天窗和舷窗",
+   "c3": "星空穹顶、圆形天窗和舷窗",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "Star Dome, oculus and windows"
+  },
+  "0a43cd8453f9": {
+   "c1": "黑色陶瓷瓦下的增强碳-碳复合材料",
+   "c2": "黑色陶瓷瓦下的增强碳-碳复合材料",
+   "c3": "黑色陶瓷瓦下的增强碳-碳复合材料",
+   "es": "Reinforced carbon-carbon under black ceramic tiles"
+  },
+  "0a6a031fce99": {
+   "c1": "尾槽点亮时",
+   "c2": "点亮时的机尾槽",
+   "c3": "点亮时的机尾槽",
+   "cambios": [
+    2
+   ],
+   "es": "The tail slot, when lit"
+  },
+  "0a9d8d7ab144": {
+   "c1": "**如同笔触的极光线。**它并非从头到尾宽度相同：在机头处从2 mm的细线开始，到翼根处加宽至15 cm，再在两侧翼尖收窄至2 mm。从上方看，就像一笔画成。",
+   "c2": "**如同笔触的极光线。** 它并非从头到尾宽度相同：在机头处从2 mm的细线开始，到翼根处加宽至15 cm，再在两侧翼尖收窄至2 mm。从上方看，就像一笔画成。",
+   "c3": "**一笔勾出的极光线。** 极光线的宽度并不均匀：从机头处一条宽2 mm的细线开始，到翼根处加宽至15 cm，再向两侧翼尖收窄至2 mm。从上方看，就像用画笔一笔画成。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**The aurora line as a brushstroke.** It is not the same width from end to end: it begins at the nose as a 2 mm thread, widens to 15 cm at the wing roots, and narrows again to 2 mm at each tip. From above, it looks like a single stroke of a brush."
+  },
+  "0ae134138f03": {
+   "c1": "**内部：**",
+   "c2": "**内部：**",
+   "c3": "**内部：**",
+   "es": "**Interior:**"
+  },
+  "0c4df5ef6307": {
+   "c1": "服务区",
+   "c2": "服务区",
+   "c3": "服务区",
+   "es": "Services"
+  },
+  "0c91aee77588": {
+   "c1": "4.7天",
+   "c2": "4.7天",
+   "c3": "4.7天",
+   "es": "4.7 days"
+  },
+  "0d1bcdf9cc60": {
+   "c1": "**两台无中子质子-硼聚变反应堆（p-B11）**，位于飞船中部，彼此分开。这种聚变释放带电粒子，几乎不产生中子，因此对乘客几乎没有辐照，其能量可直接转化为电能。",
+   "c2": "**两台无中子质子-硼聚变反应堆（p-B11）**，位于飞船中部，彼此分开。这种聚变释放带电粒子，几乎不产生中子，因此对乘客几乎没有辐照，其能量可直接转化为电能。",
+   "c3": "**2台无中子质子-硼聚变反应堆（p-B11）**，相隔一定距离布置在飞船中部。这种聚变释放带电粒子，几乎不产生中子，因此乘客受到的辐照极少，聚变释放的能量也可直接转化为电能。",
+   "cambios": [
+    3
+   ],
+   "es": "**Two aneutronic proton–boron fusion reactors (p-B11)**, in the middle of the ship, set apart from each other. This kind of fusion releases charged particles and produces almost no neutrons, so it barely irradiates the passengers and its energy can be converted directly into electricity."
+  },
+  "0d6aa4908f9f": {
+   "c1": "**撞击防护：**",
+   "c2": "**撞击防护：**",
+   "c3": "**撞击防护：**",
+   "es": "**Impact protection:**"
+  },
+  "0f203c790749": {
+   "c1": "875 km/s",
+   "c2": "875 km/s",
+   "c3": "875 km/s",
+   "es": "875 km/s"
+  },
+  "0fb0c55786e2": {
+   "c1": "设施",
+   "c2": "设施",
+   "c3": "设施",
+   "es": "What's there"
+  },
+  "0fcfbed76caa": {
+   "c1": "2.25亿km",
+   "c2": "2.25亿km",
+   "c3": "2.25亿km",
+   "es": "225 million km"
+  },
+  "10a74c8db744": {
+   "c1": "决策室（从其办公室）",
+   "c2": "决策室（经办公室）",
+   "c3": "决策室（经办公室）",
+   "cambios": [
+    2
+   ],
+   "es": "Decision Room (from its office)"
+  },
+  "111f936f7e43": {
+   "c1": "**镶嵌字标。**AURELIA这个名字是用钛镶嵌在船体表面，与船体齐平，不是油漆。字体Aurelia Sans专为这艘飞船设计，也用于所有舱内标识。",
+   "c2": "**镶嵌字标。** AURELIA字样以钛材嵌入船体，与表面齐平，并非涂装。字体Aurelia Sans专为这艘飞船设计，也用于舱内所有标识。",
+   "c3": "**镶嵌字标。** AURELIA字样并非用油漆涂成，而是用钛材制成后嵌入船体，与表面齐平。字体Aurelia Sans专为这艘飞船设计，也用于舱内所有标识。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**Inlaid lettering.** The name AURELIA is titanium inlaid flush with the hull, not paint. The typeface, Aurelia Sans, was designed for this ship alone and is also used throughout the interior signage."
+  },
+  "1167e04397ff": {
+   "c1": "太阳风暴时，监测卫星可提前数小时预警，所有人下到中央核心的掩蔽所，那是飞船上屏蔽最厚的地方。",
+   "c2": "太阳风暴时，监测卫星可提前数小时预警，所有人下到中央核心的避难所，那是飞船上屏蔽最厚的地方。",
+   "c3": "太阳风暴来临前，监测卫星可提前数小时发出预警。所有人都下到核心区的避难所，那里是全船辐射防护最严密的地方。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "In a solar storm, with hours of warning from monitoring satellites, everyone goes down to the shelter in the central core, the most heavily shielded spot on the ship."
+  },
+  "116a2de320ce": {
+   "c1": "**为掌心打造的把手。**每个把手都由香槟色铝材机加工成握拳形状，带一个拇指凹槽。飞船上任何伸手可及之处都没有一块塑料。",
+   "c2": "**为掌心打造的把手。** 每个把手都由香槟色铝材机加工而成，形状贴合握拢的手，并带一个拇指凹槽。飞船上任何伸手可及之处都没有一块塑料。",
+   "c3": "**贴合掌心的把手。** 每个把手都由香槟色铝材机加工而成，形状贴合手掌握拢时的轮廓，还留有一个放拇指的小凹槽。全船伸手可及之处没有一件塑料制品。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**Handles made for the palm.** Every handle is machined from champagne aluminum in the shape of a closed hand, with a small notch for the thumb. There is not a single piece of plastic within reach anywhere on the ship."
+  },
+  "118e07faf395": {
+   "c1": "**生命保障（闭环）：**",
+   "c2": "**生命保障（闭环）：**",
+   "c3": "**生命保障（闭环）：**",
+   "es": "**Life support (closed loop):**"
+  },
+  "1223445d68d0": {
+   "c1": "**起落架。**锻造钛合金机轮和镜面抛光的减震器。徽章压印在起落架舱门内侧：只有飞船在地面时才能看到。",
+   "c2": "**起落架。** 锻造钛机轮，镜面抛光减震器。徽章以浮雕形式压印在起落架舱门内侧：只有飞船停在地面时才能看到。",
+   "c3": "**起落架。** 机轮由钛材锻造而成，缓冲器经镜面抛光。起落架舱门内侧压印着浮雕徽标，只有飞船在地面上时才能看到。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**Landing gear.** Forged titanium wheels and mirror-polished shock absorbers. The emblem is embossed on the inside of the gear doors: it can only be seen when the ship is on the ground."
+  },
+  "122d1aec3efb": {
+   "c1": "**叶脉。**散热器下方的热管像叶脉一样分叉，这是分配流体的最高效方式。在太空的阴影中，当反应堆工作时，这些脉络在白色背景下发出微弱的金光。",
+   "c2": "**叶脉。** 散热器下方的热管像叶脉一样分叉，这是分配流体的最高效方式。在太空的阴影中，当反应堆工作时，这些脉络在白色背景下发出微弱的金光。",
+   "c3": "**叶脉。** 散热器下方的热管像叶脉一样分叉，这是分配流体的最高效方式。在太空的阴影中，当反应堆工作时，这些脉络在白色背景下发出微弱的金光。",
+   "cambios": [
+    2
+   ],
+   "es": "**Leaf veins.** The heat pipes under the radiators branch like the veins of a leaf, the most efficient way to distribute a fluid. In the shadow of space, when the reactors are working, those veins glow faintly gold against the white."
+  },
+  "12a1747265dd": {
+   "c1": "55 m²",
+   "c2": "55 m²",
+   "c3": "55 m²",
+   "es": "55 m²"
+  },
+  "12c9dbc17a8e": {
+   "c1": "由超导磁体构成的主动磁屏蔽，相当于一个可移动的磁层，偏转带电粒子。",
+   "c2": "由超导磁体构成的主动磁屏蔽，相当于一个可移动的磁层，偏转带电粒子。",
+   "c3": "超导磁体形成主动磁屏蔽，相当于随飞船移动的磁层，能使带电粒子偏转。",
+   "cambios": [
+    3
+   ],
+   "es": "An active magnetic shield with superconducting magnets, a portable magnetosphere that deflects charged particles."
+  },
+  "12f8ac94739c": {
+   "c1": "位置通过脉冲星计算——这些恒星以原子钟般的精度闪烁；NASA已在空间站测试过这项技术。",
+   "c2": "位置通过脉冲星计算——这些恒星以原子钟般的精度闪烁；NASA已在空间站测试过这项技术。",
+   "c3": "利用脉冲星定位。这些恒星发出的脉冲像原子钟一样精准。NASA已在空间站测试过这项技术。",
+   "cambios": [
+    3
+   ],
+   "es": "Position calculated from pulsars, stars that blink with atomic-clock precision; NASA has already tested this technique on the space station."
+  },
+  "13a6164f3add": {
+   "c1": "**登船：**一条发出极光绿的腹侧舷梯。每位乘客使用中央电梯，不到5分钟即可到达自己的舱室。",
+   "c2": "**登船：** 一条发出极光绿的腹侧舷梯。每位乘客使用中央电梯，不到5分钟即可到达自己的舱室。",
+   "c3": "**登船：** 机腹舷梯由极光绿色的灯光照亮。每位乘客乘坐中央电梯，不到5分钟即可到达自己的客舱。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**Boarding:** a ventral stairway lit in aurora green. Every passenger reaches their cabin in under 5 minutes using the core elevators."
+  },
+  "141b995a3abc": {
+   "c1": "**四个发射器**，排列在后缘（机尾）的一条水平槽内。点亮时，它们形成一条40 m长的白青色光线。四个中的三个就足以完成任务。",
+   "c2": "**四个发射器**，排列在后缘（机尾）的一条水平槽内。点亮时，它们形成一条40 m长的白青色光线。四个中的三个就足以完成任务。",
+   "c3": "**4个发射器**沿后缘（机尾）排列在一条水平槽内。点亮时，形成一条长40 m的青白色光带。4个发射器中只需3个就能完成任务。",
+   "cambios": [
+    3
+   ],
+   "es": "**Four emitters** lined up in a horizontal slot along the trailing edge (the tail). When lit, they draw a 40 m line of white-cyan light. Three of the four are enough to complete the mission."
+  },
+  "14584704372a": {
+   "c1": "**从现实到想象的阶梯：** 聚变火箭（直接聚变推进，研究中）→ 反物质（已知物理，现阶段无法生产）→ 阿尔库维耶度规（数学上成立，但需要负能量）→ IMA（我们的想象）。",
+   "c2": "**从现实到想象的阶梯：** 聚变火箭（直接聚变推进，研究中）→ 反物质（物理原理已知，目前无法生产）→ 阿库别瑞度规（数学上成立，但需要负能量）→ IMA（我们的想象）。",
+   "c3": "**从现实到设想的阶梯：** 聚变火箭（直接聚变推进器，研究中）→ 反物质（物理原理已知，目前尚不具备实际生产条件）→ 阿库别瑞度规（数学上成立，但需要负能量）→ IMA（我们的设想）。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**The ladder from the real to the imagined:** fusion rockets (Direct Fusion Drive, under research) → antimatter (known physics, production not feasible today) → the Alcubierre metric (mathematically valid, requires negative energy) → IMA (what we imagine)."
+  },
+  "149e992a137c": {
+   "c1": "垂直农场",
+   "c2": "垂直农场",
+   "c3": "垂直农场",
+   "es": "Vertical farm"
+  },
+  "159d1115050e": {
+   "c1": "散热器面积（机翼上表面）",
+   "c2": "散热器面积（机翼上表面）",
+   "c3": "散热器面积（机翼上表面）",
+   "es": "Radiator area (upper surface of the wings)"
+  },
+  "1641a3dffafd": {
+   "c1": "使用位置",
+   "c2": "使用位置",
+   "c3": "使用位置",
+   "es": "Where it goes"
+  },
+  "1645e0f75133": {
+   "c1": "两间办公室和驾驶舱",
+   "c2": "两间办公室和驾驶舱",
+   "c3": "两间办公室和驾驶舱",
+   "es": "Both offices and the bridge"
+  },
+  "16abeebb547f": {
+   "c1": "极光色",
+   "c2": "极光色",
+   "c3": "极光色",
+   "es": "Aurora"
+  },
+  "1736fca1e4dd": {
+   "c1": "生菜、菠菜、香草、番茄、辣椒、黄瓜、草莓和芽苗。",
+   "c2": "生菜、菠菜、香草、番茄、辣椒、黄瓜、草莓和芽苗。",
+   "c3": "生菜、菠菜、香草、番茄、辣椒、黄瓜、草莓和芽苗菜。",
+   "cambios": [
+    3
+   ],
+   "es": "Lettuce, spinach, herbs, tomatoes, chili peppers, cucumbers, strawberries and sprouts."
+  },
+  "17436d6a6d61": {
+   "c1": "**两个时钟。** 每间客舱有两个表盘：地球时间和火星时间；火星上一天长24小时39分钟。行程过半后，火星表盘成为主表盘。",
+   "c2": "**两个时钟。** 每间客舱有两个表盘：地球时间和火星时间；火星上一天长24小时39分钟。行程过半后，火星表盘成为主表盘。",
+   "c3": "**两个时钟。** 每间客舱有两个表盘，分别显示地球时间和火星时间。火星上的一天为24小时39分钟。行程过半时，火星时间表盘成为主表盘。",
+   "cambios": [
+    3
+   ],
+   "es": "**Two clocks.** Each cabin has two dials: Earth time and Mars time, where a day lasts 24 hours and 39 minutes. Halfway through the trip, the Mars dial becomes the main one."
+  },
+  "1805b630a45d": {
+   "c1": "铜接触即可杀灭微生物；没有接缝，微生物无处藏身",
+   "c2": "铜接触即可杀灭微生物；没有接缝，微生物无处藏身",
+   "c3": "铜能杀灭与其接触的微生物；无接缝，微生物无处藏身",
+   "cambios": [
+    3
+   ],
+   "es": "Copper kills microbes on contact; with no seams, there is nowhere for them to hide"
+  },
+  "188e2afcdab3": {
+   "c1": "石材保温，木材耐蒸汽",
+   "c2": "石材保温，木材耐蒸汽",
+   "c3": "石材保温，木材耐蒸汽",
+   "es": "Stone holds heat and the wood withstands steam"
+  },
+  "1a4510705581": {
+   "c1": "每次进入大气层都可重复使用的热防护罩",
+   "c2": "每次进入大气层都可重复使用的热防护罩",
+   "c3": "每次进入大气层都可重复使用的热防护罩",
+   "es": "A reusable heat shield for every entry"
+  },
+  "1bef67ffd49a": {
+   "c1": "套房",
+   "c2": "套房",
+   "c3": "套房",
+   "es": "Suite"
+  },
+  "1d29ae26133a": {
+   "c1": "**衣帽间**和**6人私人餐厅**，配备专属厨师和独立服务厨房。",
+   "c2": "**衣帽间**和**6人私人餐厅**，配备专属厨师和独立服务厨房。",
+   "c3": "**衣帽间**和**6人私人餐厅**。餐厅配有专属厨师和独立配餐间。",
+   "cambios": [
+    3
+   ],
+   "es": "**Dressing room** and **private dining room for 6**, with an assigned chef and its own service kitchen."
+  },
+  "1d5125aa3f0b": {
+   "c1": "**身份标识：** 飞船名称AURELIA以香槟色钛金属细字、宽字距镶嵌在机尾附近脊背的船体上，与船体齐平。旁边是徽章：一个由飞船俯视轮廓构成的A字，外圈为细环。机腹上标有注册号AUR-300-01，石墨灰色，几乎不可见。",
+   "c2": "**身份标识：** 飞船名称AURELIA以香槟色钛金属细字、宽字距镶嵌在机尾附近脊背的船体上，与船体齐平。旁边是徽章：一个由飞船俯视轮廓构成的A字，外圈为细环。机腹上标有注册号AUR-300-01，石墨灰色，几乎不可见。",
+   "c3": "**识别标志：** 船名AURELIA镶嵌在靠近机尾的脊背上，与船体表面齐平。字母用香槟色钛金属制成，笔画纤细，字距较宽。旁边是徽标：飞船的俯视轮廓构成字母A，外面环绕一圈细线。机腹上的注册号AUR-300-01为石墨灰色，几乎看不见。",
+   "cambios": [
+    3
+   ],
+   "es": "**Identity:** the name AURELIA in thin, widely spaced letters of champagne-colored titanium, inlaid flush with the hull on the spine, near the tail. Beside it sits the emblem: an A formed by the silhouette of the ship seen from above, inside a fine ring. Registration AUR-300-01 on the belly, in graphite gray, barely visible."
+  },
+  "1dc444d6edab": {
+   "c1": "碳纳米管复合材料；铝化钛接头",
+   "c2": "碳纳米管复合材料；铝化钛接头",
+   "c3": "碳纳米管复合材料；铝化钛接头",
+   "es": "Carbon nanotube composite; titanium aluminide joints"
+  },
+  "1e3dc4709f53": {
+   "c1": "整个脊背和机翼上表面",
+   "c2": "整个脊背和机翼上表面",
+   "c3": "整个脊背和机翼上表面",
+   "es": "The entire spine and the upper surface of the wings"
+  },
+  "2032f3675f48": {
+   "c1": "双人床或两张单人床、带雨淋花洒的浴室、双人座椅。",
+   "c2": "双人床或两张单人床、带雨淋花洒的浴室、双人座椅",
+   "c3": "双人床或2张单人床、带雨淋花洒的浴室、供2人使用的座椅",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "Double bed or two singles, bathroom with rain shower, seating for two"
+  },
+  "20f89747f2f1": {
+   "c1": "**光与声：**",
+   "c2": "**光与声：**",
+   "c3": "**光与声：**",
+   "es": "**Light and sound:**"
+  },
+  "214629aa33e2": {
+   "c1": "**行政甲板：**",
+   "c2": "**行政甲板：**",
+   "c3": "**行政甲板：**",
+   "es": "**Executive Deck:**"
+  },
+  "217eb2607622": {
+   "c1": "氧气来自水电解。二氧化碳用多孔材料（MOF）捕获并转化为水。",
+   "c2": "氧气来自水电解。二氧化碳用多孔材料（MOF）捕获并转化为水。",
+   "c3": "通过电解水制取氧气。用多孔材料（MOFs）捕集CO₂，再将其转化为水。",
+   "cambios": [
+    3
+   ],
+   "es": "Oxygen from water electrolysis. CO₂ is captured with porous materials (MOFs) and turned back into water."
+  },
+  "21e354d7ceb3": {
+   "c1": "**如果飞船在太空中受困**，有两种等待方式：",
+   "c2": "**如果飞船在太空中受困**，有两种等待方式：",
+   "c3": "**如果飞船在太空中受困**，有两种等待方式：",
+   "es": "**If the ship is stranded in space**, it can wait in two ways:"
+  },
+  "21f6047e614a": {
+   "c1": "两种情况中，空气和水保持闭环，反应堆有数年燃料，储备加上船上生产可让食物维持两年以上。",
+   "c2": "两种情况中，空气和水保持闭环，反应堆有数年燃料，储备加上船上生产可让食物维持两年以上。",
+   "c3": "无论采用哪种方式，空气和水都在闭环系统中循环利用，反应堆的燃料可用数年。储备食物加上船上生产的食物，可供全船人员食用超过2年。",
+   "cambios": [
+    3
+   ],
+   "es": "In both cases, air and water stay in a closed loop, the reactors have fuel for years, and the food lasts more than two years between the reserve and onboard production."
+  },
+  "22aba9c36bd5": {
+   "c1": "色值",
+   "c2": "色值",
+   "c3": "十六进制色值",
+   "cambios": [
+    3
+   ],
+   "es": "Hex"
+  },
+  "22b53bf065e2": {
+   "c1": "**真正的隐私：** 客舱间隔音，以及可暂停服务的“请勿打扰”模式。",
+   "c2": "**真正的隐私：** 客舱间隔音，以及可暂停服务的“请勿打扰”模式。",
+   "c3": "**真正的隐私：** 客舱之间设有隔音措施，开启“请勿打扰”模式后，客舱服务也会暂停。",
+   "cambios": [
+    3
+   ],
+   "es": "**Real privacy:** sound insulation between cabins and a “do not disturb” mode that also pauses service."
+  },
+  "22c3d248b29d": {
+   "c1": "**舱室转向：**离开大气层时，摇篮式座椅缓缓旋转90°，“下方”变为机尾方向。公共区域开放，温水浴区开始注水。",
+   "c2": "**舱室转向：** 离开大气层时，摇篮式座椅缓缓旋转90°，“下方”变为机尾方向。公共区域开放，温水浴区开始注水。",
+   "c3": "**客舱内的转向：** 飞船离开大气层时，摇篮式座椅缓缓旋转90°，“下方”转向机尾。公共区域开放，温水浴区的浴池注满水。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**The cabin turn:** on leaving the atmosphere, the cradle seats slowly rotate 90° and “down” becomes the tail. The common areas open and the Thermal Baths fill up."
+  },
+  "239eaaa472b9": {
+   "c1": "10天，是最长航程的两倍",
+   "c2": "10天，是最长航程的两倍",
+   "c3": "10天，是最长航行时间的2倍",
+   "cambios": [
+    3
+   ],
+   "es": "10 days, twice the longest trip"
+  },
+  "24459e46a82b": {
+   "c1": "**触感：**",
+   "c2": "**触感：**",
+   "c3": "**触感：**",
+   "es": "**Touch:**"
+  },
+  "2476eb79d91a": {
+   "c1": "**储备（翼根）。** 按菜肴分装，并按21天菜单轮换，三周内不重复。储备填满翼根；由于食物富含氢，还能作为额外的辐射防护。",
+   "c2": "**储备（翼根）。** 按菜肴分装，并按21天菜单轮换，三周内不重复。储备填满翼根；由于食物富含氢，还能作为额外的辐射防护。",
+   "c3": "**食物储备（翼根）。** 储备食物按菜肴分装，菜单以21天为一个周期轮换，3周内每餐都不重复。储备食物填满翼根内部空间。由于食物富含氢，还能提供额外的辐射防护。",
+   "cambios": [
+    3
+   ],
+   "es": "**The reserve (wing roots).** It is packed by dish and rotates through a 21-day menu, so no meal repeats in three weeks. It fills the wing roots, and because food is rich in hydrogen, it also works as extra shielding against radiation."
+  },
+  "2483491f6789": {
+   "c1": "**脊背，或称“脊梁”：** 一条从机头延伸至机尾的平缓脊线。在长度的30%处，它扩展为**星空穹顶**，一个18 m长的泪滴形透明气泡，几乎与船体齐平，用作乘客观景台。在其后方，一个3 m的圆孔将星光引入静修室。",
+   "c2": "**脊背，或称“脊梁”：** 一条从机头延伸至机尾的平缓脊线。在长度的30%处，它扩展为**星空穹顶**，一个18 m长的泪滴形透明气泡，几乎与船体齐平，用作乘客观景台。在其后方，一个3 m的圆形天窗将星光引入静修室。",
+   "c3": "**脊背，又称“脊梁”：** 一道从机头延伸至机尾的平缓隆起。在全长的30%处，脊背向两侧展开，形成**星空穹顶**。这是一个长18 m的泪滴形透明罩，几乎与船体齐平，供乘客观景。紧接其后的是一扇3 m的圆形天窗，将星光引入静修室。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**Spine, or “backbone”:** a gentle ridge running from nose to tail. At 30% of the length it opens into the **Star Dome**, an 18 m teardrop-shaped transparent bubble, almost flush with the hull, which serves as the passenger lookout. Just behind it, a 3 m oculus brings starlight into the Sanctuary."
+  },
+  "25d55981f931": {
+   "c1": "**蛋白质生物反应器。** 利用微生物在电力作用下将二氧化碳和氢气转化为中性蛋白粉。这不是虚构：芬兰今天已经这样生产（Solar Foods公司的Solein）。借助飞船的聚变能量，它可满足所有人的蛋白质需求。精密发酵模块无需动物即可生产牛奶、奶酪和鸡蛋，螺旋藻作为备选。",
+   "c2": "**蛋白质生物反应器。** 利用微生物在电力作用下将二氧化碳和氢气转化为中性蛋白粉。这不是虚构：芬兰目前已在用这种方式生产（Solar Foods公司的Solein）。借助飞船的聚变能量，它可满足所有人的蛋白质需求。精密发酵模块无需动物即可生产牛奶、奶酪和鸡蛋，螺旋藻作为备选。",
+   "c3": "**蛋白质生物反应器。** 利用电能，微生物可将CO₂和氢气转化为味道清淡的蛋白粉。这并非虚构：芬兰的Solar Foods公司目前已用这种方法生产Solein。按设计，利用飞船提供的聚变能，生物反应器可满足全船人员的蛋白质需求。精准发酵模块无需饲养动物即可生产牛奶、奶酪和鸡蛋，螺旋藻则作为备用蛋白质来源。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**The protein bioreactor.** It uses microbes that, with electricity, turn CO₂ and hydrogen into a neutral protein flour. This is not fiction: it is already produced this way in Finland today (Solein, by Solar Foods). With the ship's fusion energy, it covers everyone's protein. A precision-fermentation module makes milk, cheese and eggs without animals, and spirulina algae serve as a backup."
+  },
+  "268ab185668e": {
+   "c1": "飞船使用一种目前尚不存在的推进器，**Aurelia Metric Drive**（**IMA**，源自其西班牙语首字母）：它直接推动时空结构本身，无需排出任何燃料，也没有火焰喷流。这是设计中唯一的科幻元素；其他一切都基于现实技术或正在开发的技术。",
+   "c2": "飞船使用一种目前尚不存在的推进器：**Aurelia度规推进器**（**IMA**，取自其西班牙语名称的首字母）。它以时空结构本身为支点产生推力，无需排出燃料，也没有火焰喷流。这是设计中唯一的科幻元素；其他一切都基于现有技术或正在研发的技术。",
+   "c3": "飞船使用一种目前尚不存在的推进器：**Aurelia度规推进器**（**IMA**，取自其西班牙语名称的首字母）。它以时空结构本身为支点产生推力，无需排出燃料，也没有火焰喷流。这是设计中唯一的科幻元素；其他一切都基于现有技术或正在研发的技术。",
+   "cambios": [
+    2
+   ],
+   "es": "The ship uses a drive that does not exist today, the **Aurelia Metric Drive** (**IMA**, from its Spanish initials): it pushes against the very fabric of spacetime, with no fuel to expel and no jet of fire. That is the only science-fiction element in the design; everything else rests on real technology or technology under development."
+  },
+  "26f83afe8827": {
+   "c1": "尺寸",
+   "c2": "尺寸",
+   "c3": "面积",
+   "cambios": [
+    3
+   ],
+   "es": "Size"
+  },
+  "2778d09a937e": {
+   "c1": "医疗室",
+   "c2": "医疗室",
+   "c3": "医疗室",
+   "es": "Clinic"
+  },
+  "28a42a263613": {
+   "c1": "**零线缆。** 木面下方设有无线充电，抽屉轻触即开，内部藏有接口。",
+   "c2": "**零线缆。** 木面下方设有无线充电，抽屉轻触即开，内部藏有接口。",
+   "c3": "**无线缆。** 木质桌面下方设有无线充电装置，抽屉轻触即开，内部藏有接口。",
+   "cambios": [
+    3
+   ],
+   "es": "**Zero cables.** Wireless charging under the wood and hidden connections in drawers that open at a touch."
+  },
+  "2943807d171b": {
+   "c1": "**1 g加速巡航。** “下方”指向机尾：飞船就像一栋22层的大楼，机头朝前飞行。",
+   "c2": "**1 g加速巡航。** “下方”指向机尾：飞船就像一栋22层的大楼，机头朝前飞行。",
+   "c3": "**1 g加速巡航。** “下方”指向机尾：飞船就像一栋22层的大楼，机头朝前飞行。",
+   "es": "**Acceleration cruise at 1 g.** “Down” points toward the tail: the ship is a 22-story building flying nose-first."
+  },
+  "2b0d3f45e529": {
+   "c1": "新鲜食物",
+   "c2": "新鲜食物",
+   "c3": "新鲜食物",
+   "es": "Fresh"
+  },
+  "2bfd3d1e4fbe": {
+   "c1": "**分轮会议：** 每段发言都被记录，AI进行转录、总结和翻译。对方在充分了解背景后回复。原本需要一小时电话的决策，几轮即可敲定，无需在沉默中等待。",
+   "c2": "**分轮会议：** 每段发言都被记录，AI进行转录、总结和翻译。对方在充分了解背景后回复。原本需要一小时电话的决策，几轮即可敲定，无需在沉默中等待。",
+   "c3": "**分轮会议：** 每次发言都会录制下来，由AI转写、概括并翻译。对方了解完整的上下文后再回复。原本需要通话1小时才能做出的决定，几轮交流就能敲定，双方不必默默等待。",
+   "cambios": [
+    3
+   ],
+   "es": "**Meetings in rounds:** each contribution is recorded, and the AI transcribes, summarizes and translates it. The other side replies with full context. A decision that would take an hour on a call is settled in a few rounds, with no waiting in silence."
+  },
+  "2c6b0bcf01e6": {
+   "c1": "11 m²",
+   "c2": "11 m²",
+   "c3": "11 m²",
+   "es": "11 m²"
+  },
+  "2cbb092380f5": {
+   "c1": "数值",
+   "c2": "数值",
+   "c3": "数值",
+   "es": "Value"
+  },
+  "2d1137255d5f": {
+   "c1": "区域",
+   "c2": "区域",
+   "c3": "区域",
+   "es": "Zone"
+  },
+  "2d20ac159284": {
+   "c1": "散出反应堆热量",
+   "c2": "散出反应堆热量",
+   "c3": "散发反应堆产生的热量",
+   "cambios": [
+    3
+   ],
+   "es": "Sheds the reactors' heat"
+  },
+  "2d550fbfe9b6": {
+   "c1": "脊背和机翼（散热器）",
+   "c2": "脊背和机翼（散热器）",
+   "c3": "脊背和机翼（散热器）",
+   "es": "Spine and wings (radiators)"
+  },
+  "2d7d53baa876": {
+   "c1": "**为什么必须这样。** 火箭必须携带自身的工质。用化学推进达到875 km/s，所需的贮箱将比飞船本身大好几个数量级。只有无工质推进器才能实现飞机的细长外形。",
+   "c2": "**为什么必须这样。** 火箭必须携带自身的工质。用化学推进达到875 km/s，所需的贮箱将比飞船本身大好几个数量级。只有无工质推进器才能实现飞机的细长外形。",
+   "c3": "**为什么必须这样设计。** 火箭必须自带推进工质。要靠化学推进达到875 km/s，所需的贮箱将比飞船本身大好几个数量级。只有采用无工质推进器，飞船才能具备飞机那样的细长外形。",
+   "cambios": [
+    3
+   ],
+   "es": "**Why it has to be this way.** A rocket has to carry its own reaction mass. Reaching 875 km/s with chemical propulsion would take a tank several orders of magnitude larger than the ship. Only a propellantless drive allows the slender shape of an airplane."
+  },
+  "2ddcb4c6672d": {
+   "c1": "**星空穹顶下的六个双人观景台**：带双人座椅和真实太空视野的私密凹室，可按小时预订，提供晚餐服务。",
+   "c2": "星空穹顶下的**六个双人观景台**：带双人沙发和真实太空视野的私密凹室，可按小时预订，提供晚餐服务。",
+   "c3": "星空穹顶下设有**6个双人私人观景台**。每个观景台都是独立的小空间，配有双人沙发，可直接观赏太空。可按小时预订，并提供晚餐服务。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**Six lookouts for two** under the Star Dome: private alcoves with a loveseat and a real view of space, bookable by the hour, with dinner service."
+  },
+  "2de1442962bb": {
+   "c1": "主舱",
+   "c2": "主舱",
+   "c3": "主舱",
+   "es": "Principal Cabin"
+  },
+  "2e788a54e109": {
+   "c1": "经HEPA过滤的空气，每3分钟全部更换一次。",
+   "c2": "经HEPA过滤的空气，每3分钟全部更换一次。",
+   "c3": "经HEPA过滤的空气，每3分钟全部更换一次。",
+   "es": "HEPA-filtered air, fully replaced every 3 minutes."
+  },
+  "2e818dc0cdf7": {
+   "c1": "**从机头到机尾的布局**（巡航时机头为“上方”）：",
+   "c2": "**从机头到机尾的布局**（巡航时机头为“上方”）：",
+   "c3": "**从机头到机尾的布局**（巡航时机头为“上方”）：",
+   "es": "**Layout, from nose to tail** (in cruise, the nose is “up”):"
+  },
+  "2e998d504dae": {
+   "c1": "735 km/s",
+   "c2": "735 km/s",
+   "c3": "735 km/s",
+   "es": "735 km/s"
+  },
+  "2ef51addfb67": {
+   "c1": "中央厨房、冷藏室、食品储藏室、洗衣房和水处理设备。",
+   "c2": "中央厨房、冷库、食品储藏室、洗衣房和水处理站",
+   "c3": "中央厨房、冷库、食品储藏室、洗衣房和水处理站",
+   "cambios": [
+    2
+   ],
+   "es": "Central kitchen, cold rooms, pantry, laundry and water plant"
+  },
+  "302cc6c15e42": {
+   "c1": "#0E7C61 → #1FB5A8 → #3A6FD8",
+   "c2": "#0E7C61 → #1FB5A8 → #3A6FD8",
+   "c3": "#0E7C61 → #1FB5A8 → #3A6FD8",
+   "es": "#0E7C61 → #1FB5A8 → #3A6FD8"
+  },
+  "30d62520efd5": {
+   "c1": "**快速出图简短提示词：** Photorealistic interplanetary spacecraft AURELIA-300, seamless ogival delta blended-wing body, pearl-white top, matte black ceramic belly, iridescent green-to-blue pinstripe along the leading edge, gold-tinted teardrop observation dome with a warm lit lounge inside, glowing cyan-white slot at the trailing edge, no rocket nozzles, orbiting Earth, cinematic hard sunlight, 8K.",
+   "c2": "**快速出图简短提示词：** Photorealistic interplanetary spacecraft AURELIA-300, seamless ogival delta blended-wing body, pearl-white top, matte black ceramic belly, iridescent green-to-blue pinstripe along the leading edge, gold-tinted teardrop observation dome with a warm lit lounge inside, glowing cyan-white slot at the trailing edge, no rocket nozzles, orbiting Earth, cinematic hard sunlight, 8K.",
+   "c3": "**快速出图简短提示词：** Photorealistic interplanetary spacecraft AURELIA-300, seamless ogival delta blended-wing body, pearl-white top, matte black ceramic belly, iridescent green-to-blue pinstripe along the leading edge, gold-tinted teardrop observation dome with a warm lit lounge inside, glowing cyan-white slot at the trailing edge, no rocket nozzles, orbiting Earth, cinematic hard sunlight, 8K.",
+   "es": "**Short prompt for quick images:** Photorealistic interplanetary spacecraft AURELIA-300, seamless ogival delta blended-wing body, pearl-white top, matte black ceramic belly, iridescent green-to-blue pinstripe along the leading edge, gold-tinted teardrop observation dome with a warm lit lounge inside, glowing cyan-white slot at the trailing edge, no rocket nozzles, orbiting Earth, cinematic hard sunlight, 8K."
+  },
+  "311d0416d4e5": {
+   "c1": "内饰板",
+   "c2": "内饰板",
+   "c3": "内饰板",
+   "es": "Interior panels"
+  },
+  "3120aaf716cf": {
+   "c1": "**决策室（45 m²）：**",
+   "c2": "**决策室（45 m²）：**",
+   "c3": "**决策室（45 m²）：**",
+   "es": "**Decision Room (45 m²):**"
+  },
+  "3196d90659ff": {
+   "c1": "计算依据：每人每天2,500千卡和70克蛋白质。341人每天吃约600千克新鲜食物，或约270千克干重。农场和生物反应器的数字为设计目标。",
+   "c2": "计算依据：每人每天2,500 kcal和70 g蛋白质。341人每天吃约600 kg新鲜食物，折合干重约270 kg。农场和生物反应器的数字为设计目标。",
+   "c3": "计算依据：每人每天需要2500 kcal的能量和70 g蛋白质。341人每天消耗约600 kg新鲜食物，折合干重约270 kg。农场和生物反应器的产量均为设计目标。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "Basis of the calculation: 2,500 kcal and 70 g of protein per person per day. The 341 people eat ~600 kg of fresh food a day, or ~270 kg dry weight. The farm and bioreactor figures are design targets."
+  },
+  "31d75a863ab9": {
+   "c1": "**能滑翔的B计划。** 如果返程途中推进器发生故障，飞船可以像飞机一样在地球上滑翔着陆。火箭式飞船做不到。",
+   "c2": "**能滑翔的B计划。** 如果返程途中推进器发生故障，飞船可以像飞机一样在地球上滑翔着陆。火箭式飞船做不到。",
+   "c3": "**能滑翔的B计划。** 如果返程途中推进器发生故障，飞船可以像飞机一样在地球上滑翔着陆。火箭式飞船做不到。",
+   "es": "**A Plan B that glides.** If the drive fails on the way back, the ship can glide and land like an airplane on Earth. A rocket-style ship cannot."
+  },
+  "32811e937a27": {
+   "c1": "**运动与触感（第17层）。** 健身房、瑜伽舞蹈室和4间按摩室。在1 g下，身体训练与地球上相同，无需空间站的特殊器械。",
+   "c2": "**运动与触感（第17层）。** 健身房、瑜伽舞蹈室和4间按摩室。在1 g下，身体训练与地球上相同，无需空间站的特殊器械。",
+   "c3": "**运动与抚触（第17层甲板）。** 设有健身房、瑜伽舞蹈室和4间按摩室。在1 g的重力环境下，可以像在地球上一样锻炼，无需空间站使用的专用器械。",
+   "cambios": [
+    3
+   ],
+   "es": "**Movement and touch (deck 17).** A gym, a yoga and dance studio and 4 massage rooms. At 1 g the body trains just as it does on Earth, without the special machines of a space station."
+  },
+  "330289d9f9d5": {
+   "c1": "推进系统",
+   "c2": "推进系统",
+   "c3": "推进系统",
+   "es": "Propulsion"
+  },
+  "3344cf4b97dd": {
+   "c1": "**一个物理隐私按钮**，每间办公室各有一个：轻触即可关闭摄像头和麦克风，琥珀色灯光确认无人监听。",
+   "c2": "**一个物理隐私按钮**，每间办公室各有一个：轻触即可关闭摄像头和麦克风，琥珀色指示灯亮起，确认无人监听。",
+   "c3": "每间办公室都设有**一个实体隐私按钮**：按一下即可关闭摄像头和麦克风，琥珀色指示灯亮起，确认无人监听。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**A physical privacy button** in each office: one touch turns off cameras and microphones, and an amber light confirms that no one is listening."
+  },
+  "342eca608fb7": {
+   "c1": "**穹顶边缘。**星空穹顶的边缘由整块钛材机加工而成，无焊缝，香槟色表面处理。内侧刻有首次起飞的日期和坐标，从外部看不见。",
+   "c2": "**穹顶边缘。** 星空穹顶的边缘由整块钛材机加工而成，无焊缝，香槟色表面处理。内侧刻有首次起飞的日期和坐标，从外部看不见。",
+   "c3": "**穹顶边框。** 星空穹顶的边框由整块钛材机加工而成，无焊缝，表面呈香槟色。内侧刻有首次起飞的日期和坐标，从外部看不见。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**The Dome rim.** The edge of the Star Dome is a single piece of titanium machined from a solid block, with no welds, in a champagne finish. On the inside, invisible from outside, it bears the engraved date and coordinates of the first takeoff."
+  },
+  "351b60331ba0": {
+   "c1": "84小时航行的时间利用",
+   "c2": "84小时航行的时间利用",
+   "c3": "84小时航程的时间分配",
+   "cambios": [
+    3
+   ],
+   "es": "Use of time on an 84-hour trip"
+  },
+  "3566139a8996": {
+   "c1": "2026年12月6日",
+   "c2": "2026年12月6日",
+   "c3": "2026年12月6日",
+   "es": "6 December 2026"
+  },
+  "35d7ad639beb": {
+   "c1": "任务剖面",
+   "c2": "任务剖面",
+   "c3": "任务剖面",
+   "es": "Mission profile"
+  },
+  "3696ed29414d": {
+   "c1": "羊毛天然阻燃；已用于飞机座椅",
+   "c2": "羊毛天然阻燃；已用于飞机座椅",
+   "c3": "羊毛天然阻燃；已用于飞机座椅",
+   "es": "Wool is naturally fire-retardant; it is already used in aircraft seats"
+  },
+  "374872db59d8": {
+   "c1": "甲板位于水套内；饮用水同时也是屏蔽层。",
+   "c2": "甲板位于水套内；饮用水同时也是屏蔽层。",
+   "c3": "甲板位于水套内；饮用水同时也是屏蔽层。",
+   "es": "The decks sit inside a water jacket; the drinking water is also the shielding."
+  },
+  "3826914ac12a": {
+   "c1": "**不短缺的水。** 飞船携带约200 t水，因为水也是辐射防护层。沐浴不会耗尽水：水循环使用，98%洁净后回到水箱。因此每间客舱都有真正的雨淋花洒，套房配有浴缸。",
+   "c2": "**不短缺的水。** 飞船携带约200 t水，因为水也是辐射防护层。沐浴不会耗尽水：水循环使用，98%经净化后回到水箱。因此每间客舱都有真正的雨淋花洒，套房配有浴缸。",
+   "c3": "**用水充足。** 飞船携带约200 t水，用作辐射屏蔽层。沐浴不会把水用完：水可循环使用，98%的水经净化后回到水箱。因此，每间客舱都有真正的雨淋花洒，套房还配有浴缸。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**Water without scarcity.** The ship carries ~200 t of water because it is its radiation shielding. Bathing does not use it up: it circulates it, and 98% returns clean to the tank. That is why every cabin has a real rain shower, and the suites have a tub."
+  },
+  "382e38ade030": {
+   "c1": "功能",
+   "c2": "功能",
+   "c3": "功能",
+   "es": "Function"
+  },
+  "39593ac3042c": {
+   "c1": "提示词用英文撰写，因为3D和图像工具（Meshy、Tripo、AI辅助Blender、Midjourney）对英文响应更好。提示词按优先级排序：外形、比例、材料、颜色、细节和场景。",
+   "c2": "提示词用英文撰写，因为3D和图像工具（Meshy、Tripo、AI辅助Blender、Midjourney）对英文响应更好。提示词按优先级排序：外形、比例、材料、颜色、细节和场景。",
+   "c3": "提示词用英文撰写，因为3D建模和图像生成工具（Meshy、Tripo、借助AI的Blender、Midjourney）使用英文提示词时效果更好。提示词按优先级排序：外形、比例、材料、颜色、细节和场景。",
+   "cambios": [
+    3
+   ],
+   "es": "The prompt is written in English because 3D and image tools (Meshy, Tripo, AI-assisted Blender, Midjourney) respond better that way. It is ordered by priority: form, proportions, materials, color, details and setting."
+  },
+  "3974c57eda74": {
+   "c1": "平均航行持续84小时（3.5天），扣除睡眠和用餐后，每位乘客约剩43小时自由时间。公共空间按无需排队填满这些时间设计。",
+   "c2": "平均航行持续84小时（3.5天），扣除睡眠和用餐后，每位乘客约剩43小时自由时间。公共空间的规模按能填满这些时间且无需排队来设计。",
+   "c3": "一次航行平均持续84小时（3.5天）。扣除睡眠和用餐时间，每位乘客还有约43小时的自由时间。公共区域的容量按这一需求设计，让乘客在自由时间里参加各项活动都无需排队。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "An average trip lasts 84 hours (3.5 days), and after sleeping and eating, each passenger has about 43 free hours left. The common spaces were sized to fill that time with no lines."
+  },
+  "398040b8eb70": {
+   "c1": "1,980 km/s",
+   "c2": "1,980 km/s",
+   "c3": "1980 km/s",
+   "cambios": [
+    3
+   ],
+   "es": "1,980 km/s"
+  },
+  "39a1a993cd5b": {
+   "c1": "舱内细节",
+   "c2": "舱内细节",
+   "c3": "舱内细节",
+   "es": "Interior details"
+  },
+  "39ea3365578d": {
+   "c1": "阻挡太阳红外线",
+   "c2": "阻挡太阳红外线",
+   "c3": "阻挡太阳红外线",
+   "es": "Blocks the Sun's infrared"
+  },
+  "3a516c247c40": {
+   "c1": "一张可容纳10人的胡桃木和玄武岩椭圆形会议桌，配摇篮式座椅。",
+   "c2": "一张可容纳10人的胡桃木和玄武岩椭圆形会议桌，配摇篮式座椅。",
+   "c3": "一张用胡桃木和玄武岩制成的10人椭圆形会议桌，配有摇篮式座椅。",
+   "cambios": [
+    3
+   ],
+   "es": "An oval table for 10 in walnut and basalt, with cradle chairs."
+  },
+  "3a5a6bf0bb8d": {
+   "c1": "**餐厅开放式厨房（第4层）：** 菜肴在此完成并供应，全程可见。",
+   "c2": "**餐厅开放式厨房（第4层）：** 菜肴在此完成并供应，全程可见。",
+   "c3": "**餐厅开放式厨房（第4层甲板）：** 菜肴在这里完成最后的烹制并上桌，整个过程乘客都能看到。",
+   "cambios": [
+    3
+   ],
+   "es": "**Dining Room open kitchen (deck 4):** where dishes are finished and served, in full view."
+  },
+  "3b0d351d5ceb": {
+   "c1": "农场",
+   "c2": "农场",
+   "c3": "农场",
+   "es": "Farm"
+  },
+  "3b420fd7e3df": {
+   "c1": "三条原则指导每一个细节，如同法拉利：没有任何东西无缘无故存在；所见的一切都与其他东西对齐；看不见的地方与看得见的地方做得同样精细。下面的每一个部件都服务于功能，并且在发挥功能时也很美观。",
+   "c2": "三条原则指导每一个细节，如同法拉利：没有任何东西无缘无故存在；所见的一切都与其他东西对齐；看不见的地方与看得见的地方做得同样精细。下面的每一个部件都服务于功能，并且在发挥功能时也很美观。",
+   "c3": "与法拉利一样，飞船的每个细节都遵循3条原则：每样东西都有存在的理由；每个看得见的部件都与其他部件对齐；看不见的地方也和看得见的地方一样精工细作。以下每个部件都有实际用途，也都兼顾美观。",
+   "cambios": [
+    3
+   ],
+   "es": "Three rules guide every detail, as at Ferrari: nothing is there without a reason, everything you see is aligned with something, and what you don't see is finished as carefully as what you do. Every piece below serves a function, and looks good doing it."
+  },
+  "3c43fb35135b": {
+   "c1": "**24小时咖啡厅（第5层）：** 咖啡、茶、新鲜面包和农场水果。",
+   "c2": "**24小时咖啡厅（第5层）：** 咖啡、茶、新鲜面包和农场水果。",
+   "c3": "**24小时咖啡厅（第5层甲板）：** 供应咖啡、茶、新鲜面包和船上农场出产的水果。",
+   "cambios": [
+    3
+   ],
+   "es": "**24-hour Café (deck 5):** coffee, tea, fresh bread and fruit from the farm."
+  },
+  "3cdebcc7e044": {
+   "c1": "发动机辉光",
+   "c2": "发动机辉光",
+   "c3": "推进器辉光",
+   "cambios": [
+    3
+   ],
+   "es": "Drive glow"
+  },
+  "3cf3286f7f56": {
+   "c1": "**闭环。** 乘客呼出的二氧化碳为生物反应器和农场提供原料。有机废弃物进入生物消化器，转化为肥料返回农场。没有任何东西被丢弃。",
+   "c2": "**闭环。** 乘客呼出的二氧化碳为生物反应器和农场提供原料。有机废弃物进入厌氧消化器，转化为肥料返回农场。没有任何东西被丢弃。",
+   "c3": "**闭环。** 乘客呼出的CO₂供生物反应器和农场使用。有机废弃物在生物消化器中转化为肥料，送回农场。所有物质都得到利用。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**Closed loop.** The CO₂ the passengers exhale feeds the bioreactor and the farm. Organic waste goes to a biodigester that returns fertilizer to the farm. Nothing is thrown away."
+  },
+  "3d33239ffcac": {
+   "c1": "**对纹木饰。**胡桃木面板成对切割，使一侧的木纹与另一侧镜像对称，如同豪华汽车内饰。",
+   "c2": "**对纹木饰。** 胡桃木面板成对切割，使一侧的木纹与另一侧镜像对称，如同豪华汽车内饰。",
+   "c3": "**对纹木饰。** 胡桃木面板成对切割，使一侧的木纹与另一侧镜像对称，如同豪华汽车内饰。",
+   "cambios": [
+    2
+   ],
+   "es": "**Book-matched wood.** The walnut panels are cut in pairs, so the grain on one side mirrors the other, as in the interiors of luxury cars."
+  },
+  "3da9a7d2a515": {
+   "c1": "冷库中的新鲜食材，每日烹饪",
+   "c2": "冷库中的新鲜食材，每日烹饪",
+   "c3": "冷库中的新鲜食材，每日烹饪",
+   "es": "Fresh ingredients in cold rooms, cooked daily"
+  },
+  "3df4a01d0d61": {
+   "c1": "**吉比特每秒激光链路**，配合绕太阳轨道的中继卫星。这样，当太阳位于飞船与地球之间时信号不会丢失，而如今这种中断会持续约两周。",
+   "c2": "**每秒吉比特级激光链路**，配合绕太阳轨道运行的中继卫星。这样，当太阳位于飞船与地球之间时信号不会丢失，而如今这种中断会持续约两周。",
+   "c3": "**吉比特每秒级的激光通信链路**，配合在日心轨道上运行的中继卫星。这样，即使太阳挡在飞船与地球之间，通信也不会中断。目前，这种通信中断会持续约2周。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**Gigabit-per-second laser link**, with relay satellites in orbit around the Sun. That way the signal is not lost when the Sun comes between the ship and Earth, a blackout that today lasts about two weeks."
+  },
+  "3e3a241cb0b9": {
+   "c1": "太阳相对两侧（绕太阳运行）",
+   "c2": "位于太阳两侧（需绕过太阳）",
+   "c3": "位于太阳两侧（需绕过太阳）",
+   "cambios": [
+    2
+   ],
+   "es": "Opposite sides of the Sun (going around it)"
+  },
+  "3f2b31699fe3": {
+   "c1": "活体植物、环形步道、茶室和香草园，可容纳60人。",
+   "c2": "鲜活植物、环形步道、茶室和香草园，可容纳60人",
+   "c3": "种有植物，设环形步道、茶室和香草园，可容纳60人",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "Living plants, a circular path, a tea house and an herb garden, for 60"
+  },
+  "3fa30c655103": {
+   "c1": "无限期",
+   "c2": "无限期",
+   "c3": "无限期",
+   "es": "Indefinitely"
+  },
+  "3fd804863177": {
+   "c1": "**它的样子与工作原理：**",
+   "c2": "**它的样子与工作原理：**",
+   "c3": "**外形与工作原理：**",
+   "cambios": [
+    3
+   ],
+   "es": "**What it looks like and how it works:**"
+  },
+  "4169e2392592": {
+   "c1": "套房",
+   "c2": "套房",
+   "c3": "套房",
+   "es": "Suites"
+  },
+  "42439c9856ad": {
+   "c1": "珠光白陶瓷，缎面质感",
+   "c2": "珠光白陶瓷，缎面质感",
+   "c3": "珠光白陶瓷，缎面质感",
+   "es": "Pearl white ceramic, satin finish"
+  },
+  "42b9cc62031c": {
+   "c1": "最高速度（中点）",
+   "c2": "最高速度（中点）",
+   "c3": "最高速度（中点）",
+   "es": "Top speed (at the midpoint)"
+  },
+  "43531f061887": {
+   "c1": "由于全程99%的时间都在加速飞行中，“下方”指向机尾，地板与飞船长度方向垂直。每层甲板都是船体的一个切片，宽约40 m，面积约280 m²。",
+   "c2": "由于全程99%的时间都在加速飞行中，“下方”指向机尾，地板与飞船长度方向垂直。每层甲板都是船体的一个切片，宽约40 m，面积约280 m²。",
+   "c3": "飞船在99%的航行时间里都保持着加速度，因此“下方”指向机尾，地板与飞船纵轴垂直。每层甲板相当于船体的一个横截面，宽约40 m，面积约280 m²。",
+   "cambios": [
+    3
+   ],
+   "es": "Because 99% of the trip is flown under acceleration, “down” points toward the tail and the floors run perpendicular to the ship's length. Each deck is a slice of the hull ~40 m wide and ~280 m² in area."
+  },
+  "43b4bacfd2e3": {
+   "c1": "材料",
+   "c2": "材料",
+   "c3": "材料",
+   "es": "Material"
+  },
+  "43ef90bf0b30": {
+   "c1": "41间乘员舱和一间休息室。",
+   "c2": "41间船员舱和一间休息室",
+   "c3": "41间船员舱和一间休息室",
+   "cambios": [
+    2
+   ],
+   "es": "41 crew cabins and a lounge"
+  },
+  "449e941639a5": {
+   "c1": "典型的3.5天旅程如同置身完全安静的水疗酒店，只有一次失重体验，以及墙面影像中地球逐渐缩小。",
+   "c2": "典型的3.5天旅程如同置身完全安静的水疗酒店，只有一次失重体验，以及墙面影像中地球逐渐缩小。",
+   "c3": "在一次典型的3.5天航程中，乘客仿佛住在一间寂静无声的水疗酒店里。全程只有一次短暂的失重体验，墙面上的地球影像则逐渐缩小。",
+   "cambios": [
+    3
+   ],
+   "es": "A typical 3.5-day trip feels like a spa hotel in total silence, with a single moment of weightlessness and Earth shrinking on the wall."
+  },
+  "44ef273211db": {
+   "c1": "容纳22层甲板的空间",
+   "c2": "容纳22层甲板的空间",
+   "c3": "可容纳22层甲板",
+   "cambios": [
+    3
+   ],
+   "es": "Room for the 22 decks"
+  },
+  "4524189dc274": {
+   "c1": "乘员",
+   "c2": "船员",
+   "c3": "船员",
+   "cambios": [
+    2
+   ],
+   "es": "Crew"
+  },
+  "456e3d0be039": {
+   "c1": "健身房、瑜伽和舞蹈室以及4间按摩室，可容纳50人；儿童俱乐部可容纳30人。",
+   "c2": "健身房、瑜伽和舞蹈室以及4间按摩室，可容纳50人；儿童俱乐部可容纳30人",
+   "c3": "健身房、瑜伽和舞蹈室以及4间按摩室，可容纳50人；儿童俱乐部可容纳30人",
+   "cambios": [
+    2
+   ],
+   "es": "Gym, yoga and dance studio and 4 massage rooms, for 50; kids' club for 30"
+  },
+  "45c2903ac63f": {
+   "c1": "星空穹顶作为全景窗，可容纳90人的酒吧和休息室，以及6个双人私人观景台。",
+   "c2": "星空穹顶作为全景窗，可容纳90人的酒吧和休息室，以及6个双人私人观景台",
+   "c3": "星空穹顶作为全景窗，可容纳90人的酒吧和休息室，以及6个双人私人观景台",
+   "cambios": [
+    2
+   ],
+   "es": "The Star Dome as a panoramic window, a bar and lounge for 90, and 6 private lookouts for two"
+  },
+  "4648d3394a14": {
+   "c1": "有利窗口",
+   "c2": "有利窗口",
+   "c3": "有利窗口",
+   "es": "Favorable window"
+  },
+  "47295fc0b0f6": {
+   "c1": "**行星际尘埃。** 以875 km/s的速度，一颗1 mg的尘埃撞击能量约为380 kJ，相当于90 g TNT。尖锐的机头和最小的迎风面积能减少遇到的尘埃颗粒数量。真空中，针状外形就是护甲。",
+   "c2": "**行星际尘埃。** 以875 km/s的速度，一颗1 mg的尘埃撞击能量约为380 kJ，相当于90 g TNT。尖锐的机头和最小的迎风面积能减少遇到的尘埃颗粒数量。真空中，针状外形就是护甲。",
+   "c3": "**行星际尘埃。** 一颗质量为1 mg的尘粒以875 km/s的速度撞击飞船时，撞击能量约为380 kJ，相当于90 g TNT爆炸释放的能量。尖细的机头和尽可能小的正面投影面积能减少撞上飞船的尘粒数量。在真空中，针状外形就是护甲。",
+   "cambios": [
+    3
+   ],
+   "es": "**Interplanetary dust.** At 875 km/s, a 1-milligram grain of dust strikes with about 380 kJ, like 90 g of TNT. A sharp nose and a minimal frontal area reduce how many grains you run into. In a vacuum, a needle shape is armor."
+  },
+  "47a3520cfc1a": {
+   "c1": "香槟色",
+   "c2": "香槟色",
+   "c3": "香槟色",
+   "es": "Champagne"
+  },
+  "47a40457c623": {
+   "c1": "甲板周围的水箱＋含硼聚乙烯",
+   "c2": "甲板周围的水箱＋含硼聚乙烯",
+   "c3": "甲板周围的水箱＋含硼聚乙烯",
+   "es": "Water tanks around the decks + borated polyethylene"
+  },
+  "47f2fcfe7f54": {
+   "c1": "**翼梢小翼折叠。**它们同步升起和放平，恰好用时8秒，机构隐藏不露。最后发出一声轻缓、带阻尼的咔嗒声，经过专门调校。",
+   "c2": "**翼梢小翼折叠。** 它们同步升起和放平，恰好用时8秒，机构隐藏不露。最后发出一声轻缓、带阻尼的咔嗒声，经过专门调校。",
+   "c3": "**翼梢小翼的折叠。** 两侧小翼同步升起或放平，整个动作恰好用时8秒，折叠机构隐藏在内部。动作结束时会发出一声轻柔、短促的咔嗒声，声音经过专门调校。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**The winglet fold.** They rise and flatten in exactly 8 seconds, in sync, with the mechanism hidden. At the end comes a soft, damped click, tuned on purpose."
+  },
+  "48dbdb7feee3": {
+   "c1": "**1 g减速巡航**，机尾朝前。",
+   "c2": "**1 g减速巡航**，机尾朝前。",
+   "c3": "**1 g减速巡航**，机尾朝前。",
+   "es": "**Braking cruise at 1 g**, tail first."
+  },
+  "48df730f3087": {
+   "c1": "安全讲解与火星准备",
+   "c2": "安全讲解与火星准备",
+   "c3": "安全讲解与抵达火星前的准备",
+   "cambios": [
+    3
+   ],
+   "es": "Safety session and preparation for Mars"
+  },
+  "48f1420610ae": {
+   "c1": "飞船在前半程以1 g加速，掉头后在后半程以1 g减速。旅程只需几天，而不是目前任务所需的约7个月；乘客全程感受到正常重力：加速度就是人工重力。",
+   "c2": "飞船在前半程以1 g加速，掉头后在后半程以1 g减速。旅程只需几天，而不是目前任务所需的约7个月；乘客全程感受到正常重力：加速度就是人工重力。",
+   "c3": "飞船前半程以1 g加速，翻转后在后半程以1 g减速。目前的火星任务单程约需7个月，按这一设计只需几天。乘客全程都能感受到正常的体重，因为加速度产生了人工重力。",
+   "cambios": [
+    3
+   ],
+   "es": "The ship accelerates at 1 g for the first half of the way, turns around, and brakes at 1 g for the second half. The trip takes days instead of the ~7 months of a current mission, and passengers feel normal weight the whole way: the acceleration is the artificial gravity."
+  },
+  "491d51f89c5e": {
+   "c1": "空客A380：73 m",
+   "c2": "空客A380：73 m",
+   "c3": "空客A380：73 m",
+   "es": "Airbus A380: 73 m"
+  },
+  "497bfbce5b25": {
+   "c1": "#EDE6D8",
+   "c2": "#EDE6D8",
+   "c3": "#EDE6D8",
+   "es": "#EDE6D8"
+  },
+  "4a43444fc0cf": {
+   "c1": "**机翼：** 翼尖厚度逐渐减至30 cm。翼尖装有可折叠翼梢小翼，在大气层内升起25°以增强稳定性，在太空中放平以增加散热面积。",
+   "c2": "**机翼：** 翼尖厚度逐渐减至30 cm。翼尖装有可折叠翼梢小翼，在大气层内升起25°以增强稳定性，在太空中放平以增加散热面积。",
+   "c3": "**机翼：** 机翼向外逐渐变薄，到翼尖处厚度减至30 cm。翼尖装有可折叠的翼梢小翼，在大气层内向上翘起25°以增强稳定性，在太空中放平以增加散热面积。",
+   "cambios": [
+    3
+   ],
+   "es": "**Wings:** they thin down to 30 cm at the tips. The tips have folding winglets that rise 25° in the atmosphere for stability and lie flat in space to add radiator area."
+  },
+  "4b2886b2c90f": {
+   "c1": "数字白板和触摸桌，可共同处理文件。",
+   "c2": "数字白板和触摸桌，可共同处理文件。",
+   "c3": "数字白板和触控桌，供多人协同处理文件。",
+   "cambios": [
+    3
+   ],
+   "es": "A digital whiteboard and a touch table for working on documents together."
+  },
+  "4b97ae720370": {
+   "c1": "1,485 km/s",
+   "c2": "1,485 km/s",
+   "c3": "1485 km/s",
+   "cambios": [
+    3
+   ],
+   "es": "1,485 km/s"
+  },
+  "4ccd2ebf5d4d": {
+   "c1": "可自行密封微小撞击",
+   "c2": "微小撞击造成的破口可自行封闭",
+   "c3": "微小撞击造成的破口可自行封闭",
+   "cambios": [
+    2
+   ],
+   "es": "Seals micro-impacts on its own"
+  },
+  "4cd50c7e08a2": {
+   "c1": "#6B4A33",
+   "c2": "#6B4A33",
+   "c3": "#6B4A33",
+   "es": "#6B4A33"
+  },
+  "4d120d37b9ee": {
+   "c1": "石墨色",
+   "c2": "石墨色",
+   "c3": "石墨色",
+   "es": "Graphite"
+  },
+  "4eaa0f780d1e": {
+   "c1": "**稍后可请求的补充视图：** 正交俯视图、带尺寸的侧视图、仰视图，以及显示22层甲板、中央核心和反应堆的纵剖面图。",
+   "c2": "**稍后可请求的补充视图：** 正交俯视图、带尺寸的侧视图、仰视图，以及显示22层甲板、中央核心和反应堆的纵剖面图。",
+   "c3": "**后续可要求生成的补充视图：** 正投影俯视图、带尺寸标注的侧视图、仰视图，以及显示22层甲板、中央核心区和反应堆的纵剖面图。",
+   "cambios": [
+    3
+   ],
+   "es": "**Additional views to request later:** an orthographic top plan, a side profile with dimensions, a bottom view, and a longitudinal section showing the 22 decks, the central core and the reactors."
+  },
+  "4ef4dc87d5f4": {
+   "c1": "**按空间调校的声学。** 每个房间各有调校：餐厅里只听得见本桌、听不见邻桌；静修室几乎完全抑制回声；礼堂中音乐听感与音乐厅一致。",
+   "c2": "**按空间调校的声学。** 每个房间各有调校：餐厅里只听得见本桌、听不见邻桌；静修室几乎完全抑制回声；礼堂中音乐听感与音乐厅一致。",
+   "c3": "**各空间的声学设计。** 每个房间的声学效果都单独调校。餐厅里能听清同桌的谈话，却听不到邻桌的声音；静修室几乎没有回声；礼堂里听音乐的效果与音乐厅相同。",
+   "cambios": [
+    3
+   ],
+   "es": "**Acoustics by space.** Each room has its own tuning. In the Dining Room you hear your own table but not the next one, the Sanctuary dampens echo almost entirely, and in the Auditorium music sounds as it does in a concert hall."
+  },
+  "506157e96386": {
+   "c1": "**第1天：**在观景台举杯，透过星空穹顶俯瞰整个地球。在餐厅用晚餐，然后在真正的床上度过第一夜，万籁俱寂。",
+   "c2": "**第1天：** 在观景台举杯，透过星空穹顶俯瞰整个地球。在餐厅用晚餐，然后在真正的床上度过第一夜，万籁俱寂。",
+   "c3": "**第1天：** 在观景台举杯，透过星空穹顶俯瞰整个地球。在餐厅用晚餐，然后在真正的床上度过第一夜，万籁俱寂。",
+   "cambios": [
+    2
+   ],
+   "es": "**Day 1:** a toast in the Lookout, watching the whole Earth through the Star Dome. Dinner in the Dining Room and a first night in a real bed, in silence."
+  },
+  "510c06dd13c1": {
+   "c1": "短途飞行本身就是最好的防护：3天而不是7个月，把辐射剂量降到极小的一部分。",
+   "c2": "短途飞行本身就是最好的防护：3天而不是7个月，把辐射剂量降到极小的一部分。",
+   "c3": "缩短航行时间是最好的防护措施。将航行时间从7个月缩短到3天，所受的辐射剂量就只有原来的极小一部分。",
+   "cambios": [
+    3
+   ],
+   "es": "The short trip is the best protection: 3 days instead of 7 months cuts the dose to a tiny fraction."
+  },
+  "5145f02aacbc": {
+   "c1": "三层ALON（透明铝），带一层金膜",
+   "c2": "三层ALON（透明铝），带一层金膜",
+   "c3": "3层ALON（透明铝），覆有金膜",
+   "cambios": [
+    3
+   ],
+   "es": "Three-layer ALON (transparent aluminum), with a gold film"
+  },
+  "51ab9eebf583": {
+   "c1": "原因",
+   "c2": "原因",
+   "c3": "原因",
+   "es": "Why"
+  },
+  "5449bebb0f58": {
+   "c1": "面积",
+   "c2": "面积",
+   "c3": "面积",
+   "es": "Area"
+  },
+  "546df2a14f96": {
+   "c1": "客舱",
+   "c2": "客舱",
+   "c3": "客舱",
+   "es": "Cabins"
+  },
+  "54941eb48218": {
+   "c1": "300人舱内布局",
+   "c2": "300人舱内布局",
+   "c3": "300人舱内布局",
+   "es": "Interior layout for 300 people"
+  },
+  "54cfa8d3fbfc": {
+   "c1": "为长度的一半：后掠翼式比例",
+   "c2": "为长度的一半：后掠翼式比例",
+   "c3": "翼展为全长的一半，符合后掠翼的比例",
+   "cambios": [
+    3
+   ],
+   "es": "Half the length: a swept-wing proportion"
+  },
+  "556ba97aada6": {
+   "c1": "一块显示驾驶舱数据的屏幕：位置、能源、水和食物储备以及飞船健康状况。",
+   "c2": "一块显示驾驶舱数据的屏幕：位置、能源、水和食物储备以及飞船健康状况。",
+   "c3": "显示面板接收来自驾驶舱的数据，包括飞船位置、能源状况、水和食物储备以及飞船运行状况。",
+   "cambios": [
+    3
+   ],
+   "es": "A panel with data from the bridge: position, energy, water and food reserves, and the ship's health."
+  },
+  "56511ac4e805": {
+   "c1": "12个逃生舱，每个30个座位（共360个位置），各自配备隔热罩和7天的生命保障系统。",
+   "c2": "12个逃生舱，每个30个座位（共360个位置），各自配备隔热罩和7天的生命保障系统。",
+   "c3": "12个逃生舱，每舱30座（共360座）。每个逃生舱都配有独立的热防护罩和可维持7天的生命保障系统。",
+   "cambios": [
+    3
+   ],
+   "es": "12 escape pods with 30 seats each (360 places), each with its own heat shield and 7 days of life support."
+  },
+  "56b761631006": {
+   "c1": "#C9A24A",
+   "c2": "#C9A24A",
+   "c3": "#C9A24A",
+   "es": "#C9A24A"
+  },
+  "57173ebfd3f2": {
+   "c1": "~4亿km",
+   "c2": "约4亿km",
+   "c3": "约4亿km",
+   "cambios": [
+    2
+   ],
+   "es": "~400 million km"
+  },
+  "57f5702a6faa": {
+   "c1": "外观细节",
+   "c2": "外观细节",
+   "c3": "外观细节",
+   "es": "Exterior details"
+  },
+  "580d6c0692c6": {
+   "c1": "**翻转机动：** 唯一让全船聚在一起的活动，发生在航程中点。",
+   "c2": "**翻转机动：** 唯一让全船聚在一起的活动，发生在航程中点。",
+   "c3": "**翻转机动：** 在航程中点进行，是唯一一项全船人员共同参与的活动。",
+   "cambios": [
+    3
+   ],
+   "es": "**The Flip:** the only event that brings the whole ship together, at the midpoint."
+  },
+  "58e47e847698": {
+   "c1": "起飞与着陆，就座",
+   "c2": "起飞与着陆（就座）",
+   "c3": "起飞与着陆（就座）",
+   "cambios": [
+    2
+   ],
+   "es": "Takeoff and landing, seated"
+  },
+  "59efafbebd3d": {
+   "c1": "3.5天",
+   "c2": "3.5天",
+   "c3": "3.5天",
+   "es": "3.5 days"
+  },
+  "59fa931873da": {
+   "c1": "**船上实时通信：** 决策室、任何客舱、驾驶舱和乘员之间可进行即时视频通话。",
+   "c2": "**船上实时通信：** 决策室、任何客舱、驾驶舱和船员之间可进行即时视频通话。",
+   "c3": "**船上实时通信：** 决策室、任何客舱、驾驶舱和船员之间可进行即时视频通话。",
+   "cambios": [
+    2
+   ],
+   "es": "**Live on board:** instant video calls between the Room, any cabin, the bridge and the crew."
+  },
+  "5a22dfea1512": {
+   "c1": "**点火。**推进系统的光从槽中央诞生，3秒内向两端扩散。舱内响起一个柔和的A音和弦（A代表Aurelia）。",
+   "c2": "**点火。** 推进器的光从槽口中央亮起，3秒内延伸至两端。舱内响起一个柔和的A和弦（A即Aurelia的首字母）。",
+   "c3": "**点火。** 推进器的光从推进槽中央亮起，用3秒延伸至两端。舱内响起一个柔和的A和弦（A是Aurelia的首字母）。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**The ignition.** The drive's light is born at the center of the slot and runs out to the ends in 3 seconds. Inside, a single soft chord sounds in A (A for Aurelia)."
+  },
+  "5aa652e218d9": {
+   "c1": "前缘后掠角",
+   "c2": "前缘后掠角",
+   "c3": "前缘后掠角",
+   "es": "Leading-edge sweep"
+  },
+  "5af192c01122": {
+   "c1": "#F2F0EA",
+   "c2": "#F2F0EA",
+   "c3": "#F2F0EA",
+   "es": "#F2F0EA"
+  },
+  "5af4c41ed2df": {
+   "c1": "机腹、机头和前缘",
+   "c2": "机腹、机头和前缘",
+   "c3": "机腹、机头和前缘",
+   "es": "Belly, nose and leading edges"
+  },
+  "5b51a4fb337d": {
+   "c1": "**浴室：** 双人雨淋花洒、双人浸泡浴缸、蒸汽房和双玄武岩洗手盆。",
+   "c2": "**浴室：** 双人雨淋花洒、双人浸泡浴缸、蒸汽房和两个玄武岩洗手盆。",
+   "c3": "**浴室：** 双人雨淋式淋浴设施、双人深泡浴缸、蒸汽房和2个玄武岩洗手盆。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**Bathroom:** a double rain shower, a soaking tub for two, a steam cabin and double basalt sinks."
+  },
+  "5db92e6ce6fb": {
+   "c1": "**双重重力技巧。** 在大气层中（出发约40分钟，到达约40分钟），“下方”是机腹，地板变成了墙壁。因此每间客舱都配有**摇篮式座椅**，可自行旋转90°，就像摩天轮的吊厢一样。在这些阶段，所有人都保持坐姿，公共区域关闭，温水浴区的水会排入其水箱。",
+   "c2": "**应对双重重力的窍门。** 在大气层中（出发约40分钟，到达约40分钟），“下方”是机腹，地板变成了墙壁。因此每间客舱都配有**摇篮式座椅**，可自行旋转90°，就像摩天轮的吊厢一样。在这些阶段，所有人都保持坐姿，公共区域关闭，温水浴区的水会排入其水箱。",
+   "c3": "**如何适应两种重力方向。** 在大气层内飞行时（出发和抵达时各约40分钟），“下方”指向机腹，地板变成了墙壁。因此，每间客舱都配有**摇篮式座椅**，能像摩天轮的吊厢一样自行旋转90°。在这两个阶段，所有人都保持就座，公共区域关闭，温水浴区的水排回水箱。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**The double-gravity trick.** In the atmosphere (about 40 minutes on departure and 40 on arrival), “down” is the belly and the floors become walls. That is why every cabin has **cradle seats** that rotate 90° on their own, like the gondola of a Ferris wheel. During those phases everyone stays seated, the common areas close, and the water in the Thermal Baths drains down to its tanks."
+  },
+  "5dee23a0b500": {
+   "c1": "主结构（翼肋和翼梁）",
+   "c2": "主结构（翼肋和翼梁）",
+   "c3": "主结构（翼肋和翼梁）",
+   "es": "Primary structure (ribs and spars)"
+  },
+  "5ed7ede9cf95": {
+   "c1": "参考",
+   "c2": "参考",
+   "c3": "参考",
+   "es": "Reference"
+  },
+  "5f0641c3f26f": {
+   "c1": "每件物品都有各自的凹槽、磁吸或壁龛。当地板转向，或处于失重状态时，没有东西会掉落或乱飞。",
+   "c2": "每件物品都有各自的凹槽、磁吸或壁龛。当地板转向，或处于失重状态时，没有东西会掉落或乱飞。",
+   "c3": "每件物品都有专用的凹槽、磁铁或壁龛。无论是地板转动时，还是在失重状态下，物品都不会掉落或四处乱飞。",
+   "cambios": [
+    3
+   ],
+   "es": "Every object has its own recess, magnet or niche. When the floor turns, or in weightlessness, nothing falls and nothing flies."
+  },
+  "5faf03623dbf": {
+   "c1": "**AI代表：** 出发前，地球上的每个团队都会留下一个按其准则训练的AI代理，可在决策室即时回答问题。真人在下一轮中确认或纠正。",
+   "c2": "**AI代表：** 出发前，地球上的每个团队都会留下一个按其准则训练的AI代理，可在决策室即时回答问题。真人在下一轮中确认或纠正。",
+   "c3": "**AI代表：** 出发前，地球上的每个团队都会提供一个按各自决策准则训练的AI智能体，在决策室内即时回答问题。下一轮再由本人确认或纠正。",
+   "cambios": [
+    3
+   ],
+   "es": "**AI delegates:** before the trip, each team on Earth leaves behind an AI agent trained on its criteria, which answers instantly in the Room. The real person confirms or corrects in the next round."
+  },
+  "5fbdbf9716ef": {
+   "c1": "与地球进行激光通信。信息根据距离不同，需要3到22分钟到达。",
+   "c2": "与地球进行激光通信。信息根据距离不同，需要3到22分钟到达。",
+   "c3": "飞船通过激光与地球通信。根据距离远近，消息传递需要3至22分钟。",
+   "cambios": [
+    3
+   ],
+   "es": "Laser communication with Earth. A message takes 3 to 22 minutes to arrive, depending on the distance."
+  },
+  "5fee2dfd3495": {
+   "c1": "外形与尺寸",
+   "c2": "外形与尺寸",
+   "c3": "外形与尺寸",
+   "es": "Shape and dimensions"
+  },
+  "60015bc96f3f": {
+   "c1": "甲板",
+   "c2": "甲板",
+   "c3": "甲板",
+   "es": "Deck"
+  },
+  "6116a3313e53": {
+   "c1": "**玄武岩钥匙。** 每位乘客会收到一块抛光玄武岩，鹅卵石大小，刻有自己的舱房号。它可打开舱门并启用各项服务；行程结束时，乘客可带回家作纪念。",
+   "c2": "**玄武岩钥匙。** 每位乘客会收到一块抛光玄武岩，鹅卵石大小，刻有自己的舱房号。它可打开舱门并启用各项服务；行程结束时，乘客可带回家作纪念。",
+   "c3": "**玄武岩钥匙。** 每位乘客都会收到一块鹅卵石大小的抛光玄武岩，上面刻有乘客的客舱号。乘客可用它打开自己的客舱门并启用各项服务，行程结束时还可带回家作纪念。",
+   "cambios": [
+    3
+   ],
+   "es": "**The basalt key.** Every passenger receives a polished basalt stone, the size of a pebble, engraved with their cabin number. It opens their door and their services, and at the end of the trip they take it home as a keepsake."
+  },
+  "6152548cf8bc": {
+   "c1": "#CFF6FF",
+   "c2": "#CFF6FF",
+   "c3": "#CFF6FF",
+   "es": "#CFF6FF"
+  },
+  "621f4e89e174": {
+   "c1": "连续尖拱曲线",
+   "c2": "连续尖拱曲线",
+   "c3": "连续尖拱曲线",
+   "es": "A continuous ogival curve"
+  },
+  "6236eb03ae84": {
+   "c1": "中央核心区贯穿每一层甲板，配有三部电梯、一座楼梯和太阳风暴避难所。前部是驾驶舱和前护盾；后部是两台反应堆和IMA发射器；翼根处有约100 t的火星货物、食物储备和逃生舱。",
+   "c2": "中央核心区贯穿每一层甲板，配有三部电梯、一座楼梯和太阳风暴避难所。前部是驾驶舱和前部防护罩；后部是两台反应堆和IMA发射器；翼根处有约100 t运往火星的货物、食物储备和逃生舱。",
+   "c3": "核心区贯穿所有甲板，设有3部电梯、1座楼梯和太阳风暴避难所。飞船前部是驾驶舱和前端防护罩，后部是2台反应堆和IMA发射器。翼根处存放着约100 t运往火星的货物、储备食物和逃生舱。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "The central core runs through every deck with three elevators, a staircase and the solar-storm shelter. Forward are the bridge and the front shield; aft, the two reactors and the IMA emitters; in the wing roots, ~100 t of cargo for Mars, the food reserve and the escape pods."
+  },
+  "62a9cbacc7a7": {
+   "c1": "#2B2D31",
+   "c2": "#2B2D31",
+   "c3": "#2B2D31",
+   "es": "#2B2D31"
+  },
+  "632d39ad63a8": {
+   "c1": "内容",
+   "c2": "内容",
+   "c3": "内容",
+   "es": "What it is"
+  },
+  "6366be6290fa": {
+   "c1": "12 m，位于长度的60%处",
+   "c2": "12 m，位于长度的60%处",
+   "c3": "12 m，位于全长的60%处",
+   "cambios": [
+    3
+   ],
+   "es": "12 m, at 60% of the length"
+  },
+  "63fca7c7e44b": {
+   "c1": "**AURELIA 的气味。** 飞船自有雪松、佛手柑和白茶的香气，极淡，弥散在公共区域。温水浴区有桉树气味；客舱没有气味，除非乘客另有选择。",
+   "c2": "**AURELIA的气味。** 飞船有专属的雪松、佛手柑和白茶香气，极淡，弥散在公共区域。温水浴区带有桉叶香气；客舱没有气味，除非乘客另有选择。",
+   "c3": "**Aurelia的香气。** 飞船特有的香气由雪松、佛手柑和白茶调和而成，极淡，弥散在公共区域。温水浴区带有桉叶香气。除非乘客另有选择，客舱内没有任何气味。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**The scent of Aurelia.** The ship has its own fragrance of cedar, bergamot and white tea, very faint, diffused through the common areas. The Thermal Baths smell of eucalyptus, and the cabins smell of nothing unless the passenger chooses otherwise."
+  },
+  "65c80f3f3c02": {
+   "c1": "**无缝隙的后缘。**升降副翼没有铰链或缝隙：它们是可弯曲的柔性蒙皮（工程师称之为“变形机翼”，NASA已在测试中飞行过）。即使机翼运动时，看起来也像一整块。",
+   "c2": "**无缝隙的后缘。** 升降副翼没有铰链或缝隙：它们是可弯曲的柔性蒙皮（工程师称之为“变形机翼”，NASA已在飞行试验中验证过）。即使机翼运动时，看起来也像一整块。",
+   "c3": "**无缝后缘。** 升降副翼没有铰链，也没有缝隙，而是由可弯曲的柔性蒙皮构成（工程师称之为“变形机翼”，NASA已对其进行过飞行试验）。即使升降副翼偏转，机翼看起来仍是一个整体。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**A trailing edge without gaps.** The elevons have no hinges or slots: they are flexible skin that bends (engineers call it a “morphing wing,” and NASA has already flown it in tests). The wing looks like a single piece even while it is moving."
+  },
+  "65d2165acdc0": {
+   "c1": "2.1天",
+   "c2": "2.1天",
+   "c3": "2.1天",
+   "es": "2.1 days"
+  },
+  "679977f3da08": {
+   "c1": "**自我照护：** 温水浴区、健身房、按摩和静修室，飞船时间6:00至24:00开放。",
+   "c2": "**自我照护：** 温水浴区、健身房、按摩和静修室，飞船时间6:00至24:00开放。",
+   "c3": "**自我照护：** 温水浴区、健身房、按摩室和静修室的开放时间为飞船时间6:00至24:00。",
+   "cambios": [
+    3
+   ],
+   "es": "**Self-care:** the Thermal Baths, gym, massage and Sanctuary, open from 6:00 to 24:00 ship time."
+  },
+  "67b715d8d827": {
+   "c1": "数量",
+   "c2": "数量",
+   "c3": "数量",
+   "es": "Number"
+  },
+  "67f32eac3903": {
+   "c1": "空间",
+   "c2": "空间",
+   "c3": "空间",
+   "es": "Space"
+  },
+  "681d2f70775b": {
+   "c1": "**也为儿童设计。** 每个公共区域除了成人高度的扶手和电灯开关外，还设有适合儿童高度的扶手和开关。",
+   "c2": "**也为儿童设计。** 每个公共区域除了成人高度的扶手和电灯开关外，还设有适合儿童高度的扶手和开关。",
+   "c3": "**也为儿童设计。** 每个公共区域除了供成人使用的扶手和照明开关，还在适合儿童的高度另设了一套。",
+   "cambios": [
+    3
+   ],
+   "es": "**Designed for children, too.** There are handrails and light switches at their height in every common area, in addition to the adult ones."
+  },
+  "6921972add5c": {
+   "c1": "最短航行（41小时）约剩19小时自由时间；最长（113小时）约剩60小时。",
+   "c2": "最短航行（41小时）约剩19小时自由时间；最长（113小时）约剩60小时。",
+   "c3": "最短航行（41小时）约剩19小时自由时间；最长（113小时）约剩60小时。",
+   "es": "On the shortest trip (41 hours) about 19 free hours remain; on the longest (113 hours), about 60."
+  },
+  "6929f7524e95": {
+   "c1": "**机腹：** 平坦且略凹，乘波体式（进入大气层时，飞船“骑”在自身激波上）。全部采用黑色陶瓷。",
+   "c2": "**机腹：** 平坦且略凹，乘波体式（进入大气层时，飞船“骑”在自身激波上）。全部采用黑色陶瓷。",
+   "c3": "**机腹：** 整体平坦，略向内凹，采用乘波体设计（进入大气层时，飞船“骑”在自身产生的激波上）。机腹全部采用黑色陶瓷。",
+   "cambios": [
+    3
+   ],
+   "es": "**Belly:** flat and slightly concave, waverider-style (the ship “surfs” its own shock wave when it enters an atmosphere). All in black ceramic."
+  },
+  "6999860edfe6": {
+   "c1": "所有房间都配有摇篮式座椅、OLED虚拟窗户（可显示外部摄像头的实时画面）、55 dB隔音以及独立的灯光和温度控制。30间双人客舱可成对连通，适合家庭使用。",
+   "c2": "所有客舱都配有摇篮式座椅、OLED虚拟窗户（可显示外部摄像头的实时画面）、55 dB隔音以及独立的灯光和温度控制。30间双人客舱可成对连通，适合家庭使用。",
+   "c3": "所有客舱都配有摇篮式座椅和OLED虚拟舷窗，可实时显示舱外摄像头拍摄的画面。客舱隔声量为55 dB，灯光和温度可独立调节。30间双人客舱可两两连通，供家庭使用。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "All of them have cradle seats, an OLED virtual window with live views from the exterior cameras, 55 dB sound insulation, and their own light and temperature controls. Thirty double cabins connect in pairs for families."
+  },
+  "69be4cf2fdd1": {
+   "c1": "胡桃木色（竹色调）",
+   "c2": "胡桃木色（竹色调）",
+   "c3": "胡桃木色（竹色调）",
+   "es": "Walnut (bamboo tone)"
+  },
+  "6a78be78aa49": {
+   "c1": "**鲨鱼皮。**上表面带有与气流方向一致的0.1 mm微沟槽，可减少大气层中的摩擦。远看不易察觉；在掠射光下会出现细腻的缎面光泽，这是飞船的标志性特征。",
+   "c2": "**鲨鱼皮。** 上表面带有与气流方向一致的0.1 mm微沟槽，可减少大气层中的摩擦。远看不易察觉；在掠射光下会出现细腻的缎面光泽，这是飞船的标志性特征。",
+   "c3": "**鲨鱼皮。** 上表面带有与气流方向一致的0.1 mm微沟槽，可减少大气层中的摩擦。远看不易察觉；在掠射光下会出现细腻的缎面光泽，这是飞船的标志性特征。",
+   "cambios": [
+    2
+   ],
+   "es": "**Sharkskin.** The upper surface carries 0.1 mm micro-grooves aligned with the airflow, which reduce friction in the atmosphere. From a distance they go unnoticed; in grazing light a fine satin sheen appears that is the ship's signature."
+  },
+  "6b443a530cb5": {
+   "c1": "**火星坡道：**在最后12小时，重量感逐渐降至38%。行走变得轻快。",
+   "c2": "**火星坡道：** 在最后12小时，重量感逐渐降至38%。行走变得轻快。",
+   "c3": "**火星坡道：** 最后12小时内，体重逐渐降至原来的38%，脚步也变得轻盈。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**Mars ramp:** over the last 12 hours, weight gradually drops to 38%. Walking becomes light."
+  },
+  "6c6e7c831156": {
+   "c1": "行政甲板",
+   "c2": "行政甲板",
+   "c3": "行政甲板",
+   "es": "Executive Deck"
+  },
+  "6c91e96f8115": {
+   "c1": "**没有可见灯泡的照明。**所有照明均为间接照明：乘客永远不会看到光源，只会看到被照亮的表面。紧急情况下，地面光带由极光色切换为白色，标示通往最近逃生舱的路线。",
+   "c2": "**没有可见灯泡的照明。** 所有照明均为间接照明：乘客永远看不到光源，只看到被照亮的表面。紧急情况下，地面光带由极光色切换为白色，标示通往最近逃生舱的路线。",
+   "c3": "**见光不见灯。** 全部采用间接照明：乘客看不到光源，只能看到被照亮的表面。紧急情况下，地板上的光带由极光色切换为白色，标示通往最近逃生舱的路线。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**Light without visible bulbs.** All lighting is indirect: no passenger ever sees a light source, only lit surfaces. In an emergency, the floor lines switch from aurora to white and mark the way to the nearest escape pod."
+  },
+  "6cdee25df5ff": {
+   "c1": "第 {n} 页，共 {total} 页",
+   "c2": "第{n}页，共{total}页",
+   "c3": "第{n}页，共{total}页",
+   "cambios": [
+    2
+   ],
+   "es": "Page {n} of {total}"
+  },
+  "6cf363a28baf": {
+   "c1": "**温水浴区（第16层）。** 可同时容纳60人的浴室：",
+   "c2": "**温水浴区（第16层）。** 可同时容纳60人的浴场：",
+   "c3": "**温水浴区（第16层甲板）。** 浴区可同时容纳60人，设有：",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**The Thermal Baths (deck 16).** A bathhouse for 60 people at a time:"
+  },
+  "6db24d99ff80": {
+   "c1": "**飞行包浆。**每次进入大气层，热量都会使前缘边缘染上古铜色虹彩，就像钛受热变色一样。这种效果经过计算，使飞船优雅地老化。",
+   "c2": "**飞行包浆。** 每次进入大气层，热量都会使前缘的边沿染上古铜色虹彩，就像钛受热变色一样。这一效果经过计算，让飞船随时间老化得更美。",
+   "c3": "**飞行留下的包浆。** 每次进入大气层时，机翼前缘都会因受热而泛出古铜色的虹彩，就像钛受热变色一样。设计时对这一效果做过计算，目的是让飞船越用越美。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**Flight patina.** With every atmospheric entry, the heat tints the edges of the leading edges with a bronze iridescence, the way titanium changes color when heated. It is calculated so that the ship ages beautifully."
+  },
+  "6df2c1e79304": {
+   "c1": "**起落架：** 供地球跑道使用的可收放前三点式起落架，另有四条伸缩支腿，用于在没有跑道的火星上垂直着陆。",
+   "c2": "**起落架：** 供地球跑道使用的可收放前三点式起落架，另有四条伸缩支腿，用于在没有跑道的火星上垂直着陆。",
+   "c3": "**起落架：** 可收放的前三点式起落架用于在地球跑道上起降，另有4条伸缩支腿，用于在没有跑道的火星上垂直着陆。",
+   "cambios": [
+    3
+   ],
+   "es": "**Landing gear:** retractable tricycle gear for runways on Earth, plus four telescoping legs for vertical landing on Mars, where there are no runways."
+  },
+  "6dfd69c46851": {
+   "c1": "复合材料表面的自修复聚合物",
+   "c2": "复合材料表面的自修复聚合物",
+   "c3": "复合材料表面的自修复聚合物",
+   "es": "Self-healing polymer over the composite"
+  },
+  "6e74d9258332": {
+   "c1": "**逐渐缩小的鳞片。**黑色机腹瓦片为六边形，从机尾的30 cm缩小到机头的5 cm，那里受热最严重。功能造就了渐变，如同爬行动物的鳞片。",
+   "c2": "**逐渐缩小的鳞片。** 机腹的黑色防热瓦呈六边形，从机尾的30 cm逐渐缩小到机头的5 cm，机头处受热最严重。功能形成了渐变，如同爬行动物的鳞片。",
+   "c3": "**逐渐缩小的鳞片。** 机腹的黑色防热瓦呈六边形，尺寸从机尾的30 cm逐渐缩小到机头的5 cm。机头受热最强。这种由防热需求决定的渐变，如同爬行动物身上的鳞片。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**Scales that get smaller.** The black belly tiles are hexagonal and shrink from 30 cm at the tail to 5 cm at the nose, where the heat is greatest. Function draws a gradient, like the scales of a reptile."
+  },
+  "6e8736383c90": {
+   "c1": "连通至",
+   "c2": "连通至",
+   "c3": "连通区域",
+   "cambios": [
+    3
+   ],
+   "es": "Connects to"
+  },
+  "7098b7b8d8d2": {
+   "c1": "强度高于钢，重量却轻得多",
+   "c2": "强度高于钢，重量却轻得多",
+   "c3": "强度高于钢，重量却轻得多",
+   "es": "Stronger than steel at a fraction of the weight"
+  },
+  "717f061a0254": {
+   "c1": "舱内像一座侧卧在飞翼内的22层建筑，拥有约6,100 m²可居住空间：人均接近18 m²。每位乘客都在带独立浴室的私人客舱就寝，公共区域共有692个位置，人均2.3个，因此没有人需要排队。",
+   "c2": "舱内像一座侧卧在飞翼内的22层建筑，拥有约6,100 m²可居住空间：人均接近18 m²。每位乘客都在带独立浴室的私人客舱就寝，公共区域共有692个位置，人均2.3个，因此没有人需要排队。",
+   "c3": "舱内就像一栋横卧在机翼内的22层大楼，可居住面积约6100 m²，人均接近18 m²。每位乘客都在带独立卫浴的私人客舱内就寝。公共区域共有692个位置，平均每位乘客有2.3个，因此无需排队。",
+   "cambios": [
+    3
+   ],
+   "es": "The interior is a 22-story building lying on its side inside the wing, with about 6,100 m² of habitable space: close to 18 m² per person. Every passenger sleeps in a private cabin with its own bathroom, and the common areas add up to 692 places, 2.3 per passenger, so no one waits in line."
+  },
+  "71f23b1ea555": {
+   "c1": "**浪漫。** 飞船为情侣提供视野、隐私和时间：",
+   "c2": "**浪漫。** 飞船为情侣提供视野、隐私和时间：",
+   "c3": "**浪漫。** 飞船让情侣有时间和私人空间共同欣赏窗外的景色：",
+   "cambios": [
+    3
+   ],
+   "es": "**Romance.** The ship gives couples a view, privacy and time:"
+  },
+  "735270ef2bc3": {
+   "c1": "**物品与仪式：**",
+   "c2": "**物品与仪式：**",
+   "c3": "**物品与仪式：**",
+   "es": "**Objects and rituals:**"
+  },
+  "737e89a326c0": {
+   "c1": "18间20 m²的套房，配有双人浴缸。",
+   "c2": "18间20 m²的套房，配有双人浴缸",
+   "c3": "18间20 m²的套房，配有双人浴缸",
+   "cambios": [
+    2
+   ],
+   "es": "18 suites of 20 m² with a tub for two"
+  },
+  "738596f6c38a": {
+   "c1": "反射阳光，并以红外线散出反应堆热量",
+   "c2": "反射阳光，并以红外线散出反应堆热量",
+   "c3": "反射阳光，以红外辐射的形式散发反应堆的热量",
+   "cambios": [
+    3
+   ],
+   "es": "Bounce sunlight away and emit the reactor's heat in the infrared"
+  },
+  "73f00b953b66": {
+   "c1": "AURELIA-300——地球—火星行星际飞行器",
+   "c2": "AURELIA-300——地球—火星行星际飞行器",
+   "c3": "AURELIA-300——地球—火星行星际飞行器",
+   "es": "AURELIA-300 — The Earth–Mars Interplanetary Aircraft"
+  },
+  "744f0d4f9ba0": {
+   "c1": "1.7天",
+   "c2": "1.7天",
+   "c3": "1.7天",
+   "es": "1.7 days"
+  },
+  "757ffd34c986": {
+   "c1": "**农场（第19层和第20层）。** 拥有约560 m²的地面空间，6层种植架，LED光照下约3,000 m²的种植面积：",
+   "c2": "**农场（第19层和第20层）。** 地面面积约560 m²，设6层种植架，LED光照下的种植面积约3,000 m²：",
+   "c3": "**农场（第19层和第20层甲板）。** 占地约560 m²，设有6层种植架，采用LED照明，种植面积约3000 m²：",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**The farm (decks 19 and 20).** It has ~560 m² of floor space with 6-tier racks, about 3,000 m² of growing area under LED light:"
+  },
+  "758e2b374656": {
+   "c1": "原西班牙语文件的英文翻译。",
+   "c2": "原西班牙语文件的英文翻译。",
+   "c3": "西班牙语原文的英译本。",
+   "cambios": [
+    3
+   ],
+   "es": "English translation of the original Spanish document."
+  },
+  "76147e6de21b": {
+   "c1": "**两端都有大气层。** 地球大气稠密，火星大气稀薄（约为地球的1%）。升力体可以从跑道起飞、滑翔，并利用空气减速而不消耗能量。",
+   "c2": "**两端都有大气层。** 地球大气稠密，火星大气稀薄（约为地球的1%）。升力体可以从跑道起飞、滑翔，并利用空气减速而不消耗能量。",
+   "c3": "**两端都有大气层。** 地球大气稠密，火星大气稀薄（约为地球的1%）。升力体可以从跑道起飞、滑翔，并利用空气减速而不消耗能量。",
+   "es": "**Atmosphere at both ends.** Earth has a dense atmosphere and Mars a thin one (about 1% of Earth's). A lifting body can take off from a runway, glide, and use the air to brake without spending energy."
+  },
+  "762d37320be3": {
+   "c1": "测量项目",
+   "c2": "测量项目",
+   "c3": "测量项目",
+   "es": "Measurement"
+  },
+  "76bbf3368bcc": {
+   "c1": "在翻转机动前20分钟以及每个大气阶段前，水排入水箱。",
+   "c2": "在翻转机动前20分钟以及每个大气阶段前，水排入水箱。",
+   "c3": "翻转机动和每次大气层内飞行开始前20分钟，浴区的水都会排回水箱。",
+   "cambios": [
+    3
+   ],
+   "es": "The water drains down to its tanks 20 minutes before The Flip and before each atmospheric phase."
+  },
+  "774514121588": {
+   "c1": "**进入火星并着陆**：依靠推进器垂直下降，仅利用火星大气作为辅助制动。",
+   "c2": "**进入火星并着陆**：依靠推进器垂直下降，仅利用火星大气作为辅助制动。",
+   "c3": "**进入火星大气层并着陆**：飞船依靠推进器垂直下降，火星大气仅起辅助制动作用。",
+   "cambios": [
+    3
+   ],
+   "es": "**Mars entry and landing**: a vertical descent on the drive, using the Martian air only as an auxiliary brake."
+  },
+  "77a0b4552637": {
+   "c1": "**自由时间如何度过：**",
+   "c2": "**自由时间如何度过：**",
+   "c3": "**自由时间如何度过：**",
+   "es": "**What fills the free hours:**"
+  },
+  "7816004e3169": {
+   "c1": "**水晶翼尖。**每个机翼末端都有一个40 cm的透明铝水滴形端头，极光线在此终止。内部是航行灯：左侧红色，右侧绿色，看不到灯泡。",
+   "c2": "**水晶翼尖。** 每侧机翼末端都有一个40 cm的透明铝水滴形端头，极光线在此终止。内部装有航行灯：左红右绿，看不到灯泡。",
+   "c3": "**水晶翼尖。** 每侧机翼末端都有一个40 cm的水滴形端头，由透明铝制成，极光线在此终止。内部装有航行灯：左红右绿，看不到灯泡。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**The crystal tips.** Each wing ends in a 40 cm teardrop of transparent aluminum where the aurora line ends. Inside are the navigation lights: red on the left and green on the right, with no visible bulb."
+  },
+  "7842a7dbd8fa": {
+   "c1": "**菜单：** 一日三餐加咖啡厅，轮换供应墨西哥、地中海和日本料理。登船时登记过敏和饮食需求：素食、纯素、犹太洁食、清真或无麸质。",
+   "c2": "**菜单：** 一日三餐加咖啡厅，轮换供应墨西哥、地中海和日本料理。登船时登记过敏和饮食需求：素食、纯素、犹太洁食、清真或无麸质。",
+   "c3": "**菜单：** 每天供应3餐，另有咖啡厅。墨西哥菜、地中海菜和日本料理轮换供应。登船时登记食物过敏情况和特殊饮食需求，包括素食、纯素食、犹太洁食、清真饮食和无麸质饮食。",
+   "cambios": [
+    3
+   ],
+   "es": "**Menu:** three meals plus the Café, with rotating Mexican, Mediterranean and Japanese cuisine. Allergies and diets are recorded at boarding: vegetarian, vegan, kosher, halal or gluten-free."
+  },
+  "79106f14ebf7": {
+   "c1": "用餐（10顿）",
+   "c2": "用餐（10顿）",
+   "c3": "用餐（10顿）",
+   "es": "Meals (10 services)"
+  },
+  "7a2e00c261bb": {
+   "c1": "**灯光：** 整个前缘有一条连续的极光绿光线，翼尖有航行灯，推进槽则是飞船尾部的发光“签名”。",
+   "c2": "**灯光：** 整个前缘有一条连续的极光绿光线，翼尖有航行灯，推进槽则是飞船尾部的发光“签名”。",
+   "c3": "**灯光：** 一条极光绿色的灯带沿整个前缘连续延伸，翼尖装有航行灯，机尾的推进器槽则是飞船的发光“标志”。",
+   "cambios": [
+    3
+   ],
+   "es": "**Lights:** a continuous aurora-green line along the entire leading edge, navigation lights at the tips, and the drive slot as the ship's luminous “signature” at the rear."
+  },
+  "7a36e6775ac4": {
+   "c1": "**辐射防护：**",
+   "c2": "**辐射防护：**",
+   "c3": "**辐射防护：**",
+   "es": "**Radiation:**"
+  },
+  "7a6a220f91cf": {
+   "c1": "原西班牙语文档（2026年12月6日）的英文译本：概念、任务剖面、推进系统、外形、材料、颜色、舱内布局、系统与乘客体验，对象为一艘概念性的地球—火星飞船。",
+   "c2": "西班牙语原始文档（2026年12月6日）的中文版，译自其英文译本：一艘地球—火星概念飞船的设计构想、任务剖面、推进系统、外形、材料、配色、舱内布局、系统与乘客体验。",
+   "c3": "西班牙语原始文档（2026年12月6日）的中文版，译自其英文译本：一艘地球—火星概念飞船的设计构想、任务剖面、推进系统、外形、材料、配色、舱内布局、系统与乘客体验。",
+   "cambios": [
+    2
+   ],
+   "es": "English translation of the original Spanish document (6 December 2026): concept, mission profile, propulsion, shape, materials, colors, interior, systems and passenger experience of a conceptual Earth–Mars spacecraft."
+  },
+  "7aa77e7463d5": {
+   "c1": "飞船可在太空中独立生存两年以上：循环利用空气和水，生产部分食物，并携带12个月储备。每个关键系统都有备份。理念是：即使某处故障，乘客也毫无察觉。",
+   "c2": "飞船可在太空中独立生存两年以上：循环利用空气和水，生产部分食物，并携带12个月储备。每个关键系统都有备份。理念是：即使某处故障，乘客也毫无察觉。",
+   "c3": "飞船的设计目标是在太空中自给自足超过2年。空气和水循环利用，部分食物在船上生产，另有可供12个月的食物储备。每个关键系统都有一套备份。设计原则是，即使发生故障，乘客也不会察觉。",
+   "cambios": [
+    3
+   ],
+   "es": "The ship can live on its own in space for more than two years: it recycles its air and water, produces part of its food, and carries a 12-month reserve. Every critical system is duplicated. The idea: if something fails, the passenger never notices."
+  },
+  "7aa8d038f802": {
+   "c1": "12个月",
+   "c2": "12个月",
+   "c3": "12个月",
+   "es": "12 months"
+  },
+  "7adb07c14c91": {
+   "c1": "起飞质量",
+   "c2": "起飞质量",
+   "c3": "起飞质量",
+   "es": "Takeoff mass"
+  },
+  "7bb6aa64a24a": {
+   "c1": "**一针一数。**羊毛内饰采用极光色对比缝线，针距精确为4 mm，在全部2,000个座椅和床头板上一模一样。",
+   "c2": "**针针可数。** 羊毛软包采用极光色对比缝线，针距精确为4 mm，全部2000个座椅和床头板完全一致。",
+   "c3": "**针针可数。** 羊毛软包采用极光色撞色缝线，针距精确到4 mm。座椅和床头板共2000件，针距全部一致。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**Counted stitches.** The wool upholstery has contrast stitching in aurora thread, with a stitch exactly every 4 mm, identical across all 2,000 seats and headboards."
+  },
+  "7c9f6f5def6d": {
+   "c1": "颜色与饰面",
+   "c2": "颜色与饰面",
+   "c3": "颜色与饰面",
+   "es": "Colors and finishes"
+  },
+  "7d073f2f8aa9": {
+   "c1": "舱内规则是：所有能触摸到的东西都是温暖的，所有会移动的东西都悄然无声，所有物品都有固定位置。最后一点不仅仅是整洁问题：每次旅程中地板有两次变成墙壁，而在翻转机动期间一切都会漂浮。",
+   "c2": "舱内规则是：所有能触摸到的东西都是温暖的，所有会移动的东西都悄然无声，所有物品都有固定位置。最后一点不仅仅是整洁问题：每次旅程中地板有两次变成墙壁，而在翻转机动期间一切都会漂浮。",
+   "c3": "舱内设计遵循这样的原则：触手所及之处都是温暖的，所有活动部件运转时都悄然无声，每件物品都有固定的位置。最后一点不只是为了整洁：每次航程中，地板都会有两次变成墙壁，而在翻转机动期间，一切都会漂浮起来。",
+   "cambios": [
+    3
+   ],
+   "es": "Inside, the rule is that everything you touch is warm, everything that moves does so silently, and everything has its place. That last one is about more than tidiness: twice per trip the floor becomes a wall, and during The Flip everything floats."
+  },
+  "7d2e426aa501": {
+   "c1": "#1FB5A8",
+   "c2": "#1FB5A8",
+   "c3": "#1FB5A8",
+   "es": "#1FB5A8"
+  },
+  "7d39d7c08cba": {
+   "c1": "约2,400 m²",
+   "c2": "约2,400 m²",
+   "c3": "约2400 m²",
+   "cambios": [
+    3
+   ],
+   "es": "~2,400 m²"
+  },
+  "800dcd9ce43f": {
+   "c1": "**仿猫头鹰羽毛的翼梢小翼。**每个翼梢小翼的后缘都有3 mm的锯齿，仿自无声飞行的猫头鹰羽毛。在大气层中，它可以减小翼尖的气流啸声。",
+   "c2": "**仿猫头鹰羽毛的翼梢小翼。** 每个翼梢小翼的后缘都有3 mm的锯齿，仿自无声飞行的猫头鹰羽毛。在大气层中，它可以减小翼尖的气流啸声。",
+   "c3": "**仿猫头鹰羽毛的翼梢小翼。** 每个翼梢小翼的后缘都有3 mm的锯齿，仿照能无声飞行的猫头鹰的羽毛设计。在大气层内，这种结构能减弱翼尖气流的啸声。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**Owl-feather winglets.** The rear edge of each winglet has a 3 mm serration, copied from the feathers of the owl, which flies in silence. In the atmosphere it reduces the whistle of the air at the tips."
+  },
+  "804e94835562": {
+   "c1": "**静修室（第3层）。** 可容纳40人的圆形静默空间，无任何传统符号，向所有人开放。坐垫呈同心环排列，上方3 m天窗展示真实星空。在飞船日出和日落时提供呼吸引导和冥想。",
+   "c2": "**静修室（第3层）。** 可容纳40人的圆形静默空间，不设任何信仰传统的符号，向所有人开放。坐垫呈同心环排列，上方3 m天窗展示真实星空。在飞船日出和日落时提供呼吸引导和冥想。",
+   "c3": "**静修室（第3层甲板）。** 这间圆形静室可容纳40人，不设任何宗教或传统的标志，向所有人开放。坐垫排成同心圆，透过上方3 m的圆形天窗可以看到真实的星空。船上模拟日出和日落时，有人引导乘客进行呼吸练习和冥想。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**The Sanctuary (deck 3).** A circular silent room for 40 people, with no symbols of any tradition and open to all. Cushions in concentric rings under a 3 m oculus that shows the real stars. Guided breathing and meditation are offered at the ship's sunrise and sunset."
+  },
+  "8111b0fcfb45": {
+   "c1": "12个从地面到天花板的独立淋浴间。",
+   "c2": "12个雨淋花洒，均位于落地到顶的封闭淋浴间内。",
+   "c3": "12个雨淋花洒，每个都设在从地面到天花板完全封闭的独立淋浴间内。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "12 rain showers in floor-to-ceiling enclosed stalls."
+  },
+  "8125babd9634": {
+   "c1": "墙面、客舱软包",
+   "c2": "墙面、客舱软包",
+   "c3": "墙面、客舱软包",
+   "es": "Walls, cabin upholstery"
+  },
+  "8164237b3b12": {
+   "c1": "船体分为6个可自动密封的气密舱段。",
+   "c2": "船体分为6个可自动密封的气密舱段。",
+   "c3": "船体分为6个可自动密封的气密舱段。",
+   "es": "A hull divided into 6 airtight compartments that seal themselves."
+  },
+  "817b5179b5ab": {
+   "c1": "摇篮式座椅在12秒内静音旋转。开始移动前，一条光带会给出5秒提示。",
+   "c2": "摇篮式座椅在12秒内无声旋转。开始转动前，会有一道光线提前5秒提示。",
+   "c3": "摇篮式座椅用12秒完成转动，全程无声。座椅开始转动前5秒，一条光带会亮起提示。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "The cradle seats rotate in 12 seconds, silently. A line of light gives a 5-second warning before they start to move."
+  },
+  "821c8b16b0d4": {
+   "c1": "长度",
+   "c2": "长度",
+   "c3": "长度",
+   "es": "Length"
+  },
+  "83d0577e70a3": {
+   "c1": "AI负责驾驶，3名人类驾驶员负责指挥。",
+   "c2": "AI负责驾驶，3名人类驾驶员负责指挥。",
+   "c3": "AI负责驾驶，3名人类驾驶员负责指挥。",
+   "es": "An AI pilot, with three human pilots in command."
+  },
+  "84273ae0c243": {
+   "c1": "自由时间",
+   "c2": "自由时间",
+   "c3": "自由时间",
+   "es": "Free time"
+  },
+  "844c92c92e9b": {
+   "c1": "约6 t",
+   "c2": "约6 t",
+   "c3": "约6 t",
+   "es": "~6 t"
+  },
+  "8517bba8c0d8": {
+   "c1": "主舱、副舱以及两者之间的决策室，可直接通往驾驶舱。",
+   "c2": "主舱、副舱以及两者之间的决策室，可直接通往驾驶舱",
+   "c3": "主舱、副舱以及两者之间的决策室，可直接通往驾驶舱",
+   "cambios": [
+    2
+   ],
+   "es": "Principal Cabin, Secondary Cabin and the Decision Room between them, with direct access to the bridge"
+  },
+  "85cda770f9eb": {
+   "c1": "面板、桌台、扶手",
+   "c2": "面板、桌台、扶手",
+   "c3": "面板、桌台、扶手",
+   "es": "Panels, tables, handrails"
+  },
+  "85de724366df": {
+   "c1": "羊毛象牙色",
+   "c2": "羊毛象牙色",
+   "c3": "羊毛象牙色",
+   "es": "Wool ivory"
+  },
+  "866de87f97f2": {
+   "c1": "中央电梯和驾驶舱",
+   "c2": "中央电梯和驾驶舱",
+   "c3": "中央电梯和驾驶舱",
+   "es": "Core elevator and bridge"
+  },
+  "87048b0638a3": {
+   "c1": "核心楼梯的胡桃木扶手贯穿全部22层甲板，看不到一处接缝。",
+   "c2": "核心楼梯的胡桃木扶手贯穿全部22层甲板，看不到一处接缝。",
+   "c3": "中央核心区的楼梯设有一条连续的胡桃木扶手，贯穿全部22层甲板，看不到一处接缝。",
+   "cambios": [
+    3
+   ],
+   "es": "The core staircase has a continuous walnut handrail running through all 22 decks without a single visible joint."
+  },
+  "875d58e58416": {
+   "c1": "一面8 m的环绕式视频墙，屏幕后方有摄像头：通话者可以正对看到每个人。",
+   "c2": "一面8 m的环绕式视频墙，屏幕后方装有摄像头：通话对方看到的每个人都是正面。",
+   "c3": "一面8 m的环绕式视频墙，屏幕后方装有摄像头，通话对方能看到每位与会者的正面。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "An 8 m wraparound video wall with cameras behind the screen: callers see each person face-on."
+  },
+  "87b640ab504a": {
+   "c1": "每年约9 t蛋白质：满足全船需求",
+   "c2": "每年约9 t蛋白质：满足全船需求",
+   "c3": "每年约9 t蛋白质：满足全船需求",
+   "es": "~9 t of protein per year: all the ship needs"
+  },
+  "87d2801f1fcd": {
+   "c1": "行星位置",
+   "c2": "行星位置",
+   "c3": "行星位置",
+   "es": "Planet positions"
+  },
+  "8852dc9d3b1c": {
+   "c1": "**“星针”机头：** 一个5 m长的针状尖端，略微扁平，采用超高温陶瓷制成。它是抵御尘埃的第一道屏障。",
+   "c2": "**“星针”机头：** 一个5 m长的针状尖端，略微扁平，采用超高温陶瓷制成。它是抵御尘埃的第一道屏障。",
+   "c3": "**“星针”机头：** 一个5 m长的针状尖端，略微扁平，采用超高温陶瓷制成。它是抵御尘埃的第一道屏障。",
+   "es": "**“Star needle” nose:** a 5 m needle tip, slightly flattened, in ultra-high-temperature ceramic. It is the first shield against dust."
+  },
+  "88782296a6c0": {
+   "c1": "超高温陶瓷（碳化铪、二硼化锆）",
+   "c2": "超高温陶瓷（碳化铪、二硼化锆）",
+   "c3": "超高温陶瓷（碳化铪、二硼化锆）",
+   "es": "Ultra-high-temperature ceramics (hafnium carbide, zirconium diboride)"
+  },
+  "8889cd7453bb": {
+   "c1": "**超级电容器组**，用于反应堆最低功率运行时的着陆和峰值需求。",
+   "c2": "**超级电容器组**，用于在反应堆以最低功率运行时着陆，以及应对需求峰值。",
+   "c3": "**超级电容器组**，在反应堆以最低功率运行时为着陆供电，也用于应对用电高峰。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**A supercapacitor bank** for landing with the reactors at minimum and for peaks in demand."
+  },
+  "8960387cf067": {
+   "c1": "**有重力：** 发动机持续以1 g来回运行，在往返路径上加速和制动，偏离距离不超过约500万公里。船上生活照常进行。",
+   "c2": "**有重力：** 推进器持续以1 g工作，沿往返路径反复加速和减速，偏离距离始终不超过约500万km。船上生活照常进行。",
+   "c3": "**有重力：** 推进器持续运行，飞船以1 g交替加速和减速，沿同一路径往返飞行，最远不离开原位约500万km以上。船上生活照常进行。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**With gravity:** the drive keeps running at 1 g back and forth, accelerating and braking on an out-and-back path, never straying more than about 5 million km. Life on board goes on as usual."
+  },
+  "89a987b646aa": {
+   "c1": "辐射防护",
+   "c2": "辐射防护",
+   "c3": "辐射防护",
+   "es": "Radiation shielding"
+  },
+  "8bcfafb9ced5": {
+   "c1": "竹材与菌丝体复合材料",
+   "c2": "竹材与菌丝体复合材料",
+   "c3": "竹材与菌丝体复合材料",
+   "es": "Bamboo and mycelium composite"
+  },
+  "8d3228ee293b": {
+   "c1": "食物与自给",
+   "c2": "食物与自给能力",
+   "c3": "食物与自给能力",
+   "cambios": [
+    2
+   ],
+   "es": "Food and autonomy"
+  },
+  "8d43ef716db2": {
+   "c1": "接触表面",
+   "c2": "接触表面",
+   "c3": "接触表面",
+   "es": "Contact surfaces"
+  },
+  "8d452a851afa": {
+   "c1": "单人客舱",
+   "c2": "单人客舱",
+   "c3": "单人客舱",
+   "es": "Single cabin"
+  },
+  "8e47e7e6f592": {
+   "c1": "**带双人浴缸的套房**，整面虚拟窗户。",
+   "c2": "**带双人浴缸的套房**，并有整面墙的虚拟窗户。",
+   "c3": "**带双人浴缸的套房**还设有占满一面墙的虚拟舷窗。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**Suites with a tub for two** and a full wall of virtual window."
+  },
+  "8e8cb481455f": {
+   "c1": "**完全安静。** 没有涡轮，也没有燃烧，客舱既无振动也无轰鸣。这是与当今任何客机相比在舒适性上的最大区别。",
+   "c2": "**完全安静。** 没有涡轮，也没有燃烧，客舱既无振动也无轰鸣。这是与当今任何客机相比在舒适性上的最大区别。",
+   "c3": "**完全静音。** 没有涡轮，也没有燃烧，客舱既无振动，也无轰鸣。与当今任何客机相比，这是舒适性方面最大的区别。",
+   "cambios": [
+    3
+   ],
+   "es": "**Total silence.** With no turbines and no combustion, the cabin neither vibrates nor roars. It is the biggest difference in comfort compared with any airliner today."
+  },
+  "8eb3fdc13f82": {
+   "c1": "机头和前缘",
+   "c2": "机头和前缘",
+   "c3": "机头和前缘",
+   "es": "Nose and leading edges"
+  },
+  "8f890dc1534a": {
+   "c1": "无缝陶瓷，把手和扶栏使用铜合金",
+   "c2": "无缝陶瓷，把手和扶栏使用铜合金",
+   "c3": "无缝陶瓷，把手和扶栏使用铜合金",
+   "es": "Seamless ceramic, and copper alloy on handles and railings"
+  },
+  "9023f2fce518": {
+   "c1": "远程雷达和激光雷达可在数千公里外探测到大于1 cm的物体；AI会提前修正航线。",
+   "c2": "远程雷达和激光雷达可在数千公里外探测到大于1 cm的物体；AI会提前修正航线。",
+   "c3": "远程雷达和激光雷达能探测数千公里外尺寸超过1 cm的物体，AI可提前足够长的时间修正航向。",
+   "cambios": [
+    3
+   ],
+   "es": "Long-range radar and lidar detect objects larger than 1 cm thousands of kilometers away; the AI corrects course well in advance."
+  },
+  "908e347d00ca": {
+   "c1": "软包和地毯",
+   "c2": "软包和地毯",
+   "c3": "软包和地毯",
+   "es": "Upholstery and carpets"
+  },
+  "90edf8035374": {
+   "c1": "单人床、带雨淋花洒的浴室、折叠书桌。",
+   "c2": "单人床、带雨淋花洒的浴室、折叠书桌",
+   "c3": "单人床、带雨淋花洒的浴室、折叠书桌",
+   "cambios": [
+    2
+   ],
+   "es": "Single bed, bathroom with rain shower, folding desk"
+  },
+  "919237227ebd": {
+   "c1": "**副舱（55 m²，供2人）：** 卧室配有一张特大号摇篮床，浴室带双人淋浴，还有一间双人办公室，有自己的门通往决策室。适合合作伙伴、总监或可信赖的团队使用。",
+   "c2": "**副舱（55 m²，供2人）：** 卧室配有一张特大号摇篮床，浴室带双人淋浴，还有一间双人办公室，有自己的门通往决策室。适合合作伙伴、总监或可信赖的团队使用。",
+   "c3": "**副舱（55 m²，供2人）：** 卧室配有特大号摇篮式床，浴室设有双人淋浴设施，双人办公室另有门直通决策室。副舱供合作伙伴、总监或信任的团队使用。",
+   "cambios": [
+    3
+   ],
+   "es": "**Secondary Cabin (55 m², for 2):** a bedroom with a king cradle bed, a bathroom with a double shower, and an office for two with its own door into the Decision Room. It is meant for a partner, a director or a trusted team."
+  },
+  "91d6ad1d4e6d": {
+   "c1": "**逐件说明：**",
+   "c2": "**逐件说明：**",
+   "c3": "**各部件说明：**",
+   "cambios": [
+    3
+   ],
+   "es": "**Piece by piece:**"
+  },
+  "927616adb8d6": {
+   "c1": "颜色",
+   "c2": "颜色",
+   "c3": "颜色",
+   "es": "Color"
+  },
+  "92875e5697d9": {
+   "c1": "最大厚度",
+   "c2": "最大厚度",
+   "c3": "最大厚度",
+   "es": "Maximum thickness"
+  },
+  "9484ddc27d70": {
+   "c1": "飞船上白下黑，一条虹彩线分隔两个世界。每种颜色都有热学原因，不只是视觉上的：白色反射阳光，黑色是热防护层，金色阻挡红外线。",
+   "c2": "飞船上白下黑，一条虹彩线分隔两个世界。每种颜色都有热学原因，不只是视觉上的：白色反射阳光，黑色是热防护层，金色阻挡红外线。",
+   "c3": "飞船上白下黑，一条虹彩线将这两个世界分隔开来。每种颜色的选择不仅考虑视觉效果，也有热管理方面的依据：白色表面反射阳光，黑色部分是热防护层，金膜阻挡红外线。",
+   "cambios": [
+    3
+   ],
+   "es": "The ship is white on top and black underneath, with a single iridescent line separating the two worlds. Each color has a thermal reason, not just a visual one: white reflects the Sun, black is the heat shield, and gold blocks infrared."
+  },
+  "965d20ee90c4": {
+   "c1": "距离",
+   "c2": "距离",
+   "c3": "距离",
+   "es": "Distance"
+  },
+  "96820854e849": {
+   "c1": "**乘员（41人）：** 3名飞行员兼指挥官、3名反应堆与推进工程师、1名通信与系统主管、3名医生、2名护士、1名药剂师、1名乘务长、14名乘务员、6名厨师、2名农学家、3名康体治疗师与教练，以及2名儿童辅导员。",
+   "c2": "**船员（41人）：** 3名飞行员兼指挥官、3名反应堆与推进工程师、1名通信与系统主管、3名医生、2名护士、1名药剂师、1名乘务长、14名乘务员、6名厨师、2名农学家、3名康体治疗师与教练，以及2名儿童辅导员。",
+   "c3": "**船员（41人）：** 3名飞行员兼指挥官、3名反应堆与推进工程师、1名通信与系统主管、3名医生、2名护士、1名药剂师、1名乘务长、14名乘务员、6名厨师、2名农学家、3名康体治疗师与教练，以及2名儿童辅导员。",
+   "cambios": [
+    2
+   ],
+   "es": "**Crew (41):** 3 pilot-commanders, 3 reactor and drive engineers, 1 head of communications and systems, 3 physicians, 2 nurses, 1 pharmacist, 1 chief purser, 14 flight attendants, 6 chefs, 2 agronomists, 3 wellness therapists and instructors, and 2 children's guides."
+  },
+  "97f2fd6db656": {
+   "c1": "**一块火星。** 观景台吧台镶嵌着一片真正的火星陨石：触到的第一块火星，随飞船一同航行。",
+   "c2": "**一块火星。** 观景台吧台镶嵌着一片真正的火星陨石：触到的第一块火星，随飞船一同航行。",
+   "c3": "**一块来自火星的岩石。** 观景台的吧台上嵌着一片真正的火星陨石。乘客最先触摸到的那块火星岩石，正与他们同行。",
+   "cambios": [
+    3
+   ],
+   "es": "**A piece of Mars.** The Lookout bar has a slice of real Martian meteorite inlaid in it: the first piece of Mars you touch travels with you."
+  },
+  "98dfce9a3aaa": {
+   "c1": "**窗中天空。** 乘客第一次走进客舱时，舱内虚拟窗会显示此刻其家乡城市上方的天空。随后切换为飞船实时景象。",
+   "c2": "**窗中的家乡天空。** 乘客第一次走进客舱时，舱内虚拟窗会显示此刻其家乡城市上方的天空。随后切换为飞船外的实时景象。",
+   "c3": "**窗中的家乡天空。** 乘客第一次走进客舱时，虚拟窗会显示乘客家乡所在城市此时此刻的天空，随后切换为飞船外的实时景象。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**Your sky in the window.** The first time a passenger walks in, the cabin's virtual window shows the sky above their home city at that very moment. Then it switches to the ship's live view."
+  },
+  "992b3e4a5853": {
+   "c1": "**外部：**",
+   "c2": "**外部：**",
+   "c3": "**外部：**",
+   "es": "**Exterior:**"
+  },
+  "998f1899a18f": {
+   "c1": "**主舱（85 m²，供2人）：**",
+   "c2": "**主舱（85 m²，供2人）：**",
+   "c3": "**主舱（85 m²，供2人）：**",
+   "es": "**Principal Cabin (85 m², for 2):**"
+  },
+  "99c646076240": {
+   "c1": "一条15 cm的线，位于白色与黑色交界处，从机头延伸到翼尖",
+   "c2": "黑白交界处一条15 cm宽的线，从机头到翼尖",
+   "c3": "黑白交界处一条15 cm宽的线，从机头到翼尖",
+   "cambios": [
+    2
+   ],
+   "es": "A 15 cm line where white meets black, from the nose to the tips"
+  },
+  "9acd6f6a6c4d": {
+   "c1": "**地图之桌。** 决策室的桌面以玄武岩镶嵌着地球—火星轨迹，并以黄金雕出；一个光点沿其移动，实时显示飞船所在位置。",
+   "c2": "**地图之桌。** 决策室的玄武岩桌面上镶嵌着以金线刻出的地球—火星轨迹。一个光点沿轨迹移动，实时显示飞船所在位置。",
+   "c3": "**桌面就是航线图。** 决策室的玄武岩桌面上刻有从地球到火星的飞行轨迹，刻槽内嵌有黄金。一个光点沿轨迹移动，实时显示飞船所在位置。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**The table that is a map.** The Decision Room table has the Earth–Mars trajectory inlaid in its basalt, engraved in gold. A point of light moves across it and shows in real time where the ship is."
+  },
+  "9b317c360e1f": {
+   "c1": "地板、框架、控制装置",
+   "c2": "地板、框架、控制装置",
+   "c3": "地板、框架、控制装置",
+   "es": "Floors, frames, controls"
+  },
+  "9b9133d840f3": {
+   "c1": "观景台",
+   "c2": "观景台",
+   "c3": "观景台",
+   "es": "Lookout"
+  },
+  "9c666946741b": {
+   "c1": "**一句话论题：** 太空中没有空气，所以“气动”意味着另一回事。飞行器外形由四个真实原因而非外观证明其合理性：",
+   "c2": "**一句话主旨：** 太空中没有空气，所以“气动”有了另一层含义。飞行器外形的依据是四个实际理由，而不是外观：",
+   "c3": "**用一句话概括设计主旨：** 太空中没有空气，因此“符合空气动力学”有了另一层含义。飞船采用飞机的外形，并非为了美观，而是出于以下4点实际考虑：",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**The thesis in one line:** there is no air in space, so “aerodynamic” means something else. The aircraft shape is justified by four real reasons, not by looks:"
+  },
+  "9cb4742cef9a": {
+   "c1": "每年约40 t蔬菜和水果",
+   "c2": "每年约40 t蔬菜和水果",
+   "c3": "每年约40 t蔬菜和水果",
+   "es": "~40 t of vegetables and fruit per year"
+  },
+  "9cb48853c2f3": {
+   "c1": "**冗余**：任意一台反应堆单独运行即可维持飞船0.5 g的加速度和所有生命保障系统运转。",
+   "c2": "**冗余**：任意一台反应堆单独运行即可维持飞船0.5 g的加速度和所有生命保障系统运转。",
+   "c3": "**冗余**：任一台反应堆单独运行，即可使飞船保持0.5 g的加速度，并维持所有生命保障系统运转。",
+   "cambios": [
+    3
+   ],
+   "es": "**Redundancy**: either reactor on its own keeps the ship at 0.5 g and all life systems running."
+  },
+  "9d0474990a6d": {
+   "c1": "整艘飞船的轮廓是一个连续整体：采用尖拱三角翼布局的飞翼（类似协和飞机的机翼，但与机身融为一体），没有垂直尾翼，也没有管状机身。俯视时，它是一个边缘弯曲的细长三角；从侧面看，则是一片薄薄的刀刃，在客舱所在处有一个平缓的隆起。",
+   "c2": "整艘飞船的轮廓是一个连续整体：采用尖拱三角翼布局的飞翼（类似协和式客机的机翼，但与机身融为一体），没有垂直尾翼，也没有管状机身。俯视时，它是一个边缘弯曲的细长三角形；从侧面看，则是一片薄薄的刀刃，在客舱所在处有一个平缓的隆起。",
+   "c3": "飞船的外形浑然一体。它采用飞翼布局，机翼为尖拱形三角翼（类似协和式客机的机翼，但与机身融为一体），没有垂直尾翼，也没有管状机身。从上方看，飞船呈细长的三角形，边缘为曲线；从侧面看，像一片薄薄的刀刃，客舱所在处略微隆起。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "The silhouette is a single continuous piece: a flying wing with an ogival delta planform (like the Concorde's wing, but blended into the fuselage), with no vertical tail and no tubular fuselage. Seen from above, it is an elongated triangle with curved edges; from the side, a thin blade with a gentle hump where the cabin sits."
+  },
+  "9d32d46b0ef5": {
+   "c1": "110间11 m²的双人客舱和40间7 m²的单人客舱，均带独立卫生间。",
+   "c2": "110间11 m²的双人客舱和40间7 m²的单人客舱，均带独立卫生间",
+   "c3": "110间11 m²的双人客舱和40间7 m²的单人客舱，均带独立卫浴",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "110 double cabins of 11 m² and 40 single cabins of 7 m², all with a private bathroom"
+  },
+  "9e62f38d2752": {
+   "c1": "**舷梯。**每一步在踩上去时发出极光绿光，胡桃木扶手保持在32°C，即皮肤温度。",
+   "c2": "**舷梯。** 每级台阶在踩上的瞬间亮起极光绿色，胡桃木扶手保持在32 °C，即皮肤的温度。",
+   "c3": "**舷梯。** 每级台阶在脚踏上去的瞬间就会亮起极光绿的灯光。胡桃木扶手的温度保持在32 °C，与皮肤温度相同。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**The stairway.** Each step lights up in aurora green just as you step on it, and the walnut handrail is kept at 32 °C, the temperature of skin."
+  },
+  "9f8dfafbeefc": {
+   "c1": "所有马桶均为真空马桶，在任何重力下都能工作，包括翻转机动期间。",
+   "c2": "所有马桶均为真空马桶，在任何重力下都能工作，包括翻转机动期间。",
+   "c3": "所有马桶均为真空马桶，在任何重力下都能工作，包括翻转机动期间。",
+   "es": "All the toilets are vacuum toilets, so they work in any gravity, even during The Flip."
+  },
+  "a02801597c37": {
+   "c1": "唯一按年龄划分：儿童俱乐部旁设有儿童尺寸的家庭卫生间，供儿童与陪同者使用。",
+   "c2": "唯一按年龄划分：儿童俱乐部旁设有儿童尺寸的家庭卫生间，供儿童与陪同者使用。",
+   "c3": "唯一的区分依据是年龄：儿童俱乐部旁设有按儿童身高设计的家庭卫生间，供儿童和陪同者使用。",
+   "cambios": [
+    3
+   ],
+   "es": "The only division is by age: next to the Kids' Club there is a child-scale family restroom for children with their companion."
+  },
+  "a06360e12b30": {
+   "c1": "**食物。** 船上现做新鲜餐食，使用花园香草，一日三餐，咖啡厅24小时开放。",
+   "c2": "**食物。** 船上现做新鲜餐食，使用花园香草，一日三餐，咖啡厅24小时开放。",
+   "c3": "**饮食。** 一日3餐均在船上现做，使用花园里种植的香草。咖啡厅24小时开放。",
+   "cambios": [
+    3
+   ],
+   "es": "**Food.** Fresh cooking made on board, with herbs from the Garden, three meals a day and the Café open 24 hours."
+  },
+  "a1284aa7545c": {
+   "c1": "**第2天——翻转机动：**在中点时刻，以音乐和倒计时宣布。在观景台或在舱内私密地漂浮10分钟。这是旅途中最值得拍照的时刻。",
+   "c2": "**第2天——翻转机动：** 到达中点时，以音乐和倒计时宣布。在观景台漂浮10分钟，或在自己的客舱里独享。这是旅途中最值得拍照的时刻。",
+   "c3": "**第2天——翻转机动：** 到达航程中点时，音乐和倒计时提示翻转即将开始。乘客可以在观景台体验10分钟的失重漂浮，也可以在自己的客舱里独享这段时间。这是旅途中最值得拍照的时刻。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**Day 2 — The Flip:** at the midpoint it is announced with music and a countdown. Ten minutes of floating in the Lookout, or privately in the cabin. It is the photo of the trip."
+  },
+  "a229241225f2": {
+   "c1": "第一层将颗粒击碎，后续各层吸收碎片云",
+   "c2": "第一层将颗粒击碎，后续各层吸收碎片云",
+   "c3": "第一层将颗粒击碎，后续各层吸收碎片云",
+   "es": "The first layer pulverizes the grain and the following ones absorb the debris cloud"
+  },
+  "a2db2b55b042": {
+   "c1": "**舷窗。** 唯一的私人真实窗户，外框采用与穹顶相同的香槟色钛金属，内侧刻有首次起飞日期。",
+   "c2": "**舷窗。** 唯一的私人真实窗户，外框采用与穹顶相同的香槟色钛金属，内侧刻有首次起飞日期。",
+   "c3": "**舷窗。** 这是全船唯一一扇供私人使用的实体舷窗。窗框采用与星空穹顶相同的香槟色钛材，内侧刻有首次起飞的日期。",
+   "cambios": [
+    3
+   ],
+   "es": "**The porthole.** The only private real window is framed in the same champagne titanium as the Dome, with the date of the first takeoff engraved on the inside."
+  },
+  "a3134215c188": {
+   "c1": "**翻转机动**，在中点：推进器关闭10分钟，飞船旋转180°。这10分钟预定失重，成为旅程中的亮点。",
+   "c2": "**翻转机动**（在中点）：推进器关闭10分钟，飞船掉转180°。按计划出现的10分钟失重，被打造成旅程的高潮。",
+   "c3": "**翻转机动**：到达航程中点时，推进器关闭10分钟，飞船翻转180°。这段计划内的10分钟失重体验成了旅程的高潮。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**The Flip** at the midpoint: the drive shuts off for 10 minutes and the ship turns 180°. Ten minutes of scheduled weightlessness, turned into the high point of the trip."
+  },
+  "a36f93bd1d93": {
+   "c1": "**私人办公室：** 一张胡桃木办公桌、一把符合人体工学的摇篮式座椅，以及一面49英寸曲面屏，摄像头位于面板后方，可在每次视频通话中保持眼神交流。配有控制台可实时显示飞船状态，并有门直接通往决策室。",
+   "c2": "**私人办公室：** 一张胡桃木办公桌、一把符合人体工学的摇篮式座椅，以及一面49英寸曲面屏，摄像头位于面板后方，可在每次视频通话中保持眼神交流。配有实时显示飞船状态的控制台，并有门直接通往决策室。",
+   "c3": "**私人办公室：** 配有胡桃木办公桌、符合人体工学的摇篮式座椅和一块49英寸曲面屏。摄像头设在屏幕后方，便于每次视频通话时与对方保持眼神交流。办公室还设有实时显示飞船状态的控制台，有门直通决策室。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**Private office:** a walnut desk, an ergonomic cradle chair and a 49\" curved screen with the camera behind the panel, for eye contact on every video call. It has a console showing the ship's status in real time and a door straight into the Decision Room."
+  },
+  "a3ade353db87": {
+   "c1": "60 m",
+   "c2": "60 m",
+   "c3": "60 m",
+   "es": "60 m"
+  },
+  "a3be054ebd16": {
+   "c1": "如果在近地空间推进系统失效，飞船会像普通飞机一样滑翔降落到跑道。",
+   "c2": "如果在近地空间推进系统失效，飞船会像普通飞机一样滑翔降落到跑道。",
+   "c3": "如果推进器在地球附近失效，飞船可像普通飞机一样滑翔，在跑道上着陆。",
+   "cambios": [
+    3
+   ],
+   "es": "If the drive fails near Earth, the ship glides to a runway like any airplane."
+  },
+  "a4290276481b": {
+   "c1": "身体是主要的乘客：飞船通过水、睡眠、运动、食物、触感和静默来照料它。本节每个空间的存在，都是为了让人们抵达火星时状态比离开地球时更好。",
+   "c2": "身体是主要的乘客：飞船通过水、睡眠、运动、食物、触感和静默来照料它。本节每个空间的存在，都是为了让人们抵达火星时状态比离开地球时更好。",
+   "c3": "身体是最重要的“乘客”。飞船通过用水、睡眠、运动、饮食、抚触和安静的环境来照顾身体。本节介绍的每个空间都有同一个目的：让人们抵达火星时的身体状态比离开地球时更好。",
+   "cambios": [
+    3
+   ],
+   "es": "The body is the main passenger: the ship looks after it with water, sleep, movement, food, touch and silence. Every space in this section exists so that people reach Mars in better shape than when they left Earth."
+  },
+  "a4521c961c59": {
+   "c1": "计算：时间 = 2 × √(距离 ÷ 9.81 m/s²)。即使在1,980 km/s的速度下，飞船的飞行速度也不到光速的0.7%，因此无需考虑相对论效应。",
+   "c2": "计算：时间 = 2 × √(距离 ÷ 9.81 m/s²)。即使在1,980 km/s的速度下，飞船的飞行速度也不到光速的0.7%，因此无需考虑相对论效应。",
+   "c3": "计算公式：时间 = 2 × √(距离 ÷ 9.81 m/s²)。即使飞船以1980 km/s飞行，速度也不到光速的0.7%，因此设计时无需考虑相对论效应。",
+   "cambios": [
+    3
+   ],
+   "es": "Calculation: time = 2 × √(distance ÷ 9.81 m/s²). Even at 1,980 km/s the ship travels at less than 0.7% of the speed of light, so there are no relativistic effects to design for."
+  },
+  "a472e76cf2dd": {
+   "c1": "20 m²",
+   "c2": "20 m²",
+   "c3": "20 m²",
+   "es": "20 m²"
+  },
+  "a4ccc6387cec": {
+   "c1": "在正常航行中，所有人都吃新鲜食物；如果飞船受困，它能为341人提供两年以上的食物。这通过四个层次实现：新鲜食物、12个月储备，以及两个全天候在船上生产的来源。",
+   "c2": "在正常航行中，所有人都吃新鲜食物；如果飞船受困，它能为341人提供两年以上的食物。这通过四个层次实现：新鲜食物、12个月储备，以及两个在船上全天候生产的食物来源。",
+   "c3": "正常航行时，所有人都吃新鲜食物。即使飞船受困，也能为全船341人供餐超过2年。食物供应有4重保障：新鲜食物、可供12个月的储备，以及船上2套昼夜不停的食品生产系统。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "On a normal trip everyone eats fresh food, and if the ship is stranded it can feed its 341 people for more than two years. It does so with four layers: fresh food, a 12-month reserve, and two sources that produce on board around the clock."
+  },
+  "a4eb000daea2": {
+   "c1": "**睡眠。** 发动机无噪声，客舱隔音55 dB，灯光遵循地球昼夜周期，夜间温度降至19 °C。",
+   "c2": "**睡眠。** 发动机无噪声，客舱隔音55 dB，灯光遵循地球昼夜周期，夜间温度降至19 °C。",
+   "c3": "**睡眠。** 推进器运行时没有噪声，客舱隔声量为55 dB。照明遵循地球的昼夜周期，夜间温度降至19 °C。",
+   "cambios": [
+    3
+   ],
+   "es": "**Sleep.** The drive makes no noise, the cabins provide 55 dB of insulation, the light follows an Earth day cycle, and the temperature drops to 19 °C at night."
+  },
+  "a50dcd1394f5": {
+   "c1": "**不会砰然关上的门。** 所有门都通过磁阻尼器自动关闭，发出深沉的闷响，调校得如同豪华轿车的关门声。",
+   "c2": "**不会砰然关上的门。** 所有门都通过磁阻尼器自动关闭，发出深沉的闷响，调校得如同豪华轿车的关门声。",
+   "c3": "**不会砰然关上的门。** 所有门都装有磁阻尼器，能自动关闭。关门声经过调校，像豪华轿车的关门声一样低沉而轻柔。",
+   "cambios": [
+    3
+   ],
+   "es": "**Doors that don't slam.** They all close on their own with a magnetic damper and a deep, muffled sound, tuned like the closing door of a luxury car."
+  },
+  "a51d9bd1f4a6": {
+   "c1": "使用循环水浇灌，并吸收舱内二氧化碳。",
+   "c2": "使用循环水浇灌，并吸收舱内二氧化碳。",
+   "c3": "农场用回收水灌溉，作物吸收舱内的CO₂。",
+   "cambios": [
+    3
+   ],
+   "es": "It is watered with recycled water and breathes the cabin's CO₂."
+  },
+  "a5866feff6bf": {
+   "c1": "蛋白质生物反应器",
+   "c2": "蛋白质生物反应器",
+   "c3": "蛋白质生物反应器",
+   "es": "Protein bioreactor"
+  },
+  "a59e5c348b69": {
+   "c1": "卧室、双人办公室和带双人淋浴的浴室。",
+   "c2": "卧室、双人办公室和带双人淋浴的浴室",
+   "c3": "卧室、双人办公室和带双人淋浴的浴室",
+   "cambios": [
+    2
+   ],
+   "es": "Bedroom, office for two and bathroom with a double shower"
+  },
+  "a8140c12cb18": {
+   "c1": "男女混浴。上午为家庭时段；下午和晚上仅限成人。",
+   "c2": "男女混浴。上午为家庭时段；下午和晚上仅限成人。",
+   "c3": "男女混浴。上午为家庭时段；下午和晚上仅限成人。",
+   "es": "It is mixed. Family hours in the morning; adults only in the afternoon and evening."
+  },
+  "a8453af7449a": {
+   "c1": "类型",
+   "c2": "类型",
+   "c3": "类型",
+   "es": "Type"
+  },
+  "a9bb180761b5": {
+   "c1": "**起飞（40分钟）：**坐在舱内的摇篮式座椅中。没有发动机轰鸣，只有背部感受到的轻微压力。虚拟舷窗显示蓝天逐渐变黑。",
+   "c2": "**起飞（40分钟）：** 坐在舱内的摇篮式座椅中。没有发动机轰鸣，只有背部感受到的轻微压力。虚拟舷窗显示蓝天逐渐变黑。",
+   "c3": "**起飞（40分钟）：** 乘客坐在客舱内的摇篮式座椅上。没有发动机的轰鸣声，只能感到背部受到轻微的压力。透过虚拟舷窗，可以看到蓝天逐渐变黑。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**Takeoff (40 min):** seated in the cabin's cradle seat. No engine roar, just a gentle pressure against your back. The virtual window shows the blue sky turning black."
+  },
+  "aa4c27ec990b": {
+   "c1": "客舱增压至海平面气压（1 atm），氧气21%，温度21–23 °C，湿度40–50%。没有商业客机2,400 m的舱内高度，因此不会耳塞或干燥。",
+   "c2": "客舱增压至海平面气压（1 atm），氧气21%，温度21–23 °C，湿度40–50%。没有商业客机2,400 m的舱内高度，因此不会耳朵发堵，也不会干燥。",
+   "c3": "舱内气压维持在海平面水平（1 atm），氧气含量为21%，温度为21至23 °C，湿度为40%至50%。普通民航客机的客舱气压相当于海拔2400 m处的气压，而飞船舱内维持海平面气压，乘客不会感到耳闷或干燥。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "Cabin pressurized to sea level (1 atm), 21% oxygen, 21–23 °C and 40–50% humidity. Without the 2,400 m cabin altitude of a commercial airliner, there are no blocked ears and no dryness."
+  },
+  "aa4efc8e98c7": {
+   "c1": "冻干和热稳定食品，按菜肴分装",
+   "c2": "冻干和热稳定食品，按菜肴分装",
+   "c3": "冻干和热稳定食品，按菜肴分装",
+   "es": "Freeze-dried and thermostabilized food, packed by dish"
+  },
+  "aabbe302cbfc": {
+   "c1": "卧室、私人办公室、带浴缸和蒸汽的浴室、衣帽间和6人餐厅。",
+   "c2": "卧室、私人办公室、带浴缸和蒸汽间的浴室、衣帽间和6人餐厅",
+   "c3": "卧室、私人办公室、带浴缸和蒸汽间的浴室、衣帽间和6人餐厅",
+   "cambios": [
+    2
+   ],
+   "es": "Bedroom, private office, bathroom with tub and steam, dressing room and dining room for 6"
+  },
+  "abe5422e27f3": {
+   "c1": "**即使地球遥远，也能快速决策。** 物理学设定了任何发动机都无法消除的限制：光从火星到地球需要3至22分钟，返回同样如此。与地球的实时视频通话只有在靠近地球时才能进行（在月球距离处延迟为1.3秒）。飞船通过五个层面解决这个问题：",
+   "c2": "**即使地球遥远，也能快速决策。** 物理学设定了任何发动机都无法消除的限制：光从火星到地球需要3至22分钟，返回同样如此。与地球的实时视频通话只有在靠近地球时才能进行（在月球距离处延迟为1.3秒）。飞船通过五个层面解决这个问题：",
+   "c3": "**远离地球也能快速决策。** 有一条物理限制是任何发动机都无法突破的：光从火星传到地球需要3至22分钟，反向传输所需时间相同。只有在靠近地球时，才能与地球进行实时视频通话（相距一个地月距离时，延迟为1.3秒）。飞船从5个方面应对这一问题：",
+   "cambios": [
+    3
+   ],
+   "es": "**Deciding fast even when Earth is far away.** Physics sets a limit that no engine can remove: light takes 3 to 22 minutes to travel from Mars to Earth, and the same back. A live video call with Earth only works close to it (at the Moon's distance the delay is 1.3 seconds). The ship solves this in five layers:"
+  },
+  "acb4590ffab9": {
+   "c1": "**如腕表的对接端口。**背部对接口的环上有12个刻度标记，如同奢华腕表的表圈，供船员对接待泊时对准使用。",
+   "c2": "**腕表般的对接口。** 背部对接口的环上刻有12个刻度，如同高级腕表的表圈，船员对接时借此对准。",
+   "c3": "**腕表般的对接口。** 机背对接环上有12道刻线，如同高级腕表表圈上的刻度。船员在对接时借助这些刻线对准接口。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**The docking port as a watch.** The ring of the dorsal port has 12 engraved marks, like the bezel of a luxury watch, which the crew uses to line up the docking."
+  },
+  "acb4ee1522f6": {
+   "c1": "带光学太阳反射涂层的散热板",
+   "c2": "带光学太阳反射涂层的散热板",
+   "c3": "带光学太阳反射涂层的散热板",
+   "es": "Radiator panels with an optical solar reflector coating"
+  },
+  "ae61dd8a5c84": {
+   "c1": "热水池、冷水池、蒸汽房、桑拿和雨淋花洒，可容纳60人。",
+   "c2": "热水池、冷水池、蒸汽房、桑拿和雨淋花洒，可容纳60人",
+   "c3": "热水池、冷水池、蒸汽房、桑拿房和雨淋式淋浴设施，可容纳60人",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "Hot pool, cold plunge, steam room, sauna and rain showers, for 60"
+  },
+  "ae7681d16eee": {
+   "c1": "飞船的发光标志",
+   "c2": "飞船的发光标志",
+   "c3": "飞船的发光标志",
+   "es": "The ship's luminous signature"
+  },
+  "aec65fbc5a46": {
+   "c1": "**热管理：**液态金属回路将反应堆的热量带到机翼散热器。",
+   "c2": "**热管理：** 液态金属回路将反应堆的热量带到机翼散热器。",
+   "c3": "**热管理：** 液态金属回路将反应堆的热量带到机翼散热器。",
+   "cambios": [
+    2
+   ],
+   "es": "**Heat:** a liquid-metal loop carries the heat from the reactors to the wing radiators."
+  },
+  "b00f2f44ea10": {
+   "c1": "哑光黑曜石色",
+   "c2": "哑光黑曜石色",
+   "c3": "哑光黑曜石黑",
+   "cambios": [
+    3
+   ],
+   "es": "Matte obsidian black"
+  },
+  "b03b1eebf74f": {
+   "c1": "香槟金",
+   "c2": "香槟金",
+   "c3": "香槟金",
+   "es": "Champagne gold"
+  },
+  "b071a6171ae3": {
+   "c1": "**社交：** 观景台酒吧、餐厅中的长晚餐、电影院和每晚现场音乐。",
+   "c2": "**社交：** 观景台酒吧、在餐厅从容享用的晚餐、电影院和每晚现场音乐。",
+   "c3": "**社交：** 到观景台酒吧小聚，在餐厅从容享用晚餐，或在每晚观看电影、欣赏现场音乐演出。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**Socializing:** the Lookout bar, long dinners in the Dining Room, cinema and live music every night."
+  },
+  "b0dd2e3637e9": {
+   "c1": "**抵达（40分钟）：**摇篮式座椅回到飞行姿态，垂直下降，四条支腿落在红色地面上。",
+   "c2": "**抵达（40分钟）：** 摇篮式座椅回到飞行姿态，垂直下降，四条支腿落在红色地面上。",
+   "c3": "**抵达（40分钟）：** 摇篮式座椅回到大气层内飞行时的位置。飞船垂直下降，4条支腿落在红色地面上。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**Arrival (40 min):** cradle seats back in flight position, a vertical descent, four legs on red ground."
+  },
+  "b1c0365f14bd": {
+   "c1": "餐具带有磁性底座，杯子内部有棱纹，便于在零重力下饮用，就像空间站上已经使用的浓缩咖啡杯一样。",
+   "c2": "餐具带有磁性底座，杯子内部有棱纹，便于在零重力下饮用，就像空间站上已经使用的浓缩咖啡杯一样。",
+   "c3": "餐具带有磁性底座，杯子内壁有凸棱，便于在零重力下喝东西，原理与空间站上已在使用的浓缩咖啡杯相同。",
+   "cambios": [
+    3
+   ],
+   "es": "The tableware has magnetic bases, and the glasses have internal ridges for drinking in zero gravity, like the espresso cup already used on the Space Station."
+  },
+  "b21ba3b0f814": {
+   "c1": "礼堂与咖啡馆",
+   "c2": "礼堂与咖啡厅",
+   "c3": "礼堂与咖啡厅",
+   "cambios": [
+    2
+   ],
+   "es": "Auditorium and Café"
+  },
+  "b3119bccfc15": {
+   "c1": "蘑菇房，利用农场自身废料栽培。",
+   "c2": "蘑菇房，利用农场自身废料栽培。",
+   "c3": "蘑菇房利用农场自身产生的废料栽培蘑菇。",
+   "cambios": [
+    3
+   ],
+   "es": "A mushroom room where they grow on the farm's own waste."
+  },
+  "b346349fdd17": {
+   "c1": "翻转机动及准备",
+   "c2": "翻转机动及准备",
+   "c3": "翻转机动及准备",
+   "es": "The Flip, with its preparation"
+  },
+  "b3476b9d32ff": {
+   "c1": "**私密体验翻转机动：** 愿意的人可在自己客舱度过这十分钟失重。",
+   "c2": "**私密体验翻转机动：** 愿意的人可在自己客舱度过这十分钟失重。",
+   "c3": "**在私人空间体验翻转：** 乘客也可选择在自己的客舱内度过这10分钟的失重时间。",
+   "cambios": [
+    3
+   ],
+   "es": "**The Flip in private:** those who prefer can spend the ten minutes of weightlessness in their cabin."
+  },
+  "b357ad28b181": {
+   "c1": "平均距离",
+   "c2": "平均距离",
+   "c3": "平均距离",
+   "es": "Average distance"
+  },
+  "b3ec059ee642": {
+   "c1": "时长",
+   "c2": "时长",
+   "c3": "时长",
+   "es": "Duration"
+  },
+  "b3fe498e52d0": {
+   "c1": "24个从地面到天花板的独立隔间，每个配有马桶和洗手盆，分布在公共各层。",
+   "c2": "24个从地面到天花板的独立隔间，每个配有马桶和洗手盆，分布在公共各层。",
+   "c3": "各层公共甲板共设24个单人隔间，从地面到天花板完全封闭，每间都配有马桶和洗手盆。",
+   "cambios": [
+    3
+   ],
+   "es": "24 floor-to-ceiling enclosed single stalls, each with a toilet and a sink, spread across the common decks."
+  },
+  "b42587dca0b9": {
+   "c1": "**每台发动机上的签名。**四个IMA发射器各带一块铭牌，上面有校准该发射器的工程师签名，如同伟大制造商对其发动机所做的那样。",
+   "c2": "**每台发动机上的签名。** 四个IMA发射器各带一块铭牌，上有校准该发射器的工程师签名，正如顶级制造商为其发动机所做的那样。",
+   "c3": "**每台发动机上的签名。** 4台IMA发射器上各有一块铭牌，上面有负责校准该发射器的工程师的签名。顶级发动机制造商也有这样的做法。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**A signature on each engine.** Each of the four IMA emitters carries a plate with the signature of the engineer who calibrated it, as the great manufacturers do with their engines."
+  },
+  "b4759c1f4425": {
+   "c1": "它们吸收声音，直至房间安静下来",
+   "c2": "吸收声音，使房间归于寂静",
+   "c3": "吸收声音，使房间归于寂静",
+   "cambios": [
+    2
+   ],
+   "es": "They absorb sound until the room falls silent"
+  },
+  "b47ee32d6d1f": {
+   "c1": "**药房。** 由药剂师管理，备有341人12个月的药品。登船时登记个人药物；翻转机动前提供晕动药，以应对初次漂浮时常见的太空病。",
+   "c2": "**药房。** 由药剂师管理，备有341人12个月的药品。登船时登记个人药物；翻转机动前提供晕动药，以应对初次漂浮时常见的太空病。",
+   "c3": "**药房。** 由药剂师管理，药品储备可供341人使用12个月。登船时登记个人用药情况。初次体验失重漂浮的人常出现航天运动病，因此翻转机动前会提供防治药物。",
+   "cambios": [
+    3
+   ],
+   "es": "**The Pharmacy.** It is run by a pharmacist, with inventory for 341 people for 12 months. Personal medications are recorded at boarding, and before The Flip a remedy is offered for space sickness, which is common among people floating for the first time."
+  },
+  "b49d1c7f541d": {
+   "c1": "睡眠（3晚加一次长午睡）",
+   "c2": "睡眠（3晚加一次长午睡）",
+   "c3": "睡眠（3晚加1次较长的小睡）",
+   "cambios": [
+    3
+   ],
+   "es": "Sleep (3 nights and a long nap)"
+  },
+  "b537d6660327": {
+   "c1": "150座餐厅，带开放式厨房，每餐两轮用餐。",
+   "c2": "150座餐厅，带开放式厨房，每餐两轮用餐",
+   "c3": "150座餐厅，设开放式厨房，每餐分2轮供餐",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "150-seat restaurant with an open kitchen, two sittings per meal"
+  },
+  "b53f8d2764f0": {
+   "c1": "**船体：**",
+   "c2": "**船体：**",
+   "c3": "**船体：**",
+   "es": "**The hull:**"
+  },
+  "b6c03ad2f891": {
+   "c1": "翼根处74°，向翼尖方向58°",
+   "c2": "翼根处74°，翼尖附近58°",
+   "c3": "翼根处74°，翼尖附近58°",
+   "cambios": [
+    2
+   ],
+   "es": "74° at the root, 58° toward the tips"
+  },
+  "b6eb7a8f0ecb": {
+   "c1": "机头和翼尖装有小型**姿态推进器**，用于精细转向和翻转机动。",
+   "c2": "机头和翼尖装有小型**姿态推进器**，用于精细转向和翻转机动。",
+   "c3": "机头和翼尖装有小型**姿态控制推进器**，用于微调飞船朝向和执行翻转机动。",
+   "cambios": [
+    3
+   ],
+   "es": "Small **attitude thrusters** in the nose and wingtips for fine turns and for The Flip."
+  },
+  "b6f2b0b9627a": {
+   "c1": "在第19层和第20层进行气雾栽培",
+   "c2": "在第19层和第20层进行气雾栽培",
+   "c3": "在第19层和第20层甲板上进行气雾栽培",
+   "cambios": [
+    3
+   ],
+   "es": "Aeroponic growing on decks 19 and 20"
+  },
+  "b7070048dcd1": {
+   "c1": "透明且硬度是玻璃的三倍；金膜可阻挡红外线",
+   "c2": "透明且硬度是玻璃的三倍；金膜可阻挡红外线",
+   "c3": "透明，硬度是玻璃的3倍；金膜可阻挡红外线",
+   "cambios": [
+    3
+   ],
+   "es": "Transparent and three times harder than glass; the gold blocks infrared"
+  },
+  "b85ff5538b76": {
+   "c1": "约1,350 t，其中约200 t为水，约110 t为食物",
+   "c2": "约1,350 t，其中约200 t为水，约110 t为食物",
+   "c3": "约1350 t，其中水约200 t，食物约110 t",
+   "cambios": [
+    3
+   ],
+   "es": "~1,350 t, of which ~200 t is water and ~110 t food"
+  },
+  "b9077ac46475": {
+   "c1": "**舱内提示词。** 第一段设定共用的设计语言；之后每次请求一个场景。",
+   "c2": "**舱内提示词。** 第一段设定共用的设计语言；之后每次请求一个场景。",
+   "c3": "**舱内提示词。** 第一段设定统一的设计语言，之后每次要求生成一个场景。",
+   "cambios": [
+    3
+   ],
+   "es": "**Interior prompts.** The first paragraph sets the shared design language; after that, one scene is requested at a time."
+  },
+  "bb18718d6c02": {
+   "c1": "最近距离（罕见）",
+   "c2": "最近距离（罕见）",
+   "c3": "最近距离（罕见）",
+   "es": "Closest approach (rare)"
+  },
+  "bb5cb0f39907": {
+   "c1": "航行节奏",
+   "c2": "航行节奏",
+   "c3": "航行节奏",
+   "es": "Rhythm of the trip"
+  },
+  "bc1782ad7eba": {
+   "c1": "38 °C热水池、12 °C冷水池、蒸汽房和雪松桑拿房。",
+   "c2": "38 °C热水池、12 °C冷水池、蒸汽房和雪松桑拿房。",
+   "c3": "38 °C热水池、12 °C冷水池、蒸汽房和雪松桑拿房。",
+   "es": "A hot pool at 38 °C, a cold plunge at 12 °C, a steam room and a cedar sauna."
+  },
+  "bc38770ae18f": {
+   "c1": "**机翼：**",
+   "c2": "**机翼：**",
+   "c3": "**机翼：**",
+   "es": "**The wings:**"
+  },
+  "bc7c23c64aff": {
+   "c1": "**主舱服务厨房：** 配有专属厨师和可供6人用餐的餐厅。",
+   "c2": "**主舱服务厨房：** 配有专属厨师和可供6人用餐的餐厅。",
+   "c3": "**主舱配餐间：** 配有专属厨师和可供6人用餐的餐厅。",
+   "cambios": [
+    3
+   ],
+   "es": "**Principal Cabin service kitchen:** with an assigned chef and a dining room for 6."
+  },
+  "bc8445175c0e": {
+   "c1": "静修室与图书馆",
+   "c2": "静修室与图书馆",
+   "c3": "静修室与图书馆",
+   "es": "Sanctuary and Library"
+  },
+  "c019d57a1c3a": {
+   "c1": "羊毛毡和轻质木材",
+   "c2": "羊毛毡和轻质木材",
+   "c3": "羊毛毡和轻质木材",
+   "es": "Wool felt and light wood"
+  },
+  "c0cc4637770d": {
+   "c1": "花园",
+   "c2": "花园",
+   "c3": "花园",
+   "es": "Garden"
+  },
+  "c0d5137cb359": {
+   "c1": "决策室（从其办公室）和私人走廊",
+   "c2": "决策室（经办公室）和私人走廊",
+   "c3": "决策室（经办公室）和私人走廊",
+   "cambios": [
+    2
+   ],
+   "es": "Decision Room (from its office) and private corridor"
+  },
+  "c0f7fe2f4a09": {
+   "c1": "细水雾灭火，不使用化学药剂。",
+   "c2": "细水雾灭火，不使用化学药剂。",
+   "c3": "细水雾灭火，不使用化学药剂。",
+   "es": "Water-mist fire suppression, with no chemicals."
+  },
+  "c1cdabb93fc8": {
+   "c1": "门厅和私人走廊",
+   "c2": "门厅和私人走廊",
+   "c3": "门厅和私人走廊",
+   "es": "Lobby and private corridor"
+  },
+  "c31b39a5d776": {
+   "c1": "包含内容",
+   "c2": "包含内容",
+   "c3": "配套设施",
+   "cambios": [
+    3
+   ],
+   "es": "What it includes"
+  },
+  "c35207435ffb": {
+   "c1": "在大气进入过程中可承受超过2,500 °C",
+   "c2": "进入大气层时可承受2,500 °C以上高温",
+   "c3": "进入大气层时可承受超过2500 °C的高温",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "Withstand more than 2,500 °C during atmospheric entry"
+  },
+  "c3befa03f0f9": {
+   "c1": "前方等离子场在细尘接触船体之前使其带电并偏转。",
+   "c2": "前方等离子场在细尘接触船体之前使其带电并偏转。",
+   "c3": "飞船前方的等离子体场使细小尘粒在接触船体前带电并偏转。",
+   "cambios": [
+    3
+   ],
+   "es": "A forward plasma field that charges and deflects fine dust before it touches the hull."
+  },
+  "c4148a09efd5": {
+   "c1": "每人每天约320克新鲜蔬菜和水果。",
+   "c2": "每人每天约320 g新鲜蔬菜和水果。",
+   "c3": "每人每天约320 g新鲜蔬菜和水果。",
+   "cambios": [
+    2
+   ],
+   "es": "About 320 g of fresh vegetables and fruit per person per day."
+  },
+  "c41f6bbb5515": {
+   "c1": "金属细节、套房编号",
+   "c2": "金属细节、套房编号",
+   "c3": "金属细节、套房编号",
+   "es": "Metal details, suite numbers"
+  },
+  "c48b65724194": {
+   "c1": "**同树之桌。** 两间办公室的桌面取材自同一根胡桃木树干，对纹拼接：木纹从一间办公室延续到另一间，横跨决策室。",
+   "c2": "**同树之桌。** 两间办公室的桌面取材自同一根胡桃木树干，对纹拼接：木纹从一间办公室延续到另一间，横跨决策室。",
+   "c3": "**取材自同一棵树的办公桌。** 两间办公室的桌面取自同一棵胡桃树的树干，采用对纹工艺。木纹横跨决策室，从一间办公室延续到另一间。",
+   "cambios": [
+    3
+   ],
+   "es": "**Desks from a single tree.** The desktops of the two offices come from the same walnut trunk, book-matched: the grain continues from one office to the other across the Room."
+  },
+  "c4d0a90ce71e": {
+   "c1": "战略储备",
+   "c2": "战略储备",
+   "c3": "战略储备",
+   "es": "Strategic reserve"
+  },
+  "c4dd60cb9764": {
+   "c1": "3名医生（急诊医学、外科和内科）和2名护士，配备AI辅助诊断。",
+   "c2": "3名医生（急诊医学、外科和内科）和2名护士，配备AI辅助诊断。",
+   "c3": "3名医生（急诊科、外科和内科）和2名护士，由AI辅助诊断。",
+   "cambios": [
+    3
+   ],
+   "es": "3 physicians (emergency medicine, surgery and internal medicine) and 2 nurses, with AI-assisted diagnosis."
+  },
+  "c5b79f96e245": {
+   "c1": "船上系统",
+   "c2": "船上系统",
+   "c3": "船上系统",
+   "es": "Onboard systems"
+  },
+  "c6265009d1de": {
+   "c1": "**能量：真正的心脏。** 将约1,350 t的飞船加速到875 km/s，每半程需要约5.2 × 10¹⁷ J的能量，平均功率接近6 TW：超过全球平均发电量（近似数值）。能量来源：",
+   "c2": "**能源：真正的核心。** 将约1,350 t的飞船加速到875 km/s，每半程需要的能量约为5.2 × 10¹⁷ J，平均功率接近6 TW：超过全球的平均发电功率（近似数值）。能量来源：",
+   "c3": "**能源：真正的核心。** 要让质量约为1350 t的飞船达到875 km/s的速度，每半程所需的能量约为5.2 × 10¹⁷ J，平均功率接近6 TW，超过全球平均发电总功率（估算值）。能源来自：",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**Energy: the real heart.** Taking ~1,350 tonnes to 875 km/s requires on the order of 5.2 × 10¹⁷ joules in each half of the trip, an average power of close to 6 terawatts: more than all the electricity the world generates on average (an approximate figure). The source:"
+  },
+  "c64138f2eff0": {
+   "c1": "**光、声与气味：**",
+   "c2": "**光、声与气味：**",
+   "c3": "**光、声与气味：**",
+   "es": "**Light, sound and scent:**"
+  },
+  "c880c39c7173": {
+   "c1": "乘客体验",
+   "c2": "乘客体验",
+   "c3": "乘客体验",
+   "es": "Passenger experience"
+  },
+  "c8822809510e": {
+   "c1": "加上客舱内170间私人浴室，每1.5名乘客就有一个卫生间。",
+   "c2": "加上客舱内170间私人浴室，每1.5名乘客就有一个卫生间。",
+   "c3": "加上客舱内的170间独立卫浴，平均每1.5名乘客就有1间卫生间。",
+   "cambios": [
+    3
+   ],
+   "es": "Together with the 170 private bathrooms in the cabins, there is one bathroom for every 1.5 passengers."
+  },
+  "c8e71902dfac": {
+   "c1": "**机翼在太空中发挥作用。** 机翼上表面是散出反应堆热量的散热器。更多的机翼面积＝更强的冷却。形式与功能集于同一部件。",
+   "c2": "**机翼在太空中发挥作用。** 机翼上表面是散出反应堆热量的散热器。更多的机翼面积＝更强的冷却。形式与功能集于同一部件。",
+   "c3": "**机翼在太空中也有用。** 机翼上表面就是散热器，用于散发反应堆产生的热量。机翼面积越大，散热能力越强。外形与功能在同一个部件上融为一体。",
+   "cambios": [
+    3
+   ],
+   "es": "**The wings work in space.** The upper surface of the wings is the radiator that sheds the reactor's heat. More wing area = more cooling. Form and function are the same part."
+  },
+  "c9d2b946157f": {
+   "c1": "静修室",
+   "c2": "静修室",
+   "c3": "静修室",
+   "es": "Sanctuary"
+  },
+  "c9f17846a424": {
+   "c1": "**安全：**",
+   "c2": "**安全：**",
+   "c3": "**安全：**",
+   "es": "**Safety:**"
+  },
+  "ca5a73c6ac85": {
+   "c1": "多层惠普尔防护罩：由真空分隔的多层薄板",
+   "c2": "多层惠普尔防护罩：由真空分隔的多层薄板",
+   "c3": "多层惠普尔防护罩：各层薄板之间为真空",
+   "cambios": [
+    3
+   ],
+   "es": "Multilayer Whipple shield: sheets separated by vacuum"
+  },
+  "ca6b5fa3715e": {
+   "c1": "手术室、带独立供气的隔离室、实验室、超声、数字X光和牙科椅。",
+   "c2": "手术室、带独立供气的隔离室、实验室、超声、数字X光和牙科椅。",
+   "c3": "手术室、设独立供气系统的隔离室、实验室、超声检查设备、数字X射线设备和牙科椅。",
+   "cambios": [
+    3
+   ],
+   "es": "An operating room, an isolation room with its own air supply, a laboratory, ultrasound, digital X-ray and a dental chair."
+  },
+  "cb73fe5672df": {
+   "c1": "运动与儿童俱乐部",
+   "c2": "运动与儿童俱乐部",
+   "c3": "运动区与儿童俱乐部",
+   "cambios": [
+    3
+   ],
+   "es": "Movement and Kids' Club"
+  },
+  "cdb4876b48e9": {
+   "c1": "6张病床、手术室、隔离室、牙科椅和药房。",
+   "c2": "6张病床、手术室、隔离室、牙科椅和药房",
+   "c3": "6张病床、手术室、隔离室、牙科椅和药房",
+   "cambios": [
+    2
+   ],
+   "es": "6 beds, operating room, isolation room, dental chair and pharmacy"
+  },
+  "cf6afd35bceb": {
+   "c1": "**卧室：** 一张特大号床置于摇篮式平台上，在大气层阶段可旋转90°。失重状态下，轻柔的约束羽绒被可让人保持在床上。",
+   "c2": "**卧室：** 一张特大号床置于摇篮式平台上，在大气层阶段可旋转90°。失重状态下，轻柔的约束羽绒被可让人保持在床上。",
+   "c3": "**卧室：** 特大号床安装在摇篮式平台上，平台在大气层内飞行时旋转90°。失重时，羽绒被能轻柔地固定身体，防止人从床上飘走。",
+   "cambios": [
+    3
+   ],
+   "es": "**Bedroom:** a king bed on a cradle platform that rotates 90° during the atmospheric phases. In weightlessness, a gently restraining duvet keeps you in bed."
+  },
+  "d172046cbd91": {
+   "c1": "香槟色阳极氧化铝和哑光陶瓷",
+   "c2": "香槟色阳极氧化铝和哑光陶瓷",
+   "c3": "香槟色阳极氧化铝和哑光陶瓷",
+   "es": "Champagne anodized aluminum and matte ceramic"
+  },
+  "d1c7dc82a939": {
+   "c1": "3D建模主提示词",
+   "c2": "3D建模主提示词",
+   "c3": "3D建模主提示词",
+   "es": "Master prompt for 3D modeling"
+  },
+  "d25a1f4b6049": {
+   "c1": "翼展",
+   "c2": "翼展",
+   "c3": "翼展",
+   "es": "Wingspan"
+  },
+  "d288fa0a281a": {
+   "c1": "**人们在哪里睡觉：**",
+   "c2": "**住宿安排：**",
+   "c3": "**住宿安排：**",
+   "cambios": [
+    2
+   ],
+   "es": "**Where people sleep:**"
+  },
+  "d29ff390f53e": {
+   "c1": "**中央厨房（第22层）：** 冷库、储藏室，以及每日1,000份餐食的制作。",
+   "c2": "**中央厨房（第22层）：** 冷库、储藏室，以及每日1,000份餐食的制作。",
+   "c3": "**中央厨房（第22层甲板）：** 设有冷库和食品储藏室，每天制作1000份餐食。",
+   "cambios": [
+    3
+   ],
+   "es": "**Central kitchen (deck 22):** cold rooms, pantry and production of the 1,000 daily meals."
+  },
+  "d45239769198": {
+   "c1": "美利奴羊毛和功能性羊毛",
+   "c2": "美利奴羊毛和功能性羊毛",
+   "c3": "美利奴羊毛和功能性羊毛",
+   "es": "Merino wool and technical wool"
+  },
+  "d45734881655": {
+   "c1": "地毯和饰面经过设计，在两种方向下都美观：巡航时作为地板，大气层中作为墙壁。",
+   "c2": "地毯和饰面经过设计，在两种方向下都美观：巡航时作为地板，在大气层内飞行时作为墙壁。",
+   "c3": "地毯和饰面的设计兼顾两种朝向：巡航时用作地板，在大气层内飞行时用作墙壁，两种情况下看起来都美观。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "Carpets and finishes are designed to look good in two orientations: as a floor in cruise and as a wall in the atmosphere."
+  },
+  "d4b6b305b368": {
+   "c1": "完全隔音、定向音频和回声消除。那里所说的一切都不会外传。",
+   "c2": "完全隔音、定向音频和回声消除。那里所说的一切都不会外传。",
+   "c3": "完全隔音，配有定向音响和回声消除系统。室内的谈话不会传到外面。",
+   "cambios": [
+    3
+   ],
+   "es": "Complete sound isolation, directional audio and echo cancellation. What is said there stays there."
+  },
+  "d54a9a9766a2": {
+   "c1": "**厨房：**",
+   "c2": "**厨房：**",
+   "c3": "**厨房：**",
+   "es": "**Kitchens:**"
+  },
+  "d5b8256711c8": {
+   "c1": "小时",
+   "c2": "小时",
+   "c3": "小时",
+   "es": "Hours"
+  },
+  "d5f5cdf2e464": {
+   "c1": "**呼吸。**静止时，推进槽以非常缓慢的频率脉动，每分钟12次，如同平静的人的呼吸节奏。",
+   "c2": "**呼吸。** 待机时，推进槽以非常缓慢的节奏脉动，每分钟12次，即一个平静的人的呼吸节奏。",
+   "c3": "**呼吸。** 待机时，推进槽缓慢脉动，每分钟12次，与人平静时的呼吸节奏相同。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**The breathing.** At rest, the drive slot pulses very slowly, at 12 breaths per minute, the rhythm of a calm person."
+  },
+  "d71dc4168333": {
+   "c1": "AURELIA-300是一架尖拱三角翼飞翼，长120 m，载有300名乘客和41名船员，以全程1 g的加速度在2至5天内从地球飞往火星。它取了一个女性名字：Aurelia源自拉丁语aurum，意为金，也是船上那些使其与众不同的细节的颜色。这个名字简短而明亮，在任何语言中都好听。",
+   "c2": "AURELIA-300是一架尖拱三角翼飞翼，长120 m，载有300名乘客和41名船员，以全程1 g的加速度在2至5天内从地球飞往火星。它取了一个女性名字：Aurelia源自拉丁语aurum，意为“金”，也是飞船上那些让它与众不同的细节所用的颜色。这个名字简短而明亮，在任何语言中都很好听。",
+   "c3": "AURELIA-300全长120 m，采用飞翼布局，机翼为尖拱形三角翼。设计目标是搭载300名乘客和41名船员，全程保持1 g的加速度，在2至5天内从地球飞抵火星。飞船以女性名字Aurelia命名。这个名字源自拉丁语aurum，意为“金”。飞船独特的装饰细节也采用金色。这个名字简短、明快，用任何语言念起来都很悦耳。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "AURELIA-300 is an ogival-delta flying wing, 120 m long, that carries 300 passengers and 41 crew from Earth to Mars in 2 to 5 days, accelerating at 1 g the entire way. It bears a woman's name: Aurelia comes from the Latin aurum, gold, the color of the details that set it apart. It is a short, luminous name that sounds good in any language."
+  },
+  "d7f5299f9433": {
+   "c1": "温水浴区",
+   "c2": "温水浴区",
+   "c3": "温水浴区",
+   "es": "Thermal Baths"
+  },
+  "d7f645dcbd2f": {
+   "c1": "5500万km",
+   "c2": "5500万km",
+   "c3": "5500万km",
+   "es": "55 million km"
+  },
+  "d8e17e6d80da": {
+   "c1": "飞船触及火星地面时，点火时的A和弦会再次响起，几乎听不见。",
+   "c2": "飞船触及火星地面时，点火时的A和弦会再次响起，几乎听不见。",
+   "c3": "飞船触及火星地面时，点火时的A和弦会再次响起，几乎听不见。",
+   "es": "The A chord from the ignition plays again, almost inaudibly, when the ship touches Martian ground."
+  },
+  "d9c18b7ec08e": {
+   "c1": "乘客",
+   "c2": "乘客",
+   "c3": "乘客",
+   "es": "Passengers"
+  },
+  "dab18a11442e": {
+   "c1": "约100 t",
+   "c2": "约100 t",
+   "c3": "约100 t",
+   "es": "~100 t"
+  },
+  "db193386a4fc": {
+   "c1": "**手下没有冰冷之物。**扶手、把手和臂托采用胡桃木、羊毛或加热至32°C的金属。冰冷表面（石材、陶瓷）只出现在无人触碰的地方。",
+   "c2": "**手下没有冰冷之物。** 扶手、把手和臂托采用胡桃木、羊毛或加热至32 °C的金属。冰冷表面（石材、陶瓷）只出现在无人触碰的地方。",
+   "c3": "**触手所及之处都不冰手。** 扶手、把手和臂托采用胡桃木、羊毛或加热至32 °C的金属。石材、陶瓷等触感冰冷的材料只用于无人触碰的地方。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**Nothing cold under the hand.** Handrails, handles and armrests are walnut, wool or metal warmed to 32 °C. Cold surfaces (stone, ceramic) are only where nobody touches them."
+  },
+  "db7bf025aabd": {
+   "c1": "**船上数据中心：** 公司信息的加密副本，以及可离线工作的AI模型。即使信号丢失，工作也不会停止。",
+   "c2": "**船上数据中心：** 公司信息的加密副本，以及可离线工作的AI模型。即使信号丢失，工作也不会停止。",
+   "c3": "**船上数据中心：** 保存各公司资料的加密副本，配有可离线运行的AI模型。即使通信中断，工作也能继续。",
+   "cambios": [
+    3
+   ],
+   "es": "**Onboard data center:** an encrypted copy of the companies' information, and AI models that work offline. Work does not stop if the signal is lost."
+  },
+  "db8014f4b30e": {
+   "c1": "气雾栽培垂直农业、蘑菇房和蛋白质生物反应器。",
+   "c2": "气雾栽培垂直农场、蘑菇房和蛋白质生物反应器",
+   "c3": "采用气雾栽培的垂直农场、蘑菇房和蛋白质生物反应器",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "Aeroponic vertical farming, a mushroom room and a protein bioreactor"
+  },
+  "dd271718b4a4": {
+   "c1": "结构色（一种纳米结构，如同蝴蝶翅膀）：在紫外线下不褪色",
+   "c2": "结构色（一种纳米结构，如同蝴蝶翅膀）：在紫外线下不褪色",
+   "c3": "结构色（由类似蝶翼的纳米结构产生），在紫外线照射下不褪色",
+   "cambios": [
+    3
+   ],
+   "es": "Structural color (a nanostructure, like a butterfly's wing): it does not fade under UV radiation"
+  },
+  "dd87f2f4f9bd": {
+   "c1": "诊所与药房",
+   "c2": "医疗室与药房",
+   "c3": "医疗室与药房",
+   "cambios": [
+    2
+   ],
+   "es": "Clinic and Pharmacy"
+  },
+  "ddddaf77c714": {
+   "c1": "两端都装有惠普尔防护罩，因为翻转机动后机尾朝前飞行。",
+   "c2": "两端都装有惠普尔防护罩，因为翻转机动后机尾朝前飞行。",
+   "c3": "两端都装有惠普尔防护罩，因为翻转机动后机尾朝前飞行。",
+   "es": "A Whipple shield at both ends, because after The Flip the tail travels in front."
+  },
+  "de10a701bfac": {
+   "c1": "**火星坡道**（可选）：在最后12小时内，减速降至0.38 g，即火星重力，让人体抵达时已适应。这会使航程增加数小时。",
+   "c2": "**火星坡道**（可选）：在最后12小时内，减速降至0.38 g，即火星重力，让人体抵达时已适应。这会使航程增加数小时。",
+   "c3": "**火星坡道**（可选）：在最后12小时内，减速度逐渐降至0.38 g，与火星表面的重力加速度相当，使人体在抵达时就已适应火星重力。这会使航行时间延长几小时。",
+   "cambios": [
+    3
+   ],
+   "es": "**Mars ramp** (optional): over the last 12 hours, braking drops to 0.38 g, the gravity of Mars, so the body arrives already adapted. It adds a few hours to the trip."
+  },
+  "de3a9f0ac8f7": {
+   "c1": "**机尾：** 近乎平直的后缘，中央是40 m长的IMA槽，点亮时发出白青色光芒。两侧是可动的控制面（升降副翼），用于滑翔。",
+   "c2": "**机尾：** 近乎平直的后缘，中央是40 m长的IMA槽，点亮时发出白青色光芒。两侧是可动的控制面（升降副翼），用于滑翔。",
+   "c3": "**机尾：** 后缘近乎平直，中央是长40 m的IMA槽，点亮时发出青白色的光。槽的两侧各有一个可动操纵面（升降副翼），用于滑翔。",
+   "cambios": [
+    3
+   ],
+   "es": "**Tail:** a nearly straight trailing edge with the 40 m IMA slot in the center, which glows white-cyan when lit. It is flanked by two movable control surfaces (elevons) for gliding."
+  },
+  "de7456cef67d": {
+   "c1": "满载空客A380：575 t",
+   "c2": "满载空客A380：575 t",
+   "c3": "满载空客A380：575 t",
+   "es": "A fully loaded A380: 575 t"
+  },
+  "df6229ef5139": {
+   "c1": "7800万km",
+   "c2": "7800万km",
+   "c3": "7800万km",
+   "es": "78 million km"
+  },
+  "e0388c8ffbf7": {
+   "c1": "**工作：** 图书馆和工作休息室配有激光链路。信息传递需3到22分钟，因此工作通过电子邮件和录制视频完成，而非实时通话。",
+   "c2": "**工作：** 图书馆和工作休息室配有激光链路。信息传递需3到22分钟，因此工作通过电子邮件和录制视频完成，而非实时通话。",
+   "c3": "**工作：** 图书馆和办公休闲区配有激光通信链路。消息传递需要3至22分钟，因此工作沟通采用电子邮件和预录视频，而非实时通话。",
+   "cambios": [
+    3
+   ],
+   "es": "**Working:** the Library and work lounge with a laser link. Messages take 3 to 22 minutes, so work is done by email and recorded video, not live calls."
+  },
+  "e145d1bcb5c1": {
+   "c1": "**飞行阶段：**",
+   "c2": "**飞行阶段：**",
+   "c3": "**飞行阶段：**",
+   "es": "**Flight phases:**"
+  },
+  "e14c180121b4": {
+   "c1": "45 m²",
+   "c2": "45 m²",
+   "c3": "45 m²",
+   "es": "45 m²"
+  },
+  "e1aa94b012aa": {
+   "c1": "虹彩极光色（随角度变化：绿色→蓝绿色→蓝色）",
+   "c2": "虹彩极光色（随角度变化：绿色→蓝绿色→蓝色）",
+   "c3": "虹彩极光色（随角度变化：绿色→蓝绿色→蓝色）",
+   "es": "Iridescent aurora (green → turquoise → blue depending on the angle)"
+  },
+  "e27de533c18c": {
+   "c1": "**对齐于一点的接缝。**每块面板之间的接缝都沿着从机头尖端辐射出的线，如同扇骨。全船面板间隙均为0.8 mm。",
+   "c2": "**汇聚于一点的接缝。** 所有面板接缝都沿着从机头尖端放射出的线条延伸，如同扇骨。全船面板间隙均为0.8 mm。",
+   "c3": "**汇聚于一点的接缝。** 所有面板接缝都沿着从机头尖端放射出的线条延伸，如同扇骨。全船面板间隙均为0.8 mm。",
+   "cambios": [
+    2
+   ],
+   "es": "**Seams aligned to a single point.** Every joint between panels follows a line that radiates from the tip of the nose, like the ribs of a fan. The gap between panels is 0.8 mm across the whole ship."
+  },
+  "e29e1920a025": {
+   "c1": "可容纳110人的电影院、讲座和现场音乐；可容纳40人的咖啡馆，24小时开放。",
+   "c2": "电影、讲座和现场音乐，可容纳110人；咖啡厅可容纳40人，24小时开放",
+   "c3": "110人礼堂，可放映电影、举办讲座和现场音乐演出；40座咖啡厅，24小时开放",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "Cinema, talks and live music for 110; café for 40, open 24 hours"
+  },
+  "e436ee060f4e": {
+   "c1": "轻巧、触感温暖、外观自然",
+   "c2": "轻巧、触感温暖、外观自然",
+   "c3": "轻巧、触感温暖、外观自然",
+   "es": "Light, warm to the touch, natural-looking"
+  },
+  "e47dd0f2c537": {
+   "c1": "穹顶和窗户上的薄膜，穹顶周围的一圈细饰条",
+   "c2": "穹顶和窗户上的薄膜，穹顶周围的一圈细饰条",
+   "c3": "穹顶和舷窗上的薄膜，穹顶周围的一圈细饰条",
+   "cambios": [
+    3
+   ],
+   "es": "Film on the Dome and windows, a fine trim around the Dome"
+  },
+  "e5eb471beaac": {
+   "c1": "**离开轨道**，将机头对准与火星的交会点。",
+   "c2": "**离开轨道**，将机头对准与火星的交会点。",
+   "c3": "**离开轨道**，将机头对准与火星的交会点。",
+   "es": "**Leaving orbit** and pointing the nose toward the rendezvous point with Mars."
+  },
+  "e5fb94ba9c61": {
+   "c1": "**花园茶室私密晚餐。**",
+   "c2": "在花园茶室享用**私密晚餐**。",
+   "c3": "在花园茶室享用**私密晚餐**。",
+   "cambios": [
+    2
+   ],
+   "es": "**Private dinner** in the Garden's tea house."
+  },
+  "e68adb83e631": {
+   "c1": "**导航与通信：**",
+   "c2": "**导航与通信：**",
+   "c3": "**导航与通信：**",
+   "es": "**Navigation and communication:**"
+  },
+  "e6c0b3826622": {
+   "c1": "概念与设计论题",
+   "c2": "概念与设计主旨",
+   "c3": "概念与设计主旨",
+   "cambios": [
+    2
+   ],
+   "es": "Concept and design thesis"
+  },
+  "e74d962c368a": {
+   "c1": "120 m",
+   "c2": "120 m",
+   "c3": "120 m",
+   "es": "120 m"
+  },
+  "e7715a18e949": {
+   "c1": "15 m²",
+   "c2": "15 m²",
+   "c3": "15 m²",
+   "es": "15 m²"
+  },
+  "e8aafaebf6c6": {
+   "c1": "层次",
+   "c2": "层次",
+   "c3": "保障方式",
+   "cambios": [
+    3
+   ],
+   "es": "Layer"
+  },
+  "ea159bd5a260": {
+   "c1": "**推力矢量**：推力场可偏转几度，无需方向舵即可机动。",
+   "c2": "**推力矢量**：推力场可偏转几度，无需方向舵即可机动。",
+   "c3": "**推力矢量控制**：推力场可偏转几度，无需方向舵即可机动。",
+   "cambios": [
+    3
+   ],
+   "es": "**Thrust vectoring**: the field can be tilted a few degrees to maneuver without rudders."
+  },
+  "eaf44d5243a3": {
+   "c1": "7 m²",
+   "c2": "7 m²",
+   "c3": "7 m²",
+   "es": "7 m²"
+  },
+  "eb40a5363d90": {
+   "c1": "**水平起飞**，从跑道（航天港）以低功率推进缓慢爬升。没有剧烈加热：它缓慢爬升，而不是像火箭那样以28,000 km/h的速度上升。",
+   "c2": "**水平起飞**：从跑道（航天港）起飞，以低功率推进平缓爬升。不会剧烈受热：它缓慢上升，而不像火箭那样以28,000 km/h的速度爬升。",
+   "c3": "**水平起飞**：飞船从航天港的跑道起飞，推进器以低功率运行，飞船平缓爬升。由于爬升速度较慢，不像火箭那样达到28000 km/h，因此不会剧烈受热。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**Horizontal takeoff** from a runway (spaceport), with a gentle climb on the drive at low power. No extreme heating: it climbs slowly, not at 28,000 km/h like a rocket."
+  },
+  "ebb190e0d08f": {
+   "c1": "极少量点缀：靠垫、地面灯带、标识",
+   "c2": "极少量点缀：靠垫、地面灯带、标识",
+   "c3": "极少量点缀：靠垫、地面灯带、标识",
+   "es": "Minimal accents: cushions, floor light lines, signage"
+  },
+  "ec71035141a5": {
+   "c1": "星空天窗下可容纳40人的静室；可容纳50人的图书馆和工作休息室。",
+   "c2": "星空天窗下可容纳40人的静室；可容纳50人的图书馆和工作休息室",
+   "c3": "星空天窗下可容纳40人的静室；可容纳50人的图书馆和办公休闲区",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "A silent room for 40 under a star oculus; library and work lounge for 50"
+  },
+  "ece0172f55f9": {
+   "c1": "**床单和毛巾。** 寝具采用有机棉和竹纤维。毛巾始终温热，热水从第一秒起即出，无需等待。",
+   "c2": "**床单和毛巾。** 寝具采用有机棉和竹纤维。毛巾始终温热，热水从第一秒起即出，无需等待。",
+   "c3": "**床单和毛巾。** 寝具采用有机棉和竹纤维。毛巾始终温热，水龙头一打开就是热水，无需等待。",
+   "cambios": [
+    3
+   ],
+   "es": "**Sheets and towels.** Bedding in organic cotton and bamboo. The towels are always warm and the water runs hot from the first second, with no waiting."
+  },
+  "edaca7f44a78": {
+   "c1": "持续",
+   "c2": "可维持",
+   "c3": "可维持",
+   "cambios": [
+    2
+   ],
+   "es": "Lasts"
+  },
+  "ee27f9f6bb35": {
+   "c1": "**真实窗户：** 一个1.2 m的ALON舷窗，是飞船上唯一的私人窗户，此外还有整面墙的虚拟窗户。",
+   "c2": "**真实窗户：** 一个1.2 m的ALON舷窗，是飞船上唯一的私人窗户，此外还有整面墙的虚拟窗户。",
+   "c3": "**实体舷窗：** 一扇1.2 m的ALON舷窗，是全船唯一的私人实体舷窗。此外还有一扇占满整面墙的虚拟舷窗。",
+   "cambios": [
+    3
+   ],
+   "es": "**Real window:** a 1.2 m ALON porthole, the only private window on the ship, plus a full wall of virtual window."
+  },
+  "efe16fe5c670": {
+   "c1": "**为什么是300而不是6。** 在数天而非数月的旅程中，主要成本是飞船本身，而不是补给。搭载300人可将该成本分摊到50倍的座位上。6个人是探险；300人是商业航线。",
+   "c2": "**为什么是300而不是6。** 在数天而非数月的旅程中，主要成本是飞船本身，而不是补给。搭载300人可将该成本分摊到50倍的座位上。6个人是探险；300人是商业航线。",
+   "c3": "**为什么是300人而不是6人。** 航行只需几天而非几个月，主要成本在于飞船本身，而非补给。搭载300人，分摊这笔成本的座位数就是搭载6人时的50倍。6人同行是一次探险，300人同行就能开辟一条商业航线。",
+   "cambios": [
+    3
+   ],
+   "es": "**Why 300 and not 6.** On a trip of days instead of months, the dominant cost is the ship, not the provisions. Carrying 300 people spreads that cost over 50 times as many seats. Six people is an expedition; 300 is a commercial route."
+  },
+  "f0cc602ff4ab": {
+   "c1": "行政",
+   "c2": "行政区",
+   "c3": "行政区",
+   "cambios": [
+    2
+   ],
+   "es": "Executive"
+  },
+  "f171731cce03": {
+   "c1": "身心照护",
+   "c2": "身心照护",
+   "c3": "身心照护",
+   "es": "Care of body and spirit"
+  },
+  "f1bebfb1604b": {
+   "c1": "礼堂每个座位下方都刻有星表中一颗不同的恒星及其名称。",
+   "c2": "礼堂每个座位下方都刻有星表中一颗不同的恒星及其名称。",
+   "c3": "礼堂每个座位下方都刻有一颗选自星表的恒星及其名称，每个座位所刻的恒星都不相同。",
+   "cambios": [
+    3
+   ],
+   "es": "Under each seat in the Auditorium, a different star from the catalog is engraved, with its name."
+  },
+  "f2ead2068030": {
+   "c1": "**驾驶舱：** 没有传统风挡。在机头底部设置一条ALON（透明铝）观察缝，其余视野全部通过摄像机获得。",
+   "c2": "**驾驶舱：** 没有传统风挡。在机头底部设置一条ALON（透明铝）观察缝，其余视野全部通过摄像机获得。",
+   "c3": "**驾驶舱：** 没有传统的风挡玻璃。机头根部嵌有一条用ALON（透明铝）制成的狭长观察窗，其余视野均由摄像头提供。",
+   "cambios": [
+    3
+   ],
+   "es": "**Bridge:** no traditional windshield. An ALON (transparent aluminum) vision slit built into the base of the nose, and everything else through cameras."
+  },
+  "f365b1970a2b": {
+   "c1": "反射阳光；它是散热器的反光层",
+   "c2": "反射阳光；它是散热器的反光层",
+   "c3": "用作散热器的反射层，反射阳光",
+   "cambios": [
+    3
+   ],
+   "es": "Reflects sunlight; it is the reflective layer of the radiators"
+  },
+  "f3e5e27d77d2": {
+   "c1": "**如宝石切工的机头。**陶瓷尖端有24个抛光切面，如同明亮式切割的钻石，它比任何其他部位都先捕捉到阳光。",
+   "c2": "**宝石切工般的机头。** 陶瓷尖端有24个抛光切面，如同明亮式切工的钻石，比其他任何部位都更早迎来阳光。",
+   "c3": "**如宝石般切割的机头。** 陶瓷尖端有24个抛光刻面，如同采用明亮式切工的钻石。阳光最先照到这里。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**A nose cut like a gem.** The ceramic tip has 24 polished facets, like a brilliant-cut diamond, and catches the sunlight before any other part."
+  },
+  "f553e19abd87": {
+   "c1": "第1层甲板位于驾驶舱正后方，是飞船的决策中心。主舱和副舱之间共用一个决策室，各自的办公室都有门直接通往决策室。私人走廊15秒即可到达驾驶舱。",
+   "c2": "第1层甲板位于驾驶舱正后方，是飞船的决策中心。主舱和副舱之间共用一个决策室，各自的办公室都有门直接通往决策室。私人走廊15秒即可到达驾驶舱。",
+   "c3": "第1层甲板位于驾驶舱正后方，是飞船的决策中心。主舱和副舱共用一间位于两舱之间的决策室，两间办公室均有门直通决策室。沿私人走廊步行15秒即可到达驾驶舱。",
+   "cambios": [
+    3
+   ],
+   "es": "Deck 1, just behind the bridge, is the ship's decision center. The Principal Cabin and the Secondary Cabin share a Decision Room between them, and each office has a door straight into it. A private corridor reaches the bridge in 15 seconds."
+  },
+  "f5bbd7d95978": {
+   "c1": "热防护陶瓷的天然颜色",
+   "c2": "热防护陶瓷的天然颜色",
+   "c3": "热防护陶瓷的天然颜色",
+   "es": "The natural color of the thermal ceramic"
+  },
+  "f61993e3a8a0": {
+   "c1": "**诊所（第18层）。** 地球在3到22光分钟之外，因此无法实时会诊：诊所独立处理一切。",
+   "c2": "**医疗室（第18层）。** 地球在3到22光分钟之外，因此无法实时会诊：医疗室独立处理一切。",
+   "c3": "**医疗室（第18层甲板）。** 飞船距地球3至22光分，无法与地球实时会诊，因此医疗室必须独立处理所有医疗问题。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**The Clinic (deck 18).** Earth is between 3 and 22 light-minutes away, so there are no live consultations: the clinic handles everything on its own."
+  },
+  "f70b05f9584e": {
+   "c1": "外蒙皮",
+   "c2": "外蒙皮",
+   "c3": "外蒙皮",
+   "es": "Outer skin"
+  },
+  "f742e631198b": {
+   "c1": "**混合卫生间。** 所有共用卫生间均为男女混用，隐私来自门，而非按性别分隔：",
+   "c2": "**混合卫生间。** 所有共用卫生间均为男女混用，隐私靠门来保障，而非按性别分隔：",
+   "c3": "**不分性别的卫生间。** 所有公共卫生间均不分性别。保障隐私靠的是隔间门，而不是男女分区：",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**Mixed restrooms.** All shared restrooms are mixed, and privacy comes from the door, not from separating by gender:"
+  },
+  "f82466a457e8": {
+   "c1": "**隐藏细节（只留给有心人）：**",
+   "c2": "**隐藏细节（只留给有心人）：**",
+   "c3": "**隐藏细节（只留给有心人）：**",
+   "es": "**Hidden (only for those who look):**"
+  },
+  "f8a7fe95534e": {
+   "c1": "飞船，火星，飞翼，行星际，概念设计",
+   "c2": "飞船，火星，飞翼，行星际，概念设计",
+   "c3": "飞船，火星，飞翼，行星际，概念设计",
+   "es": "spacecraft, Mars, flying wing, interplanetary, concept design"
+  },
+  "f8ae5538288e": {
+   "c1": "**出入口：** 在长度60%处从机腹放下的腹侧舷梯、翼根处的两个侧门，以及靠近机尾用于连接轨道站的背侧对接端口。",
+   "c2": "**出入口：** 在长度60%处从机腹放下的腹侧舷梯、翼根处的两个侧门，以及靠近机尾用于连接轨道站的背侧对接端口。",
+   "c3": "**出入口：** 机腹在全长的60%处设有可展开的舷梯，翼根处设有2扇侧门，机背靠近机尾处设有与轨道站连接的对接口。",
+   "cambios": [
+    3
+   ],
+   "es": "**Access:** a ventral stairway that unfolds from the belly at 60% of the length, two side doors at the wing roots, and a dorsal docking port near the tail for connecting to orbital stations."
+  },
+  "f8ede27ab38f": {
+   "c1": "尘埃防护罩（机头和机尾）",
+   "c2": "尘埃防护罩（机头和机尾）",
+   "c3": "尘埃防护罩（机头和机尾）",
+   "es": "Dust shield (nose and tail)"
+  },
+  "f94528fc0101": {
+   "c1": "氢使粒子减速；水同时用作防护和储备",
+   "c2": "氢使粒子减速；水同时用作防护和储备",
+   "c3": "氢使粒子减速；水既是屏蔽材料，也是储备用水",
+   "cambios": [
+    3
+   ],
+   "es": "Hydrogen slows particles down; the water is shielding and reserve at the same time"
+  },
+  "faf7ff8bff80": {
+   "c1": "**照明：** 模拟地球一天的昼夜节律LED照明：早晨为5,000 K冷白光，“午后”为2,700 K暖光，夜间为暗琥珀色光。在没有日出的旅程中，光线就是身体的时钟。",
+   "c2": "**照明：** 模拟地球一天的昼夜节律LED照明：“早晨”为5,000 K冷白光，“午后”为2,700 K暖光，夜间为暗琥珀色光。在没有日出的旅程中，光线就是身体的时钟。",
+   "c3": "**照明：** LED照明按昼夜节律模拟地球上一天的光线变化：“早晨”为5000 K的冷白光，“午后”为2700 K的暖光，夜间为微弱的琥珀色光。在没有日出的旅程中，光线就是人体的时钟。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**Light:** circadian LED lighting that mimics an Earth day: cool white at 5,000 K in the “morning,” warm 2,700 K in the “afternoon,” and dim amber at night. On a trip without sunrises, light is the body's clock."
+  },
+  "fb4d5702ebbd": {
+   "c1": "**儿童：** 儿童俱乐部配有辅导员、天文学工作坊，以及翻转机动漂浮准备。",
+   "c2": "**儿童：** 有辅导员陪伴的儿童俱乐部、天文学工作坊，以及为翻转时的漂浮做准备。",
+   "c3": "**儿童：** 儿童俱乐部配有辅导员，另有天文工作坊。孩子们还会为翻转期间的失重漂浮做准备。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "**Children:** the Kids' Club with guides, an astronomy workshop, and their preparation for floating during The Flip."
+  },
+  "fd31c09cfc77": {
+   "c1": "副舱",
+   "c2": "副舱",
+   "c3": "副舱",
+   "es": "Secondary Cabin"
+  },
+  "fd4d1af6812e": {
+   "c1": "**物各有位：**",
+   "c2": "**物各有位：**",
+   "c3": "**物各有位：**",
+   "es": "**A place for everything:**"
+  },
+  "fd725880433f": {
+   "c1": "特大号床、双人浴缸、休息区和整面墙的虚拟窗户。",
+   "c2": "特大号床、双人浴缸、休息区和整面墙的虚拟窗户",
+   "c3": "特大号床、双人浴缸、休息区和占满一面墙的虚拟舷窗",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "King bed, tub for two, sitting area and a full wall of virtual window"
+  },
+  "fe3d4beabd79": {
+   "c1": "6张病床，其中2张用于重症监护。",
+   "c2": "6张病床，其中2张用于重症监护。",
+   "c3": "6张病床，其中2张用于重症监护。",
+   "es": "6 beds, 2 of them for intensive care."
+  },
+  "fe49556b3ee9": {
+   "c1": "**致意。**登船开始时，极光线沿整艘飞船扫过一次，从机头到翼尖。",
+   "c2": "**致意。** 登船开始时，极光线沿整艘飞船扫过一次，从机头到翼尖。",
+   "c3": "**致意。** 登船开始时，极光线沿整艘飞船扫过一次，从机头到翼尖。",
+   "cambios": [
+    2
+   ],
+   "es": "**The Greeting.** When boarding begins, the aurora line sweeps once along the whole ship, from the nose to the wingtips."
+  },
+  "fecc442502e6": {
+   "c1": "**学习：** 礼堂每日关于火星的讲座：地质、殖民地生活，以及如何在0.38 g下活动。",
+   "c2": "**学习：** 礼堂每日关于火星的讲座：地质、殖民地生活，以及如何在0.38 g下活动。",
+   "c3": "**学习：** 礼堂每天举办火星主题讲座，介绍火星地质、殖民地生活以及如何在0.38 g的重力环境下活动。",
+   "cambios": [
+    3
+   ],
+   "es": "**Learning:** daily talks in the Auditorium about Mars: its geology, life in the colony, and how to move at 0.38 g."
+  },
+  "ff465f3f6ba1": {
+   "c1": "数量",
+   "c2": "数量",
+   "c3": "数量",
+   "es": "Quantity"
+  },
+  "ff8875bd3523": {
+   "c1": "餐厅",
+   "c2": "餐厅",
+   "c3": "餐厅",
+   "es": "Dining Room"
+  },
+  "ffeff16804bf": {
+   "c1": "机腹",
+   "c2": "机腹",
+   "c3": "机腹",
+   "es": "Belly"
+  }
+ },
+ "resumenes": {
+  "documento": {
+   "c2": "统一粗体标题后的空格（避免中文标点后粗体无法渲染）；修正误译（决策室桌面、PDF元数据说明的译本语言）；修正“32 °C”的数字与单位间空格、千位数字格式，以及页码占位符和拉丁字母前后多余的空格；改顺生硬措辞（对接口、伟大制造商、优雅地老化、瓦片、台阶等）。",
+   "c3": "修正了部分工程术语、语义偏差和生硬直译，统一了舱内设施名称、数字格式及相关表述，保留了供建模和图像生成工具使用的英文提示词。"
+  }
+ }
+}

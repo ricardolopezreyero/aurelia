@@ -5,10 +5,20 @@
   const _k = "EYE", _rev = 181218;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-  const EN = (document.documentElement.lang || "").startsWith("en");
-  const T = (es, en) => (EN ? en : es);
-  const enIngles = (ruta) => (EN ? ruta.replace(/\.(svg|json)$/, "-en.$1") : ruta);
-  const num = (n, d = 0) => n.toLocaleString(EN ? "en-US" : "es-MX", { minimumFractionDigits: d, maximumFractionDigits: d });
+  // idioma de la página: es (base), en, pt, fr, de, ja, zh; los nuevos traen su diccionario en window.AURELIA_I18N
+  const L = (document.documentElement.lang || "es").slice(0, 2);
+  const DIC = window.AURELIA_I18N || {};
+  const T = (es, en) => (L === "es" ? es : L === "en" ? en : DIC[es] ?? en);
+  const LOCALE = { es: "es-MX", en: "en-US", pt: "pt-BR", fr: "fr-FR", de: "de-DE", ja: "ja-JP", zh: "zh-CN" };
+  const enIngles = (ruta) => (L === "es" ? ruta : ruta.replace(/\.(svg|json)$/, `-${L}.$1`));
+  const num = (n, d = 0) => n.toLocaleString(LOCALE[L] || "es-MX", { minimumFractionDigits: d, maximumFractionDigits: d });
+
+  // ------------------------------------------------ menú de idiomas: se cierra al tocar fuera o con Esc
+  const menuIdiomas = document.querySelectorAll("details.idiomas");
+  document.addEventListener("click", (e) => menuIdiomas.forEach((d) => { if (d.open && !d.contains(e.target)) d.open = false; }));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") menuIdiomas.forEach((d) => { if (d.open) { d.open = false; d.querySelector("summary").focus(); } });
+  });
 
   // ------------------------------------------------ idioma: recordar la elección (el Worker la respeta)
   $$("[data-idioma]").forEach((a) => a.addEventListener("click", (e) => {

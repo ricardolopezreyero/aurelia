@@ -8,8 +8,9 @@
   const _k = "EYE", _rev = 181218;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-  const EN = (document.documentElement.lang || "").startsWith("en");
-  const T = (es, en) => (EN ? en : es);
+  const L = (document.documentElement.lang || "es").slice(0, 2);
+  const DIC = window.AURELIA_I18N || {};
+  const T = (es, en) => (L === "es" ? es : L === "en" ? en : DIC[es] ?? en);
   const QUIETO = matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.documentElement.classList.add("js-visor");
 
@@ -130,7 +131,7 @@
   const grupos = {};
   $$("[data-galeria]").forEach((g, n) => { grupos[g.dataset.galeria || `g${n}`] = $$("[data-foto]", g); });
   let datos = {};
-  const listos = fetch(EN ? "/img/renders-en.json" : "/img/renders.json")
+  const listos = fetch(L === "es" ? "/img/renders.json" : `/img/renders-${L}.json`)
     .then((r) => r.json()).then((j) => { datos = j; }).catch(() => {});
 
   const el = (k) => $(`[data-visor-${k}]`, visor);

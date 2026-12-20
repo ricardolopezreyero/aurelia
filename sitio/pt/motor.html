@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<!-- RLR · AURELIA-300 · el motor a fondo · Ricardo López Reyero -->
+<html lang="pt-BR" data-rev="181218">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Motor de fusão: peças, cálculos e etapas · AURELIA-300</title>
+<meta name="description" content="O motor de fusão pulsada da AURELIA-300 peça por peça: o balanço de energia de cada pulso, como construí-lo e operá-lo, o que falta inventar e em que ordem.">
+<meta name="author" content="Ricardo López Reyero">
+<meta name="theme-color" content="#050607">
+<link rel="canonical" href="https://aurelia.capitaltorreon.com/pt/motor">
+<!--alternos-->
+<link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/motor">
+<link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/engine">
+<link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/motor">
+<link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/moteur">
+<link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/triebwerk">
+<link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/engine">
+<link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/motor">
+<script>window.AURELIA_I18N={" horas":"  horas"," % de la velocidad de la luz":" % da velocidade da luz","a ":"a  "," por segundo":"  por segundo"," g para ":"  g para  "," en crucero":"  em cruzeiro"," cerca de la Tierra":"  perto da Terra","Cubierta ":"Convés ","Copiado":"Copiado","Interpretación artística con Midjourney v9":"Interpretação artística com Midjourney v9","Plano del modelo 3D":"Desenho técnico do modelo 3D","Render del modelo 3D":"Render do modelo 3D","Pausa":"Pausa","Presentación":"Apresentação","Salir de pantalla completa":"Sair da tela cheia","Pantalla completa":"Tela cheia","Presentación: una imagen cada 7 segundos":"Apresentação: uma imagem a cada 7 segundos","Presentación en pausa":"Apresentação em pausa","Liga copiada":"Link copiado","Descargando en alta resolución…":"Baixando em alta resolução…","Cargando la nave…":"Carregando a nave…","Preparando el cielo…":"Preparando o céu…","120 m de largo":"120 m de comprimento","60 m de envergadura":"60 m de envergadura","12 m de espesor":"12 m de espessura","Silenciar":"Silenciar","Activar sonido":"Ativar som","Puliendo los materiales…":"Polindo os materiais…","Listo":"Pronto","Este navegador no pudo abrir el visor 3D.":"Este navegador não pôde abrir o visualizador 3D."};</script>
+<!--/alternos-->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AURELIA-300">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="es_MX">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:url" content="https://aurelia.capitaltorreon.com/pt/motor">
+<meta property="og:title" content="Motor de fusão: peças, cálculos e etapas · AURELIA-300">
+<meta property="og:description" content="O motor de fusão pulsada da AURELIA-300 peça por peça: o balanço de energia de cada pulso, como construí-lo e operá-lo, o que falta inventar e em que ordem.">
+<meta property="og:image" content="https://aurelia.capitaltorreon.com/img/tarjeta-motor.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A cauda da AURELIA-300 de perto: naceles dos motores com admissão de ar atmosférico e os dois anéis de fusão">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Motor de fusão: peças, cálculos e etapas · AURELIA-300">
+<meta name="twitter:description" content="O motor de fusão pulsada da AURELIA-300 peça por peça: o balanço de energia de cada pulso, como construí-lo e operá-lo, o que falta inventar e em que ordem.">
+<meta name="twitter:image" content="https://aurelia.capitaltorreon.com/img/tarjeta-motor.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fuentes/Jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" imagesrcset="/img/motor-cerca-960.webp 960w, /img/motor-cerca-1600.webp 1600w, /img/motor-cerca-2400.webp 2400w" imagesizes="100vw">
+<link rel="stylesheet" href="/estilos.css">
+<!--datos-->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://aurelia.capitaltorreon.com/#sitio","url":"https://aurelia.capitaltorreon.com/","name":"AURELIA-300","alternateName":["AURELIA 300","Aurelia-300"],"description":"AURELIA-300, a aeronave interplanetária Terra–Marte: um projeto conceitual de Ricardo López Reyero, publicado em sete idiomas.","inLanguage":["es-MX","en","pt-BR","fr","de","ja","zh-Hans"],"publisher":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"}},{"@type":"Person","@id":"https://aurelia.capitaltorreon.com/#ricardo","name":"Ricardo López Reyero","url":"https://capitaltorreon.com"},{"@type":"ImageObject","@id":"https://aurelia.capitaltorreon.com/pt/motor#imagen","url":"https://aurelia.capitaltorreon.com/img/tarjeta-motor.jpg","contentUrl":"https://aurelia.capitaltorreon.com/img/tarjeta-motor.jpg","width":1200,"height":630},{"@type":"WebPage","@id":"https://aurelia.capitaltorreon.com/pt/motor#pagina","url":"https://aurelia.capitaltorreon.com/pt/motor","name":"Motor de fusão: peças, cálculos e etapas · AURELIA-300","description":"O motor de fusão pulsada da AURELIA-300 peça por peça: o balanço de energia de cada pulso, como construí-lo e operá-lo, o que falta inventar e em que ordem.","inLanguage":"pt-BR","isPartOf":{"@id":"https://aurelia.capitaltorreon.com/#sitio"},"primaryImageOfPage":{"@id":"https://aurelia.capitaltorreon.com/pt/motor#imagen"},"image":{"@id":"https://aurelia.capitaltorreon.com/pt/motor#imagen"},"author":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"},"datePublished":"2026-12-20","dateModified":"2026-12-20","translationOfWork":{"@id":"https://aurelia.capitaltorreon.com/motor#pagina"},"breadcrumb":{"@id":"https://aurelia.capitaltorreon.com/pt/motor#migas"},"mainEntity":{"@id":"https://aurelia.capitaltorreon.com/pt/motor#articulo"}},{"@type":"BreadcrumbList","@id":"https://aurelia.capitaltorreon.com/pt/motor#migas","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://aurelia.capitaltorreon.com/pt/"},{"@type":"ListItem","position":2,"name":"O motor em detalhes","item":"https://aurelia.capitaltorreon.com/pt/motor"}]},{"@type":"TechArticle","@id":"https://aurelia.capitaltorreon.com/pt/motor#articulo","headline":"Motor de fusão: peças, cálculos e etapas","description":"O motor de fusão pulsada da AURELIA-300 peça por peça: o balanço de energia de cada pulso, como construí-lo e operá-lo, o que falta inventar e em que ordem.","inLanguage":"pt-BR","author":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"},"publisher":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"},"datePublished":"2026-12-20","dateModified":"2026-12-20","image":"https://aurelia.capitaltorreon.com/img/tarjeta-motor.jpg","mainEntityOfPage":{"@id":"https://aurelia.capitaltorreon.com/pt/motor#pagina"},"isPartOf":{"@id":"https://aurelia.capitaltorreon.com/#sitio"},"about":{"@type":"Thing","name":"AURELIA-300"},"translationOfWork":{"@id":"https://aurelia.capitaltorreon.com/motor#articulo"}}]}</script>
+<!--/datos-->
+</head>
+<body>
+
+<!--barra-->
+<header class="barra" data-barra>
+  <a class="marca" href="/pt/" aria-label="AURELIA-300, Início">
+    <img src="/emblema.svg" alt="" width="28" height="28"><span>AURELIA-300</span>
+  </a>
+  <nav class="menu" aria-label="Seções">
+    <a href="/pt/nave">A nave</a>
+    <a href="/pt/missao">Missão</a>
+    <a href="/pt/motores">Motores</a>
+    <a href="/pt/interior">Interior</a>
+    <a href="/pt/galeria">Galeria</a>
+    <a href="/pt/maquete">Imprima a nave</a>
+  </nav>
+  <div class="tam" role="group" aria-label="Idioma e tamanho do texto">
+    <details class="idiomas"><summary class="idioma" aria-label="Escolher idioma · Português">PT</summary><ul><li><a href="/motor" hreflang="es" lang="es-MX" data-idioma="es">Español</a></li><li><a href="/en/engine" hreflang="en" lang="en" data-idioma="en">English</a></li><li><a href="/pt/motor" hreflang="pt" lang="pt-BR" data-idioma="pt" aria-current="true">Português</a></li><li><a href="/fr/moteur" hreflang="fr" lang="fr" data-idioma="fr">Français</a></li><li><a href="/de/triebwerk" hreflang="de" lang="de" data-idioma="de">Deutsch</a></li><li><a href="/zh/engine" hreflang="zh-Hans" lang="zh-Hans" data-idioma="zh">简体中文</a></li></ul></details>
+    <button type="button" data-tam="-1" aria-label="Texto menor">A−</button>
+    <button type="button" data-tam="1" aria-label="Texto maior">A+</button>
+  </div>
+</header>
+<!--/barra-->
+
+<main id="inicio">
+
+<!-- RLR · portada -->
+<section class="portada">
+  <picture>
+    <source type="image/webp" srcset="/img/motor-cerca-960.webp 960w, /img/motor-cerca-1600.webp 1600w, /img/motor-cerca-2400.webp 2400w" sizes="100vw">
+    <img width="1600" height="900" src="/img/motor-cerca-1600.webp" alt="A cauda da AURELIA-300 de perto: duas naceles com quatro tubeiras e os dois anéis de fusão sobre seus pilones" fetchpriority="high">
+  </picture>
+  <div class="portada-texto">
+    <p class="ceja">O motor em detalhes</p>
+    <h1>Como é construído e operado</h1>
+    <p class="entrada">Tudo de que o motor precisa para funcionar: o balanço energético de cada pulso, os números de cada peça, como o motor é ligado, o que faz se algo falhar e a meta exata para o que falta inventar.</p>
+    <div class="acciones">
+      <a class="boton" href="#cuenta">Começar pelo balanço energético</a>
+      <a class="boton sec" href="/pt/motores">Os motores na página principal</a>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · resumen -->
+<section id="resumen" class="seccion">
+  <div class="ancho">
+    <p class="ceja">Em uma página</p>
+    <h2>Um motor movido por pequenas explosões: 20.000 por segundo</h2>
+    <div class="dos">
+      <p class="lede chico">A AURELIA-300 leva dois tipos de motor. Quatro motores com admissão de ar atmosférico fazem a nave decolar e sair da atmosfera; dois motores de fusão pulsada a levam a Marte. Esta página é o manual dos dois tipos, com ênfase no motor de fusão, o mais difícil de desenvolver.</p>
+      <p>Cada motor de fusão dispara esferas de combustível do tamanho de uma ervilha em direção a um foco atrás de um anel supercondutor. Os lasers provocam a ignição das esferas. Cada uma explode com a energia de quase uma tonelada de TNT, e o campo do anel converte essa explosão em empuxo. Em cruzeiro, cada motor faz isso 10.000 vezes por segundo. <b>No papel, funciona. As contas fecham para a eletricidade e o empuxo, mas não para o calor:</b> com a física de hoje, a nave receberia 8.000 vezes mais calor do que consegue dissipar. Abaixo estão os cálculos completos e a meta exata para resolver o problema.</p>
+    </div>
+    <div class="cifras">
+      <div><b>3,7 GJ</b><span class="u">por pulso em cruzeiro</span><small>892 kg de TNT, a cada 100 microssegundos por motor</small></div>
+      <div><b>3,050</b><span class="u">milhões de esferas de combustível</span><small>nos 2,1 dias de cruzeiro: 624 t</small></div>
+      <div><b>15</b><span class="u">coisas a inventar</span><small>cada uma com sua meta e o que existe hoje</small></div>
+    </div>
+    <ul class="indice">
+      <li><a href="#cuenta">O balanço energético de um pulso</a></li>
+      <li><a href="#modos">O que cada modo exige</a></li>
+      <li><a href="#piezas">As doze peças</a></li>
+      <li><a href="#pulso">100 microssegundos</a></li>
+      <li><a href="#operar">Como é operado</a></li>
+      <li><a href="#fallas">Se algo falhar</a></li>
+      <li><a href="#aire">O motor com admissão de ar atmosférico</a></li>
+      <li><a href="#logistica">Do que o motor precisa em terra</a></li>
+      <li><a href="#ruta">O roteiro para construí-lo</a></li>
+      <li><a href="#inventar">O que é preciso inventar</a></li>
+      <li><a href="#palancas">Se uma meta não for alcançada</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- RLR · la cuenta -->
+<section id="cuenta" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">O balanço que rege o projeto</p>
+    <h2>Para onde vai a energia de um pulso</h2>
+    <p class="lede chico">Todo o projeto parte deste balanço energético. Um pulso de cruzeiro libera 3,73 gigajoules. Se cada parcela dessa energia tiver para onde ir, o motor funciona. Se uma delas não tiver, não funciona.</p>
+    <div class="corte-svg" data-svg="/img/pulso-energia.svg" aria-live="polite"></div>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>Parte do pulso</th><th>Quanto</th><th>Para onde vai</th></tr></thead>
+      <tbody>
+        <tr><td>Jato</td><td>2,99 GJ · 80 %</td><td>Núcleos de hélio e o gelo transformado em plasma, empurrados pelo campo do anel. É o empuxo.</td></tr>
+        <tr><td>Luz e raios X</td><td>0,71 GJ · 18,9 %</td><td>Saem do foco em todas as direções. Os anéis e a popa recebem 15 % dessa radiação; o restante se perde no espaço.</td></tr>
+        <tr><td>Recuperação</td><td>37 MJ · 1 %</td><td>A bobina converte essa energia em eletricidade para os lasers do pulso seguinte.</td></tr>
+        <tr><td>Nêutrons</td><td>3,7 MJ · 0,1 %</td><td>O escudo de sombra os detém. A parcela é pequena porque a reação é de fusão próton-boro.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="dos">
+      <div>
+        <h3>O balanço elétrico fecha</h3>
+        <p>Para provocar a ignição da esfera de combustível, os lasers fornecem 3,73 MJ de luz ao foco. É a milésima parte da energia do pulso: a meta de ganho é 1.000. Com lasers que convertem 25 % da eletricidade em luz, isso exige 14,9 MJ dos capacitores. A bobina devolve 37 MJ, e 33,6 MJ chegam aos capacitores. É mais que o dobro do necessário. Na realidade, bastaria retirar 0,44 % da energia de cada pulso; o resto fica no jato.</p>
+        <p class="chico">Com os dois motores, são 75 GW de luz laser, 298 GW da rede interna e 373 GW de sobra. A nave gera a própria eletricidade enquanto o motor estiver ligado.</p>
+      </div>
+      <div>
+        <h3>O balanço térmico não fecha</h3>
+        <p>A cada segundo, com os dois motores em cruzeiro, a nave recebe 2.115 GW de luz e raios X. A isso se somam as perdas de 224 GW nos lasers e de 75 GW na bobina. São <b>2.414 GW</b>. Os radiadores dissipam 0,3 GW. <b>É 8.072 vezes mais do que conseguem dissipar.</b></p>
+        <p>Para que os radiadores consigam dissipar o calor, duas condições precisam ser atendidas ao mesmo tempo. A luz que escapa do foco em direção à nave deve corresponder a, no máximo, <b>13 partes por milhão</b> da energia do pulso, em vez dos 19 % de hoje. Além disso, o ganho da esfera de combustível deve chegar a <b>1,5 milhão</b>, ou os lasers precisam desperdiçar muito menos energia. As duas metas ainda estão distantes. Essa é a invenção número um da lista. Como seria o motor se as metas fossem atingidas, com todas as premissas do projeto: <a href="/pt/coracao">O coração</a>.</p>
+      </div>
+    </div>
+    <p class="chico">Metas de projeto adotadas: ganho da esfera de combustível de 1.000 · laser: conversão de 25 % da energia elétrica em luz · bobina: recuperação de 1 % da energia do pulso, dos quais 90 % chegam aos capacitores · a nave recebe 15 % da luz do foco · face do anel: até 10 MW/m² · radiadores de 299 MW a 1.250 K em 2.400 m² do dorso.</p>
+  </div>
+</section>
+
+<!-- RLR · modos -->
+<section id="modos" class="seccion">
+  <div class="ancho">
+    <p class="ceja">O que cada modo exige</p>
+    <h2>A potência, a frequência dos pulsos e o tamanho da esfera de combustível variam conforme a etapa da viagem. O ajuste é feito pela quantidade de gelo: mais gelo dá mais empuxo e um jato mais lento; menos gelo, um jato rapidíssimo que quase não consome propelente.</h2>
+    <p class="lede chico">A potência, o ritmo e o tamanho da esfera de combustível mudam com o momento da viagem. O dial é o gelo: mais gelo dá mais empuxo e um jato mais lento; menos gelo, um jato rapidíssimo que quase não consome propelente.</p>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th></th><th>Saída</th><th>Transferência</th><th>Cruzeiro</th></tr></thead>
+      <tbody>
+        <tr><td>Finalidade</td><td>De 119 km de altitude até a órbita, sobre o oceano</td><td>Da órbita à doca a 100.000 km</td><td>Da doca a Marte</td></tr>
+        <tr><td>Aceleração</td><td>1,2 g</td><td>0,3 g</td><td>1 g</td></tr>
+        <tr><td>Duração</td><td>8 min</td><td>3,2 h</td><td>2,1 dias</td></tr>
+        <tr><td>Velocidade do jato</td><td>200 km/s</td><td>1.000 km/s</td><td>5.400 km/s</td></tr>
+        <tr><td>Potência do jato (dois motores)</td><td>1,7 TW</td><td>2,1 TW</td><td>60 → 43 TW</td></tr>
+        <tr><td>Empuxo (dois motores)</td><td>17,1 MN</td><td>4,2 MN</td><td>22,1 MN</td></tr>
+        <tr><td>Pulsos por segundo por motor</td><td>2,000</td><td>3,000</td><td>10,000</td></tr>
+        <tr><td>Energia de fusão por pulso</td><td>0,54 GJ · 128 kg de TNT</td><td>0,43 GJ · 104 kg de TNT</td><td>3,73 GJ · 892 kg de TNT</td></tr>
+        <tr><td>Núcleo de cada esfera de combustível</td><td>15 mg</td><td>12 mg</td><td>107 mg</td></tr>
+        <tr><td>Gelo de cada esfera de combustível</td><td>21,4 g</td><td>0,68 g</td><td>0,10 g</td></tr>
+        <tr><td>Tamanho da esfera de combustível</td><td>Ø 35 mm</td><td>Ø 11 mm</td><td>Ø 7,5 mm</td></tr>
+        <tr><td>Esferas de combustível por segundo (dois motores)</td><td>4,000</td><td>6,000</td><td>20,000</td></tr>
+        <tr><td>Massa que sai por segundo</td><td>85,7 kg</td><td>4,2 kg</td><td>4,1 kg</td></tr>
+        <tr><td>Esferas de combustível em todo o trecho</td><td>1,95 milhão · 41 t</td><td>69 milhões · 47 t</td><td>3.050 milhões · 624 t</td></tr>
+        <tr><td>Luz laser por pulso</td><td>0,54 MJ</td><td>0,43 MJ</td><td>3,73 MJ</td></tr>
+        <tr><td>Eletricidade recuperada por pulso</td><td>5,4 MJ</td><td>4,3 MJ</td><td>37 MJ</td></tr>
+        <tr><td>Impulso no anel por pulso</td><td>4.285 N·s</td><td>694 N·s</td><td>1.105 N·s</td></tr>
+        <tr><td>Separação entre esferas de combustível em voo</td><td>1 m</td><td>67 cm</td><td>20 cm</td></tr>
+        <tr><td>Calor sobre a nave</td><td>69 GW · 232× a capacidade dos radiadores</td><td>84 GW · 282×</td><td>2.414 GW · 8.072×</td></tr>
+        <tr><td>Calor na face do anel</td><td>134× o limite</td><td>162×</td><td>4,657×</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="chico">O núcleo quase não muda entre a saída e a transferência; o que muda é a quantidade de gelo, que passa de 21 gramas para menos de um grama. Em cruzeiro, o núcleo é sete vezes maior porque a potência é trinta vezes maior. A esfera de saída pesa mais que uma bola de pingue-pongue (2,7 g): é feita quase toda de gelo.</p>
+  </div>
+</section>
+
+<!-- RLR · piezas -->
+<section id="piezas" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">Peça por peça</p>
+    <h2>As doze peças do motor de fusão</h2>
+    <p class="lede chico">Para cada peça: o que faz, seus números, como seria construída e o que falta inventar. A barra indica o grau de maturidade de cada peça, de 1 (ideia no papel) a 9 (em voo).</p>
+    <div class="corte-svg" data-svg="/img/motor-fusion.svg" aria-live="polite"></div>
+
+    <article class="pieza" id="p-perla">
+      <h3><span class="pz-n">01</span>A esfera de combustível</h3>
+      <p>O combustível, em doses. Um núcleo de próton-boro rodeado de gelo. O núcleo fornece a energia; o gelo fornece a massa que o jato empurra.</p>
+      <div class="pz-grid">
+        <div><h4>Números</h4><ul class="lista">
+          <li>Núcleo: 107 mg em cruzeiro, 15 mg na saída.</li>
+          <li>Gelo: de 21,4 g a 0,1 g conforme o modo.</li>
+          <li>Massa com precisão de ±1 %: uma esfera mais pesada empurra para o lado.</li>
+          <li>Por viagem de ida e volta: cerca de 6.200 milhões.</li></ul></div>
+        <div><h4>Como é construída</h4><p>O núcleo é de decaborano (B₁₀H₁₄) feito com boro-11: um sólido estável que já reúne o hidrogênio e o boro. Uma cápsula fina envolve o núcleo e sustenta o gelo. Os núcleos são fabricados em terra e acondicionados em cartuchos selados, com milhares de unidades cada. O gelo é acrescentado a bordo, pouco antes do disparo.</p></div>
+        <div><h4>O que falta inventar</h4><p>Uma esfera que entre em ignição. Nenhuma esfera de próton-boro jamais entrou em ignição. É preciso um projeto que atinja ganho de 1.000, a temperaturas cerca de dez vezes mais altas que as do combustível de deutério e trítio.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:1"><i aria-hidden="true"></i>Maturidade 1 de 9</p>
+    </article>
+
+    <article class="pieza" id="p-fabrica">
+      <h3><span class="pz-n">02</span>A fábrica de esferas de combustível</h3>
+      <p>Retira os núcleos dos cartuchos, cobre cada um com a camada de gelo exata para o modo de voo e os mede antes de entregá-los ao canhão.</p>
+      <div class="pz-grid">
+        <div><h4>Números</h4><ul class="lista">
+          <li>20.000 esferas por segundo em cruzeiro, 10.000 por motor.</li>
+          <li>2 kg de gelo por segundo: exige 1,3 MW de refrigeração.</li>
+          <li>Na saída seriam 86 kg de gelo por segundo e 57 MW de refrigeração.</li></ul></div>
+        <div><h4>Como é construída</h4><p>Moldes giratórios a −40 °C que congelam a água sobre cada núcleo, uma balança por esfera e rejeição automática das que ficarem fora da tolerância de ±1 %. <b>As esferas de saída e de transferência são feitas em terra:</b> 71 milhões, em cartuchos frios. Assim, a fábrica de bordo só funciona em cruzeiro, com a água da doca.</p></div>
+        <div><h4>O que falta inventar</h4><p>O ritmo. As esferas dos laboratórios de fusão são feitas à mão, algumas poucas por dia; os projetos de usinas elétricas pedem umas 10 por segundo. Aqui são 20.000: umas 2.000 vezes mais.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:2"><i aria-hidden="true"></i>Maturidade 2 de 9</p>
+    </article>
+
+    <article class="pieza" id="p-canon">
+      <h3><span class="pz-n">03</span>O canhão de esferas de combustível</h3>
+      <p>Um trilho eletromagnético que lança cada esfera ao foco com uma precisão de uma fração de milímetro.</p>
+      <div class="pz-grid">
+        <div><h4>Números</h4><ul class="lista">
+          <li>10.000 disparos por segundo por motor, a 2 km/s.</li>
+          <li>Chegada ao foco com ±20 mícrons de erro.</li>
+          <li>Quando uma esfera explode, a seguinte está a 20 cm.</li></ul></div>
+        <div><h4>Como é construída</h4><p>Bobinas em série empurram um invólucro leve que se solta antes da saída do canhão. Sensores ópticos acompanham cada esfera em voo e corrigem o instante do disparo do laser, não a trajetória da esfera. A esfera que vem atrás viaja dentro de um tubo blindado até o último instante, para que o clarão da anterior não a alcance.</p></div>
+        <div><h4>O que falta inventar</h4><p>Os injetores de teste lançam algumas esferas por segundo a cerca de 400 m/s. A frequência dos disparos precisa ser 10.000 vezes maior e a velocidade, 5 vezes maior. A esfera também precisa resistir à passagem a 20 cm de uma explosão: outra razão pela qual os raios X têm de permanecer no foco.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:2"><i aria-hidden="true"></i>Maturidade 2 de 9</p>
+    </article>
+
+    <article class="pieza" id="p-laser">
+      <h3><span class="pz-n">04</span>Os lasers</h3>
+      <p>Provocam a ignição da esfera. Comprimem e aquecem o núcleo em bilionésimos de segundo.</p>
+      <div class="pz-grid">
+        <div><h4>Números</h4><ul class="lista">
+          <li>3,73 MJ de luz por pulso em cruzeiro; 0,54 MJ na saída.</li>
+          <li>75 GW de luz com os dois motores, 298 GW da rede interna.</li>
+          <li>Eficiência na conversão de energia elétrica em luz: 25 %.</li>
+          <li>Calor residual: 224 GW.</li></ul></div>
+        <div><h4>Como é construída</h4><p>Lasers de estado sólido bombeados por diodos, em módulos idênticos que são trocados como cartuchos. Oito feixes por anel. A energia vem de capacitores recarregados pela bobina de recuperação. O primeiro pulso é disparado com um banco de capacitores de partida carregado pela rede elétrica da nave.</p></div>
+        <div><h4>O que falta inventar</h4><p>Três coisas ao mesmo tempo. Energia: o maior laser do mundo fornece cerca de 2 MJ, mas só faz alguns disparos por dia. Frequência: os lasers bombeados por diodos chegam a 10 disparos por segundo com cerca de 100 J. Eficiência: hoje, de 10 % a 20 % em laboratório. É preciso multiplicar a frequência por cerca de 1.000, a energia por disparo por 10.000 e dobrar a eficiência.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:2"><i aria-hidden="true"></i>Maturidade 2 de 9</p>
+    </article>
+
+    <article class="pieza" id="p-optica">
+      <h3><span class="pz-n">05</span>Os componentes ópticos finais</h3>
+      <p>As últimas peças no caminho da luz até o foco. São as que mais sofrem: ficam de frente para cada explosão.</p>
+      <div class="pz-grid">
+        <div><h4>Números</h4><ul class="lista">
+          <li>Oito por anel, apontados para o foco.</li>
+          <li>Cerca de 1.500 milhões de explosões por motor em cada cruzeiro.</li></ul></div>
+        <div><h4>Como é construída</h4><p>Não podem ser de vidro: os nêutrons o escureceriam. São espelhos metálicos de incidência rasante, como os projetados para as usinas de fusão a laser, com um obturador que só se abre durante a passagem do pulso. São trocados a cada escala, como as pastilhas de freio de um carro.</p></div>
+        <div><h4>O que falta inventar</h4><p>Um espelho que se mantenha alinhado após um bilhão de impactos de raios X, nêutrons e resíduos de plasma. Até hoje, só foram feitos testes de laboratório com partes do espelho, não com o conjunto completo.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:2"><i aria-hidden="true"></i>Maturidade 2 de 9</p>
+    </article>
+
+    <article class="pieza" id="p-anillo">
+      <h3><span class="pz-n">06</span>O anel supercondutor</h3>
+      <p>O coração. Seu campo forma a taça magnética que recebe a explosão e a direciona para trás. É a tubeira e não se desgasta.</p>
+      <div class="pz-grid">
+        <div><h4>Números</h4><ul class="lista">
+          <li>20 teslas, 4,6 m de diâmetro, tubo de 0,84 m de espessura.</li>
+          <li>O campo tende a expandir o anel com uma pressão de 159 MPa, cerca de 1.600 atmosferas.</li>
+          <li>Guarda cerca de 2,6 GJ de energia magnética.</li>
+          <li>Recebe um impulso de 1.105 N·s, 10.000 vezes por segundo.</li>
+          <li>O foco fica a 3,5 m do tubo.</li></ul></div>
+        <div><h4>Como é construída</h4><p>Fita supercondutora de óxido de terras raras, a mesma usada nos ímãs que o MIT e a CFS testaram a 20 T em 2021, enrolada em um tubo de aço de alta resistência e resfriada a 20 K com hélio. O anel funciona em modo persistente: é carregado uma vez em terra e não precisa de corrente externa. Por fora, a blindagem de tungstênio voltada para o foco.</p></div>
+        <div><h4>O que falta inventar</h4><p>Um anel aberto deste tamanho que resista à fadiga causada por um bilhão de impactos por viagem. Há também os nêutrons: a cada viagem, o anel recebe 9 × 10²¹ por cm²; as fitas atuais perdem a supercondutividade a cerca de 3 × 10¹⁸. É preciso uma blindagem própria que reduza a exposição em cerca de 3.000 vezes ou um novo supercondutor.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:3"><i aria-hidden="true"></i>Maturidade 3 de 9</p>
+    </article>
+
+    <article class="pieza" id="p-copa">
+      <h3><span class="pz-n">07</span>A taça magnética</h3>
+      <p>Não é uma peça, é o campo do anel. O plasma da esfera o comprime, ricocheteia e sai por trás.</p>
+      <div class="pz-grid">
+        <div><h4>Números</h4><ul class="lista">
+          <li>80 % da energia do pulso acaba no jato.</li>
+          <li>O plasma sai a 5.400 km/s em cruzeiro.</li></ul></div>
+        <div><h4>Como é construída</h4><p>A forma do campo é definida pelo anel; as linhas de campo da página principal são calculadas, não desenhadas. O ajuste fino é feito movendo o foco alguns milímetros: o empuxo pode ser inclinado para dirigir a nave sem peças móveis.</p></div>
+        <div><h4>O que falta inventar</h4><p>Fazer o plasma se desprender do campo. As linhas de campo se fecham sobre si mesmas, e um plasma que as seguisse voltaria para a nave. O desprendimento já foi observado em experimentos de pequena escala com tubeiras magnéticas; nesta escala, ainda não foi testado.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:2"><i aria-hidden="true"></i>Maturidade 2 de 9</p>
+    </article>
+
+    <article class="pieza" id="p-bobina">
+      <h3><span class="pz-n">08</span>A bobina de recuperação</h3>
+      <p>O plasma, ao comprimir o campo, induz corrente em uma bobina. Essa corrente recarrega os lasers para o pulso seguinte.</p>
+      <div class="pz-grid">
+        <div><h4>Números</h4><ul class="lista">
+          <li>Projetada para 1 % do pulso: 37 MJ.</li>
+          <li>É preciso recuperar 0,44 % para fechar o balanço elétrico.</li>
+          <li>90 % do que capta chega aos capacitores.</li></ul></div>
+        <div><h4>Como é construída</h4><p>Uma bobina de cobre refrigerada, ao redor do anel, mas separada dele, com interruptores de estado sólido que a conectam apenas durante a expansão. O ajuste da bobina determina quanta energia é recuperada: cada megajoule a mais é um megajoule a menos no jato e um pouco mais de calor.</p></div>
+        <div><h4>O que falta inventar</h4><p>Escala e ritmo. A conversão direta de plasma em eletricidade já foi testada em máquinas pulsadas pequenas. Aqui são 37 MJ, 10.000 vezes por segundo.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:3"><i aria-hidden="true"></i>Maturidade 3 de 9</p>
+    </article>
+
+    <article class="pieza" id="p-escudo">
+      <h3><span class="pz-n">09</span>O escudo de sombra</h3>
+      <p>Uma cunha na popa entre o foco e as pessoas. Tudo o que está à frente fica em sua sombra.</p>
+      <div class="pz-grid">
+        <div><h4>Números</h4><ul class="lista">
+          <li>Sem escudo, a 20 m do foco, a dose seria letal em microssegundos.</li>
+          <li>É preciso reduzi-la cerca de 10¹⁴ vezes para ficar em 1 mSv por viagem.</li>
+          <li>Com apenas água: 3,2 m. Com tungstênio, carbeto de boro e água: 2 m.</li></ul></div>
+        <div><h4>Como é construída</h4><p>Camadas: tungstênio para frear os nêutrons rápidos e atenuar os raios gama, carbeto de boro para capturar os nêutrons lentos e a água da nave, que já circunda os conveses. A física é conhecida dos reatores e dos projetos de naves nucleares dos anos sessenta.</p></div>
+        <div><h4>O que falta inventar</h4><p>Nada de novo; falta construí-lo nesta escala e medir seu desempenho com um motor real atrás dele.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:4"><i aria-hidden="true"></i>Maturidade 4 de 9</p>
+    </article>
+
+    <article class="pieza" id="p-radiador">
+      <h3><span class="pz-n">10</span>Os radiadores</h3>
+      <p>O dorso da nave. No espaço não há ar: o calor só sai como luz infravermelha.</p>
+      <div class="pz-grid">
+        <div><h4>Números</h4><ul class="lista">
+          <li>299 MW a 1.250 K em 2.400 m².</li>
+          <li>Para dissipar a carga térmica calculada hoje para o cruzeiro, seriam necessários 19 km², cerca de 2.700 campos de futebol.</li></ul></div>
+        <div><h4>Como é construída</h4><p>Painéis de carbono-carbono com canais por onde circula metal líquido, que recolhe o calor dos lasers, da bobina e da blindagem e o leva ao dorso. Os painéis são divididos em segmentos independentes. Se um deles for perfurado, é isolado e o motor reduz a potência conforme a capacidade de dissipação restante.</p></div>
+        <div><h4>O que falta inventar</h4><p>A Estação Espacial dissipa cerca de 0,07 MW a cerca de 300 K. Aqui são 4.000 vezes mais, a mais de 1.000 °C. E mesmo assim não é suficiente: o radiador só serve se o foco parar de aquecer a nave.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:3"><i aria-hidden="true"></i>Maturidade 3 de 9</p>
+    </article>
+
+    <article class="pieza" id="p-pilones">
+      <h3><span class="pz-n">11</span>Pilones e amortecedores</h3>
+      <p>Levam o empuxo do anel para a estrutura. Três pilones de titânio por anel.</p>
+      <div class="pz-grid">
+        <div><h4>Números</h4><ul class="lista">
+          <li>11 MN de empuxo médio por motor em cruzeiro.</li>
+          <li>10.000 impactos por segundo; na saída, 2.000 por segundo, 4 vezes mais fortes.</li></ul></div>
+        <div><h4>Como é construída</h4><p>Nesse ritmo, os impactos são percebidos como um zumbido. A massa do anel os amortece e os amortecedores sintonizados eliminam as frequências que fariam a asa vibrar. Nas mudanças de modo, a frequência dos pulsos passa rapidamente pelas faixas perigosas.</p></div>
+        <div><h4>O que falta inventar</h4><p>Nada de física nova: engenharia de vibrações e fadiga, com testes longos em terra.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:4"><i aria-hidden="true"></i>Maturidade 4 de 9</p>
+    </article>
+
+    <article class="pieza" id="p-control">
+      <h3><span class="pz-n">12</span>O cérebro do motor</h3>
+      <p>O sistema que decide cada pulso: quando disparar, quanto gelo colocar, para onde empurrar e quando não disparar.</p>
+      <div class="pz-grid">
+        <div><h4>Números</h4><ul class="lista">
+          <li>A esfera percorre 20 mícrons em 10 nanossegundos: essa é a janela de disparo.</li>
+          <li>20.000 decisões por segundo.</li></ul></div>
+        <div><h4>Como é construída</h4><p>Eletrônica dedicada junto a cada anel, com três canais e decisão por votação. Se a esfera não chegar à posição prevista, o laser não dispara e a esfera segue em frente. O sistema distribui o empuxo entre os dois motores para girar a nave, mede cada pulso e monitora a fadiga do anel e dos componentes ópticos.</p></div>
+        <div><h4>O que falta inventar</h4><p>Pouco em termos de princípios básicos: já se sincronizam lasers com precisão de nanossegundos. A novidade é fazer isso com esferas reais nesse ritmo e tão perto da radiação do foco.</p></div>
+      </div>
+      <p class="pz-trl" style="--m:4"><i aria-hidden="true"></i>Maturidade 4 de 9</p>
+    </article>
+  </div>
+</section>
+
+<!-- RLR · ciclo del pulso -->
+<section id="pulso" class="seccion">
+  <div class="ancho">
+    <p class="ceja">100 microssegundos</p>
+    <h2>O que acontece entre um pulso e o seguinte</h2>
+    <p class="lede chico">Em cruzeiro, cada motor repete este ciclo 10.000 vezes por segundo, durante dois dias.</p>
+    <div class="corte-svg" data-svg="/img/pulso-ciclo.svg" aria-live="polite"></div>
+    <ol class="leyenda">
+      <li><b>A esfera chega.</b> Vem do canhão a 2 km/s. Os sensores a veem nos últimos centímetros e calculam onde ela estará.</li>
+      <li><b>Os lasers disparam.</b> Oito feixes em poucos nanossegundos, dentro da janela de 10 ns determinada pela passagem da esfera.</li>
+      <li><b>Ignição.</b> O núcleo é comprimido e atinge a temperatura de fusão próton-boro. Libera 3,73 GJ.</li>
+      <li><b>A taça magnética.</b> O plasma empurra o campo contra o anel em alguns microssegundos; o anel recebe o impulso e a nave avança.</li>
+      <li><b>A bobina recupera energia.</b> O campo comprimido induz corrente; os capacitores se recarregam.</li>
+      <li><b>O plasma sai.</b> Desprende-se do campo e vai para trás a 5.400 km/s.</li>
+      <li><b>O campo se recupera.</b> O anel volta à sua forma, a região do foco fica livre e a próxima esfera já está a 20 cm.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- RLR · operación -->
+<section id="operar" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">Como é operado</p>
+    <h2>Do hangar a Marte, passo a passo</h2>
+    <p class="lede chico">O motor passa por uma sequência de estados, e cada transição exige que certas condições sejam atendidas. Nenhuma etapa é pulada.</p>
+    <div class="corte-svg" data-svg="/img/motor-estados.svg" aria-live="polite"></div>
+
+    <h3 class="sub">Em terra</h3>
+    <ol class="vuelo parejo">
+      <li><span class="vt">Hangar</span><b>Resfriar e carregar os anéis</b><p>São resfriados a 20 K e carregados a 20 T uma única vez; depois permanecem em modo persistente. Enquanto estiverem carregados, ninguém se aproxima a menos de 58 m: aí o campo cai para 0,5 mT, o limite para marcapassos.</p></li>
+      <li><span class="vt">Hangar</span><b>Carregar cartuchos</b><p>Entram as esferas de saída (1,95 milhão, 41 t) e de transferência (69 milhões, 47 t), feitas em terra, mais os núcleos de reserva.</p></li>
+      <li><span class="vt">Plataforma</span><b>Hidrogênio e água</b><p>116 t de hidrogênio líquido (1.632 m³) e 106 t de água. Liquefazer esse hidrogênio exige cerca de 1.274 MWh por voo.</p></li>
+      <li><span class="vt">Pista</span><b>Fusão desligada e segura</b><p>Lasers sem carga, canhão bloqueado, anéis carregados. Os motores com admissão de ar atmosférico fazem a nave decolar.</p></li>
+    </ol>
+
+    <h3 class="sub">Ignição em grande altitude</h3>
+    <ol class="vuelo parejo">
+      <li><span class="vt">119 km</span><b>Condições</b><p>Acima de 100 km, sobre o oceano, nenhuma estação tripulada acima do horizonte, o jato apontado para longe da Terra e os passageiros sentados em suas cabines.</p></li>
+      <li><span class="vt">0 → 20 s</span><b>Aumento gradual da frequência</b><p>Primeiro, 10 pulsos por segundo com as esferas de saída. Cada pulso é verificado: posição, energia e impulso no anel. Depois, a frequência sobe até 2.000 pulsos por segundo.</p></li>
+      <li><span class="vt">8 min</span><b>Saída a 1,2 g</b><p>Esferas de 21 g, compostas quase só de água. Muito empuxo, jato lento: 200 km/s.</p></li>
+      <li><span class="vt">3,2 h</span><b>Transferência a 0,3 g</b><p>Entram em uso os cartuchos com as esferas de transferência. A nave sobe até a doca a 100.000 km.</p></li>
+    </ol>
+
+    <h3 class="sub">Doca e cruzeiro</h3>
+    <ol class="vuelo parejo">
+      <li><span class="vt">Doca</span><b>Carregar e revisar</b><p>297 t de água, 326 t de núcleos, 214 t de oxigênio líquido e 36 t de hidrogênio líquido. A blindagem do anel e os componentes ópticos são inspecionados. As peças desgastadas são trocadas.</p></li>
+      <li><span class="vt">Cruzeiro</span><b>Aumento gradual até 10.000</b><p>A fábrica de bordo começa a produzir esferas com 0,1 g de gelo cada. A frequência de cada motor sobe para 10.000 pulsos por segundo.</p></li>
+      <li><span class="vt">No meio do caminho</span><b>A Virada</b><p>Os dois motores são desligados. A nave gira 180° em 8 minutos com propulsores de manobra de apenas 1 kN nas pontas das asas. Cerca de dez minutos sem peso. Os motores são religados, agora freando.</p></li>
+      <li><span class="vt">Antes de Marte</span><b>Desligamento longe do planeta</b><p>A fusão é desligada longe do planeta. Lasers descarregados, canhão bloqueado. Os anéis continuam carregados para o retorno.</p></li>
+    </ol>
+    <p class="chico">O ajuste, em resumo: 21,4 g de gelo na saída, 0,68 g na transferência e 0,1 g em cruzeiro. Com mais gelo, o jato é mais lento e empurra mais; com menos, é mais rápido e consome menos. O mesmo ajuste serve para emergências, como se vê abaixo.</p>
+
+    <h3 class="sub">Manutenção</h3>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>Com que frequência</th><th>O quê</th></tr></thead>
+      <tbody>
+        <tr><td>A cada pulso</td><td>O cérebro do motor mede posição, energia e impulso. Se algo ficar fora da margem, o próximo pulso não é disparado.</td></tr>
+        <tr><td>A cada parada na doca</td><td>Troca dos componentes ópticos finais e das placas da blindagem mais atingidas. Revisão dos pilones e amortecedores.</td></tr>
+        <tr><td>A cada viagem de ida e volta</td><td>Revisão dos lasers por módulos, do canhão e da fábrica. Medição da fadiga e da dose acumulada nos anéis.</td></tr>
+        <tr><td>Quando os números indicarem</td><td>Troca do anel completo, em terra, com o anel descarregado.</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · fallas -->
+<section id="fallas" class="seccion">
+  <div class="ancho">
+    <p class="ceja">Se algo falhar</p>
+    <h2>O que a nave faz em cada caso</h2>
+    <p class="lede chico">Dois anéis, quatro motores com admissão de ar atmosférico, seis foguetes de pouso e água de sobra. O projeto prevê que nenhuma falha isolada impeça a nave de chegar ao destino.</p>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>Falha</th><th>O que acontece</th><th>O que a nave faz</th></tr></thead>
+      <tbody>
+        <tr><td>Uma esfera não entra em ignição</td><td>Perde-se um pulso em 10.000.</td><td>A próxima chega em 100 µs. Se várias falharem em sequência, o canhão para e é revisado.</td></tr>
+        <tr><td>Uma esfera chega fora de posição</td><td>Empurraria lateralmente.</td><td>O laser não dispara; a esfera segue em frente e sai com o jato.</td></tr>
+        <tr><td>Falha um dos oito feixes de laser</td><td>Menos energia no foco.</td><td>Os outros sete compensam; se mais feixes falharem, o motor reduz a frequência dos pulsos.</td></tr>
+        <tr><td>O anel perde a supercondutividade</td><td>Os 2,6 GJ de energia magnética do anel precisam ser dissipados rapidamente.</td><td>São descarregados em resistores em alguns segundos. Esse motor desliga; o outro continua.</td></tr>
+        <tr><td>Um radiador é perfurado</td><td>Menos capacidade para dissipar calor.</td><td>O segmento é isolado e o motor reduz a potência conforme a capacidade de dissipação restante.</td></tr>
+        <tr><td>A fusão não entra em ignição a 119 km</td><td>Sem fusão, a nave não chega à órbita.</td><td>Desce planando, como um avião sem motor, até a pista de retorno.</td></tr>
+        <tr><td>Um motor com admissão de ar atmosférico falha na pista</td><td>Restam 75 % do empuxo.</td><td>Com três motores, a relação empuxo-peso é de 0,35: maior que a de um avião de passageiros com todos os motores. Antes da velocidade de decisão, a decolagem é abortada.</td></tr>
+        <tr><td>Um foguete ventral falha ao pousar em Marte</td><td>Restam cinco, e o empuxo não está mais equilibrado.</td><td>O foguete do lado oposto reduz o empuxo e os outros aumentam o seu para 115 %. Assim, mantêm a nave nivelada. Ela toca a pista a 180 km/h, independentemente do momento da falha.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 class="sub">O caso grave: um motor de fusão desliga no meio do cruzeiro</h3>
+    <p>A nave está a 875 km/s, exatamente na virada, e só resta um motor para frear. Há três formas de lidar com isso:</p>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>Como freia</th><th>Frenagem</th><th>Ultrapassa Marte em</th><th>O que custa</th></tr></thead>
+      <tbody>
+        <tr><td>Um motor, sem alterar o ajuste</td><td>0,5 g</td><td>39 milhões de km</td><td>Cerca de 50 h para voltar</td></tr>
+        <tr><td>Um motor, com mais gelo em cada esfera</td><td>0,64 g durante 39 h</td><td>21,8 milhões de km</td><td>Mais água por segundo; sem reserva</td></tr>
+        <tr><td>Um motor, com mais gelo e 180 t da água do sistema de suporte à vida</td><td>0,95 g durante 26 h</td><td>1,85 milhão de km</td><td>Restam 20 t de água do sistema de suporte à vida, que é reciclada</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="chico">Por isso, a água do sistema de suporte à vida também serve de reserva para o motor. Mesmo com metade da potência, o ajuste da quantidade de gelo permite obter quase o mesmo empuxo. A nave chega com horas de atraso, mas não se perde.</p>
+  </div>
+</section>
+
+<!-- RLR · motor de aire -->
+<section id="aire" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">O motor com admissão de ar atmosférico</p>
+    <h2>Como operar o motor que funciona perto das pessoas</h2>
+    <p class="lede chico">Quatro motores pré-resfriados da família SABRE, em duas naceles sob o ventre. Respiram ar até Mach 5,5; em Marte funcionam como foguetes de hidrogênio e oxigênio.</p>
+    <div class="corte-svg" data-svg="/img/motor-aire.svg" aria-live="polite"></div>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>Modo</th><th>Empuxo por motor</th><th>Impulso específico</th><th>Quando</th></tr></thead>
+      <tbody>
+        <tr><td>Ar, nível do mar</td><td>1,8 MN</td><td>3.500 s</td><td>Pista e primeiros minutos</td></tr>
+        <tr><td>Ar, Mach 5,5</td><td>1,3 MN</td><td>3.500 s</td><td>No final da subida, a 26 km</td></tr>
+        <tr><td>Foguete</td><td>2,0 MN</td><td>450 s</td><td>Em Marte, já no ar após decolar</td></tr>
+        <tr><td>Foguete com empuxo aumentado</td><td>2,6 MN</td><td>~450 s</td><td>Subida desde Marte e emergências</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="chico">O impulso específico indica por quantos segundos 1 kg de propelente consegue produzir um empuxo igual ao peso de 1 kg. Com admissão de ar atmosférico, o motor rende quase oito vezes mais do que no modo foguete, porque não precisa levar o próprio oxigênio.</p>
+    <div class="dos">
+      <div>
+        <h3>A sequência na Terra</h3>
+        <ul class="lista">
+          <li><b>Pista.</b> 1.572 t, quatro motores a 1,8 MN: relação empuxo-peso de 0,47. Consome 210 kg de hidrogênio por segundo. Decola a 350 km/h após 1.476 m.</li>
+          <li><b>Subida.</b> As rampas da tomada de ar se ajustam conforme a velocidade para que as ondas de choque incidam exatamente na borda da entrada.</li>
+          <li><b>Mach 5,5, 26 km.</b> O ar já não é suficiente. As comportas se fecham e os motores são desligados.</li>
+          <li><b>Arco.</b> A nave levanta o nariz a 58° e sobe por inércia até 119 km. Ali aciona a fusão.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Os pontos delicados</h3>
+        <ul class="lista">
+          <li><b>A formação de gelo.</b> O pré-resfriador reduz a temperatura do ar de 1.000 °C para −150 °C em um vigésimo de segundo. O vapor de água do ar congelaria nos tubos em segundos. Isso é evitado com uma névoa fina de anticongelante e resfriamento por etapas.</li>
+          <li><b>O circuito de hélio.</b> O circuito é fechado e não tem vazamentos. O hélio aciona a turbina do compressor e é resfriado novamente pelo hidrogênio a −253 °C.</li>
+          <li><b>A mudança para o modo foguete.</b> Somente em Marte, com a tomada de ar fechada e o oxigênio líquido do tanque de popa.</li>
+          <li><b>Cem voos entre revisões.</b> Essa é a meta: o pré-resfriador foi testado em solo a Mach 5 em 2019, mas o motor completo nunca foi acionado.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sub">Marte: pousar na pista e voltar a subir</h3>
+    <div class="dos">
+      <div>
+      <p><b>Descer.</b> A densidade do ar em Marte é de 1 % da densidade do ar na Terra. Só com as asas, a nave tocaria a pista a 1.390 km/h. Por isso, leva seis foguetes ventrais de hidrogênio e oxigênio, de 1,8 MN cada, em duas fileiras de três ao redor do centro de massa: uma à frente das naceles e outra entre elas. Os foguetes apontam para baixo, no ventre da nave. Com o nariz para cima, eles freiam e sustentam a nave ao mesmo tempo.</p>
+      <p>A nave plana e o ar reduz sua velocidade de 2.800 para 1.490 km/h. A 4,4 km de altitude, os seis foguetes são acionados. Com o nariz elevado em até 48°, eles reduzem a velocidade para a de um avião em dois minutos e meio. Nos últimos 100 m, a nave se nivela, porque acima de 6° a cauda tocaria a pista. A nave toca a pista com o trem de pouso triciclo a 180 km/h, descendo a 1,2 m/s. Desliga os foguetes e freia com as rodas em 840 m. Usa 206 t das 250 t de oxigênio e hidrogênio que trouxe da doca. O que sobra permite que a nave paire no ar por mais 37 segundos.</p>
+      </div>
+      <p><b>Voltar a subir a partir da mesma pista.</b> Em Marte, a nave recebe 630 t de oxigênio e hidrogênio obtidos do gelo marciano, incluídas 90 t de água para a fusão. Os seis foguetes ventrais a levantam da pista. À medida que o nariz sobe, os quatro motores com admissão de ar atmosférico assumem a propulsão em modo foguete com empuxo aumentado. Quatro motores a 2,6 MN, relação empuxo-peso de 1,33. Os motores são desligados a 65 km de altitude e 582 m/s, e a nave sobe por inércia até 110 km. Ali, com a colônia além do horizonte, a fusão é acionada gradualmente e leva a nave à doca de Deimos, onde já estão a água e os núcleos para o retorno.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · logística -->
+<section id="logistica" class="seccion">
+  <div class="ancho">
+    <p class="ceja">A infraestrutura de que o motor precisa</p>
+    <h2>A cadeia de suprimentos do motor</h2>
+    <p class="lede chico">Um motor assim não funciona sem apoio. Cada viagem de ida e volta exige o seguinte:</p>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>Onde</th><th>O quê</th><th>Quanto por viagem</th></tr></thead>
+      <tbody>
+        <tr><td>Porto espacial na Terra</td><td>Pista longa junto ao mar, com zona livre para decolagens abortadas</td><td>A nave decola em 1,5 km</td></tr>
+        <tr><td></td><td>Usina de hidrogênio líquido</td><td>116 t · 1.274 MWh</td></tr>
+        <tr><td></td><td>Água para a saída</td><td>106 t</td></tr>
+        <tr><td></td><td>Fábrica de esferas de combustível para a saída e a transferência</td><td>71 milhões de esferas de combustível · 88 t</td></tr>
+        <tr><td></td><td>Hangar para carregar os anéis</td><td>Zona livre de 58 m ao redor de cada anel</td></tr>
+        <tr><td>Doca a 100.000 km</td><td>Água para o cruzeiro (da Lua)</td><td>297 t</td></tr>
+        <tr><td></td><td>Núcleos de decaborano-11 (da Terra)</td><td>326 t</td></tr>
+        <tr><td></td><td>Oxigênio e hidrogênio para pousar em Marte</td><td>214 t e 36 t</td></tr>
+        <tr><td>Marte</td><td>Oxigênio e hidrogênio para a subida, produzidos a partir do gelo marciano</td><td>630 t, incluindo 90 t de água para a fusão</td></tr>
+        <tr><td>Doca de Deimos</td><td>Água e núcleos para o retorno</td><td>297 t e 326 t</td></tr>
+        <tr><td>Indústria</td><td>Boro-11 para os núcleos</td><td>578 t por viagem de ida e volta</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="chico">O boro-11 corresponde a 80 % do boro natural e sobra quando a indústria nuclear separa o boro-10. O que falta é escala: hoje, a produção de decaborano se mede em quilos e aqui são necessárias cerca de 650 toneladas por viagem de ida e volta.</p>
+  </div>
+</section>
+
+<!-- RLR · ruta -->
+<section id="ruta" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">O roteiro</p>
+    <h2>A ordem de construção</h2>
+    <p class="lede chico">Cada passo demonstra algo necessário ao seguinte. Cada um depende de que o anterior funcione. A estimativa do ano em que tudo isso existiria e a versão mais lenta da nave, que ficaria pronta antes, estão em <a href="/pt/quando">Quando poderia existir?</a></p>
+    <ol class="vuelo parejo">
+      <li><span class="vt">Passo 1</span><b>Uma esfera de combustível com ganho</b><p>Em um laboratório em terra, uma esfera de próton-boro que devolva mais energia do que recebe. Depois, 100 vezes a energia recebida. Depois, 1.000 vezes.</p></li>
+      <li><span class="vt">Passo 2</span><b>O foco que retém a própria luz</b><p>Uma esfera de combustível que retenha seus próprios raios X: menos de 13 partes por milhão da energia podem escapar. Sem isso, não há motor.</p></li>
+      <li><span class="vt">Passo 3</span><b>Ritmo</b><p>Lasers com energia da ordem de megajoules por disparo: 10, depois 1.000 e depois 10.000 disparos por segundo, com 25 % de eficiência.</p></li>
+      <li><span class="vt">Passo 4</span><b>Fábrica e injetor</b><p>20.000 esferas de combustível por segundo, com tolerâncias de ±1 % na massa e ±20 mícrons no foco.</p></li>
+      <li><span class="vt">Passo 5</span><b>Anel de teste</b><p>Um anel de 20 T e 4,6 m, em vácuo, que suporte impactos e nêutrons durante um bilhão de ciclos.</p></li>
+      <li><span class="vt">Passo 6</span><b>Motor pequeno no espaço</b><p>Um motor de demonstração a um centésimo da potência, em uma nave não tripulada, longe da Terra.</p></li>
+      <li><span class="vt">Passo 7</span><b>Motor com admissão de ar atmosférico em voo</b><p>O motor de ciclo combinado completo, primeiro em uma bancada de ensaios e depois em um avião de teste.</p></li>
+      <li><span class="vt">Passo 8</span><b>A cadeia de suprimentos</b><p>Água da Lua, a doca a 100.000 km, o boro-11 industrial e a usina em Marte.</p></li>
+      <li><span class="vt">Passo 9</span><b>AURELIA não tripulada</b><p>Uma viagem completa de ida e volta a Marte, com carga.</p></li>
+      <li><span class="vt">Passo 10</span><b>AURELIA com pessoas a bordo</b><p>Primeiro a tripulação, depois os passageiros.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- RLR · qué inventar -->
+<section id="inventar" class="seccion">
+  <div class="ancho">
+    <p class="ceja">O que é preciso inventar</p>
+    <h2>Cada invenção, com sua meta</h2>
+    <p class="lede chico">Isto é o que falta para que o projeto se torne uma nave que voa. Para cada item: a meta que o projeto exige, o melhor que existe hoje e quanto falta.</p>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>O quê</th><th>Meta</th><th>Hoje</th><th>Quanto falta</th></tr></thead>
+      <tbody>
+        <tr><td><b>Luz e raios X que escapam do foco</b></td><td>≤ 13 partes por milhão da energia</td><td>O projeto atual deixa escapar ~19 %</td><td>~14,000×</td></tr>
+        <tr><td><b>Calor residual dos lasers</b></td><td>≤ 150 MW em cruzeiro</td><td>224 GW com ganho de 1.000 e lasers com eficiência de 25 %</td><td>Ganho de ~1,5 milhão ou lasers muito mais eficientes</td></tr>
+        <tr><td><b>Ganho de uma esfera de próton-boro</b></td><td>1,000</td><td>Nenhuma atingiu a ignição; com deutério-trítio, o recorde está em torno de 4</td><td>&gt; 250×, com um combustível muito mais difícil de levar à ignição</td></tr>
+        <tr><td><b>Disparos por segundo</b></td><td>10.000 por motor</td><td>O maior laser: alguns por dia. Lasers bombeados por diodo: 10 por segundo com ~100 J</td><td>~1.000× a frequência de disparo e ~10.000× a energia por disparo</td></tr>
+        <tr><td><b>Eficiência do laser</b></td><td>25 %</td><td>Menos de 1 % no maior laser; 10 a 20 % em laboratório</td><td>2× o melhor valor atual</td></tr>
+        <tr><td><b>Fábrica de esferas de combustível</b></td><td>20.000 por segundo, com tolerância de ±1 % na massa</td><td>À mão, algumas por dia; os projetos de usinas exigem ~10 por segundo</td><td>~2,000×</td></tr>
+        <tr><td><b>Injetor de esferas de combustível</b></td><td>20.000 por segundo, 2 km/s, ±20 µm</td><td>Algumas por segundo a ~400 m/s</td><td>~10.000× a frequência de injeção, 5× a velocidade</td></tr>
+        <tr><td><b>Anel supercondutor aberto</b></td><td>20 T, 4,6 m, 10.000 impactos por segundo, em vácuo</td><td>20 T em um ímã de fusão fechado, em terra (2021)</td><td>Novos requisitos de forma, tamanho e resistência à fadiga</td></tr>
+        <tr><td><b>Anel tolerante a nêutrons</b></td><td>9 × 10²¹ por cm² em cada viagem</td><td>As fitas supercondutoras suportam ~3 × 10¹⁸</td><td>~3.000×, ou um escudo próprio</td></tr>
+        <tr><td><b>Desprendimento do plasma</b></td><td>Que o jato se solte do campo</td><td>Visto em bocais magnéticos pequenos</td><td>Escala</td></tr>
+        <tr><td><b>Bobina de recuperação</b></td><td>Recuperar 1 % da energia de cada pulso e levar 90 % dessa parcela aos capacitores</td><td>Conversão direta testada em máquinas pulsadas pequenas</td><td>Escala e ritmo</td></tr>
+        <tr><td><b>Radiadores</b></td><td>299 MW a 1.250 K</td><td>Estação Espacial: ~0,07 MW a ~300 K</td><td>~4,000×</td></tr>
+        <tr><td><b>Núcleos de decaborano-11</b></td><td>~650 t por viagem de ida e volta</td><td>A produção se mede em quilos</td><td>Nova escala industrial</td></tr>
+        <tr><td><b>Doca de água a 100.000 km</b></td><td>~900 t por viagem, somando água, núcleos e propelentes</td><td>Não existe; ninguém extraiu água da Lua</td><td>Tudo</td></tr>
+        <tr><td><b>Foguetes ventrais</b></td><td>Seis de 1,8 MN cada, a hidrogênio e oxigênio, com empuxo ajustável de 30 a 100 %</td><td>RS-25: 2,3 MN, de 67 a 109 %; os foguetes que pousam hoje reduzem o empuxo até ~40 %</td><td>Existem nesse tamanho; falta que reduzam mais o empuxo e que seu jato não danifique a pista</td></tr>
+        <tr><td><b>Motor de ciclo combinado com admissão de ar atmosférico</b></td><td>1,8 MN por motor, 100 voos entre revisões</td><td>Pré-resfriador testado em terra a Mach 5 (2019); o motor completo nunca foi acionado</td><td>Integrar e voar</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 class="sub">Os raios X, de perto</h3>
+    <div class="dos">
+      <p>Na ignição, os elétrons do plasma próton-boro estão tão quentes que emitem raios X duros com energias de centenas de milhares de elétron-volts. Esses raios atravessam quase tudo: a pequena quantidade de gelo de uma esfera de combustível usada no cruzeiro não basta para detê-los. Por isso, no projeto atual, quase um quinto da energia de cada pulso escapa na forma de luz, e cerca de 15 % dessa luz atinge a nave.</p>
+      <div>
+        <p><b>As opções consideradas e os respectivos números:</b></p>
+        <ul class="lista">
+          <li><b>Uma cortina de lítio</b> que se evapore e saia com o jato: consumiria cerca de 85 toneladas de lítio por segundo. Não.</li>
+          <li><b>Afastar o anel do foco</b> até que sua superfície suporte a radiação: o anel teria que ficar a cerca de 240 m do foco. Não.</li>
+          <li><b>Uma esfera de combustível que engula sua própria luz:</b> plasma com elétrons mais frios que os núcleos ou um manto que converta os raios X em empuxo. A questão continua em aberto na pesquisa. É o caminho que resta.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · palancas -->
+<section id="palancas" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">Se uma meta não for alcançada</p>
+    <h2>O que se perde e quanto</h2>
+    <p class="lede chico">Nenhuma meta é uma questão de tudo ou nada. Se alguma não for atingida, a viagem leva mais tempo, mas a segurança não diminui.</p>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>Se…</th><th>Então…</th></tr></thead>
+      <tbody>
+        <tr><td>A geração de calor se mantém no nível atual</td><td>O motor só pode usar a potência que os radiadores suportam: 7,4 GW de potência do jato em vez de 60 TW. Com aceleração de 2 milésimos de g, a viagem na janela favorável leva cerca de 44 dias em vez de 2,1 dias. Hoje, leva 7 meses.</td></tr>
+        <tr><td>O ganho chega a 100 e não a 1.000</td><td>Os lasers precisam de dez vezes mais energia. A bobina teria que captar 4,4 % da energia de cada pulso, e os lasers gerariam dez vezes mais calor. O balanço elétrico ainda fecha; o térmico fica ainda mais difícil de fechar.</td></tr>
+        <tr><td>Os planetas estão distantes</td><td>Sem mudar nada no motor: 5,5 dias a 0,4 g na distância média e 10 dias a 0,22 g do outro lado do Sol.</td></tr>
+        <tr><td>A doca a 100.000 km não existe</td><td>Todo o propelente teria que subir da Terra: a nave não decola com 900 t a mais. Sem a doca não há viagem a 1 g.</td></tr>
+        <tr><td>O motor com admissão de ar atmosférico não atinge Mach 5,5</td><td>A ignição da fusão teria que ocorrer a uma altitude menor e mais perto das pessoas, ou a nave precisaria de um segundo estágio. Isso quebra a regra: “Perto das pessoas, propulsão química”.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="porque">
+      <p class="chico">Como ler esta página: o motor da AURELIA-300 não viola nenhuma lei da física, e seu balanço energético foi calculado por completo. O que falta é tecnologia, e cada componente tem uma meta numérica. A meta mais distante é fazer com que o foco retenha a própria luz. Se isso for alcançado, o restante envolve problemas de engenharia muito difíceis, mas já conhecidos.</p>
+    </div>
+    <p class="mas"><a class="boton" href="/pt/motores">Voltar aos motores</a> <a class="boton sec" href="/pt/por-dentro">Ver a nave por dentro</a></p>
+  </div>
+</section>
+
+<!--siguiente-->
+<nav class="siguiente" aria-label="Continuar lendo">
+  <div class="ancho">
+    <a class="ant" href="/pt/motores"><span>← Anterior</span><b>Motores</b></a>
+    <a class="sig" href="/pt/coracao"><span>Próximo →</span><b>O coração · motor de 1 g</b></a>
+  </div>
+</nav>
+<!--/siguiente-->
+
+</main>
+
+<!--pie-->
+<footer class="pie">
+  <div class="ancho">
+    <div class="pie-marca"><img src="/emblema.svg" alt="" width="40" height="40"><div><b>AURELIA-300</b><span>A aeronave interplanetária Terra–Marte · projeto conceitual, dezembro de 2026</span></div></div>
+    <nav class="pie-mapa" aria-label="Mapa do site">
+      <div><h2>A nave</h2><ul><li><a href="/pt/nave">A nave</a></li><li><a href="/pt/nave#visor">Visualizador 3D</a></li><li><a href="/pt/galeria">Galeria</a></li><li><a href="/pt/por-dentro">Por dentro · 20 cenas</a></li></ul></div>
+      <div><h2>A viagem</h2><ul><li><a href="/pt/#trailer">Trailer</a></li><li><a href="/pt/missao">Missão</a></li><li><a href="/pt/motores">Motores</a></li><li><a href="/pt/motor" aria-current="page">O motor em detalhes</a></li><li><a href="/pt/coracao">O coração · motor de 1 g</a></li><li><a href="/pt/quando">Quando existirá?</a></li></ul></div>
+      <div><h2>A bordo</h2><ul><li><a href="/pt/interior">Interior</a></li><li><a href="/pt/interior#ritmo">As 84 horas</a></li><li><a href="/pt/a-bordo">A bordo</a></li><li><a href="/pt/a-bordo#cuidado">Saúde e cuidado</a></li></ul></div>
+      <div><h2>Mais</h2><ul><li><a href="/pt/maquete">Imprima a nave em 3D</a></li><li><a href="/pt/notas">Notas e prompts</a></li><li><a href="/pt/perguntas">Perguntas frequentes</a></li><li><a href="/AURELIA-300-pt.pdf" download="AURELIA-300 · A aeronave interplanetária Terra–Marte · 2026-12-06 (Português).pdf">Documento original, traduzido (PDF · 0,1 MB)</a></li><li class="pie-idiomas"><a href="/motor" hreflang="es" lang="es-MX" data-idioma="es">Español</a> · <a href="/en/engine" hreflang="en" lang="en" data-idioma="en">English</a> · <a href="/fr/moteur" hreflang="fr" lang="fr" data-idioma="fr">Français</a> · <a href="/de/triebwerk" hreflang="de" lang="de" data-idioma="de">Deutsch</a> · <a href="/zh/engine" hreflang="zh-Hans" lang="zh-Hans" data-idioma="zh">简体中文</a></li></ul></div>
+    </nav>
+    <p>Os números são metas de projeto calculadas; o que ainda não existe é indicado como tal.</p>
+    <p class="pie-creditos">Um projeto de Ricardo López Reyero. Texturas da Terra e de Marte: NASA. Tipografia Jost (SIL Open Font License). · <a href="https://capitaltorreon.com">capitaltorreon.com</a></p>
+  </div>
+</footer>
+<!--/pie-->
+
+<script src="/sitio.js" defer></script>
+<div data-login-ct style="position:fixed;top:12px;right:12px;z-index:9999"></div>
+<script src="https://login.capitaltorreon.com/login.js" defer></script>
+</body>
+</html>

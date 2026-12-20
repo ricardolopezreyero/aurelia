@@ -1,0 +1,613 @@
+{
+ "portada": {
+  "titulo": "AURELIA-300 en orbite basse",
+  "w": 3200,
+  "h": 1800,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.4,
+  "fecha": "2026-12-12 22h10",
+  "foto": true
+ },
+ "heroe": {
+  "titulo": "Orbite basse au-dessus du golfe de Californie",
+  "w": 3200,
+  "h": 1800,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.4,
+  "fecha": "2026-12-12 22h18",
+  "foto": true
+ },
+ "noche": {
+  "titulo": "Lever de soleil en orbite",
+  "w": 3200,
+  "h": 1800,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.4,
+  "fecha": "2026-12-12 22h40",
+  "foto": true
+ },
+ "marte": {
+  "titulo": "Arrivée sur Mars",
+  "w": 3200,
+  "h": 1800,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.3,
+  "fecha": "2026-12-12 22h43",
+  "foto": true
+ },
+ "nariz": {
+  "titulo": "Nez taillé comme une gemme",
+  "w": 2400,
+  "h": 1350,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.2,
+  "fecha": "2026-12-12 22h22",
+  "foto": true
+ },
+ "domo": {
+  "titulo": "Dôme stellaire",
+  "w": 2400,
+  "h": 1350,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.3,
+  "fecha": "2026-12-12 22h25",
+  "foto": true
+ },
+ "cola": {
+  "titulo": "Anneaux de fusion et fente des lasers",
+  "w": 2400,
+  "h": 1350,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.3,
+  "fecha": "2026-12-12 23h13",
+  "foto": true
+ },
+ "motor-pista": {
+  "titulo": "Décollage : les quatre moteurs aérobies au-dessus de la mer",
+  "w": 2400,
+  "h": 1350,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.3,
+  "fecha": "2026-12-12 23h07",
+  "foto": true
+ },
+ "motor-hipersonico": {
+  "titulo": "Mach 5,5 à 26 km",
+  "w": 2400,
+  "h": 1350,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.3,
+  "fecha": "2026-12-12 23h08",
+  "foto": true
+ },
+ "motor-salida": {
+  "titulo": "Départ : amorçage de la fusion de nuit",
+  "w": 2400,
+  "h": 1350,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.3,
+  "fecha": "2026-12-12 21h59",
+  "foto": true
+ },
+ "motor-crucero": {
+  "titulo": "Croisière à 1 g : le fil violet",
+  "w": 2400,
+  "h": 1350,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.3,
+  "fecha": "2026-12-12 22h00",
+  "foto": true
+ },
+ "motor-cerca": {
+  "titulo": "La queue de près : tuyères, pylônes et anneaux",
+  "w": 2400,
+  "h": 1350,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.2,
+  "fecha": "2026-12-12 23h05",
+  "foto": true
+ },
+ "puerto": {
+  "titulo": "Le nom, l’emblème et le port",
+  "w": 2400,
+  "h": 1350,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.3,
+  "fecha": "2026-12-12 22h32",
+  "foto": true
+ },
+ "escala": {
+  "titulo": "Au sol : train d’atterrissage, escalier et une personne pour donner l’échelle",
+  "w": 3200,
+  "h": 1800,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.6,
+  "fecha": "2026-12-12 22h48",
+  "foto": true
+ },
+ "maqueta": {
+  "titulo": "La maquette imprimée à l’échelle 1/500",
+  "w": 2400,
+  "h": 1488,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.3,
+  "fecha": "2026-12-06 16h30",
+  "foto": true
+ },
+ "maqueta-cerca": {
+  "titulo": "Maquette : nom, emblème et port gravés",
+  "w": 2400,
+  "h": 1488,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.4,
+  "fecha": "2026-12-06 16h33",
+  "foto": true
+ },
+ "maqueta-motores": {
+  "titulo": "Maquette : nacelles, tuyères et anneaux de fusion",
+  "w": 2400,
+  "h": 1488,
+  "anchos": [
+   960,
+   1600,
+   2400
+  ],
+  "mb": 0.2,
+  "fecha": "2026-12-06 16h31",
+  "foto": true
+ },
+ "planta": {
+  "titulo": "Vue de dessus",
+  "w": 3200,
+  "h": 1792,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.0,
+  "fecha": "2026-12-12 22h33",
+  "foto": false
+ },
+ "perfil": {
+  "titulo": "Vue de profil",
+  "w": 3200,
+  "h": 896,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.3,
+  "fecha": "2026-12-12 22h34",
+  "foto": false
+ },
+ "vientre": {
+  "titulo": "Ventre",
+  "w": 3200,
+  "h": 1792,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 2.0,
+  "fecha": "2026-12-12 22h35",
+  "foto": false
+ },
+ "mj-orbita": {
+  "titulo": "Lever de soleil en orbite au-dessus du golfe de Californie",
+  "w": 5888,
+  "h": 3296,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.9,
+  "fecha": "2026-12-19 13h06",
+  "foto": true
+ },
+ "mj-pista": {
+  "titulo": "Sur la piste, à l’heure dorée",
+  "w": 5888,
+  "h": 3296,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.7,
+  "fecha": "2026-12-19 13h06",
+  "foto": true
+ },
+ "mj-despegue": {
+  "titulo": "Décollage au-dessus du Pacifique",
+  "w": 5888,
+  "h": 2781,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.0,
+  "fecha": "2026-12-19 13h06",
+  "foto": true
+ },
+ "mj-hipersonico": {
+  "titulo": "Mach 5,5 à 26 kilomètres",
+  "w": 5888,
+  "h": 3296,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.1,
+  "fecha": "2026-12-19 13h06",
+  "foto": true
+ },
+ "mj-fusion": {
+  "titulo": "Amorçage de la fusion au-dessus de la face nocturne de la Terre",
+  "w": 5888,
+  "h": 3296,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.5,
+  "fecha": "2026-12-19 13h06",
+  "foto": true
+ },
+ "mj-crucero": {
+  "titulo": "Croisière à 1 g entre les planètes",
+  "w": 5888,
+  "h": 3296,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 2.6,
+  "fecha": "2026-12-19 13h06",
+  "foto": true
+ },
+ "mj-domo": {
+  "titulo": "Le nez et le Dôme stellaire de près",
+  "w": 5888,
+  "h": 3296,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.2,
+  "fecha": "2026-12-19 13h07",
+  "foto": true
+ },
+ "mj-marte": {
+  "titulo": "Arrivée sur Mars au-dessus de Valles Marineris",
+  "w": 5888,
+  "h": 3296,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.4,
+  "fecha": "2026-12-19 13h07",
+  "foto": true
+ },
+ "mj-jezero": {
+  "titulo": "À peine posé sur Mars, au crépuscule",
+  "w": 5888,
+  "h": 2414,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 2.0,
+  "fecha": "2026-12-19 13h58",
+  "foto": true
+ },
+ "mj-dentro-volteo": {
+  "titulo": "Le Retournement : en apesanteur devant le Dôme stellaire",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.3,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-dentro-mirador": {
+  "titulo": "Un toast au Belvédère, face à la Terre entière",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.0,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-dentro-santuario": {
+  "titulo": "Le Sanctuaire sous l’oculus étoilé",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.1,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-dentro-termas": {
+  "titulo": "Les Thermes avec Mars sur le mur",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.0,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-dentro-jardin": {
+  "titulo": "Le Jardin et la maison de thé sous une comète",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.5,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-dentro-suite": {
+  "titulo": "Suite avec baignoire face à la Terre qui s’éloigne",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.8,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-dentro-puente": {
+  "titulo": "La passerelle de commandement avec Mars droit devant",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-dentro-comedor": {
+  "titulo": "Dîner dans la salle à manger sous l’aurore terrestre",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.9,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-dentro-principal": {
+  "titulo": "La Cabine principale : la Terre occulte le Soleil",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-muelle": {
+  "titulo": "Amarré au quai d’eau, face à la Terre entière",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.5,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-luna": {
+  "titulo": "Au-dessus de la Lune : la Terre se lève",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.5,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-eclipse": {
+  "titulo": "Le Soleil apparaît derrière la Terre",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.3,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-cometa": {
+  "titulo": "Une comète croise sa route",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.2,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-galaxia": {
+  "titulo": "Le vaisseau devant la Voie lactée tout entière",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 1.1,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-volteo": {
+  "titulo": "Rotation avec les propulseurs, avant le départ",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.4,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-escudo": {
+  "titulo": "Tempête solaire : le bouclier s’allume",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.7,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-fobos": {
+  "titulo": "Près de Phobos, Mars occupe tout le ciel",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.6,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ },
+ "mj-entrada": {
+  "titulo": "Entrée dans l’atmosphère de Mars",
+  "w": 2944,
+  "h": 1648,
+  "anchos": [
+   960,
+   1600,
+   2560
+  ],
+  "mb": 0.5,
+  "fecha": "2026-12-20 09h46",
+  "foto": true
+ }
+}

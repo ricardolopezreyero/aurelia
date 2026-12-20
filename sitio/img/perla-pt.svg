@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-label="Três esferas de combustível em escala: 35 mm na saída, 11 mm na transferência e 7,5 mm em cruzeiro. O núcleo é o mesmo, só muda o gelo." data-author="RLR" data-rev="181218" font-family="Jost, Futura, Avenir Next, system-ui, sans-serif">
+<title>As esferas de combustível: o mesmo núcleo com mais ou menos gelo</title>
+<!-- RLR · Ricardo López Reyero -->
+<defs><radialGradient id="hielo" cx=".38" cy=".34"><stop offset="0" stop-color="#eaf6ff" stop-opacity=".65"/><stop offset=".7" stop-color="#7fb2e8" stop-opacity=".28"/><stop offset="1" stop-color="#3a6fd8" stop-opacity=".45"/></radialGradient><radialGradient id="nucleo" cx=".4" cy=".35"><stop offset="0" stop-color="#f3e3b5"/><stop offset=".6" stop-color="#c9a24a"/><stop offset="1" stop-color="#6b5320"/></radialGradient></defs>
+<circle cx="240" cy="235.9" r="124.1" fill="url(#hielo)" stroke="#9cc4ef" stroke-width="1"/>
+<circle cx="240" cy="235.9" r="10.8" fill="url(#nucleo)"/>
+<text x="240" y="394" font-size="12" fill="#ebe8e1" text-anchor="middle" font-weight="600" letter-spacing="1.4">SAÍDA</text>
+<text x="240" y="416" font-size="12.5" fill="#ebe8e1" text-anchor="middle" font-weight="400" >Ø 35 mm · núcleo 15 mg · gelo 21,41 g</text>
+<text x="240" y="436" font-size="12.5" fill="#a9acb2" text-anchor="middle" font-weight="400" >jato a 200 km/s · 2.000 esferas por segundo</text>
+<text x="240" y="456" font-size="12" fill="#a9acb2" text-anchor="middle" font-weight="400" font-style="italic">rosa: muito gelo, jato lento e denso</text>
+<circle cx="610" cy="320.4" r="39.6" fill="url(#hielo)" stroke="#9cc4ef" stroke-width="1"/>
+<circle cx="610" cy="320.4" r="10.1" fill="url(#nucleo)"/>
+<text x="610" y="394" font-size="12" fill="#ebe8e1" text-anchor="middle" font-weight="600" letter-spacing="1.4">TRANSFERÊNCIA PARA A DOCA</text>
+<text x="610" y="416" font-size="12.5" fill="#ebe8e1" text-anchor="middle" font-weight="400" >Ø 11 mm · núcleo 12 mg · gelo 0,68 g</text>
+<text x="610" y="436" font-size="12.5" fill="#a9acb2" text-anchor="middle" font-weight="400" >jato a 1.000 km/s · 3.000 esferas por segundo</text>
+<text x="610" y="456" font-size="12" fill="#a9acb2" text-anchor="middle" font-weight="400" font-style="italic">pouco gelo</text>
+<circle cx="920" cy="333.8" r="26.2" fill="url(#hielo)" stroke="#9cc4ef" stroke-width="1"/>
+<circle cx="920" cy="333.8" r="20.6" fill="url(#nucleo)"/>
+<text x="920" y="394" font-size="12" fill="#ebe8e1" text-anchor="middle" font-weight="600" letter-spacing="1.4">CRUZEIRO A 1 g</text>
+<text x="920" y="416" font-size="12.5" fill="#ebe8e1" text-anchor="middle" font-weight="400" >Ø 7,5 mm · núcleo 107 mg · gelo 0,1 g</text>
+<text x="920" y="436" font-size="12.5" fill="#a9acb2" text-anchor="middle" font-weight="400" >jato a 5.400 km/s · 10.000 esferas por segundo</text>
+<text x="920" y="456" font-size="12" fill="#a9acb2" text-anchor="middle" font-weight="400" font-style="italic">quase nua: jato rapidíssimo</text>
+<text x="60" y="40" font-size="13" fill="#ebe8e1" text-anchor="start" font-weight="600" letter-spacing="1.8">O GELO É O ACELERADOR</text>
+<text x="60" y="62" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >A nave guarda núcleos de combustível e água separadamente. Um instante antes de disparar, a fábrica cobre cada núcleo</text>
+<text x="60" y="80" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >com a camada exata de gelo: mais gelo dá mais empuxo e menos velocidade; menos gelo, o contrário. Desenhadas na mesma escala.</text>
+<path d="M1060,170 1130,170" fill="none" stroke="#ebe8e1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<text x="1095" y="160" font-size="12" fill="#ebe8e1" text-anchor="middle" font-weight="400" >10 mm</text>
+<circle cx="1066" cy="210" r="7" fill="url(#nucleo)"/>
+<text x="1080" y="215" font-size="12" fill="#a9acb2" text-anchor="start" font-weight="400" >núcleo próton-boro</text>
+<circle cx="1066" cy="236" r="7" fill="url(#hielo)" stroke="#9cc4ef"/>
+<text x="1080" y="241" font-size="12" fill="#a9acb2" text-anchor="start" font-weight="400" >gelo (água)</text>
+</svg>

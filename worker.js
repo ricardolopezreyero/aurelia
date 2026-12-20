@@ -1,33 +1,41 @@
 // RLR · AURELIA-300 — Ricardo López Reyero
-// 1. Idioma: quien llega a una página en español sin haber elegido idioma y cuyo
-//    navegador no está en español, va a la versión en inglés. Si ya eligió (cookie
-//    «idioma», la pone el botón ES/EN), se respeta siempre. Los robots y las vistas
-//    previas de ligas no se mueven.
+// 1. Idioma (siete: es, en, pt, fr, de, ja, zh): quien llega a una página en español sin
+//    haber elegido idioma va al primero de los idiomas de su navegador que tenga el sitio;
+//    si no tiene ninguno, al inglés. Si ya eligió (cookie «idioma», la pone el menú de
+//    idiomas), se respeta siempre. Los robots y las vistas previas de ligas no se mueven.
 // 2. Dirección única: las variantes .html, con diagonal final o index.html responden 301 a la ruta limpia.
 // 3. Video: los archivos estáticos de Workers no responden a «Range»; Safari y el
 //    iPhone no reproducen un video sin respuestas 206, y sin ellas no se puede saltar
 //    a un momento del tráiler. Aquí se corta el rango de /video/*.
 import MAPA from "./mapa_idiomas.json";
 
-const ES_EN = MAPA.es_en;
-const EN_ES = Object.fromEntries(Object.entries(ES_EN).map(([a, b]) => [b, a]));
+const PAGINAS = MAPA.paginas;                 // clave → { idioma: ruta }
+const LANG_HTML = MAPA.idiomas;               // idioma → lang de HTML (es-MX, en, pt-BR…)
+const RUTA = {};                              // ruta → [clave, idioma]
+for (const [c, m] of Object.entries(PAGINAS)) for (const [l, r] of Object.entries(m)) RUTA[r] = [c, l];
 const ROBOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|discord|embedly|pinterest|vkshare|skype|lighthouse|headless/i;
 
 function normal(p) {
   p = p.replace(/\/index\.html$/, "/").replace(/\.html$/, "");
-  if (p === "/en") return "/en/";
-  if (p.length > 1 && p.endsWith("/") && p !== "/en/") p = p.slice(0, -1);
+  if (!RUTA[p] && RUTA[p + "/"]) return p + "/";
+  if (p.length > 1 && p.endsWith("/") && !RUTA[p]) p = p.slice(0, -1);
   return p;
 }
 
-function prefiereIngles(al) {
-  if (!al) return false;
+// El primer idioma del navegador que tenga el sitio; si no tiene ninguno, inglés.
+function preferido(al) {
+  if (!al) return null;
   const tags = al.split(",").map((x) => {
     const [t, ...ps] = x.trim().toLowerCase().split(";");
     const q = ps.map((y) => y.trim()).find((y) => y.startsWith("q="));
     return { t, q: q ? parseFloat(q.slice(2)) || 0 : 1 };
   }).filter((x) => x.t && x.t !== "*").sort((a, b) => b.q - a.q);
-  return tags.length > 0 && !tags[0].t.startsWith("es");
+  if (!tags.length) return null;
+  for (const { t } of tags) {
+    const base = t.split("-")[0];
+    if (base in LANG_HTML) return base;
+  }
+  return "en";
 }
 
 function ir(url, ruta) {
@@ -74,23 +82,27 @@ export default {
     if (url.pathname.startsWith("/video/")) return video(request, env, url);
 
     const p = normal(url.pathname);
-    const esEs = p in ES_EN, esEn = p in EN_ES;
+    const pag = RUTA[p];
     // Una sola dirección por página, para siempre: /mision.html, /mision/ y /index.html van con 301 a la forma limpia.
-    if ((esEs || esEn) && url.pathname !== p) {
+    if (pag && url.pathname !== p) {
       return new Response(null, { status: 301, headers: { Location: new URL(p + url.search, url.origin).toString(), "Cache-Control": "public, max-age=86400" } });
     }
-    if ((esEs || esEn) && (request.method === "GET" || request.method === "HEAD")) {
-      const galleta = /(?:^|;\s*)idioma=(es|en)\b/.exec(request.headers.get("Cookie") || "");
-      let quiere = galleta ? galleta[1] : null;
-      if (!quiere && esEs && !ROBOT.test(request.headers.get("User-Agent") || "")) {
-        quiere = prefiereIngles(request.headers.get("Accept-Language")) ? "en" : null;
+    if (pag && (request.method === "GET" || request.method === "HEAD")) {
+      const [clave, lang] = pag;
+      const galleta = /(?:^|;\s*)idioma=([a-z]{2})\b/.exec(request.headers.get("Cookie") || "");
+      let quiere = galleta && galleta[1] in LANG_HTML ? galleta[1] : null;
+      if (!quiere && lang === "es" && !ROBOT.test(request.headers.get("User-Agent") || "")) {
+        quiere = preferido(request.headers.get("Accept-Language"));
       }
-      if (quiere === "en" && esEs) return ir(url, ES_EN[p]);
-      if (quiere === "es" && esEn) return ir(url, EN_ES[p]);
+      if (quiere && quiere !== lang) {
+        // si esa página aún no está en su idioma, desde el español va a la versión en inglés
+        const destino = PAGINAS[clave][quiere] || (lang === "es" && quiere !== "es" ? PAGINAS[clave].en : null);
+        if (destino && destino !== p) return ir(url, destino);
+      }
       const r = await env.ASSETS.fetch(request);
       const h = new Headers(r.headers);
       h.append("Vary", "Accept-Language, Cookie");
-      h.set("Content-Language", esEn ? "en" : "es-MX");
+      h.set("Content-Language", LANG_HTML[lang]);
       return new Response(r.body, { status: r.status, statusText: r.statusText, headers: h });
     }
     return env.ASSETS.fetch(request);

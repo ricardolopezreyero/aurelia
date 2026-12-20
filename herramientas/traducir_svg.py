@@ -1,5 +1,7 @@
-# RLR · AURELIA-300 — diagramas en inglés · Ricardo López Reyero
-"""Genera sitio/img/<nombre>-en.svg a partir de los SVG en español.
+# RLR · AURELIA-300 — diagramas en los otros seis idiomas · Ricardo López Reyero
+"""Genera sitio/img/<nombre>-<idioma>.svg a partir de los SVG en español.
+El inglés sale de i18n/svg_en.json; los demás, de las traducciones de traducir.py
+(la misma cadena en español → su versión revisada en tres capas). Lo llama paginas.py.
 
 Uso:  python3 herramientas/traducir_svg.py
 
@@ -104,6 +106,37 @@ def procesar(svg, dic, faltan, origen):
             tok = traducir(tok, dic, faltan, origen)
         salida.append(tok)
     return "".join(salida)
+
+
+def diccionario(lang):
+    dic = json.loads(DICCIONARIO.read_text(encoding="utf-8")) if DICCIONARIO.exists() else {}
+    dic = {k.strip(): v for k, v in dic.items()}
+    if lang == "en":
+        return dic
+    sys.path.insert(0, str(RAIZ / "herramientas"))
+    import lenguas
+    otro = {}
+    for es in dic:
+        t = lenguas.tr(lang, es)
+        if t is not None:
+            otro[es] = t
+    return otro
+
+
+def generar(lang, avisar=True):
+    """Escribe los SVG de un idioma. Si falta alguna cadena, ese idioma no se escribe (nunca a medias)."""
+    dic = diccionario(lang)
+    faltan, salida = {}, {}
+    for nombre in ARCHIVOS:
+        fuente = IMG / nombre
+        salida[fuente.stem + f"-{lang}.svg"] = procesar(fuente.read_text(encoding="utf-8"), dic, faltan, nombre)
+    if faltan and lang != "en":
+        if avisar:
+            print(f"  diagramas {lang}: faltan {len(faltan)} cadenas; se quedan los anteriores")
+        return False
+    for n, t in salida.items():
+        (IMG / n).write_text(t, encoding="utf-8")
+    return not faltan
 
 
 def main():

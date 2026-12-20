@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<!-- RLR · AURELIA-300 · el motor a fondo · Ricardo López Reyero -->
+<html lang="zh-Hans" data-rev="181218">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>聚变发动机详解：部件、能量收支与研发路线 · AURELIA-300</title>
+<meta name="description" content="逐一解析AURELIA-300脉冲聚变发动机的各个部件：每个脉冲的能量收支、发动机的制造与运行方式，以及尚需开发哪些技术、先后顺序如何。">
+<meta name="author" content="Ricardo López Reyero">
+<meta name="theme-color" content="#050607">
+<link rel="canonical" href="https://aurelia.capitaltorreon.com/zh/engine">
+<!--alternos-->
+<link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/motor">
+<link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/engine">
+<link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/motor">
+<link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/moteur">
+<link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/triebwerk">
+<link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/engine">
+<link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/motor">
+<script>window.AURELIA_I18N={" horas":"小时"," % de la velocidad de la luz":"%光速","a ":"加速度为"," por segundo":"次/秒"," g para ":" g，飞船质量为"," en crucero":"（巡航时）"," cerca de la Tierra":"（近地时）","Cubierta ":"甲板","Copiado":"已复制","Interpretación artística con Midjourney v9":"使用Midjourney v9生成的艺术效果图","Plano del modelo 3D":"3D模型图纸","Render del modelo 3D":"3D模型渲染图","Pausa":"暂停","Presentación":"幻灯片放映","Salir de pantalla completa":"退出全屏","Pantalla completa":"全屏","Presentación: una imagen cada 7 segundos":"幻灯片放映：每7秒一张图片","Presentación en pausa":"幻灯片放映已暂停","Liga copiada":"链接已复制","Descargando en alta resolución…":"正在下载高分辨率版本……","Cargando la nave…":"正在加载飞船……","Preparando el cielo…":"正在加载天空……","120 m de largo":"长120 m","60 m de envergadura":"翼展60 m","12 m de espesor":"厚12 m","Silenciar":"静音","Activar sonido":"开启声音","Puliendo los materiales…":"正在打磨材质……","Listo":"就绪","Este navegador no pudo abrir el visor 3D.":"此浏览器无法打开3D查看器。"};</script>
+<!--/alternos-->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AURELIA-300">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="es_MX">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:url" content="https://aurelia.capitaltorreon.com/zh/engine">
+<meta property="og:title" content="聚变发动机详解：部件、能量收支与研发路线 · AURELIA-300">
+<meta property="og:description" content="逐一解析AURELIA-300脉冲聚变发动机的各个部件：每个脉冲的能量收支、发动机的制造与运行方式，以及尚需开发哪些技术、先后顺序如何。">
+<meta property="og:image" content="https://aurelia.capitaltorreon.com/img/tarjeta-motor.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AURELIA-300的尾部特写：吸气式发动机短舱和两个聚变环">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="聚变发动机详解：部件、能量收支与研发路线 · AURELIA-300">
+<meta name="twitter:description" content="逐一解析AURELIA-300脉冲聚变发动机的各个部件：每个脉冲的能量收支、发动机的制造与运行方式，以及尚需开发哪些技术、先后顺序如何。">
+<meta name="twitter:image" content="https://aurelia.capitaltorreon.com/img/tarjeta-motor.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fuentes/Jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" imagesrcset="/img/motor-cerca-960.webp 960w, /img/motor-cerca-1600.webp 1600w, /img/motor-cerca-2400.webp 2400w" imagesizes="100vw">
+<link rel="stylesheet" href="/estilos.css">
+<!--datos-->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://aurelia.capitaltorreon.com/#sitio","url":"https://aurelia.capitaltorreon.com/","name":"AURELIA-300","alternateName":["AURELIA 300","Aurelia-300"],"description":"AURELIA-300是一种拟往返于地球与火星之间的行星际飞行器。其概念设计由Ricardo López Reyero提出，已用7种语言发布。","inLanguage":["es-MX","en","pt-BR","fr","de","ja","zh-Hans"],"publisher":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"}},{"@type":"Person","@id":"https://aurelia.capitaltorreon.com/#ricardo","name":"Ricardo López Reyero","url":"https://capitaltorreon.com"},{"@type":"ImageObject","@id":"https://aurelia.capitaltorreon.com/zh/engine#imagen","url":"https://aurelia.capitaltorreon.com/img/tarjeta-motor.jpg","contentUrl":"https://aurelia.capitaltorreon.com/img/tarjeta-motor.jpg","width":1200,"height":630},{"@type":"WebPage","@id":"https://aurelia.capitaltorreon.com/zh/engine#pagina","url":"https://aurelia.capitaltorreon.com/zh/engine","name":"聚变发动机详解：部件、能量收支与研发路线 · AURELIA-300","description":"逐一解析AURELIA-300脉冲聚变发动机的各个部件：每个脉冲的能量收支、发动机的制造与运行方式，以及尚需开发哪些技术、先后顺序如何。","inLanguage":"zh-Hans","isPartOf":{"@id":"https://aurelia.capitaltorreon.com/#sitio"},"primaryImageOfPage":{"@id":"https://aurelia.capitaltorreon.com/zh/engine#imagen"},"image":{"@id":"https://aurelia.capitaltorreon.com/zh/engine#imagen"},"author":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"},"datePublished":"2026-12-20","dateModified":"2026-12-20","translationOfWork":{"@id":"https://aurelia.capitaltorreon.com/motor#pagina"},"breadcrumb":{"@id":"https://aurelia.capitaltorreon.com/zh/engine#migas"},"mainEntity":{"@id":"https://aurelia.capitaltorreon.com/zh/engine#articulo"}},{"@type":"BreadcrumbList","@id":"https://aurelia.capitaltorreon.com/zh/engine#migas","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://aurelia.capitaltorreon.com/zh/"},{"@type":"ListItem","position":2,"name":"发动机详解","item":"https://aurelia.capitaltorreon.com/zh/engine"}]},{"@type":"TechArticle","@id":"https://aurelia.capitaltorreon.com/zh/engine#articulo","headline":"聚变发动机详解：部件、能量收支与研发路线","description":"逐一解析AURELIA-300脉冲聚变发动机的各个部件：每个脉冲的能量收支、发动机的制造与运行方式，以及尚需开发哪些技术、先后顺序如何。","inLanguage":"zh-Hans","author":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"},"publisher":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"},"datePublished":"2026-12-20","dateModified":"2026-12-20","image":"https://aurelia.capitaltorreon.com/img/tarjeta-motor.jpg","mainEntityOfPage":{"@id":"https://aurelia.capitaltorreon.com/zh/engine#pagina"},"isPartOf":{"@id":"https://aurelia.capitaltorreon.com/#sitio"},"about":{"@type":"Thing","name":"AURELIA-300"},"translationOfWork":{"@id":"https://aurelia.capitaltorreon.com/motor#articulo"}}]}</script>
+<!--/datos-->
+</head>
+<body>
+
+<!--barra-->
+<header class="barra" data-barra>
+  <a class="marca" href="/zh/" aria-label="AURELIA-300, 首页">
+    <img src="/emblema.svg" alt="" width="28" height="28"><span>AURELIA-300</span>
+  </a>
+  <nav class="menu" aria-label="栏目">
+    <a href="/zh/ship">飞船</a>
+    <a href="/zh/mission">任务</a>
+    <a href="/zh/engines">发动机</a>
+    <a href="/zh/interior">舱内布局</a>
+    <a href="/zh/gallery">图集</a>
+    <a href="/zh/model">打印飞船模型</a>
+  </nav>
+  <div class="tam" role="group" aria-label="语言与文字大小">
+    <details class="idiomas"><summary class="idioma" aria-label="选择语言 · 简体中文">ZH</summary><ul><li><a href="/motor" hreflang="es" lang="es-MX" data-idioma="es">Español</a></li><li><a href="/en/engine" hreflang="en" lang="en" data-idioma="en">English</a></li><li><a href="/pt/motor" hreflang="pt" lang="pt-BR" data-idioma="pt">Português</a></li><li><a href="/fr/moteur" hreflang="fr" lang="fr" data-idioma="fr">Français</a></li><li><a href="/de/triebwerk" hreflang="de" lang="de" data-idioma="de">Deutsch</a></li><li><a href="/zh/engine" hreflang="zh-Hans" lang="zh-Hans" data-idioma="zh" aria-current="true">简体中文</a></li></ul></details>
+    <button type="button" data-tam="-1" aria-label="缩小字号">A−</button>
+    <button type="button" data-tam="1" aria-label="放大字号">A+</button>
+  </div>
+</header>
+<!--/barra-->
+
+<main id="inicio">
+
+<!-- RLR · portada -->
+<section class="portada">
+  <picture>
+    <source type="image/webp" srcset="/img/motor-cerca-960.webp 960w, /img/motor-cerca-1600.webp 1600w, /img/motor-cerca-2400.webp 2400w" sizes="100vw">
+    <img width="1600" height="900" src="/img/motor-cerca-1600.webp" alt="AURELIA-300的尾部特写：两个带四个喷口的短舱，以及装在各自挂架上的两个聚变环" fetchpriority="high">
+  </picture>
+  <div class="portada-texto">
+    <p class="ceja">发动机详解</p>
+    <h1>如何制造和操作</h1>
+    <p class="entrada">发动机运行所需的一切：每次脉冲的能量收支、各部件及其参数、启动方法、故障应对措施，以及尚待研发的技术要达到的具体目标。</p>
+    <div class="acciones">
+      <a class="boton" href="#cuenta">从能量收支看起</a>
+      <a class="boton sec" href="/zh/engines">主页上的发动机</a>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · resumen -->
+<section id="resumen" class="seccion">
+  <div class="ancho">
+    <p class="ceja">一页概览</p>
+    <h2>一台由微小爆炸驱动的发动机，每秒20,000次</h2>
+    <div class="dos">
+      <p class="lede chico">AURELIA-300搭载两种不同的发动机。四台吸气式发动机让它从跑道起飞并离开大气层；两台脉冲聚变发动机带它前往火星。本页是两种发动机的手册，侧重较难的聚变发动机。</p>
+      <p>每台聚变发动机将豌豆大小的燃料靶丸射向超导环后方的焦点。激光将其点燃；每颗靶丸爆炸释放出近一吨TNT当量的能量，超导环的磁场将爆炸转化为推力。巡航状态下，每台发动机每秒进行10,000次。<b>纸面上可行，电力和推力数据都对得上，但热量对不上：</b>按现有物理条件，飞船吸收的热量将是它能够排出的8,000倍。下方是完整的能量账目以及能解决这一问题的确切目标。</p>
+    </div>
+    <div class="cifras">
+      <div><b>3.7 GJ</b><span class="u">巡航时的单脉冲能量</span><small>892 kg TNT当量，每台发动机每100微秒一次</small></div>
+      <div><b>3,050</b><span class="u">百万枚燃料靶丸</span><small>2.1天的巡航期间共消耗624 t</small></div>
+      <div><b>15</b><span class="u">项尚待研发的技术</span><small>每项都列出目标及现有水平</small></div>
+    </div>
+    <ul class="indice">
+      <li><a href="#cuenta">单次脉冲的能量收支</a></li>
+      <li><a href="#modos">各模式的需求</a></li>
+      <li><a href="#piezas">十二个部件</a></li>
+      <li><a href="#pulso">100微秒</a></li>
+      <li><a href="#operar">操作方法</a></li>
+      <li><a href="#fallas">如果出现故障</a></li>
+      <li><a href="#aire">吸气式发动机</a></li>
+      <li><a href="#logistica">地面所需条件</a></li>
+      <li><a href="#ruta">实现路线图</a></li>
+      <li><a href="#inventar">尚需发明什么</a></li>
+      <li><a href="#palancas">如果某项目标未能实现</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- RLR · la cuenta -->
+<section id="cuenta" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">决定整个设计的能量收支</p>
+    <h2>单个脉冲能量的去向</h2>
+    <p class="lede chico">整个设计都以这份能量收支表为依据。巡航时，一次脉冲释放3.73吉焦的能量。每一部分能量都有去处，发动机才能工作；只要有一部分没有去处，就无法工作。</p>
+    <div class="corte-svg" data-svg="/img/pulso-energia.svg" aria-live="polite"></div>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>脉冲能量分项</th><th>能量及占比</th><th>去向</th></tr></thead>
+      <tbody>
+        <tr><td>喷流</td><td>2.99 GJ · 80%</td><td>聚变环的磁场推动氦核和由冰转化而来的等离子体，产生推力。</td></tr>
+        <tr><td>光和X射线</td><td>0.71 GJ · 18.9%</td><td>它们从焦点向四面八方射出。其中15%射到聚变环和船尾；其余散失到太空中。</td></tr>
+        <tr><td>能量回收</td><td>37 MJ · 1%</td><td>线圈将其转化为电能，供下一个脉冲的激光器使用。</td></tr>
+        <tr><td>中子</td><td>3.7 MJ · 0.1%</td><td>中子由阴影屏蔽层挡住。由于采用质子-硼聚变反应，这部分能量很小。</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="dos">
+      <div>
+        <h3>电能收支能够平衡</h3>
+        <p>为点燃燃料靶丸，激光器将3.73 MJ的光能送至焦点。这是脉冲能量的千分之一，即增益目标为1,000。若激光器的电光转换效率为25%，就需从电容器中取用14.9 MJ。线圈回收37 MJ，其中33.6 MJ送至电容器，是所需能量的两倍多。实际上，只需回收每次脉冲能量的0.44%，其余能量可留在喷流中。</p>
+        <p class="chico">两台发动机的激光总功率为75 GW，从飞船内部电网取电298 GW，另有373 GW的富余电力。发动机运转期间，飞船自行发电。</p>
+      </div>
+      <div>
+        <h3>热量收支无法平衡</h3>
+        <p>两台发动机均处于巡航状态时，照射到飞船上的光和X射线的总功率为2,115 GW，另有激光器损耗产生的224 GW废热和线圈产生的75 GW废热。合计为 <b>2,414 GW</b>。散热器可排出0.3 GW。 <b>相当于排热能力的8,072倍。</b></p>
+        <p>要使其成立，必须同时满足两个条件：从焦点逃向飞船的光最多为脉冲能量的<b>百万分之13</b>，而不是目前的19%，且燃料靶丸的增益达到<b>1.5百万</b>，或者激光器浪费的能量大幅减少。这两项都还差得很远。这是这份清单上的第一项发明。如果这些目标实现，发动机会是什么样，连同其所有假设：<a href="/zh/heart">心脏</a>。</p>
+      </div>
+    </div>
+    <p class="chico">采用的设计目标：燃料靶丸增益1,000 · 激光器电光转换效率25% · 线圈回收脉冲能量的1%，其中90%送至电容器 · 飞船接收焦点发出光能的15% · 聚变环受热面热流密度上限为10 MW/m² · 机背散热器面积2,400 m²，在1,250 K下散热功率为299 MW。</p>
+  </div>
+</section>
+
+<!-- RLR · modos -->
+<section id="modos" class="seccion">
+  <div class="ancho">
+    <p class="ceja">各模式的需求</p>
+    <h2>一台发动机，三种使用方式</h2>
+    <p class="lede chico">功率、脉冲频率和燃料靶丸尺寸随飞行阶段而变化。调节的关键是冰量：冰越多，推力越大，喷流速度越低；冰越少，喷流速度越高，推进剂消耗量也越小，几乎可以忽略。</p>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th></th><th>出发</th><th>转移</th><th>巡航</th></tr></thead>
+      <tbody>
+        <tr><td>用途</td><td>在海洋上空从119 km高度飞至入轨</td><td>从轨道到100,000 km处的补水码头</td><td>从补水码头到火星</td></tr>
+        <tr><td>加速度</td><td>1.2 g</td><td>0.3 g</td><td>1 g</td></tr>
+        <tr><td>持续时间</td><td>8 min</td><td>3.2 h</td><td>2.1天</td></tr>
+        <tr><td>喷流速度</td><td>200 km/s</td><td>1,000 km/s</td><td>5,400 km/s</td></tr>
+        <tr><td>两台发动机的喷流总功率</td><td>1.7 TW</td><td>2.1 TW</td><td>60 → 43 TW</td></tr>
+        <tr><td>两台发动机的总推力</td><td>17.1 MN</td><td>4.2 MN</td><td>22.1 MN</td></tr>
+        <tr><td>每台发动机每秒脉冲数</td><td>2,000</td><td>3,000</td><td>10,000</td></tr>
+        <tr><td>每次脉冲的聚变能量</td><td>0.54 GJ · 128 kg TNT当量</td><td>0.43 GJ · 104 kg TNT当量</td><td>3.73 GJ · 892 kg TNT当量</td></tr>
+        <tr><td>每枚燃料靶丸的靶芯质量</td><td>15 mg</td><td>12 mg</td><td>107 mg</td></tr>
+        <tr><td>每枚燃料靶丸的含冰量</td><td>21.4 g</td><td>0.68 g</td><td>0.10 g</td></tr>
+        <tr><td>燃料靶丸尺寸</td><td>Ø 35 mm</td><td>Ø 11 mm</td><td>Ø 7.5 mm</td></tr>
+        <tr><td>两台发动机每秒消耗的燃料靶丸总数</td><td>4,000</td><td>6,000</td><td>20,000</td></tr>
+        <tr><td>每秒排出的质量</td><td>85.7 kg</td><td>4.2 kg</td><td>4.1 kg</td></tr>
+        <tr><td>整个航段消耗的燃料靶丸总数</td><td>195万枚 · 41 t</td><td>69百万 · 47 t</td><td>3050百万 · 624 t</td></tr>
+        <tr><td>每次脉冲的激光能量</td><td>0.54 MJ</td><td>0.43 MJ</td><td>3.73 MJ</td></tr>
+        <tr><td>每次脉冲回收的电能</td><td>5.4 MJ</td><td>4.3 MJ</td><td>37 MJ</td></tr>
+        <tr><td>每次脉冲作用于聚变环的冲量</td><td>4,285 N·s</td><td>694 N·s</td><td>1,105 N·s</td></tr>
+        <tr><td>飞行中燃料靶丸间距</td><td>1 m</td><td>67 cm</td><td>20 cm</td></tr>
+        <tr><td>飞船承受的热负荷</td><td>69 GW · 散热器排热能力的232倍</td><td>84 GW · 282倍</td><td>2,414 GW · 8,072倍</td></tr>
+        <tr><td>聚变环受热面的热流密度</td><td>极限的134倍</td><td>162×</td><td>4,657×</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="chico">从出发阶段到转移阶段，核心几乎没有变化；变化的是冰的质量，从21克降至不足1克。巡航阶段的核心质量是前两个阶段的7倍，因为功率是前两个阶段的30倍。出发阶段的燃料靶丸比一个乒乓球（2.7 g）还重：它几乎全是冰。</p>
+  </div>
+</section>
+
+<!-- RLR · piezas -->
+<section id="piezas" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">逐项分析</p>
+    <h2>聚变发动机的十二个部件</h2>
+    <p class="lede chico">逐一介绍各部件的功能、参数、拟采用的制造方式和尚待研发的技术。进度条表示技术成熟度，从1（纸面构想）到9（已投入飞行）。</p>
+    <div class="corte-svg" data-svg="/img/motor-fusion.svg" aria-live="polite"></div>
+
+    <article class="pieza" id="p-perla">
+      <h3><span class="pz-n">01</span>燃料靶丸</h3>
+      <p>燃料按每次脉冲的用量分装。质子-硼靶芯外包一层冰。靶芯提供能量，冰提供形成喷流所需的工质。</p>
+      <div class="pz-grid">
+        <div><h4>数据</h4><ul class="lista">
+          <li>靶芯：巡航时107 mg，出发时15 mg。</li>
+          <li>含冰量：随模式而异，从21.4 g到0.1 g。</li>
+          <li>质量误差须控制在±1%以内：偏重的燃料靶丸会产生侧向推力。</li>
+          <li>每个往返航程：约6200百万。</li></ul></div>
+        <div><h4>制造方式</h4><p>靶芯采用硼-11制成的癸硼烷（B₁₀H₁₄）。这是一种稳定的固体，其中的氢和硼已结合在一起。薄壳包裹靶芯并固定冰层。靶芯在地面制造，装入密封燃料盒，每盒数千枚。冰层在飞船上临发射前添加。</p></div>
+        <div><h4>尚待研发的技术</h4><p>能够点火的燃料靶丸。质子-硼燃料靶丸从未被点燃过。需要一种能达到增益1,000的设计，所需温度比氘氚燃料高约十倍。</p></div>
+      </div>
+      <p class="pz-trl" style="--m:1"><i aria-hidden="true"></i>成熟度1/9</p>
+    </article>
+
+    <article class="pieza" id="p-fabrica">
+      <h3><span class="pz-n">02</span>燃料靶丸工厂</h3>
+      <p>从燃料盒中取出靶芯，根据飞行模式精确控制包覆的冰层厚度，计量后送至注入器。</p>
+      <div class="pz-grid">
+        <div><h4>数据</h4><ul class="lista">
+          <li>巡航时每秒20,000枚燃料靶丸，每台发动机10,000枚。</li>
+          <li>每秒制冰2 kg，所需制冷量为1.3 MW。</li>
+          <li>出发时则需每秒制冰86 kg，所需制冷量为57 MW。</li></ul></div>
+        <div><h4>制造方式</h4><p>旋转模具在−40 °C下将水冻结到每个核心上；每个燃料靶丸配一台秤，自动剔除超出±1%的靶丸。<b>出发和转移用的燃料靶丸在地面制造：</b>71百万颗，封装在低温弹舱中。这样，飞船上的工厂只在巡航时运行，使用补水码头的水。</p></div>
+        <div><h4>尚待研发的技术</h4><p>生产速率。聚变实验室的燃料靶丸靠手工制作，每天只能制作几枚；聚变电厂的设计要求为每秒约10枚。这里需要每秒20,000枚，约为前者的2,000倍。</p></div>
+      </div>
+      <p class="pz-trl" style="--m:2"><i aria-hidden="true"></i>成熟度2/9</p>
+    </article>
+
+    <article class="pieza" id="p-canon">
+      <h3><span class="pz-n">03</span>燃料靶丸注入器</h3>
+      <p>电磁轨道发射装置将每枚燃料靶丸射向焦点，瞄准精度为几分之一毫米。</p>
+      <div class="pz-grid">
+        <div><h4>数据</h4><ul class="lista">
+          <li>每台发动机每秒发射10,000次，发射速度为2 km/s。</li>
+          <li>到达焦点时误差为±20微米。</li>
+          <li>当一枚燃料靶丸爆炸时，下一枚在其后方20 cm处。</li></ul></div>
+        <div><h4>制造方式</h4><p>串联线圈推动轻质弹托，弹托在出射前分离。光学传感器追踪飞行中的每枚燃料靶丸，修正激光发射时机，而不改变燃料靶丸的轨迹。后一枚燃料靶丸在屏蔽管内飞行到最后一刻，以免受到前一枚爆炸闪光的影响。</p></div>
+        <div><h4>尚待研发的技术</h4><p>试验用注入器每秒发射几枚燃料靶丸，速度约为400 m/s。这里所需的发射频率是其10,000倍，速度是其5倍。燃料靶丸还必须能从距爆炸点20 cm处通过而不受损。这也是必须将X射线限制在焦点内的另一个原因。</p></div>
+      </div>
+      <p class="pz-trl" style="--m:2"><i aria-hidden="true"></i>成熟度2/9</p>
+    </article>
+
+    <article class="pieza" id="p-laser">
+      <h3><span class="pz-n">04</span>激光器</h3>
+      <p>点燃燃料靶丸。在纳秒级的时间内压缩并加热靶芯。</p>
+      <div class="pz-grid">
+        <div><h4>数据</h4><ul class="lista">
+          <li>巡航时每次脉冲的光能为3.73 MJ；出发时为0.54 MJ。</li>
+          <li>两台发动机的激光总功率为75 GW，从内部电网取电298 GW。</li>
+          <li>电光转换效率：25%。</li>
+          <li>废热：224 GW。</li></ul></div>
+        <div><h4>制造方式</h4><p>二极管泵浦固体激光器，采用重复的模块，可像卡匣一样更换。每个聚变环配八束激光。能量来自由回收线圈充电的电容器；第一个脉冲由飞船电网充电的启动电容组触发。</p></div>
+        <div><h4>尚待研发的技术</h4><p>需要同时满足三项要求。能量：世界上最大的激光器单次输出约2 MJ，但每天只能发射几次。频率：二极管泵浦激光器每秒可发射10次，每次约100 J。效率：目前实验室水平为10%至20%。所需的发射频率约为现有水平的1,000倍，单次发射能量约为10,000倍，效率则需翻倍。</p></div>
+      </div>
+      <p class="pz-trl" style="--m:2"><i aria-hidden="true"></i>成熟度2/9</p>
+    </article>
+
+    <article class="pieza" id="p-optica">
+      <h3><span class="pz-n">05</span>末级光学元件</h3>
+      <p>激光到达焦点前经过的最后一组光学元件。它们正对每次爆炸，承受的冲击最大。</p>
+      <div class="pz-grid">
+        <div><h4>数据</h4><ul class="lista">
+          <li>每个聚变环八个，瞄准焦点。</li>
+          <li>每个巡航段中，每台发动机约1500百万次爆炸。</li></ul></div>
+        <div><h4>制造方式</h4><p>不能使用玻璃，因为中子会使玻璃变暗。采用与激光聚变电厂设计类似的金属反射镜，光线以掠入射方式照射镜面。反射镜配有防护快门，仅在脉冲通过时打开。每次停靠时都要更换，就像更换汽车刹车片一样。</p></div>
+        <div><h4>尚待研发的技术</h4><p>一面在遭受十亿次X射线、中子和等离子体碎片轰击后仍能保持瞄准的反射镜。目前已在实验室分段测试，尚未整体测试。</p></div>
+      </div>
+      <p class="pz-trl" style="--m:2"><i aria-hidden="true"></i>成熟度2/9</p>
+    </article>
+
+    <article class="pieza" id="p-anillo">
+      <h3><span class="pz-n">06</span>超导聚变环</h3>
+      <p>发动机的核心。聚变环的磁场形成磁杯，承接爆炸产生的等离子体并将其向后喷出。磁杯起喷管的作用，而且不会磨损。</p>
+      <div class="pz-grid">
+        <div><h4>数据</h4><ul class="lista">
+          <li>磁场强度20特斯拉，聚变环直径4.6 m，环管粗0.84 m。</li>
+          <li>磁场以159 MPa的压力将聚变环向外撑开，约合1,600个大气压。</li>
+          <li>它储存约2.6 GJ磁能。</li>
+          <li>它承受1,105 N·s的冲量，每秒10,000次。</li>
+          <li>焦点距管体3.5 m。</li></ul></div>
+        <div><h4>制造方式</h4><p>采用稀土氧化物超导带材，与MIT和CFS于2021年进行20 T磁场试验的磁体所用带材相同。带材缠绕在高强度钢管上，用氦冷却至20 K。聚变环以持续电流模式运行：在地面励磁一次，此后无需外部电流。外侧是朝向焦点的钨制防护层。</p></div>
+        <div><h4>尚待研发的技术</h4><p>一个这样尺寸的开口环，要能承受每次航行十亿次冲击带来的疲劳。还有中子：每次航行每cm²受到9 × 10²¹个；现有带材在约3 × 10¹⁸时就会失去超导性。它需要专用屏蔽层，将中子通量衰减约3,000倍，或者需要一种新型超导体。</p></div>
+      </div>
+      <p class="pz-trl" style="--m:3"><i aria-hidden="true"></i>成熟度3/9</p>
+    </article>
+
+    <article class="pieza" id="p-copa">
+      <h3><span class="pz-n">07</span>磁杯</h3>
+      <p>它不是一个部件，而是聚变环的磁场。燃料靶丸的等离子体将其压缩，反弹后从后方喷出。</p>
+      <div class="pz-grid">
+        <div><h4>数据</h4><ul class="lista">
+          <li>脉冲能量的80%最终进入喷流。</li>
+          <li>巡航时等离子体以5,400 km/s的速度喷出。</li></ul></div>
+        <div><h4>制造方式</h4><p>磁场形状由聚变环决定。主页上的磁场线是计算出来的，不是手绘的。将焦点移动几毫米即可微调推力方向，无需活动部件就能操纵飞船转向。</p></div>
+        <div><h4>尚待研发的技术</h4><p>让等离子体脱离磁场。磁场线是闭合的，等离子体若沿磁场线运动，就会折返飞船。在小型磁喷管实验中已观察到等离子体脱离磁场的现象，但尚未在这一规模下进行试验。</p></div>
+      </div>
+      <p class="pz-trl" style="--m:2"><i aria-hidden="true"></i>成熟度2/9</p>
+    </article>
+
+    <article class="pieza" id="p-bobina">
+      <h3><span class="pz-n">08</span>回收线圈</h3>
+      <p>等离子体压缩磁场时，在线圈中感应出电流。该电流为激光器重新充电，为下一次脉冲做准备。</p>
+      <div class="pz-grid">
+        <div><h4>数据</h4><ul class="lista">
+          <li>设计回收量为脉冲能量的1%，即37 MJ。</li>
+          <li>回收脉冲能量的0.44%即可使电能收支平衡。</li>
+          <li>所提取能量的90%到达电容器。</li></ul></div>
+        <div><h4>制造方式</h4><p>围绕聚变环的冷却铜线圈，与环分离，带有固态开关，仅在膨胀阶段将其接入。其调节决定提取多少能量：每多取一兆焦，喷流中就少一兆焦，并产生更多热量。</p></div>
+        <div><h4>尚待研发的技术</h4><p>规模与频率。将等离子体能量直接转化为电能的技术已在小型脉冲装置上进行过试验。这里要求每次转换37 MJ，每秒10,000次。</p></div>
+      </div>
+      <p class="pz-trl" style="--m:3"><i aria-hidden="true"></i>成熟度3/9</p>
+    </article>
+
+    <article class="pieza" id="p-escudo">
+      <h3><span class="pz-n">09</span>阴影屏蔽层</h3>
+      <p>船尾的楔形屏蔽体，位于焦点与船上人员之间。其前方的一切都处于屏蔽范围内。</p>
+      <div class="pz-grid">
+        <div><h4>数据</h4><ul class="lista">
+          <li>若无屏蔽，在距焦点20 m处，仅需几微秒就会受到致命剂量的辐射。</li>
+          <li>要将每次航行的辐射剂量控制在1 mSv，所需的辐射衰减倍数约为10¹⁴。</li>
+          <li>仅用水：3.2 m。用钨、碳化硼和水：2 m。</li></ul></div>
+        <div><h4>制造方式</h4><p>分层结构：钨用于使快中子减速并减弱伽马射线，碳化硼用于捕获慢中子，再加上飞船上的水——这些水本就环绕着各层甲板。这些都是已知的物理原理，来自反应堆和20世纪60年代的核动力飞船设计。</p></div>
+        <div><h4>尚待研发的技术</h4><p>无需发明新技术，但仍需按这一尺寸建造屏蔽层，并在其后方安装真实发动机进行测量。</p></div>
+      </div>
+      <p class="pz-trl" style="--m:4"><i aria-hidden="true"></i>成熟度4/9</p>
+    </article>
+
+    <article class="pieza" id="p-radiador">
+      <h3><span class="pz-n">10</span>散热器</h3>
+      <p>散热器位于飞船背部。太空中没有空气，热量只能以红外辐射的形式散发。</p>
+      <div class="pz-grid">
+        <div><h4>数据</h4><ul class="lista">
+          <li>299 MW，温度1,250 K，面积2,400 m²。</li>
+          <li>按现有技术条件下的巡航热负荷计算，散热面积需达19 km²，约相当于2,700个足球场。</li></ul></div>
+        <div><h4>制造方式</h4><p>碳-碳面板带有液态金属通道，收集来自激光器、线圈和防护层的热量，并将其输送至机背。采用独立分段：如果某段被击穿，就将其隔离，发动机功率降至剩余散热能力允许的水平。</p></div>
+        <div><h4>尚待研发的技术</h4><p>国际空间站在约300 K下的散热功率约为0.07 MW。这里要求的散热功率是其4,000倍，温度超过1,000 °C。即便如此仍不够：只有当焦点不再加热飞船时，散热器才能满足要求。</p></div>
+      </div>
+      <p class="pz-trl" style="--m:3"><i aria-hidden="true"></i>成熟度3/9</p>
+    </article>
+
+    <article class="pieza" id="p-pilones">
+      <h3><span class="pz-n">11</span>挂架与减振器</h3>
+      <p>它们将聚变环的推力传递给结构。每个聚变环配备三个钛制挂架。</p>
+      <div class="pz-grid">
+        <div><h4>数据</h4><ul class="lista">
+          <li>巡航时每台发动机平均推力11 MN。</li>
+          <li>冲击频率为每秒10,000次；出发阶段为每秒2,000次，每次强度为其4倍。</li></ul></div>
+        <div><h4>制造方式</h4><p>在这一频率下，连续的冲击让人感觉像是持续的嗡鸣。聚变环自身的质量能缓和冲击，调谐减振器则滤除会引起飞翼振动的频率分量。切换模式时，脉冲频率须迅速越过危险频段。</p></div>
+        <div><h4>尚待研发的技术</h4><p>不涉及新的物理原理。需要解决的是振动与疲劳方面的工程问题，并进行长期地面试验。</p></div>
+      </div>
+      <p class="pz-trl" style="--m:4"><i aria-hidden="true"></i>成熟度4/9</p>
+    </article>
+
+    <article class="pieza" id="p-control">
+      <h3><span class="pz-n">12</span>发动机的控制核心</h3>
+      <p>决定每一次脉冲的系统：何时发射、加入多少冰、向哪个方向产生推力以及何时不发射。</p>
+      <div class="pz-grid">
+        <div><h4>数据</h4><ul class="lista">
+          <li>燃料靶丸在10纳秒内移动20微米：这就是发射时间窗口。</li>
+          <li>每秒20,000次决策。</li></ul></div>
+        <div><h4>制造方式</h4><p>每个聚变环旁都有专用电子设备，带有三个表决通道。如果燃料靶丸未到达预定位置，激光器不发射，靶丸继续飞过。它在两台发动机之间分配推力以使飞船转向，测量每次脉冲，并记录聚变环和光学元件的疲劳情况。</p></div>
+        <div><h4>尚待研发的技术</h4><p>原理上没有太多难题：激光器的纳秒级同步已经实现。新的挑战是在紧邻焦点的辐射环境中，以这样的频率对实际燃料靶丸实现同步点火。</p></div>
+      </div>
+      <p class="pz-trl" style="--m:4"><i aria-hidden="true"></i>成熟度4/9</p>
+    </article>
+  </div>
+</section>
+
+<!-- RLR · ciclo del pulso -->
+<section id="pulso" class="seccion">
+  <div class="ancho">
+    <p class="ceja">100微秒</p>
+    <h2>两次脉冲之间发生了什么</h2>
+    <p class="lede chico">巡航时，每台发动机以每秒10,000次的频率重复此循环，持续两天。</p>
+    <div class="corte-svg" data-svg="/img/pulso-ciclo.svg" aria-live="polite"></div>
+    <ol class="leyenda">
+      <li><b>燃料靶丸到达。</b> 它以2 km/s的速度从注入器射来。传感器在最后几厘米内捕捉到它，并计算它将到达的位置。</li>
+      <li><b>激光器发射。</b> 八束激光在几纳秒内发射，处于燃料靶丸允许的10 ns窗口之内。</li>
+      <li><b>点火。</b> 靶芯被压缩，达到质子-硼聚变所需的温度，释放出3.73 GJ能量。</li>
+      <li><b>磁杯。</b> 等离子体在几微秒内将磁场推向聚变环；聚变环承受冲量，飞船向前推进。</li>
+      <li><b>回收线圈收集能量。</b> 被压缩的磁场感应出电流；电容器重新充电。</li>
+      <li><b>等离子体喷出。</b> 它脱离磁场，以5,400 km/s的速度向后方喷去。</li>
+      <li><b>磁场恢复。</b> 聚变环恢复原状，焦点区域清空，下一枚燃料靶丸已距焦点仅20 cm。</li>
+    </ol>
+  </div>
+</section>
+
+<!-- RLR · operación -->
+<section id="operar" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">操作方法</p>
+    <h2>从机库到火星的操作流程</h2>
+    <p class="lede chico">发动机有多种工作状态，每次状态转换都必须满足相应条件。任何一步都不能跳过。</p>
+    <div class="corte-svg" data-svg="/img/motor-estados.svg" aria-live="polite"></div>
+
+    <h3 class="sub">地面</h3>
+    <ol class="vuelo parejo">
+      <li><span class="vt">机库</span><b>冷却聚变环并励磁</b><p>它们被冷却至20 K，并一次充电至20 T；之后保持持续电流模式。在充电状态下，任何人不得进入58 m范围内：在该距离磁场降至0.5 mT，即心脏起搏器的安全限值。</p></li>
+      <li><span class="vt">机库</span><b>装载燃料盒</b><p>装入出发燃料靶丸（1.95百万枚，41 t）和转移燃料靶丸（69百万枚，47 t），均在地面制造，另有备用核心。</p></li>
+      <li><span class="vt">加注平台</span><b>氢和水</b><p>116 t液氢（1,632 m³）和106 t水。每次飞行所需的氢，液化耗电量约为1,274 MWh。</p></li>
+      <li><span class="vt">跑道</span><b>聚变发动机关闭，处于安全状态</b><p>激光器未充电，注入器已锁定，聚变环已励磁。吸气式发动机推动飞船起飞。</p></li>
+    </ol>
+
+    <h3 class="sub">高空点火</h3>
+    <ol class="vuelo parejo">
+      <li><span class="vt">119 km</span><b>条件</b><p>高度超过100 km，位于海洋上空，地平线上方没有载人空间站，喷流背向地球，乘客已在各自舱室内就座。</p></li>
+      <li><span class="vt">0 → 20 s</span><b>功率爬升</b><p>先使用出发用燃料靶丸，以每秒10次的频率产生脉冲。逐次检查脉冲的位置、能量及作用于聚变环的冲量。随后将频率升至每秒2,000次。</p></li>
+      <li><span class="vt">8 min</span><b>以1.2 g出发</b><p>21 g的燃料靶丸，几乎全是水。推力大，喷流速度慢：200 km/s。</p></li>
+      <li><span class="vt">3.2 h</span><b>以0.3 g转移</b><p>换用装有转移用燃料靶丸的燃料盒。飞船爬升至100,000 km处的补水码头。</p></li>
+    </ol>
+
+    <h3 class="sub">补水码头与巡航</h3>
+    <ol class="vuelo parejo">
+      <li><span class="vt">补水码头</span><b>装载与检查</b><p>297 t水、326 t靶芯、214 t液氧和36 t液氢。检查聚变环防护层和末级光学元件，更换磨损的部件。</p></li>
+      <li><span class="vt">巡航</span><b>脉冲频率升至每秒10,000次</b><p>飞船上的工厂开始制造每枚含0.1 g冰的燃料靶丸。每台发动机的脉冲频率升至每秒10,000次。</p></li>
+      <li><span class="vt">中途</span><b>翻转机动</b><p>两台发动机关闭。飞船用翼尖仅1 kN的机动火箭在8分钟内旋转180°。约十分钟失重。然后重新启动，此时开始减速。</p></li>
+      <li><span class="vt">抵达火星前</span><b>在远离火星处关机</b><p>聚变发动机在远离火星处关闭。激光器已放电，注入器已锁定。聚变环保持励磁状态，以备返航。</p></li>
+    </ol>
+    <p class="chico">调节的关键是每枚燃料靶丸的含冰量：出发时为21.4 g，转移时为0.68 g，巡航时为0.1 g。冰越多，喷流速度越低，推力越大；冰越少，喷流速度越高，推进剂消耗量越小。紧急情况下也可用同样的方法调节，详见下文。</p>
+
+    <h3 class="sub">维护</h3>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>间隔</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td>每次脉冲</td><td>发动机的控制核心测量位置、能量和冲量。若任何一项超出范围，下一次脉冲不会触发。</td></tr>
+        <tr><td>每次停靠补水码头时</td><td>更换末级光学元件和承受冲击最大的防护板。检查挂架和减振器。</td></tr>
+        <tr><td>每次往返飞行</td><td>逐一检查激光器模块，并检查注入器和燃料靶丸工厂。测量聚变环的疲劳程度和累积辐射剂量。</td></tr>
+        <tr><td>当数据表明需要时</td><td>在地面将聚变环退磁后，整环更换。</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · fallas -->
+<section id="fallas" class="seccion">
+  <div class="ancho">
+    <p class="ceja">如果出现故障</p>
+    <h2>飞船如何应对各种故障</h2>
+    <p class="lede chico">两个聚变环、四台吸气式发动机、六台着陆火箭和充足的水。设计的出发点是：任何单一故障都不会让飞船无法抵达目的地。</p>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>故障</th><th>故障后果</th><th>飞船如何应对</th></tr></thead>
+      <tbody>
+        <tr><td>一枚燃料靶丸未能点燃</td><td>10,000个脉冲中少了一个。</td><td>下一枚燃料靶丸在100 µs后到达。若连续多枚未能点燃，注入器停机接受检查。</td></tr>
+        <tr><td>一枚燃料靶丸偏离预定位置</td><td>会产生侧向推力。</td><td>激光器不发射；燃料靶丸继续前进并随喷流排出。</td></tr>
+        <tr><td>八束激光中的一束故障</td><td>焦点处能量减少。</td><td>其余七束进行补偿；若更多束故障，发动机降低脉冲频率。</td></tr>
+        <tr><td>聚变环失去超导性</td><td>其2.6 GJ磁能必须迅速释放。</td><td>在几秒钟内通过电阻释放。该发动机关闭；另一台继续运行。</td></tr>
+        <tr><td>一个散热器被击穿</td><td>排热能力下降。</td><td>隔离该段，发动机功率降至剩余散热能力允许的水平。</td></tr>
+        <tr><td>聚变发动机在119 km高度未能点火</td><td>没有聚变发动机提供推力，飞船就无法入轨。</td><td>像无动力飞机一样滑翔下降，返回跑道。</td></tr>
+        <tr><td>起飞滑跑时一台吸气式发动机发生故障</td><td>剩余75%的推力。</td><td>三台工作时，推重比为0.35：高于所有发动机正常工作的客机。在决策速度之前，中止起飞。</td></tr>
+        <tr><td>在火星着陆时一台机腹火箭发动机发生故障</td><td>剩余五台，推力不再均衡。</td><td>对侧的一台发动机降低推力，其余发动机将推力提高至115%，使飞船继续保持水平。无论故障何时发生，飞船仍以180 km/h的速度在跑道上接地。</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 class="sub">最严重的情况：巡航途中一台聚变发动机关闭</h3>
+    <p>飞船此时正处于翻转点，速度为875 km/s，只剩一台发动机可用于减速。有三种应对方式：</p>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>如何减速</th><th>减速</th><th>飞过火星后超出的距离</th><th>代价</th></tr></thead>
+      <tbody>
+        <tr><td>单台发动机，保持含冰量不变</td><td>0.5 g</td><td>3900万 km</td><td>返回约需50 h</td></tr>
+        <tr><td>单台发动机，增加每枚燃料靶丸的含冰量</td><td>0.64 g，持续39 h</td><td>2180万 km</td><td>每秒消耗更多水；无储备</td></tr>
+        <tr><td>单台发动机，增加含冰量并动用180 t生命保障用水</td><td>0.95 g，持续26 h</td><td>185万 km</td><td>剩余20 t生命保障用水，可循环使用</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="chico">因此，生命保障用水也可作为发动机的备用水。即使功率减半，通过调节含冰量，仍能获得几乎相同的推力。飞船会晚到几小时，但仍能抵达目的地。</p>
+  </div>
+</section>
+
+<!-- RLR · motor de aire -->
+<section id="aire" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">吸气式发动机</p>
+    <h2>如何操作在人员附近运行的发动机</h2>
+    <p class="lede chico">四台预冷式SABRE系列发动机，位于机腹下方两个短舱内。吸气工作至5.5马赫；在火星上则作为氢氧火箭工作。</p>
+    <div class="corte-svg" data-svg="/img/motor-aire.svg" aria-live="polite"></div>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>模式</th><th>单台推力</th><th>比冲</th><th>何时</th></tr></thead>
+      <tbody>
+        <tr><td>吸气模式，海平面</td><td>1.8 MN</td><td>3,500 s</td><td>跑道滑跑及起飞后的最初几分钟</td></tr>
+        <tr><td>吸气模式，5.5马赫</td><td>1.3 MN</td><td>3,500 s</td><td>爬升末段，高度26 km</td></tr>
+        <tr><td>火箭模式</td><td>2.0 MN</td><td>450 s</td><td>在火星起飞离地后</td></tr>
+        <tr><td>加力火箭模式</td><td>2.6 MN</td><td>~450 s</td><td>从火星起飞后的爬升阶段及紧急情况</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="chico">比冲表示1 kg推进剂能够产生与1 kg重量相等的推力持续多少秒。在吸气模式下，发动机的比冲几乎是火箭模式的八倍，因为它不需要携带自身的氧。</p>
+    <div class="dos">
+      <div>
+        <h3>地球上的飞行序列</h3>
+        <ul class="lista">
+          <li><b>跑道。</b> 1,572 t，四台发动机各1.8 MN：推重比为0.47。每秒消耗210 kg氢。滑跑1,476 m后以350 km/h离地。</li>
+          <li><b>爬升。</b> 进气道压缩斜板随速度移动，使激波恰好落在进气道唇口。</li>
+          <li><b>5.5马赫，26 km。</b> 进气量已不足。进气道舱门关闭，发动机停车。</li>
+          <li><b>弧线。</b> 飞船将机头上仰至58°，靠惯性爬升至119 km高度。聚变发动机在此点火。</li>
+        </ul>
+      </div>
+      <div>
+        <h3>关键难点</h3>
+        <ul class="lista">
+          <li><b>结霜。</b> 预冷器在二十分之一秒内将空气从1,000 °C冷却至−150 °C。空气中的水蒸气会在数秒内在管内结冰。将防冻剂雾化喷入，并分级冷却空气，即可避免结冰。</li>
+          <li><b>氦气回路。</b> 封闭且无泄漏：它驱动压气机涡轮，并由−253 °C的氢再次冷却。</li>
+          <li><b>切换到火箭模式。</b> 仅在火星使用，进气道关闭，液氧来自尾部储箱。</li>
+          <li><b>两次大修间隔一百次飞行。</b> 这是设计目标。预冷器已于2019年在模拟5马赫飞行条件下完成地面试验，但整台发动机从未点火运行。</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sub">火星：跑道着陆与再次升空</h3>
+    <div class="dos">
+      <div>
+      <p><b>下降。</b> 火星空气密度仅为地球的1%：仅靠机翼，飞船将以1,390 km/h的速度接地。因此飞船在机腹装有六台氢氧火箭发动机，每台推力1.8 MN，以三台一排、两排的形式布置在质心周围：一排位于短舱前方，一排位于短舱之间。它们的推力从机腹向下喷出；当机头上仰时，同时提供减速与支撑。</p>
+      <p>飞船滑翔，空气阻力将其从2,800 km/h减速至1,490 km/h。在4.4 km高度，六台发动机点火。机头上仰至48°，在二分半钟内将速度降至普通飞机的水平。在最后100 m飞船改平，因为上仰角超过6°时机尾会擦到跑道。飞船以前三点式起落架、180 km/h的速度、1.2 m/s的下降率接地，关闭发动机并利用机轮刹车在840 m内停下。它使用了从码头带来的250 t液氧和液氢中的206 t；剩余部分足够再悬停37秒。</p>
+      </div>
+      <p><b>从同一跑道起飞。</b> 在火星装填630 t由火星冰制成的液氧和液氢，其中包括90 t用于聚变的水。六台机腹火箭发动机将飞船从跑道抬起；当机头上仰时，四台吸气式发动机以加力火箭模式接过推力。四台发动机各2.6 MN，推重比为1.33：在65 km高度、582 m/s速度时关机，随后靠惯性爬升至110 km。在那里，当殖民地已在地平线另一端时，聚变发动机平稳启动，将飞船带往火卫二码头，那里有返程所需的水和芯核在等待。</p>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · logística -->
+<section id="logistica" class="seccion">
+  <div class="ancho">
+    <p class="ceja">发动机所需的配套设施</p>
+    <h2>发动机的补给链</h2>
+    <p class="lede chico">这样的发动机离不开配套设施。每次往返都需要以下条件：</p>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>地点</th><th>内容</th><th>每次飞行所需量</th></tr></thead>
+      <tbody>
+        <tr><td>地球航天港</td><td>海边的长跑道，设有供中止起飞时使用的无障碍区</td><td>飞船在1.5 km内起飞</td></tr>
+        <tr><td></td><td>液氢工厂</td><td>116 t · 1,274 MWh</td></tr>
+        <tr><td></td><td>出发用水</td><td>106 t</td></tr>
+        <tr><td></td><td>出发与转移用燃料靶丸工厂</td><td>71百万颗燃料靶丸 · 88 t</td></tr>
+        <tr><td></td><td>聚变环励磁机库</td><td>每个聚变环周围58 m范围内设人员禁入区</td></tr>
+        <tr><td>100,000 km处的补水码头</td><td>巡航用水（来自月球）</td><td>297 t</td></tr>
+        <tr><td></td><td>用硼-11制成的十硼烷靶芯（来自地球）</td><td>326 t</td></tr>
+        <tr><td></td><td>用于火星着陆的氧和氢</td><td>214 t和36 t</td></tr>
+        <tr><td>火星</td><td>用于上升的氧和氢，由火星上的冰制取</td><td>630 t，其中90 t为聚变用水</td></tr>
+        <tr><td>火卫二码头</td><td>返程用水和靶芯</td><td>297 t和326 t</td></tr>
+        <tr><td>工业</td><td>制造靶芯所需的硼-11</td><td>每次往返578 t</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="chico">硼-11占天然硼的80%，是核工业分离硼-10时剩下的部分。目前尚不存在的是规模：如今癸硼烷按千克级生产，而这里每次往返需要约650吨。</p>
+  </div>
+</section>
+
+<!-- RLR · ruta -->
+<section id="ruta" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">发展路线</p>
+    <h2>建造顺序</h2>
+    <p class="lede chico">每一步都要验证下一步所需的技术。只有前一步成功，才能进入下一步。关于全部技术有望在哪一年实现的估算，以及可能先问世的低速版飞船的介绍，见 <a href="/zh/when">何时可能实现？</a></p>
+    <ol class="vuelo parejo">
+      <li><span class="vt">步骤1</span><b>一颗产生净增益的燃料靶丸</b><p>在地面实验室中，让一颗质子-硼燃料靶丸释放的能量超过输入的能量。然后让能量增益达到100，再达到1,000。</p></li>
+      <li><span class="vt">步骤2</span><b>把辐射留在焦点内</b><p>让燃料靶丸留住自身发出的X射线，逸出比例低于百万分之13。做不到这一点，就造不出发动机。</p></li>
+      <li><span class="vt">步骤3</span><b>脉冲频率</b><p>兆焦级激光器的发射频率先达到每秒10次，再提高到每秒1,000次，最后达到每秒10,000次。效率为25%。</p></li>
+      <li><span class="vt">步骤4</span><b>工厂与注入器</b><p>每秒20,000颗燃料靶丸，质量误差±1%，到达焦点时的位置误差±20微米。</p></li>
+      <li><span class="vt">步骤5</span><b>试验聚变环</b><p>一个20 T、4.6 m的聚变环，置于真空中，能在十亿次循环中承受冲击和中子辐照。</p></li>
+      <li><span class="vt">步骤6</span><b>太空中的小型发动机</b><p>一台功率为正式发动机百分之一的演示发动机，装在无人飞船上，在远离地球处运行。</p></li>
+      <li><span class="vt">步骤7</span><b>吸气式发动机飞行试验</b><p>完整的组合循环发动机，先在地面试车台上测试，再装在试验飞机上测试。</p></li>
+      <li><span class="vt">步骤8</span><b>供应链</b><p>月球供水、100,000 km处的补水码头、硼-11的工业化生产和火星上的工厂。</p></li>
+      <li><span class="vt">步骤9</span><b>AURELIA无人飞行</b><p>载货完成一次往返火星的全程飞行。</p></li>
+      <li><span class="vt">步骤10</span><b>AURELIA载人飞行</b><p>先只搭载机组人员，再搭载乘客。</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- RLR · qué inventar -->
+<section id="inventar" class="seccion">
+  <div class="ancho">
+    <p class="ceja">尚需发明什么</p>
+    <h2>每项发明，各有目标</h2>
+    <p class="lede chico">从设计到飞船真正飞起来，还有以下差距。每一项都列出设计目标、目前的最高水平以及两者之间的差距。</p>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>内容</th><th>目标</th><th>目前</th><th>差距</th></tr></thead>
+      <tbody>
+        <tr><td><b>从焦点逸出的光和X射线</b></td><td>不超过总能量的百万分之13</td><td>按目前的设计，约19%的能量会逸出</td><td>~14,000×</td></tr>
+        <tr><td><b>激光器废热</b></td><td>巡航时≤150 MW</td><td>增益1,000、激光器效率25%时为224 GW</td><td>增益约150万，或效率高得多的激光器</td></tr>
+        <tr><td><b>质子-硼燃料靶丸的增益</b></td><td>1,000</td><td>尚无任何一颗实现点火；使用氘-氚燃料时，纪录约为4</td><td>&gt;250倍，且所用燃料的点火难度大得多</td></tr>
+        <tr><td><b>每秒脉冲数</b></td><td>每台发动机10,000次</td><td>最大的激光器：每天几次。二极管泵浦激光器：每秒10次，每次约100 J</td><td>频率约差1,000倍，单发能量约差10,000倍</td></tr>
+        <tr><td><b>激光器效率</b></td><td>25 %</td><td>最大的激光器不到1%；实验室中为10%至20%</td><td>需达到目前最好水平的2倍</td></tr>
+        <tr><td><b>燃料靶丸工厂</b></td><td>每秒20,000颗，质量误差±1%</td><td>手工制作每天只能做几颗；电站的设计需求约为每秒10颗</td><td>~2,000×</td></tr>
+        <tr><td><b>燃料靶丸注入器</b></td><td>每秒20,000颗，2 km/s，±20 µm</td><td>每秒几颗，约400 m/s</td><td>频率约差10,000倍，速度差5倍</td></tr>
+        <tr><td><b>开放式超导环</b></td><td>20 T，4.6 m，每秒10,000次冲击，真空环境</td><td>闭合式聚变磁体已在地面上达到20 T（2021年）</td><td>对形状、尺寸和抗疲劳性能都有新的要求</td></tr>
+        <tr><td><b>耐中子辐照的聚变环</b></td><td>每次飞行的中子注量为9 × 10²¹/cm²</td><td>超导带材可承受的中子注量约为3 × 10¹⁸</td><td>约差3,000倍，或另设专用屏蔽层</td></tr>
+        <tr><td><b>等离子体脱离</b></td><td>喷流脱离磁场</td><td>已在小型磁喷管中观察到</td><td>规模</td></tr>
+        <tr><td><b>能量回收线圈</b></td><td>回收每个脉冲能量的1%，其中90%传输至电容器</td><td>已在小型脉冲装置上试验过能量直接转换技术</td><td>规模与频率</td></tr>
+        <tr><td><b>散热器</b></td><td>在1,250 K下散热功率为299 MW</td><td>空间站：在约300 K下散热功率约为0.07 MW</td><td>~4,000×</td></tr>
+        <tr><td><b>用硼-11制成的十硼烷靶芯</b></td><td>每次往返约650 t</td><td>目前产量仅为千克级</td><td>需达到此前未有的工业化生产规模</td></tr>
+        <tr><td><b>100,000 km处的补水码头</b></td><td>每次飞行所需的水、靶芯和推进剂共约900 t</td><td>尚不存在；还没有人从月球提取过水</td><td>全部</td></tr>
+        <tr><td><b>机腹火箭发动机</b></td><td>六台，每台1.8 MN，氢氧推进剂，推力调节范围30%至100%</td><td>RS-25：2.3 MN，推力调节范围为67%至109%；现有火箭着陆时可将推力降至约40%</td><td>已有这一推力级别的发动机；还需进一步降低推力调节下限，并确保喷流不损坏跑道</td></tr>
+        <tr><td><b>组合循环吸气式发动机</b></td><td>每台1.8 MN，大修间隔100次飞行</td><td>预冷器已在地面完成5马赫工况试验（2019年）；整机从未点火</td><td>整机集成与飞行试验</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 class="sub">近看X射线</h3>
+    <div class="dos">
+      <p>点火时，质子-硼等离子体中的电子温度极高，发出硬X射线，能量达数十万电子伏特。这些射线几乎穿透一切：巡航燃料靶丸中那点冰无法阻挡它们。因此，如今每个脉冲近五分之一以光的形式逸出，其中约15%照射到飞船上。</p>
+      <div>
+        <p><b>已考虑过的方案及相应数据：</b></p>
+        <ul class="lista">
+          <li><b>锂帘</b> 蒸发并随喷流排出：每秒约需85吨锂。不可行。</li>
+          <li><b>使聚变环远离焦点</b> ，直到聚变环表面能承受辐照。为此，聚变环与焦点的距离需达到约240 m。不可行。</li>
+          <li><b>能吸收自身辐射的燃料靶丸：</b> 让等离子体中的电子温度低于原子核温度，或用包层将X射线转化为推力。这是目前仅剩的方向，如何实现仍有待研究。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · palancas -->
+<section id="palancas" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">如果某项目标未能实现</p>
+    <h2>妥协之处及其代价</h2>
+    <p class="lede chico">并非每项目标都必须完全达到。即使某项未达标，代价也是航行时间延长，而不是安全性降低。</p>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>如果……</th><th>那么……</th></tr></thead>
+      <tbody>
+        <tr><td>废热维持在目前的水平</td><td>发动机功率受散热器的散热能力限制：喷流功率只能达到7.4 GW，而不是60 TW。在有利窗口出发，以0.002 g的加速度飞行，旅程约需44天，而不是2.1天。目前则需要7个月。</td></tr>
+        <tr><td>增益达到100，而非1,000</td><td>激光器所需能量增加到十倍。线圈需从每个脉冲中提取4.4%，激光器废热也增加到十倍。电力仍能平衡；热量则更难平衡。</td></tr>
+        <tr><td>地球与火星相距较远</td><td>发动机不作任何改动：按地球与火星之间的平均距离计算，以0.4 g的加速度飞行需5.5天；两颗行星分处太阳两侧时，以0.22 g的加速度飞行需10天。</td></tr>
+        <tr><td>100,000 km处的补水码头尚不存在</td><td>所有推进剂都得从地球运上太空。飞船多载900 t就无法起飞。没有补水码头，就无法以1 g的加速度飞往火星。</td></tr>
+        <tr><td>吸气式发动机达不到5.5马赫</td><td>聚变发动机就得在高度更低、离人群更近的地方点火，否则飞船就需要增设第二级。这会打破“靠近人群时只用化学推进”的原则。</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="porque">
+      <p class="chico">本页的要点是：AURELIA-300的发动机设计不违反任何物理定律，能量收支也已全部算清。尚未解决的是技术问题，每个部件都有明确的量化目标。离实现最远的目标是把辐射留在焦点内。如果能做到这一点，剩下的都是已知的工程问题，尽管解决起来很难。</p>
+    </div>
+    <p class="mas"><a class="boton" href="/zh/engines">返回发动机</a> <a class="boton sec" href="/zh/inside">查看飞船内部</a></p>
+  </div>
+</section>
+
+<!--siguiente-->
+<nav class="siguiente" aria-label="继续阅读">
+  <div class="ancho">
+    <a class="ant" href="/zh/engines"><span>← 上一页</span><b>发动机</b></a>
+    <a class="sig" href="/zh/heart"><span>下一页 →</span><b>心脏 · 1 g发动机</b></a>
+  </div>
+</nav>
+<!--/siguiente-->
+
+</main>
+
+<!--pie-->
+<footer class="pie">
+  <div class="ancho">
+    <div class="pie-marca"><img src="/emblema.svg" alt="" width="40" height="40"><div><b>AURELIA-300</b><span>地球–火星行星际飞行器 · 概念设计，2026年十二月</span></div></div>
+    <nav class="pie-mapa" aria-label="网站地图">
+      <div><h2>飞船</h2><ul><li><a href="/zh/ship">飞船</a></li><li><a href="/zh/ship#visor">3D查看器</a></li><li><a href="/zh/gallery">图集</a></li><li><a href="/zh/inside">走进舱内 · 20个场景</a></li></ul></div>
+      <div><h2>旅程</h2><ul><li><a href="/zh/#trailer">预告片</a></li><li><a href="/zh/mission">任务</a></li><li><a href="/zh/engines">发动机</a></li><li><a href="/zh/engine" aria-current="page">发动机详解</a></li><li><a href="/zh/heart">心脏 · 1 g发动机</a></li><li><a href="/zh/when">何时才能实现？</a></li></ul></div>
+      <div><h2>在飞船上</h2><ul><li><a href="/zh/interior">舱内布局</a></li><li><a href="/zh/interior#ritmo">84小时</a></li><li><a href="/zh/on-board">在飞船上</a></li><li><a href="/zh/on-board#cuidado">健康与护理</a></li></ul></div>
+      <div><h2>更多</h2><ul><li><a href="/zh/model">3D打印飞船模型</a></li><li><a href="/zh/notes">笔记与提示词</a></li><li><a href="/zh/faq">常见问题</a></li><li><a href="/AURELIA-300-zh.pdf" download="AURELIA-300 · 地球—火星行星际飞行器 · 2026-12-06 (简体中文).pdf">原始文档译本（PDF · 0.3 MB）</a></li><li class="pie-idiomas"><a href="/motor" hreflang="es" lang="es-MX" data-idioma="es">Español</a> · <a href="/en/engine" hreflang="en" lang="en" data-idioma="en">English</a> · <a href="/pt/motor" hreflang="pt" lang="pt-BR" data-idioma="pt">Português</a> · <a href="/fr/moteur" hreflang="fr" lang="fr" data-idioma="fr">Français</a> · <a href="/de/triebwerk" hreflang="de" lang="de" data-idioma="de">Deutsch</a></li></ul></div>
+    </nav>
+    <p>数据均为计算得出的设计目标；尚不存在的技术均如实说明。</p>
+    <p class="pie-creditos">项目作者：Ricardo López Reyero。地球与火星纹理：NASA。字体：Jost（SIL开放字体许可证）。 · <a href="https://capitaltorreon.com">capitaltorreon.com</a></p>
+  </div>
+</footer>
+<!--/pie-->
+
+<script src="/sitio.js" defer></script>
+<div data-login-ct style="position:fixed;top:12px;right:12px;z-index:9999"></div>
+<script src="https://login.capitaltorreon.com/login.js" defer></script>
+</body>
+</html>

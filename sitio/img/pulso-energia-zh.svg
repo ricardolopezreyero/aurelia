@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="图示：巡航脉冲的能量去向及飞船需排出的热量" data-author="RLR" data-rev="181218" font-family="Jost, Futura, Avenir Next, system-ui, sans-serif">
+<title>巡航脉冲能量去向</title>
+<!-- RLR · Ricardo López Reyero -->
+<rect width="1200" height="560" fill="#0a0b0d"/>
+<text x="70" y="44" font-size="17" fill="#ebe8e1" text-anchor="start" font-weight="500" >单次巡航脉冲：每台发动机每100 µs聚变3.73 GJ</text>
+<rect x="70" y="70" width="40" height="380" fill="#ffffff" opacity=".92" rx="3"/>
+<text x="90" y="476" font-size="13" fill="#a9acb2" text-anchor="middle" font-weight="400" >焦点</text>
+<path d="M110,70 C270,70 310,70 470,70 L470,374 C310,374 270,374 110,374 Z" fill="#a98bff" opacity=".55"/>
+<rect x="470" y="70" width="10" height="304" fill="#a98bff"/>
+<text x="494" y="86" font-size="15" fill="#ebe8e1" text-anchor="start" font-weight="500" >定向喷流</text>
+<text x="494" y="106" font-size="14" fill="#a98bff" text-anchor="start" font-weight="400" >2.98 GJ · 80%</text>
+<text x="494" y="125" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" font-style="italic">推动飞船</text>
+<path d="M110,374 C270,374 310,182 470,182 L470,253.8 C310,253.8 270,445.8 110,445.8 Z" fill="#ffb36b" opacity=".55"/>
+<rect x="470" y="182" width="10" height="71.8" fill="#ffb36b"/>
+<text x="494" y="198" font-size="15" fill="#ebe8e1" text-anchor="start" font-weight="500" >X射线和光</text>
+<text x="494" y="218" font-size="14" fill="#ffb36b" text-anchor="start" font-weight="400" >0.71 GJ · 19%</text>
+<text x="494" y="237" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" font-style="italic">向各方向辐射</text>
+<path d="M110,445.8 C270,445.8 310,294 470,294 L470,297.8 C310,297.8 270,449.6 110,449.6 Z" fill="#7cf2c8" opacity=".55"/>
+<rect x="470" y="294" width="10" height="3.8" fill="#7cf2c8"/>
+<text x="494" y="310" font-size="15" fill="#ebe8e1" text-anchor="start" font-weight="500" >回收为电能</text>
+<text x="494" y="330" font-size="14" fill="#7cf2c8" text-anchor="start" font-weight="400" >37 MJ · 1%</text>
+<text x="494" y="349" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" font-style="italic">聚变环线圈</text>
+<path d="M110,449.6 C270,449.6 310,406 470,406 L470,409 C310,409 270,452.6 110,452.6 Z" fill="#a9acb2" opacity=".55"/>
+<rect x="470" y="406" width="10" height="3" fill="#a9acb2"/>
+<text x="494" y="422" font-size="15" fill="#ebe8e1" text-anchor="start" font-weight="500" >中子</text>
+<text x="494" y="442" font-size="14" fill="#a9acb2" text-anchor="start" font-weight="400" >3.7 MJ · 0.1%</text>
+<text x="494" y="461" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" font-style="italic">几乎穿透一切</text>
+<text x="830" y="92" font-size="14" fill="#ebe8e1" text-anchor="start" font-weight="500" >飞船每秒承受（两台发动机）：</text>
+<rect x="830" y="118" width="320" height="20" fill="#ffb36b" opacity=".85" rx="2"/>
+<text x="830" y="158" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >照射到聚变环和尾部的光（15%）</text>
+<text x="1144" y="133" font-size="13" fill="#0a0b0d" text-anchor="end" font-weight="500" >2,115 GW</text>
+<rect x="830" y="192" width="33.9" height="20" fill="#7cf2c8" opacity=".85" rx="2"/>
+<text x="830" y="232" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >激光器废热</text>
+<text x="871.9" y="207" font-size="13" fill="#ebe8e1" text-anchor="start" font-weight="500" >224 GW</text>
+<rect x="830" y="266" width="2" height="20" fill="#1fb5a8" opacity=".85" rx="2"/>
+<text x="830" y="306" font-size="12.5" fill="#a9acb2" text-anchor="start" font-weight="400" >背部散热器的散热功率</text>
+<text x="840" y="281" font-size="13" fill="#ebe8e1" text-anchor="start" font-weight="500" >299 MW</text>
+<text x="830" y="350" font-size="16" fill="#ffb36b" text-anchor="start" font-weight="500" >热负荷约为散热能力的8,072倍。</text>
+<text x="830" y="374" font-size="13" fill="#a9acb2" text-anchor="start" font-weight="400" >要满足散热要求，从焦点逸出的光能</text>
+<text x="830" y="393" font-size="13" fill="#a9acb2" text-anchor="start" font-weight="400" >占比须≤百万分之13，</text>
+<text x="830" y="412" font-size="13" fill="#a9acb2" text-anchor="start" font-weight="400" >需要约1.5百万的增益。</text>
+<text x="830" y="450" font-size="12" fill="#a9acb2" text-anchor="start" font-weight="400" font-style="italic">采用的设计目标：增益1,000，激光器效率25%，</text>
+<text x="830" y="467" font-size="12" fill="#a9acb2" text-anchor="start" font-weight="400" font-style="italic">散热器在1,250 K时的散热功率为300 MW。</text>
+<text x="70" y="500" font-size="13.5" fill="#7cf2c8" text-anchor="start" font-weight="400" >电能收支可以平衡：线圈回馈37 MJ电能，激光器从供电母线取电14.9 MJ，输出3.73 MJ光能。</text>
+<text x="70" y="524" font-size="13.5" fill="#ebe8e1" text-anchor="start" font-weight="500" >但热量收支无法平衡。</text>
+</svg>
