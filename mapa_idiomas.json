@@ -52,6 +52,7 @@
    "pt": "/pt/motor",
    "fr": "/fr/moteur",
    "de": "/de/triebwerk",
+   "ja": "/ja/engine",
    "zh": "/zh/engine"
   },
   "corazon": {
@@ -60,6 +61,7 @@
    "pt": "/pt/coracao",
    "fr": "/fr/coeur",
    "de": "/de/herz",
+   "ja": "/ja/heart",
    "zh": "/zh/heart"
   },
   "cuando": {
@@ -68,6 +70,7 @@
    "pt": "/pt/quando",
    "fr": "/fr/quand",
    "de": "/de/wann",
+   "ja": "/ja/when",
    "zh": "/zh/when"
   },
   "interior": {
@@ -76,6 +79,7 @@
    "pt": "/pt/interior",
    "fr": "/fr/interieur",
    "de": "/de/innenraum",
+   "ja": "/ja/interior",
    "zh": "/zh/interior"
   },
   "a-bordo": {
@@ -84,6 +88,7 @@
    "pt": "/pt/a-bordo",
    "fr": "/fr/a-bord",
    "de": "/de/an-bord",
+   "ja": "/ja/on-board",
    "zh": "/zh/on-board"
   },
   "galeria": {
@@ -92,6 +97,7 @@
    "pt": "/pt/galeria",
    "fr": "/fr/galerie",
    "de": "/de/galerie",
+   "ja": "/ja/gallery",
    "zh": "/zh/gallery"
   },
   "renders": {
@@ -100,6 +106,7 @@
    "pt": "/pt/por-dentro",
    "fr": "/fr/scenes",
    "de": "/de/einblicke",
+   "ja": "/ja/inside",
    "zh": "/zh/inside"
   },
   "maqueta": {
@@ -108,6 +115,7 @@
    "pt": "/pt/maquete",
    "fr": "/fr/maquette",
    "de": "/de/modell",
+   "ja": "/ja/model",
    "zh": "/zh/model"
   },
   "notas": {
@@ -116,6 +124,7 @@
    "pt": "/pt/notas",
    "fr": "/fr/notes",
    "de": "/de/notizen",
+   "ja": "/ja/notes",
    "zh": "/zh/notes"
   },
   "preguntas": {
@@ -124,6 +133,7 @@
    "pt": "/pt/perguntas",
    "fr": "/fr/faq",
    "de": "/de/faq",
+   "ja": "/ja/faq",
    "zh": "/zh/faq"
   }
  }

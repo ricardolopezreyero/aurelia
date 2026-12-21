@@ -95,6 +95,16 @@ Un ala volante de 120 m que lleva 300 pasajeros y 41 tripulantes de la Tierra a 
 - [宇宙船：120 mの全翼機を3Dで · AURELIA-300](https://aurelia.capitaltorreon.com/ja/ship): AURELIA-300は全長120 m、翼幅60 mの惑星間飛行用の全翼機です。形状、寸法、素材、色を紹介します。3Dモデルを回転させたり、エンジンを始動させたりできます。
 - [ミッション：1 gで地球から火星まで2日 · AURELIA-300](https://aurelia.capitaltorreon.com/ja/mission): AURELIA-300は地球から火星までの航程の前半は1 gで加速し、後半は減速します。飛行の各段階と所要時間を解説します。航行時間などを計算できるツールもあります。
 - [エンジン：空気吸込式でマッハ5.5まで加速、核融合で1 g巡航 · AURELIA-300](https://aurelia.capitaltorreon.com/ja/engines): AURELIA-300のエンジンは6基です。4基の空気吸込式エンジンで滑走路から離陸し、マッハ5.5まで加速します。火星への飛行には2基の陽子-ホウ素核融合エンジンを使います。
+- [核融合エンジン詳解：部品、エネルギー収支、開発計画 · AURELIA-300](https://aurelia.capitaltorreon.com/ja/engine): AURELIA-300のパルス核融合エンジンを部品ごとに解説します。各パルスのエネルギー収支、製造・運用方法、今後開発が必要な技術とその開発順序を示します。
+- [心臓部：1 g核融合エンジン · AURELIA-300](https://aurelia.capitaltorreon.com/ja/heart): 宇宙船を焼損させずに1 gで2日間加速するには、核融合エンジンに何が必要でしょうか。7つの仮定と熱収支が釣り合う条件を示し、エンジンを部品ごとに解説します。
+- [いつ実現できるのか：技術の年次展望 · AURELIA-300](https://aurelia.capitaltorreon.com/ja/when): AURELIA-300の建造に必要な技術がそろう時期を予測します。2日で火星に着く1 g版は2110年頃、1～2か月かかる低速版は2065～2075年頃と見込んでいます。
+- [内部：乗客300人のための22層のデッキ · AURELIA-300](https://aurelia.capitaltorreon.com/ja/interior): 翼の内部に22階建ての建物。AURELIA-300のデッキ、客室、スタードーム、温浴場、庭園と、火星への旅の過ごし方を紹介します。
+- [船内：指揮、食事、健康、安全 · AURELIA-300](https://aurelia.capitaltorreon.com/ja/on-board): AURELIA-300の船内では、誰がどのように判断を下すのでしょうか。食事の内容や341人の健康管理、火星への飛行中に故障が起きた場合の宇宙船の対応も紹介します。
+- [ギャラリー：宇宙船のレンダリングと情景 · AURELIA-300](https://aurelia.capitaltorreon.com/ja/gallery): AURELIA-300のギャラリー：3Dモデルのレンダリングと、Midjourneyで制作した宇宙船のシーン（滑走路、軌道上、火星への航行中、船内）を全画面で見られます。
+- [AURELIA-300の船内へ · 内部の20シーン](https://aurelia.capitaltorreon.com/ja/inside): AURELIA-300の船内生活を描いた20のシーン：スタードーム、専用展望室、サンクチュアリ、浴槽付きスイート、温浴場、客室、ブリッジ。
+- [3Dプリントする：1:500の縮尺模型（STL・3MF） · AURELIA-300](https://aurelia.capitaltorreon.com/ja/model): AURELIA-300の1:500の縮尺模型（全長24 cm）の3Dプリント用データを無料でダウンロードできます。形式はSTLと3MFです。初回から正しく出力できるよう、部品ごとに確認済みです。
+- [メモとプロンプト：AURELIA-300の制作方法](https://aurelia.capitaltorreon.com/ja/notes): AURELIA-300の制作過程を紹介します。検証済みの数値、当初の設計からの変更点、機体のモデリングとギャラリーの各画像の生成に使ったプロンプトの全文を掲載しています。
+- [AURELIA-300に関するよくある質問](https://aurelia.capitaltorreon.com/ja/faq): AURELIA-300とは何か、実在するのか、いつ実現できるのか。火星までの所要時間、離着陸の方法、搭載するエンジン、乗船人数など、よくある質問に簡潔に答えます。
 
 ## 简体中文
 

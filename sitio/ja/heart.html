@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<!-- RLR · AURELIA-300 · Ricardo López Reyero -->
+<html lang="ja" data-rev="181218">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>心臓部：1 g核融合エンジン · AURELIA-300</title>
+<meta name="description" content="宇宙船を焼損させずに1 gで2日間加速するには、核融合エンジンに何が必要でしょうか。7つの仮定と熱収支が釣り合う条件を示し、エンジンを部品ごとに解説します。">
+<meta name="author" content="Ricardo López Reyero">
+<meta name="rev" content="181218">
+<meta name="theme-color" content="#050607">
+<link rel="canonical" href="https://aurelia.capitaltorreon.com/ja/heart">
+<!--alternos-->
+<link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/corazon">
+<link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/heart">
+<link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/coracao">
+<link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/coeur">
+<link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/herz">
+<link rel="alternate" hreflang="ja" href="https://aurelia.capitaltorreon.com/ja/heart">
+<link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/heart">
+<link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/corazon">
+<script>window.AURELIA_I18N={" horas":"時間"," % de la velocidad de la luz":"%（光速比）","a ":"加速度"," por segundo":"回/秒"," g para ":" g、質量"," en crucero":"（巡航中）"," cerca de la Tierra":"（地球近傍）","Cubierta ":"デッキ","Copiado":"コピーしました","Interpretación artística con Midjourney v9":"Midjourney v9で制作した想像図","Plano del modelo 3D":"3Dモデルの図面","Render del modelo 3D":"3Dモデルのレンダリング画像","Pausa":"一時停止","Presentación":"スライドショー","Salir de pantalla completa":"全画面表示を終了","Pantalla completa":"全画面表示","Presentación: una imagen cada 7 segundos":"スライドショー：7秒ごとに画像を切り替え","Presentación en pausa":"スライドショーは一時停止中","Liga copiada":"リンクをコピーしました","Descargando en alta resolución…":"高解像度でダウンロード中…","Cargando la nave…":"宇宙船を読み込んでいます…","Preparando el cielo…":"空を準備中…","120 m de largo":"長さ120 m","60 m de envergadura":"翼幅60 m","12 m de espesor":"厚さ12 m","Silenciar":"ミュート","Activar sonido":"音声をオン","Puliendo los materiales…":"マテリアルを調整中…","Listo":"完了","Este navegador no pudo abrir el visor 3D.":"このブラウザでは3Dビューアーを開けませんでした。"};</script>
+<!--/alternos-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AURELIA-300">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="es_MX">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:url" content="https://aurelia.capitaltorreon.com/ja/heart">
+<meta property="og:title" content="心臓部：1 g核融合エンジン · AURELIA-300">
+<meta property="og:description" content="宇宙船を焼損させずに1 gで2日間加速するには、核融合エンジンに何が必要でしょうか。7つの仮定と熱収支が釣り合う条件を示し、エンジンを部品ごとに解説します。">
+<meta property="og:image" content="https://aurelia.capitaltorreon.com/img/tarjeta-aurelia-ja.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="心臓部：1 g核融合エンジン · AURELIA-300">
+<meta name="twitter:description" content="宇宙船を焼損させずに1 gで2日間加速するには、核融合エンジンに何が必要でしょうか。7つの仮定と熱収支が釣り合う条件を示し、エンジンを部品ごとに解説します。">
+<meta name="twitter:image" content="https://aurelia.capitaltorreon.com/img/tarjeta-aurelia-ja.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fuentes/Jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/estilos.css">
+<!--datos-->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://aurelia.capitaltorreon.com/#sitio","url":"https://aurelia.capitaltorreon.com/","name":"AURELIA-300","alternateName":["AURELIA 300","Aurelia-300"],"description":"AURELIA-300は地球と火星を結ぶ惑星間航空機です。Ricardo López Reyeroによる概念設計で、7言語で公開されています。","inLanguage":["es-MX","en","pt-BR","fr","de","ja","zh-Hans"],"publisher":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"}},{"@type":"Person","@id":"https://aurelia.capitaltorreon.com/#ricardo","name":"Ricardo López Reyero","url":"https://capitaltorreon.com"},{"@type":"ImageObject","@id":"https://aurelia.capitaltorreon.com/ja/heart#imagen","url":"https://aurelia.capitaltorreon.com/img/tarjeta-aurelia-ja.jpg","contentUrl":"https://aurelia.capitaltorreon.com/img/tarjeta-aurelia-ja.jpg","width":1200,"height":630},{"@type":"WebPage","@id":"https://aurelia.capitaltorreon.com/ja/heart#pagina","url":"https://aurelia.capitaltorreon.com/ja/heart","name":"心臓部：1 g核融合エンジン · AURELIA-300","description":"宇宙船を焼損させずに1 gで2日間加速するには、核融合エンジンに何が必要でしょうか。7つの仮定と熱収支が釣り合う条件を示し、エンジンを部品ごとに解説します。","inLanguage":"ja","isPartOf":{"@id":"https://aurelia.capitaltorreon.com/#sitio"},"primaryImageOfPage":{"@id":"https://aurelia.capitaltorreon.com/ja/heart#imagen"},"image":{"@id":"https://aurelia.capitaltorreon.com/ja/heart#imagen"},"author":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"},"datePublished":"2026-12-20","dateModified":"2026-12-20","translationOfWork":{"@id":"https://aurelia.capitaltorreon.com/corazon#pagina"},"breadcrumb":{"@id":"https://aurelia.capitaltorreon.com/ja/heart#migas"},"mainEntity":{"@id":"https://aurelia.capitaltorreon.com/ja/heart#articulo"}},{"@type":"BreadcrumbList","@id":"https://aurelia.capitaltorreon.com/ja/heart#migas","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://aurelia.capitaltorreon.com/ja/"},{"@type":"ListItem","position":2,"name":"心臓部 · 1 gエンジン","item":"https://aurelia.capitaltorreon.com/ja/heart"}]},{"@type":"TechArticle","@id":"https://aurelia.capitaltorreon.com/ja/heart#articulo","headline":"心臓部：1 g核融合エンジン","description":"宇宙船を焼損させずに1 gで2日間加速するには、核融合エンジンに何が必要でしょうか。7つの仮定と熱収支が釣り合う条件を示し、エンジンを部品ごとに解説します。","inLanguage":"ja","author":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"},"publisher":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"},"datePublished":"2026-12-20","dateModified":"2026-12-20","image":"https://aurelia.capitaltorreon.com/img/tarjeta-aurelia-ja.jpg","mainEntityOfPage":{"@id":"https://aurelia.capitaltorreon.com/ja/heart#pagina"},"isPartOf":{"@id":"https://aurelia.capitaltorreon.com/#sitio"},"about":{"@type":"Thing","name":"AURELIA-300"},"translationOfWork":{"@id":"https://aurelia.capitaltorreon.com/corazon#articulo"}}]}</script>
+<!--/datos-->
+</head>
+<body>
+
+<!--barra-->
+<header class="barra" data-barra>
+  <a class="marca" href="/ja/" aria-label="AURELIA-300, ホーム">
+    <img src="/emblema.svg" alt="" width="28" height="28"><span>AURELIA-300</span>
+  </a>
+  <nav class="menu" aria-label="セクション">
+    <a href="/ja/ship">宇宙船</a>
+    <a href="/ja/mission">ミッション</a>
+    <a href="/ja/engines">エンジン</a>
+    <a href="/ja/interior">内部</a>
+    <a href="/ja/gallery">ギャラリー</a>
+    <a href="/ja/model">3Dプリントする</a>
+  </nav>
+  <div class="tam" role="group" aria-label="言語と文字サイズ">
+    <details class="idiomas"><summary class="idioma" aria-label="言語を選択 · 日本語">JA</summary><ul><li><a href="/corazon" hreflang="es" lang="es-MX" data-idioma="es">Español</a></li><li><a href="/en/heart" hreflang="en" lang="en" data-idioma="en">English</a></li><li><a href="/pt/coracao" hreflang="pt" lang="pt-BR" data-idioma="pt">Português</a></li><li><a href="/fr/coeur" hreflang="fr" lang="fr" data-idioma="fr">Français</a></li><li><a href="/de/herz" hreflang="de" lang="de" data-idioma="de">Deutsch</a></li><li><a href="/ja/heart" hreflang="ja" lang="ja" data-idioma="ja" aria-current="true">日本語</a></li><li><a href="/zh/heart" hreflang="zh-Hans" lang="zh-Hans" data-idioma="zh">简体中文</a></li></ul></details>
+    <button type="button" data-tam="-1" aria-label="文字を小さく">A−</button>
+    <button type="button" data-tam="1" aria-label="文字を大きく">A+</button>
+  </div>
+</header>
+<!--/barra-->
+
+<main id="inicio">
+
+<!-- RLR · cabecera de página -->
+<section class="cabecera">
+  <picture>
+    <source type="image/webp" srcset="/img/mj-fusion-960.webp 960w, /img/mj-fusion-1600.webp 1600w, /img/mj-fusion-2560.webp 2560w" sizes="100vw">
+    <img width="1600" height="896" src="/img/mj-fusion-1600.webp" alt="地球の夜側上空で作動中の核融合リング" fetchpriority="high">
+  </picture>
+  <div class="cabecera-texto">
+    <p class="ceja">1 gエンジン</p>
+    <h1>心臓部</h1>
+    <p class="entrada">AURELIA-300が焼損することなく1&nbsp;gで2日間加速し続けるには、どのような核融合エンジンが必要でしょうか。今の技術で実現できるかどうかは、ここでは問いません。必要な条件を仮定し、数値で示したうえで、そこから導かれるエンジンの設計を説明します。</p>
+  </div>
+</section>
+
+<!-- RLR · lo que se le pide -->
+<section id="pide" class="seccion">
+  <div class="ancho">
+    <p class="ceja">求められること</p>
+    <h2>機体の温度を上げずに、2,250トンの宇宙船を1&nbsp;gで2日間加速し続ける</h2>
+    <p class="lede chico"><a href="/ja/engine">エンジン詳解</a>で紹介したエンジンは、推力と電力の要件を満たします。しかし、宇宙船に伝わる熱は、宇宙船が放出できる量の8,072倍に達します。「心臓部」では、同じエンジンに7つの仮定を加え、熱収支が成り立つようにしています。</p>
+    <div class="cifras cuatro">
+      <div><b>22 MN</b><span class="u">2基合計の推力</span><small>各エンジン11 MN：2,250 tを1 gで加速</small></div>
+      <div><b>60 TW</b><span class="u">排気の出力</span><small>排気速度5,400 km/s、ペレット消費量は毎秒4.1 kg</small></div>
+      <div><b>≤ 299 MW</b><span class="u">宇宙船が受ける熱</span><small>機体背面のラジエーターが放出できる熱量</small></div>
+      <div><b>約15億回</b><span class="u">エンジン1基あたりのパルス数</span><small>最大毎秒10,000回、2.1日間</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · los siete supuestos -->
+<section id="supuestos" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">7つの仮定</p>
+    <h2>機能させるための仮定</h2>
+    <p class="lede chico">どの仮定にも具体的な数値があります。右端の列は、それが現在実現している技術からどれだけ離れているかを示しています。</p>
+    <div class="tabla-env">
+    <table class="tabla-supuestos">
+      <thead><tr><th>仮定</th><th>仮定する内容</th><th>現在</th><th>飛躍</th></tr></thead>
+      <tbody>
+        <tr><td><b>自らの光を飲み込むペレット</b></td><td>光やX線として外に出るのは、全エネルギーの100万分の5にすぎません。残りはペレット自体の被覆層に吸収され、排気のエネルギーになります。</td><td>~19 %</td><td><b>~38,000×</b></td></tr>
+        <tr><td><b>クリーンな反応</b></td><td>中性子が持ち去るエネルギーは全体の100万分の5にすぎません。超高純度のホウ素11を使い、ヘリウム原子核がホウ素の原子核に衝突する間もないほど短時間で燃焼を終えます。</td><td>~0.1 %</td><td><b>~200×</b></td></tr>
+        <tr><td><b>カスケード点火</b></td><td>エネルギー利得は100万倍です。ペレットの中心に生じたごく小さな火花から、燃焼が波のようにペレット全体に広がります。</td><td>記録は約4（重水素・トリチウム、2025年）</td><td><b>~250,000×</b></td></tr>
+        <tr><td><b>小型で高速なレーザー</b></td><td>レーザーのエネルギーは1パルスあたり3.3 kJ、発射回数は毎秒10,000回です。電力の半分が光に変換されます。</td><td>約100 J・毎秒10回、10～20%</td><td><b>エネルギー33倍、繰り返し周波数1,000倍、効率3倍</b></td></tr>
+        <tr><td><b>中性子に耐える超伝導体</b></td><td>リングの超伝導テープは、1 cm²あたり4 × 10²⁰個の中性子の照射に耐えます。</td><td>~3 × 10¹⁸</td><td><b>~130×</b></td></tr>
+        <tr><td><b>排気を放出するカップ</b></td><td>エネルギーの91%は後方へ一直線に放出されます。残りの9%はより広い円錐状に、宇宙船から離れる方向へ放出されます。</td><td>小型磁気ノズル</td><td><b>規模</b></td></tr>
+        <tr><td><b>フィン付き高温装甲</b></td><td>運転中のリングの表面温度は1,660 Kです。リングは60 m²のフィンを通じて熱を宇宙空間に放出します。</td><td>タングステンと炭素-炭素複合材は、すでにこの温度に耐えられます</td><td><b>工学上の課題</b></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · la cuenta -->
+<section id="cuenta" class="seccion">
+  <div class="ancho">
+    <p class="ceja">収支</p>
+    <h2>今度は放熱が追いつく</h2>
+    <p class="lede chico">2基のエンジンがともに巡航運転しているときの値です。<a href="/ja/engine#cuenta">エンジン詳解</a>と同じ計算に、仮定を当てはめたものです。</p>
+    <div class="tabla-env">
+    <table class="tabla-cuenta">
+      <thead><tr><th>熱の発生源</th><th>エンジン詳解</th><th>心臓部</th></tr></thead>
+      <tbody>
+        <tr><td>宇宙船に届く光とX線</td><td>2,115 GW</td><td>49 MW</td></tr>
+        <tr><td>宇宙船に届く中性子</td><td>約11 GW（合計には含まれていなかった）</td><td>49 MW</td></tr>
+        <tr><td>レーザーで失われる分</td><td>224 GW</td><td>65 MW</td></tr>
+        <tr><td>コイルで失われる分</td><td>75 GW</td><td>17 MW</td></tr>
+        <tr class="total"><td><b>ラジエーターに伝わる熱の合計</b></td><td><b>2,414 GW</b></td><td><b>181 MW</b></td></tr>
+        <tr class="resultado"><td>ラジエーターは299 MWを放出します</td><td class="mal">放熱能力の8,072倍</td><td class="bien">放熱能力の60%を使用</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="cifras">
+      <div><b>65 TW</b><span class="u">2基合計の核融合出力</span><small>パルスあたり3.27 GJ：TNT換算780 kg</small></div>
+      <div><b>26 MW</b><span class="u">各リングにかかる熱</span><small>リング表面の熱流束は2.2 MW/m²、上限は10 MW/m²</small></div>
+      <div><b>100回の航行</b><span class="u">リングの超伝導テープの寿命</span><small>航行1回につき、装甲の内側には1 cm²あたり4 × 10¹⁸個の中性子が届きます。</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · pieza por pieza -->
+<section id="piezas" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">外観</p>
+    <h2>エンジンを部品ごとに見る</h2>
+    <p class="lede chico">エンジンの横に浮かんでいたら、こう見えるはずです。各エンジンはパイロンの根元から焦点まで約9 m、フィンを含めた幅は7 mです。重さは約170トン（推定）です。</p>
+    <dl class="piezas">
+      <div><dt>リング</dt><dd>直径4.6 m、管径0.84 mで、磁束密度は20テスラです。外側は鏡面仕上げの金で、装飾ではなく熱を反射するためのものです。内側の焦点に面した部分には、黒鉛色の六角形のタングステンタイルがモザイク状に敷き詰められ、その下に炭化ホウ素の層があります。装甲の厚さは25 cmです。質量は約63トンです。</dd></div>
+      <div><dt>フィンの冠</dt><dd>リングの後ろ半分には、長さ1.2 mのフィンが48枚、放射状に並んでいます。フィンは炭素-炭素複合材製で、内部には液体金属を流す管が通っています。停止時はつやのない黒鉛色です。運転中はオレンジ色に近いチェリーレッドに輝き、金のリングを囲む様子は、おき火で描いたヒマワリのように見えます。</dd></div>
+      <div><dt>回生コイル</dt><dd>主リングの外側に、手のひらの幅ほどの間隔を空けて、磨いた銅製のリングが同心円状に配置されています。主リングより細く、太さは25 cmです。各エンジンから84 MWを取り出し、レーザーと宇宙船の電力に充てます。</dd></div>
+      <div><dt>8つの光学系</dt><dd>長さ3 mの銀色の円錐形の筒が8本、リングの周囲に45°間隔で取り付けられています。裏返した傘の骨のように、どの筒も内側に傾き、同じ焦点を向いています。各筒の先端には金属製の鏡があり、その手前の黒いシャッターがパルスごとに一瞬だけ開きます。</dd></div>
+      <div><dt>針</dt><dd>ペレット砲は、軸に沿ってリングの中心を貫く直径12 cmの管です。7.5 mmのペレットは2 km/sで射出され、焦点まで2.7 m進みます。</dd></div>
+      <div><dt>シャドーシールド</dt><dd>長さ2 mの黒い円錐がリング前方の軸上にあり、先端を焦点に向けています。表面は複数の平面からなり、タングステン、炭化ホウ素、水で構成されています。宇宙船の尾部はその影に収まっています。</dd></div>
+      <div><dt>焦点</dt><dd>リングの2.7 m後方の軸上にある一点です。運転中は、紫色に縁取られた白い星のように見えます。毎秒10,000回の閃光が、目には連続した光として映ります。そこから出る排気は、まっすぐに伸びる紫色の糸のようです。</dd></div>
+      <div><dt>パイロンと頭脳</dt><dd>円筒形の同調ダンパーを備えたY字型のチタン製パイロン3本が、推力を尾部へ伝えます。根元には装甲で守られた区画があり、各パルスを制御する電子機器が収められています。</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- RLR · cómo lo veo -->
+<section id="veo" class="seccion">
+  <div class="ancho">
+    <p class="ceja">私が思い描く姿</p>
+    <h2>同じエンジンの3つの瞬間</h2>
+    <ul class="tarjetas tres">
+      <li><h3>停止中、ドックにて</h3><p>大きな宝石のようです。リングの金の表面に地球が映り、フィンはつやのない暗い色の冠を形作ります。8つの光学系は、後方の何もない空間の一点に向けられ、銀色に輝いています。人が横に立つと、頭がリングの管の高さに届く程度です。リングの高さは建物の2階半に相当します。</p></li>
+      <li><h3>点火時</h3><p>まず、目に見えないレーザーパルスが放たれます。次に焦点に星が現れ、そのまま輝き続けます。フィンは数分で黒から暗赤色に変わり、その後はチェリーレッドのままです。煙も炎もありません。あるのは、絶えず輝く白い光と、後方へ消えていく紫色の糸だけです。</p></li>
+      <li><h3>巡航中、遠くから</h3><p>白い翼の尾部に、双子のような星が2つ。それぞれが金色の輪の中にあり、オレンジ色の光輪をまとっています。排気はほとんど見えません。見えるのは、後方から照らされた宇宙船です。まるで太陽を引き連れているかのようです。</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- RLR · seis vistas -->
+<section id="vistas" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">6つの視点</p>
+    <h2>同じエンジンを6つの角度から</h2>
+    <p class="lede chico">この説明をもとに、次の6つの視点から見た画像をMidjourneyで生成する予定です。</p>
+    <ol class="tarjetas seis">
+      <li><h3>1 · 斜め後方から、巡航中</h3><p>運転中。背景には天の川。</p></li>
+      <li><h3>2 · 軸方向から</h3><p>停止中。真円のリング、焦点に向かう8つの光学系、中央の針。</p></li>
+      <li><h3>3 · 側面から、軌道上の格納庫で</h3><p>停止中。大きさがわかるように、後ろ姿の人物を2人配置。</p></li>
+      <li><h3>4 · 近くから</h3><p>装甲のタイルと、シャッターが開いた光学系1つ。</p></li>
+      <li><h3>5 · 上から見た2基のエンジン</h3><p>尾部の2基のエンジンを作動させ、火星へ向かう宇宙船。</p></li>
+      <li><h3>6 · 下から、出発時</h3><p>氷を多く含むペレット：地球の夜側上空にピンク色のプラズマ。</p></li>
+    </ol>
+    <p class="chico">これは仮定に基づく設計です。7つの仮定は現在の技術水準からかけ離れています。そのため、<a href="/ja/when">いつ実現しうるか</a>では、この設計を2110年版としています。その他の数値は<a href="/ja/engine">エンジン詳解</a>の値に基づきます。</p>
+  </div>
+</section>
+
+<!--siguiente-->
+<nav class="siguiente" aria-label="続きを読む">
+  <div class="ancho">
+    <a class="ant" href="/ja/engine"><span>← 前へ</span><b>エンジン詳解</b></a>
+    <a class="sig" href="/ja/when"><span>次へ →</span><b>いつ実現するのか</b></a>
+  </div>
+</nav>
+<!--/siguiente-->
+
+</main>
+
+<!--pie-->
+<footer class="pie">
+  <div class="ancho">
+    <div class="pie-marca"><img src="/emblema.svg" alt="" width="40" height="40"><div><b>AURELIA-300</b><span>地球と火星を結ぶ惑星間航空機 · 概念設計、2026年12月</span></div></div>
+    <nav class="pie-mapa" aria-label="サイトマップ">
+      <div><h2>宇宙船</h2><ul><li><a href="/ja/ship">宇宙船</a></li><li><a href="/ja/ship#visor">3Dビューアー</a></li><li><a href="/ja/gallery">ギャラリー</a></li><li><a href="/ja/inside">船内へ · 20シーン</a></li></ul></div>
+      <div><h2>旅</h2><ul><li><a href="/ja/#trailer">予告編</a></li><li><a href="/ja/mission">ミッション</a></li><li><a href="/ja/engines">エンジン</a></li><li><a href="/ja/engine">エンジン詳解</a></li><li><a href="/ja/heart" aria-current="page">心臓部 · 1 gエンジン</a></li><li><a href="/ja/when">いつ実現するのか</a></li></ul></div>
+      <div><h2>船内</h2><ul><li><a href="/ja/interior">内部</a></li><li><a href="/ja/interior#ritmo">84時間</a></li><li><a href="/ja/on-board">船内</a></li><li><a href="/ja/on-board#cuidado">健康とケア</a></li></ul></div>
+      <div><h2>もっと見る</h2><ul><li><a href="/ja/model">3Dプリントする</a></li><li><a href="/ja/notes">メモとプロンプト</a></li><li><a href="/ja/faq">よくある質問</a></li><li><a href="/AURELIA-300-ja.pdf" download="AURELIA-300 · 地球と火星を結ぶ惑星間航空機 · 2026-12-06 (日本語).pdf">元の文書の翻訳版（PDF · 0.4 MB）</a></li><li class="pie-idiomas"><a href="/corazon" hreflang="es" lang="es-MX" data-idioma="es">Español</a> · <a href="/en/heart" hreflang="en" lang="en" data-idioma="en">English</a> · <a href="/pt/coracao" hreflang="pt" lang="pt-BR" data-idioma="pt">Português</a> · <a href="/fr/coeur" hreflang="fr" lang="fr" data-idioma="fr">Français</a> · <a href="/de/herz" hreflang="de" lang="de" data-idioma="de">Deutsch</a> · <a href="/zh/heart" hreflang="zh-Hans" lang="zh-Hans" data-idioma="zh">简体中文</a></li></ul></div>
+    </nav>
+    <p class="pie-creditos">Ricardo López Reyeroによるプロジェクト。地球と火星のテクスチャ：NASA。書体：Jost（SIL Open Font License）。 · <a href="https://capitaltorreon.com">capitaltorreon.com</a></p>
+  </div>
+</footer>
+<!--/pie-->
+
+<script src="/sitio.js" defer></script>
+<div data-login-ct style="position:fixed;top:12px;right:12px;z-index:9999"></div>
+<script src="https://login.capitaltorreon.com/login.js" defer></script>
+</body>
+</html>

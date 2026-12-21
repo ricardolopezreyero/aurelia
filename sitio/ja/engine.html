@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<!-- RLR · AURELIA-300 · el motor a fondo · Ricardo López Reyero -->
+<html lang="ja" data-rev="181218">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>核融合エンジン詳解：部品、エネルギー収支、開発計画 · AURELIA-300</title>
+<meta name="description" content="AURELIA-300のパルス核融合エンジンを部品ごとに解説します。各パルスのエネルギー収支、製造・運用方法、今後開発が必要な技術とその開発順序を示します。">
+<meta name="author" content="Ricardo López Reyero">
+<meta name="theme-color" content="#050607">
+<link rel="canonical" href="https://aurelia.capitaltorreon.com/ja/engine">
+<!--alternos-->
+<link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/motor">
+<link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/engine">
+<link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/motor">
+<link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/moteur">
+<link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/triebwerk">
+<link rel="alternate" hreflang="ja" href="https://aurelia.capitaltorreon.com/ja/engine">
+<link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/engine">
+<link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/motor">
+<script>window.AURELIA_I18N={" horas":"時間"," % de la velocidad de la luz":"%（光速比）","a ":"加速度"," por segundo":"回/秒"," g para ":" g、質量"," en crucero":"（巡航中）"," cerca de la Tierra":"（地球近傍）","Cubierta ":"デッキ","Copiado":"コピーしました","Interpretación artística con Midjourney v9":"Midjourney v9で制作した想像図","Plano del modelo 3D":"3Dモデルの図面","Render del modelo 3D":"3Dモデルのレンダリング画像","Pausa":"一時停止","Presentación":"スライドショー","Salir de pantalla completa":"全画面表示を終了","Pantalla completa":"全画面表示","Presentación: una imagen cada 7 segundos":"スライドショー：7秒ごとに画像を切り替え","Presentación en pausa":"スライドショーは一時停止中","Liga copiada":"リンクをコピーしました","Descargando en alta resolución…":"高解像度でダウンロード中…","Cargando la nave…":"宇宙船を読み込んでいます…","Preparando el cielo…":"空を準備中…","120 m de largo":"長さ120 m","60 m de envergadura":"翼幅60 m","12 m de espesor":"厚さ12 m","Silenciar":"ミュート","Activar sonido":"音声をオン","Puliendo los materiales…":"マテリアルを調整中…","Listo":"完了","Este navegador no pudo abrir el visor 3D.":"このブラウザでは3Dビューアーを開けませんでした。"};</script>
+<!--/alternos-->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AURELIA-300">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="es_MX">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:url" content="https://aurelia.capitaltorreon.com/ja/engine">
+<meta property="og:title" content="核融合エンジン詳解：部品、エネルギー収支、開発計画 · AURELIA-300">
+<meta property="og:description" content="AURELIA-300のパルス核融合エンジンを部品ごとに解説します。各パルスのエネルギー収支、製造・運用方法、今後開発が必要な技術とその開発順序を示します。">
+<meta property="og:image" content="https://aurelia.capitaltorreon.com/img/tarjeta-motor.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AURELIA-300の尾部のクローズアップ：空気吸込式エンジンのナセルと2つの核融合リング">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="核融合エンジン詳解：部品、エネルギー収支、開発計画 · AURELIA-300">
+<meta name="twitter:description" content="AURELIA-300のパルス核融合エンジンを部品ごとに解説します。各パルスのエネルギー収支、製造・運用方法、今後開発が必要な技術とその開発順序を示します。">
+<meta name="twitter:image" content="https://aurelia.capitaltorreon.com/img/tarjeta-motor.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fuentes/Jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" imagesrcset="/img/motor-cerca-960.webp 960w, /img/motor-cerca-1600.webp 1600w, /img/motor-cerca-2400.webp 2400w" imagesizes="100vw">
+<link rel="stylesheet" href="/estilos.css">
+<!--datos-->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://aurelia.capitaltorreon.com/#sitio","url":"https://aurelia.capitaltorreon.com/","name":"AURELIA-300","alternateName":["AURELIA 300","Aurelia-300"],"description":"AURELIA-300は地球と火星を結ぶ惑星間航空機です。Ricardo López Reyeroによる概念設計で、7言語で公開されています。","inLanguage":["es-MX","en","pt-BR","fr","de","ja","zh-Hans"],"publisher":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"}},{"@type":"Person","@id":"https://aurelia.capitaltorreon.com/#ricardo","name":"Ricardo López Reyero","url":"https://capitaltorreon.com"},{"@type":"ImageObject","@id":"https://aurelia.capitaltorreon.com/ja/engine#imagen","url":"https://aurelia.capitaltorreon.com/img/tarjeta-motor.jpg","contentUrl":"https://aurelia.capitaltorreon.com/img/tarjeta-motor.jpg","width":1200,"height":630},{"@type":"WebPage","@id":"https://aurelia.capitaltorreon.com/ja/engine#pagina","url":"https://aurelia.capitaltorreon.com/ja/engine","name":"核融合エンジン詳解：部品、エネルギー収支、開発計画 · AURELIA-300","description":"AURELIA-300のパルス核融合エンジンを部品ごとに解説します。各パルスのエネルギー収支、製造・運用方法、今後開発が必要な技術とその開発順序を示します。","inLanguage":"ja","isPartOf":{"@id":"https://aurelia.capitaltorreon.com/#sitio"},"primaryImageOfPage":{"@id":"https://aurelia.capitaltorreon.com/ja/engine#imagen"},"image":{"@id":"https://aurelia.capitaltorreon.com/ja/engine#imagen"},"author":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"},"datePublished":"2026-12-20","dateModified":"2026-12-20","translationOfWork":{"@id":"https://aurelia.capitaltorreon.com/motor#pagina"},"breadcrumb":{"@id":"https://aurelia.capitaltorreon.com/ja/engine#migas"},"mainEntity":{"@id":"https://aurelia.capitaltorreon.com/ja/engine#articulo"}},{"@type":"BreadcrumbList","@id":"https://aurelia.capitaltorreon.com/ja/engine#migas","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://aurelia.capitaltorreon.com/ja/"},{"@type":"ListItem","position":2,"name":"エンジン詳解","item":"https://aurelia.capitaltorreon.com/ja/engine"}]},{"@type":"TechArticle","@id":"https://aurelia.capitaltorreon.com/ja/engine#articulo","headline":"核融合エンジン詳解：部品、エネルギー収支、開発計画","description":"AURELIA-300のパルス核融合エンジンを部品ごとに解説します。各パルスのエネルギー収支、製造・運用方法、今後開発が必要な技術とその開発順序を示します。","inLanguage":"ja","author":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"},"publisher":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"},"datePublished":"2026-12-20","dateModified":"2026-12-20","image":"https://aurelia.capitaltorreon.com/img/tarjeta-motor.jpg","mainEntityOfPage":{"@id":"https://aurelia.capitaltorreon.com/ja/engine#pagina"},"isPartOf":{"@id":"https://aurelia.capitaltorreon.com/#sitio"},"about":{"@type":"Thing","name":"AURELIA-300"},"translationOfWork":{"@id":"https://aurelia.capitaltorreon.com/motor#articulo"}}]}</script>
+<!--/datos-->
+</head>
+<body>
+
+<!--barra-->
+<header class="barra" data-barra>
+  <a class="marca" href="/ja/" aria-label="AURELIA-300, ホーム">
+    <img src="/emblema.svg" alt="" width="28" height="28"><span>AURELIA-300</span>
+  </a>
+  <nav class="menu" aria-label="セクション">
+    <a href="/ja/ship">宇宙船</a>
+    <a href="/ja/mission">ミッション</a>
+    <a href="/ja/engines">エンジン</a>
+    <a href="/ja/interior">内部</a>
+    <a href="/ja/gallery">ギャラリー</a>
+    <a href="/ja/model">3Dプリントする</a>
+  </nav>
+  <div class="tam" role="group" aria-label="言語と文字サイズ">
+    <details class="idiomas"><summary class="idioma" aria-label="言語を選択 · 日本語">JA</summary><ul><li><a href="/motor" hreflang="es" lang="es-MX" data-idioma="es">Español</a></li><li><a href="/en/engine" hreflang="en" lang="en" data-idioma="en">English</a></li><li><a href="/pt/motor" hreflang="pt" lang="pt-BR" data-idioma="pt">Português</a></li><li><a href="/fr/moteur" hreflang="fr" lang="fr" data-idioma="fr">Français</a></li><li><a href="/de/triebwerk" hreflang="de" lang="de" data-idioma="de">Deutsch</a></li><li><a href="/ja/engine" hreflang="ja" lang="ja" data-idioma="ja" aria-current="true">日本語</a></li><li><a href="/zh/engine" hreflang="zh-Hans" lang="zh-Hans" data-idioma="zh">简体中文</a></li></ul></details>
+    <button type="button" data-tam="-1" aria-label="文字を小さく">A−</button>
+    <button type="button" data-tam="1" aria-label="文字を大きく">A+</button>
+  </div>
+</header>
+<!--/barra-->
+
+<main id="inicio">
+
+<!-- RLR · portada -->
+<section class="portada">
+  <picture>
+    <source type="image/webp" srcset="/img/motor-cerca-960.webp 960w, /img/motor-cerca-1600.webp 1600w, /img/motor-cerca-2400.webp 2400w" sizes="100vw">
+    <img width="1600" height="900" src="/img/motor-cerca-1600.webp" alt="AURELIA-300の尾部のクローズアップ：4つのノズルを備えた2つのナセルと、パイロン上の2つの核融合リング" fetchpriority="high">
+  </picture>
+  <div class="portada-texto">
+    <p class="ceja">エンジン詳解</p>
+    <h1>製造方法と運用方法</h1>
+    <p class="entrada">エンジンの作動に必要なことをすべて解説します。1パルスごとのエネルギー収支、各部品の仕様と数値、始動方法、故障時の対応、そしてまだ実現していない技術の具体的な目標です。</p>
+    <div class="acciones">
+      <a class="boton" href="#cuenta">まずは数字から</a>
+      <a class="boton sec" href="/ja/engines">メインページのエンジン</a>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · resumen -->
+<section id="resumen" class="seccion">
+  <div class="ancho">
+    <p class="ceja">1ページで</p>
+    <h2>毎秒20,000回の小さな爆発を起こすエンジン</h2>
+    <div class="dos">
+      <p class="lede chico">AURELIA-300は2種類のエンジンを搭載する設計です。4基の空気吸込式エンジンで滑走路から離陸して大気圏を抜け、2基のパルス核融合エンジンで火星まで飛行します。このページでは両方のエンジンの製造方法と運用方法を解説します。特に、実現が難しい核融合エンジンに重点を置きます。</p>
+      <p>各核融合エンジンは、超伝導リングの背後にある焦点に、エンドウ豆ほどの大きさの燃料ペレットを撃ち込みます。レーザーで点火すると、ペレットは1個ずつTNT火薬ほぼ1トン分のエネルギーで爆発し、リングの磁場がその爆発を推力に変えます。巡航中は各エンジンがこれを毎秒10,000回繰り返します。<b>計算上、必要な電力と推力は確保できますが、熱収支は成り立ちません。</b>現在知られている物理法則に基づくと、宇宙船が受ける熱は放出できる熱の8,000倍になります。以下に収支の全容と、この問題の解決に必要な目標値を示します。</p>
+    </div>
+    <div class="cifras">
+      <div><b>3.7 GJ</b><span class="u">巡航時の1パルスあたり</span><small>エンジン1基あたり100マイクロ秒ごとにTNT火薬892 kg分</small></div>
+      <div><b>3,050</b><span class="u">ペレット数（単位：100万個）</span><small>2.1日間の巡航で624トン</small></div>
+      <div><b>15</b><span class="u">発明すべきもの</span><small>それぞれの目標と現状</small></div>
+    </div>
+    <ul class="indice">
+      <li><a href="#cuenta">1パルスの収支</a></li>
+      <li><a href="#modos">各モードの要求仕様</a></li>
+      <li><a href="#piezas">12の構成要素</a></li>
+      <li><a href="#pulso">100マイクロ秒</a></li>
+      <li><a href="#operar">運用方法</a></li>
+      <li><a href="#fallas">故障時の対応</a></li>
+      <li><a href="#aire">空気吸込式エンジン</a></li>
+      <li><a href="#logistica">地上で必要なもの</a></li>
+      <li><a href="#ruta">実現への道筋</a></li>
+      <li><a href="#inventar">発明が必要なもの</a></li>
+      <li><a href="#palancas">目標を達成できない場合</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- RLR · la cuenta -->
+<section id="cuenta" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">全体を左右する収支</p>
+    <h2>1パルスのエネルギーはどこへ行くのか</h2>
+    <p class="lede chico">この収支が設計全体の基礎になります。巡航時には1パルスで3.73ギガジュールのエネルギーが放出されます。そのすべてに行き先があればエンジンは機能します。行き先のないエネルギーが少しでもあれば、機能しません。</p>
+    <div class="corte-svg" data-svg="/img/pulso-energia.svg" aria-live="polite"></div>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>パルスの内訳</th><th>量</th><th>行き先</th></tr></thead>
+      <tbody>
+        <tr><td>噴流</td><td>2.99 GJ・80 %</td><td>ヘリウム原子核とプラズマ化した氷が、リングの磁場によって押し出されます。これが推力です。</td></tr>
+        <tr><td>光とX線</td><td>0.71 GJ・18.9 %</td><td>焦点から全方向に放射されます。15 %がリングと尾部に当たり、残りは宇宙空間に逃げます。</td></tr>
+        <tr><td>回収</td><td>37 MJ・1 %</td><td>コイルがこれを次のパルスのレーザー用電力に変換します。</td></tr>
+        <tr><td>中性子</td><td>3.7 MJ・0.1 %</td><td>シャドーシールドが中性子を遮ります。陽子とホウ素の核融合反応を利用するため、中性子の発生量はわずかです。</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="dos">
+      <div>
+        <h3>電力の収支は合う</h3>
+        <p>ペレットに点火するため、レーザーで焦点に3.73 MJの光エネルギーを送ります。これは1パルスで放出されるエネルギーの1,000分の1にあたり、目標とする利得は1,000です。電力の25 %を光に変換するレーザーでは、コンデンサから14.9 MJのエネルギーを供給する必要があります。コイルは37 MJを回収し、そのうち33.6 MJがコンデンサに届きます。必要量の2倍を超えます。実際には各パルスのエネルギーの0.44 %を取り出せば十分で、残りは噴流に残せます。</p>
+        <p class="chico">エンジン2基の合計で、レーザー光の出力は75 GW、船内電力網からの供給電力は298 GW、余剰電力は373 GWになります。エンジンが作動している間、宇宙船は自ら発電して電力をまかないます。</p>
+      </div>
+      <div>
+        <h3>熱の収支は合わない</h3>
+        <p>2基のエンジンで巡航中、宇宙船には2,115 GWの光とX線が絶えず降り注ぎます。さらに、レーザーの損失による224 GWとコイルからの75 GWの熱が加わります。合計は <b>2,414 GW</b>です。放熱器が放出できるのは0.3 GWです。 <b>熱負荷は放熱能力の8,072倍です。</b></p>
+        <p>熱負荷を放熱能力の範囲に収めるには、2つの条件を同時に満たす必要があります。まず、焦点から宇宙船に向かって漏れる光のエネルギーを、現在の19 %から、1パルスのエネルギーの<b>100万分の13</b>以下に抑えることです。次に、ペレットの利得を<b>150万</b>にするか、レーザーのエネルギー損失を大幅に減らすことです。どちらも実現には程遠いのが現状です。これが開発課題の一覧の最初の項目です。両方の条件を満たした場合のエンジンの姿と、その前提となるすべての仮定は、<a href="/ja/heart">心臓部</a>で紹介します。</p>
+      </div>
+    </div>
+    <p class="chico">計算に用いた設計目標：ペレットの利得は1,000・レーザーの電力から光への変換効率は25 %・コイルはパルスのエネルギーの1 %を回収し、その90 %がコンデンサに到達・焦点から出る光の15 %が宇宙船に到達・リング表面の熱流束は最大10 MW/m²・放熱器は機体上面の2,400 m²を使い、1,250 Kで299 MWを放出。</p>
+  </div>
+</section>
+
+<!-- RLR · modos -->
+<section id="modos" class="seccion">
+  <div class="ancho">
+    <p class="ceja">各モードの要求仕様</p>
+    <h2>1つのエンジン、3つの使い方</h2>
+    <p class="lede chico">出力、パルスの頻度、ペレットの大きさは飛行の段階によって変わります。これらを調整するのが氷の量です。氷を増やすと推力が増し、噴流は遅くなります。氷を減らすと噴流は非常に速くなり、推進剤をほとんど消費しません。</p>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th></th><th>出発</th><th>遷移</th><th>巡航</th></tr></thead>
+      <tbody>
+        <tr><td>目的</td><td>洋上で高度119 kmから軌道へ</td><td>軌道から100,000 km地点のドックへ</td><td>ドックから火星へ</td></tr>
+        <tr><td>加速度</td><td>1.2 g</td><td>0.3 g</td><td>1 g</td></tr>
+        <tr><td>所要時間</td><td>8 min</td><td>3.2 h</td><td>2.1日</td></tr>
+        <tr><td>噴流速度</td><td>200 km/s</td><td>1,000 km/s</td><td>5,400 km/s</td></tr>
+        <tr><td>両エンジンの噴流出力</td><td>1.7 TW</td><td>2.1 TW</td><td>60 → 43 TW</td></tr>
+        <tr><td>両エンジンの推力</td><td>17.1 MN</td><td>4.2 MN</td><td>22.1 MN</td></tr>
+        <tr><td>毎秒のパルス数（エンジン1基あたり）</td><td>2,000</td><td>3,000</td><td>10,000</td></tr>
+        <tr><td>パルスあたりの核融合エネルギー</td><td>0.54 GJ・TNT 128 kg分</td><td>0.43 GJ・TNT 104 kg分</td><td>3.73 GJ・TNT 892 kg分</td></tr>
+        <tr><td>各ペレットのコア</td><td>15 mg</td><td>12 mg</td><td>107 mg</td></tr>
+        <tr><td>各ペレットの氷</td><td>21.4 g</td><td>0.68 g</td><td>0.10 g</td></tr>
+        <tr><td>ペレットの大きさ</td><td>Ø 35 mm</td><td>Ø 11 mm</td><td>Ø 7.5 mm</td></tr>
+        <tr><td>毎秒のペレット数（両エンジン）</td><td>4,000</td><td>6,000</td><td>20,000</td></tr>
+        <tr><td>毎秒の排出質量</td><td>85.7 kg</td><td>4.2 kg</td><td>4.1 kg</td></tr>
+        <tr><td>区間全体のペレット数</td><td>195万個・41 t</td><td>6,900万個・47 t</td><td>30億5,000万個・624 t</td></tr>
+        <tr><td>パルスあたりのレーザー光</td><td>0.54 MJ</td><td>0.43 MJ</td><td>3.73 MJ</td></tr>
+        <tr><td>1パルスあたりの回収電力量</td><td>5.4 MJ</td><td>4.3 MJ</td><td>37 MJ</td></tr>
+        <tr><td>リングが1パルスで受ける力積</td><td>4,285 N·s</td><td>694 N·s</td><td>1,105 N·s</td></tr>
+        <tr><td>飛行中のペレット間隔</td><td>1 m</td><td>67 cm</td><td>20 cm</td></tr>
+        <tr><td>機体が受ける熱</td><td>69 GW・放熱能力の232倍</td><td>84 GW・282倍</td><td>2,414 GW・8,072倍</td></tr>
+        <tr><td>リング表面の熱負荷</td><td>限界の134倍</td><td>162×</td><td>4,657×</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="chico">出発時と遷移時でコアの質量はほとんど変わりません。変わるのは氷の量で、21グラムから1グラム未満に減ります。巡航時は出力が30倍になるため、コアの質量は7倍になります。出発用のペレットはピンポン玉（2.7 g）より重く、そのほとんどが氷です。</p>
+  </div>
+</section>
+
+<!-- RLR · piezas -->
+<section id="piezas" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">構成要素ごとに</p>
+    <h2>核融合エンジンの12の構成要素</h2>
+    <p class="lede chico">各構成要素の役割、仕様と数値、想定する製造方法、まだ開発が必要な技術を示します。バーは技術の成熟度を1（机上の構想）から9（実際に飛行中）までの9段階で示します。</p>
+    <div class="corte-svg" data-svg="/img/motor-fusion.svg" aria-live="polite"></div>
+
+    <article class="pieza" id="p-perla">
+      <h3><span class="pz-n">01</span>ペレット</h3>
+      <p>1パルス分ずつに分けた燃料です。陽子とホウ素の核融合に使うコアを氷が包んでいます。コアがエネルギー源となり、氷が噴流として押し出される質量を供給します。</p>
+      <div class="pz-grid">
+        <div><h4>数値</h4><ul class="lista">
+          <li>コア：巡航時107 mg、出発時15 mg。</li>
+          <li>氷：モードに応じて21.4 gから0.1 g。</li>
+          <li>質量の誤差は±1 %以内に抑えます。ペレットが重すぎると横方向の推力が生じるためです。</li>
+          <li>往復1回あたり約62億個。</li></ul></div>
+        <div><h4>製造方法</h4><p>コアにはホウ素11を使ったデカボラン（B₁₀H₁₄）を用います。水素とホウ素が結合した安定な固体です。薄いカプセルがコアを包み、氷を保持します。コアは地上で製造し、数千個ずつ密封カートリッジに収めます。氷は発射直前に船内で付けます。</p></div>
+        <div><h4>まだ開発が必要な技術</h4><p>点火できるペレットです。陽子とホウ素を使ったペレットの点火に成功した例はまだありません。重水素と三重水素を使う燃料の約10倍の温度で、利得1,000を達成できる設計が必要です。</p></div>
+      </div>
+      <p class="pz-trl" style="--m:1"><i aria-hidden="true"></i>成熟度 1/9</p>
+    </article>
+
+    <article class="pieza" id="p-fabrica">
+      <h3><span class="pz-n">02</span>ペレット工場</h3>
+      <p>カートリッジからコアを取り出し、飛行モードに合わせた正確な厚さの氷で覆い、計量済みの状態で射出装置へ送ります。</p>
+      <div class="pz-grid">
+        <div><h4>数値</h4><ul class="lista">
+          <li>巡航時は毎秒20,000個、エンジン1基あたり毎秒10,000個。</li>
+          <li>毎秒2 kgの氷を作るには、1.3 MWの冷却能力が必要です。</li>
+          <li>出発時の分も船内で作るとすれば、毎秒86 kgの氷と57 MWの冷却能力が必要になります。</li></ul></div>
+        <div><h4>製造方法</h4><p>−40 °Cの回転式の型で各コアの表面に水を凍らせます。ペレットを1個ずつ計量し、質量の誤差が±1 %の範囲を外れたものは自動で取り除きます。<b>出発用と遷移用のペレットは地上で製造します。</b>7,100万個を低温に保ったカートリッジに収めます。こうすれば、船内のペレット工場は巡航中だけ、給水ドックで補給した水を使って稼働すれば済みます。</p></div>
+        <div><h4>まだ開発が必要な技術</h4><p>製造速度です。核融合の研究施設ではペレットを手作業で製造しており、1日に数個しか作れません。核融合発電所の設計では毎秒約10個が求められます。このエンジンに必要なのは毎秒20,000個で、その約2,000倍です。</p></div>
+      </div>
+      <p class="pz-trl" style="--m:2"><i aria-hidden="true"></i>成熟度 2/9</p>
+    </article>
+
+    <article class="pieza" id="p-canon">
+      <h3><span class="pz-n">03</span>ペレット射出装置</h3>
+      <p>電磁力を使い、各ペレットを1ミリメートル未満の誤差で焦点に向けて撃ち出すレールです。</p>
+      <div class="pz-grid">
+        <div><h4>数値</h4><ul class="lista">
+          <li>エンジン1基あたり毎秒10,000発、速度2 km/s。</li>
+          <li>焦点への到達誤差：±20 μm。</li>
+          <li>ペレットが爆発したとき、次のペレットは20 cm離れています。</li></ul></div>
+        <div><h4>製造方法</h4><p>一列に並べたコイルでペレットを包む軽い覆いを押し出します。覆いは射出口を出る前に分離します。光学センサーが飛行中の各ペレットを追跡し、ペレットの軌道ではなくレーザーの発射タイミングを補正します。後続のペレットは、直前のペレットの爆発による閃光にさらされないよう、最後の瞬間まで遮蔽管内を進みます。</p></div>
+        <div><h4>まだ開発が必要な技術</h4><p>試験用射出装置は毎秒数個のペレットを約400 m/sで打ち出します。必要なのは、発射頻度で10,000倍、速度で5倍です。さらに、ペレットは爆発から20 cmのところを通過しても壊れてはなりません。これも、X線を焦点にとどめなければならない理由の一つです。</p></div>
+      </div>
+      <p class="pz-trl" style="--m:2"><i aria-hidden="true"></i>成熟度 2/9</p>
+    </article>
+
+    <article class="pieza" id="p-laser">
+      <h3><span class="pz-n">04</span>レーザー</h3>
+      <p>ペレットに点火します。ナノ秒（10億分の1秒）単位の時間でコアを圧縮・加熱します。</p>
+      <div class="pz-grid">
+        <div><h4>数値</h4><ul class="lista">
+          <li>巡航時はパルスあたり3.73 MJの光エネルギー、出発時は0.54 MJです。</li>
+          <li>エンジン2基の合計で、光出力75 GW、船内電力網からの供給電力298 GW。</li>
+          <li>電力から光への変換効率：25 %。</li>
+          <li>廃熱：224 GW。</li></ul></div>
+        <div><h4>製造方法</h4><p>ダイオード励起固体レーザーを同じ構造のモジュールに分け、カートリッジのように交換できるようにします。リングごとに8本のビームを使います。電力は回生コイルで再充電するコンデンサから供給します。最初のパルスには、船内電力網から充電した始動用のコンデンサ群を使います。</p></div>
+        <div><h4>まだ開発が必要な技術</h4><p>3つの条件を同時に満たす必要があります。エネルギー：世界最大のレーザーは1発あたり約2 MJを出力しますが、発射できるのは1日に数回だけです。発射頻度：ダイオード励起レーザーは1発あたり約100 Jで毎秒10発に達します。効率：現在、実験室では10 %から20 %です。発射頻度を約1,000倍、1発あたりのエネルギーを10,000倍、効率を2倍にする必要があります。</p></div>
+      </div>
+      <p class="pz-trl" style="--m:2"><i aria-hidden="true"></i>成熟度 2/9</p>
+    </article>
+
+    <article class="pieza" id="p-optica">
+      <h3><span class="pz-n">05</span>最終光学系</h3>
+      <p>レーザー光が焦点に届く前に最後に通る光学部品です。毎回の爆発を正面から受けるため、最も厳しい環境に置かれます。</p>
+      <div class="pz-grid">
+        <div><h4>数値</h4><ul class="lista">
+          <li>リングごとに8基を焦点に向けて配置します。</li>
+          <li>1回の巡航で、エンジン1基あたり約15億回の爆発が起きます。</li></ul></div>
+        <div><h4>製造方法</h4><p>ガラス製にはできません。中性子によって暗くなるからです。レーザー核融合発電所向けの設計と同じく、光をすれすれの角度で受ける金属ミラーで、パルスが通過するときだけ開くシャッターを備えます。自動車のブレーキパッドのように、各寄港地で交換します。</p></div>
+        <div><h4>まだ開発が必要な技術</h4><p>X線、中性子、プラズマの残留物に10億回さらされても照準を保てるミラーです。実験室で個別の試験は行われていますが、全体を組み合わせた試験はまだです。</p></div>
+      </div>
+      <p class="pz-trl" style="--m:2"><i aria-hidden="true"></i>成熟度 2/9</p>
+    </article>
+
+    <article class="pieza" id="p-anillo">
+      <h3><span class="pz-n">06</span>超伝導リング</h3>
+      <p>エンジンの心臓部です。リングの磁場が、爆発を受け止めて後方へ送り出す磁気カップを形成します。これがノズルの役割を果たし、摩耗することもありません。</p>
+      <div class="pz-grid">
+        <div><h4>数値</h4><ul class="lista">
+          <li>磁場20テスラ、リングの直径4.6 m、管の太さ0.84 m。</li>
+          <li>磁場によって、リングを外側へ押し広げる方向に159 MPa（約1,600気圧）の圧力がかかります。</li>
+          <li>約2.6 GJの磁気エネルギーを蓄えます。</li>
+          <li>1,105 N·sの力積を毎秒10,000回受けます。</li>
+          <li>焦点は管から3.5 mの位置にあります。</li></ul></div>
+        <div><h4>製造方法</h4><p>MITとCFSが2021年に20 Tで試験した磁石に使われたものと同じ希土類酸化物系超伝導テープを高強度鋼管に巻き付け、ヘリウムで20 Kに冷却します。永久電流モードで運転するため、地上で一度励磁すれば外部からの電流供給は不要です。外側には焦点に面するタングステン製の装甲を設けます。</p></div>
+        <div><h4>まだ開発が必要な技術</h4><p>この大きさの開放型リングに、1回の飛行で10億回の衝撃に耐える疲労強度を持たせる必要があります。中性子も課題です。1回の飛行でリングに届く中性子は1 cm²あたり9 × 10²¹個です。現在の超伝導テープは1 cm²あたり約3 × 10¹⁸個で超伝導性を失います。中性子の到達量を約3,000分の1に減らす専用の遮蔽体か、新しい超伝導体が必要です。</p></div>
+      </div>
+      <p class="pz-trl" style="--m:3"><i aria-hidden="true"></i>成熟度 3/9</p>
+    </article>
+
+    <article class="pieza" id="p-copa">
+      <h3><span class="pz-n">07</span>磁気カップ</h3>
+      <p>これは部品ではなく、リングの磁場です。ペレットのプラズマが磁場を圧縮し、跳ね返って後方へ抜けていきます。</p>
+      <div class="pz-grid">
+        <div><h4>数値</h4><ul class="lista">
+          <li>パルスのエネルギーの80 %が最終的に噴流に移ります。</li>
+          <li>巡航時、プラズマは5,400 km/sで排出されます。</li></ul></div>
+        <div><h4>製造方法</h4><p>磁場の形状はリングが決めます。メインページの磁力線は模式的に描いたものではなく、計算で求めたものです。焦点を数ミリ動かして微調整します。推力の向きを傾けることで、可動部品を使わずに宇宙船の進行方向を変えられます。</p></div>
+        <div><h4>まだ開発が必要な技術</h4><p>プラズマを磁場から切り離すことです。磁力線は閉じた曲線を描くため、プラズマがそのまま磁力線に沿って進めば、宇宙船の方へ戻ってきてしまいます。磁気ノズルの小規模な実験ではプラズマの離脱が確認されていますが、この規模での試験はまだ行われていません。</p></div>
+      </div>
+      <p class="pz-trl" style="--m:2"><i aria-hidden="true"></i>成熟度 2/9</p>
+    </article>
+
+    <article class="pieza" id="p-bobina">
+      <h3><span class="pz-n">08</span>回生コイル</h3>
+      <p>プラズマが磁場を圧縮すると、コイルに電流が誘導されます。その電流で、次のパルスに備えてレーザー用のコンデンサを再充電します。</p>
+      <div class="pz-grid">
+        <div><h4>数値</h4><ul class="lista">
+          <li>1パルスのエネルギーの1 %にあたる37 MJを回収する設計です。</li>
+          <li>電力収支を成立させるには0.44 %が必要です。</li>
+          <li>回収したエネルギーの90 %がコンデンサに届きます。</li></ul></div>
+        <div><h4>製造方法</h4><p>リングの周囲に、リングとは別に冷却した銅製コイルを配置します。半導体スイッチでプラズマの膨張時だけコイルを回路に接続します。回収するエネルギーの量はコイルの調整で決まります。余分に1メガジュール取り出すごとに、噴流のエネルギーが1メガジュール減り、発生する熱が少し増えます。</p></div>
+        <div><h4>まだ開発が必要な技術</h4><p>規模と頻度です。プラズマのエネルギーを直接電気に変換する試験は、小型のパルス装置で行われています。このエンジンでは、1回あたり37 MJの変換を毎秒10,000回繰り返す必要があります。</p></div>
+      </div>
+      <p class="pz-trl" style="--m:3"><i aria-hidden="true"></i>成熟度 3/9</p>
+    </article>
+
+    <article class="pieza" id="p-escudo">
+      <h3><span class="pz-n">09</span>シャドーシールド</h3>
+      <p>宇宙船の尾部で、焦点と乗員・乗客の間に置くくさび形の遮蔽体です。その前方にあるものはすべて遮蔽体の影に入ります。</p>
+      <div class="pz-grid">
+        <div><h4>数値</h4><ul class="lista">
+          <li>遮蔽体がなければ、焦点から20 mの地点では数マイクロ秒で致死線量に達します。</li>
+          <li>1回の飛行で1 mSvに抑えるには、約10¹⁴分の1に低減する必要があります。</li>
+          <li>水だけの場合、厚さ3.2 m。タングステン、炭化ホウ素、水を組み合わせると2 mです。</li></ul></div>
+        <div><h4>製造方法</h4><p>高速中性子を減速させてガンマ線を減衰させるタングステン、低速中性子を捕獲する炭化ホウ素、もともとデッキを囲んでいる船内の水を層状に組み合わせます。原子炉や1960年代の原子力宇宙船の設計に使われた、既知の物理原理に基づいています。</p></div>
+        <div><h4>まだ開発が必要な技術</h4><p>新たな発明は必要ありません。残る課題は、この規模の遮蔽体を製作し、背後に実際のエンジンを置いて遮蔽性能を測定することです。</p></div>
+      </div>
+      <p class="pz-trl" style="--m:4"><i aria-hidden="true"></i>成熟度 4/9</p>
+    </article>
+
+    <article class="pieza" id="p-radiador">
+      <h3><span class="pz-n">10</span>放熱器</h3>
+      <p>宇宙船の上面です。宇宙空間には空気がないため、熱は赤外線としてのみ放出されます。</p>
+      <div class="pz-grid">
+        <div><h4>数値</h4><ul class="lista">
+          <li>放熱面積は2,400 m²で、1,250 Kで299 MWの熱を放出します。</li>
+          <li>現在の想定で巡航時の熱負荷に対応するには、19 km²、サッカー場約2,700面分の放熱面積が必要になります。</li></ul></div>
+        <div><h4>製造方法</h4><p>炭素繊維強化炭素複合材のパネルに、液体金属を流す流路を設けます。液体金属がレーザー、コイル、装甲から熱を集め、機体上面へ運びます。パネルは独立した区画に分かれています。1つに穴が開いた場合はその区画を隔離し、残った放熱能力に合わせてエンジンの出力を下げます。</p></div>
+        <div><h4>まだ開発が必要な技術</h4><p>宇宙ステーションは約300 Kで約0.07 MWの熱を放出します。この宇宙船では、1,000 °Cを超える温度でその4,000倍の熱を放出する必要があります。それでも足りません。焦点からの放射で宇宙船が加熱されないようにしなければ、放熱器だけでは対応できません。</p></div>
+      </div>
+      <p class="pz-trl" style="--m:3"><i aria-hidden="true"></i>成熟度 3/9</p>
+    </article>
+
+    <article class="pieza" id="p-pilones">
+      <h3><span class="pz-n">11</span>パイロンとダンパー</h3>
+      <p>リングの推力を機体構造へ伝えます。リングごとに3本のチタン製パイロンを使用します。</p>
+      <div class="pz-grid">
+        <div><h4>数値</h4><ul class="lista">
+          <li>巡航時の平均推力はエンジン1基あたり11 MNです。</li>
+          <li>衝撃は毎秒10,000回です。出発時は毎秒2,000回で、1回の衝撃の強さは4倍です。</li></ul></div>
+        <div><h4>製造方法</h4><p>これほど頻繁に衝撃が加わると、連続したうなりのように感じられます。リングの質量が衝撃を和らげ、同調ダンパーが翼の振動を引き起こす周波数成分を取り除きます。モードの切り替えでパルスの頻度が変わるときは、危険な周波数帯を速やかに通過します。</p></div>
+        <div><h4>まだ開発が必要な技術</h4><p>新しい物理法則は必要ありません。振動と疲労に関する工学上の課題であり、地上での長時間試験が必要です。</p></div>
+      </div>
+      <p class="pz-trl" style="--m:4"><i aria-hidden="true"></i>成熟度 4/9</p>
+    </article>
+
+    <article class="pieza" id="p-control">
+      <h3><span class="pz-n">12</span>エンジンの頭脳</h3>
+      <p>パルスごとに制御を行うシステムです。発射のタイミング、加える氷の量、推力の向き、そして発射を見送るかどうかを決めます。</p>
+      <div class="pz-grid">
+        <div><h4>数値</h4><ul class="lista">
+          <li>ペレットは10ナノ秒で20 μm移動します。これが発射タイミングの許容幅です。</li>
+          <li>毎秒20,000回の判断を行います。</li></ul></div>
+        <div><h4>製造方法</h4><p>各リングの隣に専用電子機器を置き、3チャンネルで多数決を行います。ペレットが所定の位置に到達しなければ、レーザーは発射せず、ペレットはそのまま通過します。2基のエンジン間で推力を配分して機体を旋回させ、各パルスを計測し、リングと光学系の疲労を記録します。</p></div>
+        <div><h4>まだ開発が必要な技術</h4><p>原理的に新しいことはほとんどありません。レーザーをナノ秒単位で同期させる技術はすでにあります。新たな課題は、焦点のすぐそばで放射線を受ける環境で、実際のペレットを使ってこの頻度で同期を取ることです。</p></div>
+      </div>
+      <p class="pz-trl" style="--m:4"><i aria-hidden="true"></i>成熟度 4/9</p>
+    </article>
+  </div>
+</section>
+
+<!-- RLR · ciclo del pulso -->
+<section id="pulso" class="seccion">
+  <div class="ancho">
+    <p class="ceja">100マイクロ秒</p>
+    <h2>パルス間で起こること</h2>
+    <p class="lede chico">巡航中、各エンジンはこのサイクルを毎秒10,000回、2日間にわたって繰り返します。</p>
+    <div class="corte-svg" data-svg="/img/pulso-ciclo.svg" aria-live="polite"></div>
+    <ol class="leyenda">
+      <li><b>ペレットが到達します。</b> ペレットは射出装置から2 km/sで飛んできます。焦点まで残り数センチのところでセンサーがペレットを捉え、到達位置を計算します。</li>
+      <li><b>レーザーが一斉に発射されます。</b> ペレットの位置から決まる10 nsの許容時間内に、8本のビームを数ナノ秒間照射します。</li>
+      <li><b>点火します。</b> コアが圧縮され、陽子とホウ素の核融合が起きる温度に達します。3.73 GJのエネルギーが放出されます。</li>
+      <li><b>磁気カップ。</b> プラズマが数マイクロ秒で磁場をリングに押し付け、リングが力積を受けて宇宙船が前進します。</li>
+      <li><b>コイルが回収します。</b> 圧縮された磁場が電流を誘導し、コンデンサが再充電されます。</li>
+      <li><b>プラズマが排出されます。</b> プラズマは磁場から切り離され、5,400 km/sで後方へ流れます。</li>
+      <li><b>磁場が回復します。</b> リングが元の形状に戻り、焦点からプラズマがなくなります。次のペレットはすでに焦点まで20 cmの位置にあります。</li>
+    </ol>
+  </div>
+</section>
+
+<!-- RLR · operación -->
+<section id="operar" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">運用方法</p>
+    <h2>格納庫から火星まで、段階ごとに</h2>
+    <p class="lede chico">エンジンの運転にはいくつかの段階があり、次の段階に移るにはそれぞれ条件があります。どの段階も省略しません。</p>
+    <div class="corte-svg" data-svg="/img/motor-estados.svg" aria-live="polite"></div>
+
+    <h3 class="sub">地上</h3>
+    <ol class="vuelo parejo">
+      <li><span class="vt">格納庫</span><b>リングの冷却と励磁</b><p>リングを20 Kに冷却し、一度だけ20 Tまで励磁します。その後は永久電流モードを維持します。励磁されている間は、誰もリングから58 m未満の範囲に立ち入りません。58 m離れると、磁場はペースメーカーの許容限度である0.5 mTまで下がります。</p></li>
+      <li><span class="vt">格納庫</span><b>カートリッジの装填</b><p>地上で製造した出発用ペレット（195万個、41トン）と遷移用ペレット（6,900万個、47トン）に加えて、予備の燃料コアを積み込みます。</p></li>
+      <li><span class="vt">駐機場</span><b>水素と水</b><p>液体水素116トン（1,632 m³）と水106トンを補給します。この水素を液化するには、飛行1回あたり約1,274 MWhの電力が必要です。</p></li>
+      <li><span class="vt">滑走路</span><b>核融合エンジンを停止して安全を確保</b><p>レーザーは未充電、射出装置はロック、リングは励磁済みです。空気吸込式エンジンで離陸します。</p></li>
+    </ol>
+
+    <h3 class="sub">上空で点火</h3>
+    <ol class="vuelo parejo">
+      <li><span class="vt">119 km</span><b>条件</b><p>高度が100 kmを超えていること、洋上であること、地平線より上に有人宇宙ステーションがないこと、噴流が地球から離れる方向を向いていること、乗客が各自の客室で着席していること。</p></li>
+      <li><span class="vt">0 → 20 s</span><b>立ち上げ</b><p>最初は出発用ペレットで毎秒10パルス。各パルスの位置、エネルギー、リングへの力積を確認します。その後、毎秒2,000パルスまで上げます。</p></li>
+      <li><span class="vt">8 min</span><b>1.2 gでの出発</b><p>1個21 gのペレットを使います。そのほとんどが水です。推力は大きく、噴流速度は低く、200 km/sです。</p></li>
+      <li><span class="vt">3.2 h</span><b>0.3 gでの遷移</b><p>遷移用ペレットのカートリッジに切り替えます。宇宙船は高度100,000 kmのドックまで上昇します。</p></li>
+    </ol>
+
+    <h3 class="sub">ドックと巡航</h3>
+    <ol class="vuelo parejo">
+      <li><span class="vt">ドック</span><b>積み込みと点検</b><p>水297トン、燃料コア326トン、液体酸素214トン、液体水素36トン。リングの装甲と光学系を点検し、摩耗したものは交換します。</p></li>
+      <li><span class="vt">巡航</span><b>毎秒10,000パルスまで引き上げ</b><p>船内の工場で、1個あたり0.1 gの氷を使ったペレットの製造を始めます。各エンジンのパルス数を毎秒10,000回まで引き上げます。</p></li>
+      <li><span class="vt">中間点</span><b>反転</b><p>エンジンを2基とも停止します。翼端にある推力わずか1 kNの姿勢制御スラスターで、8分かけて機体を180°反転させます。無重量状態が約10分間続きます。その後、両エンジンに再点火し、今度は減速します。</p></li>
+      <li><span class="vt">火星の手前</span><b>遠方で停止</b><p>火星から遠く離れた地点で核融合エンジンを停止します。レーザー用のコンデンサを放電し、射出装置をロックします。リングは帰路に備えて励磁したままにします。</p></li>
+    </ol>
+    <p class="chico">調整に使う氷の量をまとめると、出発時は21.4 g、遷移時は0.68 g、巡航時は0.1 gです。氷を増やすと噴流は遅くなり、推力は大きくなります。氷を減らすと噴流は速くなり、推進剤の消費量は減ります。以下に示すように、緊急時にも同じ方法で調整できます。</p>
+
+    <h3 class="sub">メンテナンス</h3>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>頻度</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td>パルスごと</td><td>エンジンの頭脳が、位置、エネルギー、力積を計測します。いずれかが許容範囲を外れた場合、次のパルスは発射されません。</td></tr>
+        <tr><td>ドックでの停泊ごと</td><td>最終光学系と、最も負荷を受けた装甲板を交換します。パイロンとダンパーを点検します。</td></tr>
+        <tr><td>往復ごと</td><td>レーザーをモジュールごとに点検し、射出装置とペレット工場も点検します。リングの疲労と累積線量を測定します。</td></tr>
+        <tr><td>数値上必要になったとき</td><td>地上でリングを消磁してから、リング全体を交換します。</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · fallas -->
+<section id="fallas" class="seccion">
+  <div class="ancho">
+    <p class="ceja">故障時の対応</p>
+    <h2>各ケースでの宇宙船の対応</h2>
+    <p class="lede chico">2つのリング、4基の空気吸込式エンジン、6基の着陸用ロケットに加え、水も余分に搭載します。どこか1か所に故障が起きても、宇宙船が目的地に到達する手段を失わないように設計しています。</p>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>故障</th><th>何が起こるか</th><th>宇宙船の対応</th></tr></thead>
+      <tbody>
+        <tr><td>ペレットが点火しない</td><td>10,000回のうち1回のパルスが失われます。</td><td>次のペレットは100 µs後に届きます。連続して複数回失敗した場合、射出装置を停止して点検します。</td></tr>
+        <tr><td>ペレットの到達位置がずれる</td><td>横向きの推力が生じてしまいます。</td><td>レーザーは発射されず、ペレットはそのまま進み、噴流とともに機外へ出ます。</td></tr>
+        <tr><td>8本のレーザービームのうち1本が出なくなる</td><td>焦点でのエネルギーが低下します。</td><td>残りの7本で補います。さらにビームが出なくなった場合は、エンジンのパルスの頻度を下げます。</td></tr>
+        <tr><td>リングが超伝導を失う</td><td>2.6 GJの磁気エネルギーを急速に放出する必要があります。</td><td>数秒で抵抗器を通じてエネルギーを放出します。そのエンジンは停止し、もう一方は運転を続けます。</td></tr>
+        <tr><td>放熱器に穴が開く</td><td>熱を排出する能力が低下します。</td><td>穴が開いた区画を隔離し、残った放熱能力に合わせてエンジンの出力を下げます。</td></tr>
+        <tr><td>高度119 kmで核融合エンジンが点火しない</td><td>核融合がなければ、宇宙船は軌道に到達できません。</td><td>エンジンのない飛行機のように滑空し、帰還用滑走路へ降下します。</td></tr>
+        <tr><td>滑走路上で空気吸込式エンジンが1基故障する</td><td>推力の75 %が残ります。</td><td>3基では推力重量比が0.35で、全エンジン作動時の旅客機を上回ります。離陸決心速度に達する前であれば、離陸を中止します。</td></tr>
+        <tr><td>火星着陸時に機体下面のロケットが1基故障する</td><td>残り5基となり、推力の均衡が崩れます。</td><td>故障したロケットの反対側にある1基の推力を下げ、ほかのロケットの推力を115 %に上げて機体を水平に保ちます。どの時点で故障しても、通常どおり180 km/hで滑走路に接地します。</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 class="sub">重大な故障：巡航の中間点で核融合エンジンが1基停止する</h3>
+    <p>反転の瞬間、宇宙船は875 km/sで航行しており、減速に使えるエンジンは1基だけです。対処方法は3つあります。</p>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>減速方法</th><th>減速</th><th>火星を通り過ぎる距離</th><th>代償</th></tr></thead>
+      <tbody>
+        <tr><td>エンジン1基で氷の量は変更しない</td><td>0.5 g</td><td>3,900万 km</td><td>火星まで引き返すのに約50 h</td></tr>
+        <tr><td>1基のエンジン、各ペレットの氷を増やす</td><td>0.64 gで39 h</td><td>2,180万 km</td><td>毎秒の水の消費量が増え、予備がなくなる</td></tr>
+        <tr><td>1基のエンジン、氷を増やし、生命維持用の水180 tも使用する</td><td>0.95 gで26 h</td><td>185万 km</td><td>残った生命維持用の水20 tを再利用する</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="chico">こうした事態に備え、生命維持用の水はエンジン用の予備水も兼ねています。出力が半分になっても、氷の量を調整すればほぼ同じ推力が得られます。到着は数時間遅れますが、宇宙船を失わずに済みます。</p>
+  </div>
+</section>
+
+<!-- RLR · motor de aire -->
+<section id="aire" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">空気吸込式エンジン</p>
+    <h2>人の近くで使うエンジンの運用方法</h2>
+    <p class="lede chico">機体下面の2つのナセルに、SABRE系の予冷式エンジンを4基搭載します。マッハ5.5までは空気を吸い込み、火星では水素と酸素を使うロケットとして作動します。</p>
+    <div class="corte-svg" data-svg="/img/motor-aire.svg" aria-live="polite"></div>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>モード</th><th>エンジンごとの推力</th><th>比推力</th><th>時期</th></tr></thead>
+      <tbody>
+        <tr><td>空気吸込式、海面高度</td><td>1.8 MN</td><td>3,500 s</td><td>滑走路上と離陸後の数分間</td></tr>
+        <tr><td>空気吸込式、マッハ5.5</td><td>1.3 MN</td><td>3,500 s</td><td>上昇終了時、高度26 km</td></tr>
+        <tr><td>ロケット</td><td>2.0 MN</td><td>450 s</td><td>火星での離陸後、機体が浮き上がってから</td></tr>
+        <tr><td>ロケット（推力増強）</td><td>2.6 MN</td><td>~450 s</td><td>火星からの上昇と緊急時</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="chico">比推力は、1 kgの推進剤で、質量1 kgの物体に働く重力と等しい推力を何秒間出せるかを示す値です。空気を吸い込むときは酸素を自前で運ぶ必要がないため、比推力はロケットモードの8倍近くになります。</p>
+    <div class="dos">
+      <div>
+        <h3>地球での手順</h3>
+        <ul class="lista">
+          <li><b>滑走路。</b> 機体の質量は1,572トン、エンジン4基の推力は各1.8 MNで、推力重量比は0.47です。毎秒210 kgの水素を消費します。1,476 m滑走した後、350 km/hで離陸します。</li>
+          <li><b>上昇。</b> 速度に応じて吸気口の傾斜板を動かし、衝撃波がちょうど吸気口の縁に当たるようにします。</li>
+          <li><b>マッハ5.5、26 km。</b> 空気が十分ではなくなります。吸気口の扉を閉じてエンジンを停止します。</li>
+          <li><b>弧を描く飛行。</b> 機首を上げて機首上げ角を58°とし、慣性で高度119 kmまで上昇します。そこで核融合エンジンに点火します。</li>
+        </ul>
+      </div>
+      <div>
+        <h3>難しい点</h3>
+        <ul class="lista">
+          <li><b>霜。</b> 予冷器は空気を1,000 °Cから−150 °Cまで20分の1秒で冷却します。そのままでは、空気中の水蒸気が数秒で配管内に凍りついてしまいます。これを防ぐため、不凍液を細かい霧状にして噴霧し、空気を段階的に冷却します。</li>
+          <li><b>ヘリウム回路。</b> 漏れのない閉回路を循環するヘリウムが圧縮機のタービンを駆動し、その後、−253 °Cの水素で再び冷却されます。</li>
+          <li><b>ロケットモードへの切り替え。</b> 火星でのみ、吸気口を閉じ、尾部タンクの液体酸素を使います。</li>
+          <li><b>分解整備は飛行100回ごと。</b> これは設計目標です。予冷器は2019年にマッハ5相当の条件で地上試験が行われましたが、エンジン全体を組み上げて点火した例はまだありません。</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sub">火星：滑走路への着陸と再上昇</h3>
+    <div class="dos">
+      <div>
+      <p><b>降下。</b> 火星の大気密度は地球の1 %です。翼だけで着陸すると、滑走路への接地速度は1,390 km/hになります。そのため、機体下面に水素と酸素を使うロケットを6基（各1.8 MN）、重心を挟んで3基ずつ2列に配置します。1列はナセルの前方、もう1列はナセルの間にあります。機体下面から下向きに噴射するため、機首を上げると、減速しながら機体を支えることができます。</p>
+      <p>宇宙船は滑空し、空気抵抗で2,800 km/hから1,490 km/hまで減速します。高度4.4 kmで6基すべてに点火します。機首を最大48°上げ、2分半で飛行機並みの速度まで減速します。最後の100 mで機体を水平に戻します。機首上げ角が6°を超えると尾部が滑走路に接触するためです。速度180 km/h、降下率1.2 m/sで三輪式の着陸装置が接地します。ロケットを停止し、車輪のブレーキを使って840 mで停止します。ドックから運んだ酸素と水素の合計250トンのうち206トンを使います。残りでさらに37秒間ホバリングできます。</p>
+      </div>
+      <p><b>同じ滑走路から上昇。</b> 火星では、火星の氷から作った酸素と水素、核融合用の水90トンを合わせて630トン搭載します。機体下面のロケット6基で滑走路から機体を浮かせます。機首が上がるにつれて、4基の空気吸込式エンジンが推力を増強したロケットモードで推進を引き継ぎます。推力は1基あたり2.6 MNで、4基での推力重量比は1.33です。高度65 km、速度582 m/sで燃焼を終え、慣性で高度110 kmまで上昇します。そこで、居住地が地平線の向こうに隠れた状態で核融合エンジンに低出力で点火し、デイモスのドックへ向かいます。ドックには帰路に使う水とコアが用意されています。</p>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · logística -->
+<section id="logistica" class="seccion">
+  <div class="ancho">
+    <p class="ceja">周辺に必要なもの</p>
+    <h2>エンジンを支える供給網</h2>
+    <p class="lede chico">このようなエンジンは単独では成立しません。往復1回には以下のものが必要です。</p>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>場所</th><th>内容</th><th>往復1回あたりの必要量</th></tr></thead>
+      <tbody>
+        <tr><td>地球の宇宙港</td><td>海沿いの長い滑走路（離陸中止時の安全区域付き）</td><td>宇宙船は1.5 kmで離陸</td></tr>
+        <tr><td></td><td>液体水素プラント</td><td>116 t・1,274 MWh</td></tr>
+        <tr><td></td><td>出発用の水</td><td>106 t</td></tr>
+        <tr><td></td><td>出発・遷移用ペレット工場</td><td>ペレット7,100万個・88 t</td></tr>
+        <tr><td></td><td>リング励磁用の格納庫</td><td>各リングの周囲に58 mの空間を確保</td></tr>
+        <tr><td>地球から100,000 kmの地点に設ける給水ドック</td><td>巡航用の水（月から）</td><td>297 t</td></tr>
+        <tr><td></td><td>デカボラン-11のコア（地球から）</td><td>326 t</td></tr>
+        <tr><td></td><td>火星着陸用の酸素・水素</td><td>214 tと36 t</td></tr>
+        <tr><td>火星</td><td>上昇用の酸素・水素（火星の氷から製造）</td><td>630 t（核融合用の水90 tを含む）</td></tr>
+        <tr><td>デイモスドック</td><td>復路用の水とコア</td><td>297 tと326 t</td></tr>
+        <tr><td>産業</td><td>コア用のホウ素11</td><td>1往復あたり578 t</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="chico">ホウ素11は天然ホウ素の80 %を占め、原子力産業でホウ素10を分離すると残ります。ただし、デカボランを必要な規模で生産する体制はまだありません。現在はキログラム単位で生産されていますが、1往復に必要な量は約650トンです。</p>
+  </div>
+</section>
+
+<!-- RLR · ruta -->
+<section id="ruta" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">ロードマップ</p>
+    <h2>開発の順序</h2>
+    <p class="lede chico">各段階で、次の段階に必要な技術を実証します。前の段階で成功して初めて、次に進めます。すべてが実現する時期の見通しと、それに先立って登場する見込みの低速型の宇宙船については、 <a href="/ja/when">いつ実現しうるか？</a></p>
+    <ol class="vuelo parejo">
+      <li><span class="vt">ステップ1</span><b>エネルギー利得のあるペレット</b><p>地上の実験室で、投入した以上のエネルギーを放出する陽子-ホウ素ペレットを実現します。次に、投入量の100倍、さらに1,000倍のエネルギーを放出することを目指します。</p></li>
+      <li><span class="vt">ステップ2</span><b>光を逃がさない焦点</b><p>ペレット内部で発生したX線を閉じ込め、外に漏れる割合を100万分の13未満に抑えます。これができなければエンジンは成立しません。</p></li>
+      <li><span class="vt">ステップ3</span><b>レーザーの照射頻度</b><p>メガジュール級のレーザーを効率25 %で動作させます。照射回数は毎秒10回から始め、毎秒1,000回、さらに毎秒10,000回へと増やします。</p></li>
+      <li><span class="vt">ステップ4</span><b>工場と入射器</b><p>毎秒20,000個のペレットを供給し、質量誤差を±1 %以内、焦点での位置誤差を±20 µm以内に抑えます。</p></li>
+      <li><span class="vt">ステップ5</span><b>試験用リング</b><p>20 T、4.6 mのリングが、真空中で10億サイクルにわたって衝撃と中性子照射に耐えられるかを確かめます。</p></li>
+      <li><span class="vt">ステップ6</span><b>小型エンジンの宇宙実証試験</b><p>出力を100分の1にした実証用エンジンを無人宇宙船に搭載し、地球から遠く離れた場所で試験します。</p></li>
+      <li><span class="vt">ステップ7</span><b>空気吸込式エンジンの飛行試験</b><p>複合サイクルエンジンを組み上げ、まず地上の試験台で、次に試験機に搭載して性能を検証します。</p></li>
+      <li><span class="vt">ステップ8</span><b>供給網</b><p>月からの水の供給、地球から100,000 kmの地点に設ける給水ドック、ホウ素11の工業生産、火星のプラント。</p></li>
+      <li><span class="vt">ステップ9</span><b>無人のAURELIA</b><p>貨物を積んで火星までの往復飛行を行います。</p></li>
+      <li><span class="vt">ステップ10</span><b>有人のAURELIA</b><p>まず乗組員、次に乗客。</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- RLR · qué inventar -->
+<section id="inventar" class="seccion">
+  <div class="ancho">
+    <p class="ceja">発明が必要なもの</p>
+    <h2>技術ごとの開発目標</h2>
+    <p class="lede chico">この設計をもとに宇宙船を実際に飛ばすには、以下の課題を解決する必要があります。項目ごとに、設計上の目標、現在の最高水準、目標との差を示します。</p>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>内容</th><th>目標</th><th>現在</th><th>目標との差</th></tr></thead>
+      <tbody>
+        <tr><td><b>焦点から漏れる光とX線</b></td><td>エネルギーの100万分の13以下</td><td>現在の設計では約19 %が漏れ出す</td><td>~14,000×</td></tr>
+        <tr><td><b>レーザーの排熱</b></td><td>巡航時150 MW以下</td><td>利得1,000、レーザー効率25 %で224 GW</td><td>利得を約150万に高めるか、レーザー効率を大幅に向上させる</td></tr>
+        <tr><td><b>陽子-ホウ素ペレットの利得</b></td><td>1,000</td><td>陽子-ホウ素では点火例なし。重水素-三重水素での利得の最高記録は約4</td><td>&gt; 250倍（点火がはるかに難しい燃料で）</td></tr>
+        <tr><td><b>毎秒の照射回数</b></td><td>エンジンあたり10,000回</td><td>最大のレーザー：1日数回。ダイオード励起レーザー：約100 Jで毎秒10回</td><td>照射頻度で約1,000倍、1回の照射あたりのエネルギーで約10,000倍</td></tr>
+        <tr><td><b>レーザー効率</b></td><td>25 %</td><td>最大のレーザーでは1 %未満、実験室では10〜20 %</td><td>現在の最高値の2倍</td></tr>
+        <tr><td><b>ペレット工場</b></td><td>毎秒20,000個、質量誤差±1 %</td><td>手作業で1日数個。発電所の設計では毎秒約10個が必要</td><td>~2,000×</td></tr>
+        <tr><td><b>ペレット入射器</b></td><td>毎秒20,000個、2 km/s、±20 µm</td><td>毎秒数個、約400 m/s</td><td>頻度で約10,000倍、速度で5倍</td></tr>
+        <tr><td><b>開放型超伝導リング</b></td><td>20 T、4.6 m、真空中で毎秒10,000回の衝撃に耐える</td><td>地上の閉鎖型の核融合用磁石で20 Tを達成（2021年）</td><td>形状、寸法、繰り返し荷重による疲労が新たな課題</td></tr>
+        <tr><td><b>中性子に耐えるリング</b></td><td>1回の飛行で1 cm²あたり9 × 10²¹</td><td>超伝導テープが耐えるのは約3 × 10¹⁸</td><td>約3,000倍、または専用の遮蔽体</td></tr>
+        <tr><td><b>プラズマの磁場からの離脱</b></td><td>噴流が磁場から離れること</td><td>小型の磁気ノズルで確認済み</td><td>規模</td></tr>
+        <tr><td><b>回収コイル</b></td><td>各パルスのエネルギーの1 %を回収し、その90 %をコンデンサに送る</td><td>小型のパルス装置で直接エネルギー変換を試験済み</td><td>規模と頻度</td></tr>
+        <tr><td><b>ラジエーター</b></td><td>1,250 Kで299 MW</td><td>宇宙ステーション：約300 Kで約0.07 MW</td><td>~4,000×</td></tr>
+        <tr><td><b>デカボラン-11のコア</b></td><td>1往復あたり約650 t</td><td>キログラム単位で生産</td><td>これまでにない規模での工業生産</td></tr>
+        <tr><td><b>高度100,000 kmの給水ドック</b></td><td>1回の航行あたり、水・コア・推進剤を合わせて約900 t</td><td>存在しません。月から水を取り出した例はまだありません。</td><td>すべて</td></tr>
+        <tr><td><b>機体下面のロケット</b></td><td>水素・酸素を使う推力1.8 MNのロケット6基。推力を30〜100 %の範囲で調整</td><td>RS-25：2.3 MN、推力67〜109 %。現在の着陸用ロケットは推力を約40 %まで絞れます。</td><td>この規模のロケットはすでにあります。課題は、推力をさらに絞れるようにすることと、噴流で滑走路を傷めないことです。</td></tr>
+        <tr><td><b>複合サイクルの空気吸込式エンジン</b></td><td>1基あたり1.8 MN、飛行100回ごとに分解整備</td><td>予冷器はマッハ5相当の条件で地上試験済み（2019年）。エンジンを組み上げた状態での点火実績はありません。</td><td>エンジン全体の統合と飛行試験</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 class="sub">X線を詳しく</h3>
+    <div class="dos">
+      <p>点火時、陽子-ホウ素プラズマ中の電子は非常に高温になり、数十万電子ボルトの硬X線を放射します。このX線はほとんどの物質を透過するため、巡航用ペレットのわずかな氷では遮れません。そのため現在の設計では、各パルスのエネルギーの5分の1近くが光として外に漏れ、その光の約15 %が宇宙船に当たります。</p>
+      <div>
+        <p><b>これまでに検討した案とその試算結果は次のとおりです。</b></p>
+        <ul class="lista">
+          <li><b>リチウムのカーテン：</b> リチウムを蒸発させて噴流とともに排出する方式では、毎秒約85トンのリチウムが必要になります。この案は採用できません。</li>
+          <li><b>リングを焦点から遠ざける：</b> リングの表面がX線に耐えられるようにするには、焦点から約240 m離す必要があります。この案も採用できません。</li>
+          <li><b>自ら発した光を吸収するペレット：</b> 電子の温度が原子核の温度より低いプラズマを使うか、X線を推力に変換するブランケットを使います。いずれもまだ研究段階ですが、残された道はこれしかありません。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · palancas -->
+<section id="palancas" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">目標を達成できない場合</p>
+    <h2>何をどこまで妥協するか</h2>
+    <p class="lede chico">どの目標も、達成できなければそれで終わりというわけではありません。いずれかの目標に届かなくても、飛行時間を延ばすことで対応し、安全性は犠牲にしません。</p>
+    <div class="tabla-env">
+    <table>
+      <thead><tr><th>もし…</th><th>その場合…</th></tr></thead>
+      <tbody>
+        <tr><td>発熱量が現在の設計と変わらない場合</td><td>エンジンの出力は、ラジエーターで放熱できる範囲に限られます。噴流出力は60 TWではなく7.4 GWです。加速度は0.002 gで、出発に適した時期でも、飛行には2.1日ではなく約44日かかります。現在は7か月かかります。</td></tr>
+        <tr><td>利得が1,000ではなく100の場合</td><td>レーザーに必要な電力は10倍になります。コイルで各パルスのエネルギーの4.4 %を回収する必要があり、レーザーの廃熱も10倍になります。電力収支はまだ成り立ちますが、排熱はさらに難しくなります。</td></tr>
+        <tr><td>地球と火星が遠く離れている場合</td><td>エンジンは変更しません。地球と火星の距離が平均的なときは加速度0.4 gで5.5日、両惑星が太陽を挟んで反対側にあるときは0.22 gで10日かかります。</td></tr>
+        <tr><td>地球から100,000 kmの地点に給水ドックがない場合</td><td>推進剤をすべて地球から運び上げる必要があります。宇宙船は900トンを余分に積むと離陸できません。給水ドックがなければ、1 gでの飛行はできません。</td></tr>
+        <tr><td>空気吸込式エンジンがマッハ5.5に達しない場合</td><td>高度がもっと低く、人にも近い場所で核融合エンジンに点火するか、宇宙船に第2段を追加する必要があります。「人の近くでは化学推進」という原則が崩れます。</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="porque">
+      <p class="chico">このページの要点は次のとおりです。AURELIA-300のエンジンの設計は、どの物理法則にも反していません。エネルギー収支もすべて計算済みです。足りないのは技術です。各要素には数値目標があります。実現までの道のりが最も長いのは、焦点で発生した光をそこに閉じ込めることです。それが実現すれば、残る課題は非常に難しいものの、既知の工学技術で対応できます。</p>
+    </div>
+    <p class="mas"><a class="boton" href="/ja/engines">エンジンに戻る</a> <a class="boton sec" href="/ja/inside">宇宙船の内部を見る</a></p>
+  </div>
+</section>
+
+<!--siguiente-->
+<nav class="siguiente" aria-label="続きを読む">
+  <div class="ancho">
+    <a class="ant" href="/ja/engines"><span>← 前へ</span><b>エンジン</b></a>
+    <a class="sig" href="/ja/heart"><span>次へ →</span><b>心臓部 · 1 gエンジン</b></a>
+  </div>
+</nav>
+<!--/siguiente-->
+
+</main>
+
+<!--pie-->
+<footer class="pie">
+  <div class="ancho">
+    <div class="pie-marca"><img src="/emblema.svg" alt="" width="40" height="40"><div><b>AURELIA-300</b><span>地球と火星を結ぶ惑星間航空機 · 概念設計、2026年12月</span></div></div>
+    <nav class="pie-mapa" aria-label="サイトマップ">
+      <div><h2>宇宙船</h2><ul><li><a href="/ja/ship">宇宙船</a></li><li><a href="/ja/ship#visor">3Dビューアー</a></li><li><a href="/ja/gallery">ギャラリー</a></li><li><a href="/ja/inside">船内へ · 20シーン</a></li></ul></div>
+      <div><h2>旅</h2><ul><li><a href="/ja/#trailer">予告編</a></li><li><a href="/ja/mission">ミッション</a></li><li><a href="/ja/engines">エンジン</a></li><li><a href="/ja/engine" aria-current="page">エンジン詳解</a></li><li><a href="/ja/heart">心臓部 · 1 gエンジン</a></li><li><a href="/ja/when">いつ実現するのか</a></li></ul></div>
+      <div><h2>船内</h2><ul><li><a href="/ja/interior">内部</a></li><li><a href="/ja/interior#ritmo">84時間</a></li><li><a href="/ja/on-board">船内</a></li><li><a href="/ja/on-board#cuidado">健康とケア</a></li></ul></div>
+      <div><h2>もっと見る</h2><ul><li><a href="/ja/model">3Dプリントする</a></li><li><a href="/ja/notes">メモとプロンプト</a></li><li><a href="/ja/faq">よくある質問</a></li><li><a href="/AURELIA-300-ja.pdf" download="AURELIA-300 · 地球と火星を結ぶ惑星間航空機 · 2026-12-06 (日本語).pdf">元の文書の翻訳版（PDF · 0.4 MB）</a></li><li class="pie-idiomas"><a href="/motor" hreflang="es" lang="es-MX" data-idioma="es">Español</a> · <a href="/en/engine" hreflang="en" lang="en" data-idioma="en">English</a> · <a href="/pt/motor" hreflang="pt" lang="pt-BR" data-idioma="pt">Português</a> · <a href="/fr/moteur" hreflang="fr" lang="fr" data-idioma="fr">Français</a> · <a href="/de/triebwerk" hreflang="de" lang="de" data-idioma="de">Deutsch</a> · <a href="/zh/engine" hreflang="zh-Hans" lang="zh-Hans" data-idioma="zh">简体中文</a></li></ul></div>
+    </nav>
+    <p>数値は計算に基づく設計目標です。まだ実現していないものは、その旨を明記しています。</p>
+    <p class="pie-creditos">Ricardo López Reyeroによるプロジェクト。地球と火星のテクスチャ：NASA。書体：Jost（SIL Open Font License）。 · <a href="https://capitaltorreon.com">capitaltorreon.com</a></p>
+  </div>
+</footer>
+<!--/pie-->
+
+<script src="/sitio.js" defer></script>
+<div data-login-ct style="position:fixed;top:12px;right:12px;z-index:9999"></div>
+<script src="https://login.capitaltorreon.com/login.js" defer></script>
+</body>
+</html>

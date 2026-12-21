@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<!-- RLR · AURELIA-300 · Ricardo López Reyero -->
+<html lang="ja" data-rev="181218">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>いつ実現できるのか：技術の年次展望 · AURELIA-300</title>
+<meta name="description" content="AURELIA-300の建造に必要な技術がそろう時期を予測します。2日で火星に着く1 g版は2110年頃、1～2か月かかる低速版は2065～2075年頃と見込んでいます。">
+<meta name="author" content="Ricardo López Reyero">
+<meta name="rev" content="181218">
+<meta name="theme-color" content="#050607">
+<link rel="canonical" href="https://aurelia.capitaltorreon.com/ja/when">
+<!--alternos-->
+<link rel="alternate" hreflang="es" href="https://aurelia.capitaltorreon.com/cuando">
+<link rel="alternate" hreflang="en" href="https://aurelia.capitaltorreon.com/en/when">
+<link rel="alternate" hreflang="pt" href="https://aurelia.capitaltorreon.com/pt/quando">
+<link rel="alternate" hreflang="fr" href="https://aurelia.capitaltorreon.com/fr/quand">
+<link rel="alternate" hreflang="de" href="https://aurelia.capitaltorreon.com/de/wann">
+<link rel="alternate" hreflang="ja" href="https://aurelia.capitaltorreon.com/ja/when">
+<link rel="alternate" hreflang="zh-Hans" href="https://aurelia.capitaltorreon.com/zh/when">
+<link rel="alternate" hreflang="x-default" href="https://aurelia.capitaltorreon.com/cuando">
+<script>window.AURELIA_I18N={" horas":"時間"," % de la velocidad de la luz":"%（光速比）","a ":"加速度"," por segundo":"回/秒"," g para ":" g、質量"," en crucero":"（巡航中）"," cerca de la Tierra":"（地球近傍）","Cubierta ":"デッキ","Copiado":"コピーしました","Interpretación artística con Midjourney v9":"Midjourney v9で制作した想像図","Plano del modelo 3D":"3Dモデルの図面","Render del modelo 3D":"3Dモデルのレンダリング画像","Pausa":"一時停止","Presentación":"スライドショー","Salir de pantalla completa":"全画面表示を終了","Pantalla completa":"全画面表示","Presentación: una imagen cada 7 segundos":"スライドショー：7秒ごとに画像を切り替え","Presentación en pausa":"スライドショーは一時停止中","Liga copiada":"リンクをコピーしました","Descargando en alta resolución…":"高解像度でダウンロード中…","Cargando la nave…":"宇宙船を読み込んでいます…","Preparando el cielo…":"空を準備中…","120 m de largo":"長さ120 m","60 m de envergadura":"翼幅60 m","12 m de espesor":"厚さ12 m","Silenciar":"ミュート","Activar sonido":"音声をオン","Puliendo los materiales…":"マテリアルを調整中…","Listo":"完了","Este navegador no pudo abrir el visor 3D.":"このブラウザでは3Dビューアーを開けませんでした。"};</script>
+<!--/alternos-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AURELIA-300">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="es_MX">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:url" content="https://aurelia.capitaltorreon.com/ja/when">
+<meta property="og:title" content="いつ実現できるのか：技術の年次展望 · AURELIA-300">
+<meta property="og:description" content="AURELIA-300の建造に必要な技術がそろう時期を予測します。2日で火星に着く1 g版は2110年頃、1～2か月かかる低速版は2065～2075年頃と見込んでいます。">
+<meta property="og:image" content="https://aurelia.capitaltorreon.com/img/tarjeta-aurelia-ja.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="いつ実現できるのか：技術の年次展望 · AURELIA-300">
+<meta name="twitter:description" content="AURELIA-300の建造に必要な技術がそろう時期を予測します。2日で火星に着く1 g版は2110年頃、1～2か月かかる低速版は2065～2075年頃と見込んでいます。">
+<meta name="twitter:image" content="https://aurelia.capitaltorreon.com/img/tarjeta-aurelia-ja.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fuentes/Jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/estilos.css">
+<!--datos-->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://aurelia.capitaltorreon.com/#sitio","url":"https://aurelia.capitaltorreon.com/","name":"AURELIA-300","alternateName":["AURELIA 300","Aurelia-300"],"description":"AURELIA-300は地球と火星を結ぶ惑星間航空機です。Ricardo López Reyeroによる概念設計で、7言語で公開されています。","inLanguage":["es-MX","en","pt-BR","fr","de","ja","zh-Hans"],"publisher":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"}},{"@type":"Person","@id":"https://aurelia.capitaltorreon.com/#ricardo","name":"Ricardo López Reyero","url":"https://capitaltorreon.com"},{"@type":"ImageObject","@id":"https://aurelia.capitaltorreon.com/ja/when#imagen","url":"https://aurelia.capitaltorreon.com/img/tarjeta-aurelia-ja.jpg","contentUrl":"https://aurelia.capitaltorreon.com/img/tarjeta-aurelia-ja.jpg","width":1200,"height":630},{"@type":"WebPage","@id":"https://aurelia.capitaltorreon.com/ja/when#pagina","url":"https://aurelia.capitaltorreon.com/ja/when","name":"いつ実現できるのか：技術の年次展望 · AURELIA-300","description":"AURELIA-300の建造に必要な技術がそろう時期を予測します。2日で火星に着く1 g版は2110年頃、1～2か月かかる低速版は2065～2075年頃と見込んでいます。","inLanguage":"ja","isPartOf":{"@id":"https://aurelia.capitaltorreon.com/#sitio"},"primaryImageOfPage":{"@id":"https://aurelia.capitaltorreon.com/ja/when#imagen"},"image":{"@id":"https://aurelia.capitaltorreon.com/ja/when#imagen"},"author":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"},"datePublished":"2026-12-20","dateModified":"2026-12-20","translationOfWork":{"@id":"https://aurelia.capitaltorreon.com/cuando#pagina"},"breadcrumb":{"@id":"https://aurelia.capitaltorreon.com/ja/when#migas"},"mainEntity":{"@id":"https://aurelia.capitaltorreon.com/ja/when#articulo"}},{"@type":"BreadcrumbList","@id":"https://aurelia.capitaltorreon.com/ja/when#migas","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://aurelia.capitaltorreon.com/ja/"},{"@type":"ListItem","position":2,"name":"いつ実現するのか","item":"https://aurelia.capitaltorreon.com/ja/when"}]},{"@type":"Article","@id":"https://aurelia.capitaltorreon.com/ja/when#articulo","headline":"いつ実現できるのか：技術の年次展望","description":"AURELIA-300の建造に必要な技術がそろう時期を予測します。2日で火星に着く1 g版は2110年頃、1～2か月かかる低速版は2065～2075年頃と見込んでいます。","inLanguage":"ja","author":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"},"publisher":{"@id":"https://aurelia.capitaltorreon.com/#ricardo"},"datePublished":"2026-12-20","dateModified":"2026-12-20","image":"https://aurelia.capitaltorreon.com/img/tarjeta-aurelia-ja.jpg","mainEntityOfPage":{"@id":"https://aurelia.capitaltorreon.com/ja/when#pagina"},"isPartOf":{"@id":"https://aurelia.capitaltorreon.com/#sitio"},"about":{"@type":"Thing","name":"AURELIA-300"},"translationOfWork":{"@id":"https://aurelia.capitaltorreon.com/cuando#articulo"}}]}</script>
+<!--/datos-->
+</head>
+<body>
+
+<!--barra-->
+<header class="barra" data-barra>
+  <a class="marca" href="/ja/" aria-label="AURELIA-300, ホーム">
+    <img src="/emblema.svg" alt="" width="28" height="28"><span>AURELIA-300</span>
+  </a>
+  <nav class="menu" aria-label="セクション">
+    <a href="/ja/ship">宇宙船</a>
+    <a href="/ja/mission">ミッション</a>
+    <a href="/ja/engines">エンジン</a>
+    <a href="/ja/interior">内部</a>
+    <a href="/ja/gallery">ギャラリー</a>
+    <a href="/ja/model">3Dプリントする</a>
+  </nav>
+  <div class="tam" role="group" aria-label="言語と文字サイズ">
+    <details class="idiomas"><summary class="idioma" aria-label="言語を選択 · 日本語">JA</summary><ul><li><a href="/cuando" hreflang="es" lang="es-MX" data-idioma="es">Español</a></li><li><a href="/en/when" hreflang="en" lang="en" data-idioma="en">English</a></li><li><a href="/pt/quando" hreflang="pt" lang="pt-BR" data-idioma="pt">Português</a></li><li><a href="/fr/quand" hreflang="fr" lang="fr" data-idioma="fr">Français</a></li><li><a href="/de/wann" hreflang="de" lang="de" data-idioma="de">Deutsch</a></li><li><a href="/ja/when" hreflang="ja" lang="ja" data-idioma="ja" aria-current="true">日本語</a></li><li><a href="/zh/when" hreflang="zh-Hans" lang="zh-Hans" data-idioma="zh">简体中文</a></li></ul></details>
+    <button type="button" data-tam="-1" aria-label="文字を小さく">A−</button>
+    <button type="button" data-tam="1" aria-label="文字を大きく">A+</button>
+  </div>
+</header>
+<!--/barra-->
+
+<main id="inicio">
+
+<!-- RLR · cabecera de página -->
+<section class="cabecera">
+  <picture>
+    <source type="image/webp" srcset="/img/mj-galaxia-960.webp 960w, /img/mj-galaxia-1600.webp 1600w, /img/mj-galaxia-2560.webp 2560w" sizes="100vw">
+    <img width="1600" height="896" src="/img/mj-galaxia-1600.webp" alt="天の川を背景にした宇宙船" fetchpriority="high">
+  </picture>
+  <div class="cabecera-texto">
+    <p class="ceja">年表</p>
+    <h1>いつ実現しうるか？</h1>
+    <p class="entrada">AURELIA-300の建造に必要な技術がすべてそろうのは何年頃でしょうか。同じ宇宙船に2つのバージョンがあり、必要な技術がそろう時期はそれぞれ異なります。</p>
+  </div>
+</section>
+
+<!-- RLR · dos versiones -->
+<section id="versiones" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">2つのバージョン</p>
+    <h2>同じ宇宙船、2種類のエンジン</h2>
+    <p class="lede chico">翼と客室はどちらのバージョンでも同じです。飛行機のように離陸し、火星の滑走路に着陸する点も共通です。異なるのは核融合エンジンです。それによって飛行時間、船内での見かけの体重、建造が可能になる時期が変わります。</p>
+    <div class="versiones">
+      <article class="version v-1g">
+        <p class="version-et">このサイトで紹介しているバージョン</p>
+        <h3>1 g版</h3>
+        <div class="version-datos">
+          <div><span class="u">火星まで</span><b>2日</b><small>出発に適した時期の所要日数。最も不利な時期には最大10日</small></div>
+          <div><span class="u">船内での見かけの体重</span><b>1 g</b><small>加速によって重力と同じ効果が生じるため、ほぼ全行程で地球上と同じです。</small></div>
+          <div><span class="u">核融合エンジン</span><b>60 TW</b><small>陽子とホウ素の核融合。各エンジンで毎秒10,000回の爆発</small></div>
+          <div><span class="u">最高速度</span><b>875 km/s</b><small>行程の中間点で</small></div>
+          <div><span class="u">必要な技術がすべてそろう時期</span><b>2110年頃</b><small>範囲は2075～2150年。およそ85年先</small></div>
+        </div>
+      </article>
+      <article class="version v-lenta">
+        <p class="version-et">先に実現する見込みのバージョン</p>
+        <h3>低速版</h3>
+        <div class="version-datos">
+          <div><span class="u">火星まで</span><b>1～2か月</b><small>出発に適した時期なら31日、地球と火星の距離が平均的な場合は52日</small></div>
+          <div><span class="u">船内での見かけの体重</span><b>ほぼゼロ</b><small>0.005 g。ほぼ無重力の環境で暮らすか、回転する居住区を利用します。</small></div>
+          <div><span class="u">核融合エンジン</span><b>10 GW</b><small>1 g版の約6,000分の1の出力</small></div>
+          <div><span class="u">最高速度</span><b>60 km/s</b><small>行程の中間点で</small></div>
+          <div><span class="u">必要な技術がすべてそろう時期</span><b>2065–2075</b><small>およそ40～50年先</small></div>
+        </div>
+      </article>
+    </div>
+    <h3 class="sub">なぜこれほど出力が違うのか</h3>
+    <p class="lede chico">同じ距離を進むのに約15倍の時間をかければ、必要な加速度は約225分の1で済みます（加速度は所要時間の2乗に反比例します）。噴射速度も27分の1にできるため、必要な出力は60テラワットから10ギガワットへと、約6,000分の1に下がります。低速版では開発が最も難しいエンジンが不要なため、1 g版より数十年早く実現できる見込みです。</p>
+  </div>
+</section>
+
+<!-- RLR · línea de tiempo -->
+<section id="calendario" class="seccion oscura cal-seccion">
+  <div class="ancho">
+    <p class="ceja">タイムライン</p>
+    <h2>各バージョンに必要な技術がそろう時期</h2>
+    <p class="lede chico">棒は実現時期の推定範囲を、点は中心となる推定値を示します。</p>
+    <div class="calendario">
+<svg viewBox="0 0 1000 250" role="img" aria-label="Línea de tiempo de 2026 a 2150: versión lenta entre 2065 y 2075; versión 1 g entre 2075 y 2150, con estimación central en 2110">
+  <line x1="40.0" y1="40" x2="40.0" y2="214" class="cal-red"/><text x="40.0" y="236" class="cal-ano">2026</text><line x1="218.1" y1="40" x2="218.1" y2="214" class="cal-red"/><text x="218.1" y="236" class="cal-ano">2050</text><line x1="403.5" y1="40" x2="403.5" y2="214" class="cal-red"/><text x="403.5" y="236" class="cal-ano">2075</text><line x1="589.0" y1="40" x2="589.0" y2="214" class="cal-red"/><text x="589.0" y="236" class="cal-ano">2100</text><line x1="774.5" y1="40" x2="774.5" y2="214" class="cal-red"/><text x="774.5" y="236" class="cal-ano">2125</text><line x1="960.0" y1="40" x2="960.0" y2="214" class="cal-red"/><text x="960.0" y="236" class="cal-ano">2150</text>
+  <line x1="40.0" y1="30" x2="40.0" y2="214" class="cal-hoy"/><text x="46.0" y="26" class="cal-et">Hoy · 2026</text>
+  <text x="46.0" y="74" class="cal-nom">Versión lenta</text>
+  <rect x="329.4" y="58" width="74.10000000000002" height="26" rx="13" class="cal-lenta"/>
+  <text x="415.5" y="77" class="cal-et">2065–2075</text>
+  <text x="46.0" y="150" class="cal-nom">Versión 1 g</text>
+  <rect x="403.5" y="134" width="556.5" height="26" rx="13" class="cal-1g"/>
+  <circle cx="663.2" cy="147" r="9" class="cal-centro"/>
+  <text x="663.2" y="190" class="cal-et cal-medio">2110 · estimación central</text>
+</svg>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · pieza por pieza -->
+<section id="piezas" class="seccion">
+  <div class="ancho">
+    <p class="ceja">構成要素ごとに</p>
+    <h2>1 g版の実現に時間がかかるのは、機体ではなくエンジンが課題だからです。</h2>
+    <p class="lede chico">最初の4つの要素は両方のバージョンに共通で、5つ目は低速版のエンジンです。最後の3つは1 g版だけに必要な要素です。この3つのために、1 g版の実現は次の世紀になると見込まれます。</p>
+    <div class="tabla-env">
+    <table class="tabla-cuando">
+      <thead><tr><th>要素</th><th>現在の状況</th><th>実現時期</th><th>対象</th></tr></thead>
+      <tbody>
+        <tr class="para-a"><td>セラミック熱シールドを備えた120 mの全翼機</td><td>既存の技術ですが、この規模での建造実績はまだありません。</td><td><b>2040–2050</b></td><td><span class="para">両方</span></td></tr>
+        <tr class="para-a"><td>マッハ5.5まで作動する空気吸込式エンジン（SABRE型）</td><td>空気予冷器は試験済みですが、エンジン全体は一度も製作されていません。</td><td><b>2045–2060</b></td><td><span class="para">両方</span></td></tr>
+        <tr class="para-a"><td>火星の滑走路と基地</td><td>人類はまだ火星に到達していません。</td><td><b>2050–2070</b></td><td><span class="para">両方</span></td></tr>
+        <tr class="para-a"><td>電気を生み出す核融合</td><td>NIFではすでに、レーザーで燃料に投入したエネルギーの4倍の核融合エネルギーが得られています（2025年）。SPARC炉は2027年の運転開始を目指しています。</td><td><b>2035–2045</b></td><td><span class="para">両方</span></td></tr>
+        <tr class="para-l"><td>宇宙飛行に使える出力約10 GWの核融合エンジン</td><td>核融合エンジンを使った飛行はまだ実現していません。</td><td><b>2060–2075</b></td><td><span class="para">低速版のみ</span></td></tr>
+        <tr class="para-1"><td>エネルギー利得1,000の陽子とホウ素の核融合</td><td>これまでの測定で得られた最高値でも、実用に必要な水準の約100億分の1にとどまります。</td><td><b>2070–2100</b></td><td><span class="para">1 g版のみ</span></td></tr>
+        <tr class="para-1"><td>各エンジンで毎秒10,000回の爆発</td><td>NIFのレーザー照射は、おおよそ1日1回です。</td><td><b>2080–2110</b></td><td><span class="para">1 g版のみ</span></td></tr>
+        <tr class="para-1"><td>宇宙船を焼損させずに60テラワットを扱うこと</td><td>解決策はまだ見つかっていません。このプロジェクトでの試算でも、発生する熱量は放熱器で処理できる熱量の8,072倍に達します。</td><td><b>2090–2150</b></td><td><span class="para">1 g版のみ</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- RLR · el ritmo -->
+<section id="ritmo" class="seccion oscura">
+  <div class="ancho">
+    <p class="ceja">進歩のペース</p>
+    <h2>過去5年が示すこと</h2>
+    <div class="dos">
+      <div>
+        <ul class="lista">
+      <li>レーザー核融合のエネルギー利得は1.5（2022年12月）から4.1（2025年4月）に向上し、およそ1年半ごとに倍増しています。</li>
+      <li>そのペースが続けば、エネルギー利得が1,000に達するのは2038年頃です。ただし、これは核融合を起こしやすい燃料（重水素とトリチウム）を使った場合です。AURELIAで想定している陽子とホウ素の核融合には、その約10倍の温度が必要です。</li>
+      <li>さらに、レーザーの照射回数を1日1回から毎秒10,000回に増やし、60 TWもの出力を船内で扱わなければなりません。これは、現在の人類全体のエネルギー消費率の3倍に相当します。</li>
+        </ul>
+      </div>
+      <div>
+        <h3>人工知能とロボットがもたらすもの</h3>
+        <ul class="lista">
+      <li>AIはすでにプラズマの制御や新材料の発見に役立っています。</li>
+      <li>ロボットを使えば、軌道上や火星で、例えば1往復に必要な650トンのホウ素燃料を製造できるようになるでしょう。</li>
+      <li>しかし、開発の制約となるのは物理実験、エネルギーの確保、認証です。いずれもソフトウェア開発のようには時間を短縮できません。AIの支援で開発期間を半分に短縮できれば、実現時期は予測範囲の中で最も早い2075年になります。その支援がなければ、最も遅い2150年になる見込みです。</li>
+        </ul>
+      </div>
+    </div>
+    <p class="chico">この推定は、2026年12月に当時の公開データを基に行ったものです。必要な技術がいつそろうかを推定したもので、建造資金がいつ確保できるかを示すものではありません。エンジンの開発から製作までの各段階については、<a href="/ja/engine#ruta">エンジン詳解</a>で説明しています。</p>
+    <h3 class="sub">出典</h3>
+    <ul class="lista chico">
+      <li><a href="https://lmf.llnl.gov/science/achieving-fusion-ignition" rel="noopener">LLNL · Achieving Fusion Ignition</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/MIT_Plasma_Science_and_Fusion_Center" rel="noopener">MIT Plasma Science and Fusion Center (SPARC)</a></li>
+      <li><a href="https://physicsworld.com/a/proton-boron-fusion-passes-scientific-milestone/" rel="noopener">Physics World · Proton–boron fusion passes scientific milestone</a></li>
+      <li><a href="https://www.eurekalert.org/news-releases/1153145" rel="noopener">EurekAlert · Fusion’s hardest fuel reaches the confinement regime future reactors need</a></li>
+      <li><a href="https://arxiv.org/html/2601.00241v1" rel="noopener">arXiv · Revisiting p-11B Fusion</a></li>
+    </ul>
+  </div>
+</section>
+
+<!--siguiente-->
+<nav class="siguiente" aria-label="続きを読む">
+  <div class="ancho">
+    <a class="ant" href="/ja/heart"><span>← 前へ</span><b>心臓部 · 1 gエンジン</b></a>
+    <a class="sig" href="/ja/interior"><span>次へ →</span><b>内部</b></a>
+  </div>
+</nav>
+<!--/siguiente-->
+
+</main>
+
+<!--pie-->
+<footer class="pie">
+  <div class="ancho">
+    <div class="pie-marca"><img src="/emblema.svg" alt="" width="40" height="40"><div><b>AURELIA-300</b><span>地球と火星を結ぶ惑星間航空機 · 概念設計、2026年12月</span></div></div>
+    <nav class="pie-mapa" aria-label="サイトマップ">
+      <div><h2>宇宙船</h2><ul><li><a href="/ja/ship">宇宙船</a></li><li><a href="/ja/ship#visor">3Dビューアー</a></li><li><a href="/ja/gallery">ギャラリー</a></li><li><a href="/ja/inside">船内へ · 20シーン</a></li></ul></div>
+      <div><h2>旅</h2><ul><li><a href="/ja/#trailer">予告編</a></li><li><a href="/ja/mission">ミッション</a></li><li><a href="/ja/engines">エンジン</a></li><li><a href="/ja/engine">エンジン詳解</a></li><li><a href="/ja/heart">心臓部 · 1 gエンジン</a></li><li><a href="/ja/when" aria-current="page">いつ実現するのか</a></li></ul></div>
+      <div><h2>船内</h2><ul><li><a href="/ja/interior">内部</a></li><li><a href="/ja/interior#ritmo">84時間</a></li><li><a href="/ja/on-board">船内</a></li><li><a href="/ja/on-board#cuidado">健康とケア</a></li></ul></div>
+      <div><h2>もっと見る</h2><ul><li><a href="/ja/model">3Dプリントする</a></li><li><a href="/ja/notes">メモとプロンプト</a></li><li><a href="/ja/faq">よくある質問</a></li><li><a href="/AURELIA-300-ja.pdf" download="AURELIA-300 · 地球と火星を結ぶ惑星間航空機 · 2026-12-06 (日本語).pdf">元の文書の翻訳版（PDF · 0.4 MB）</a></li><li class="pie-idiomas"><a href="/cuando" hreflang="es" lang="es-MX" data-idioma="es">Español</a> · <a href="/en/when" hreflang="en" lang="en" data-idioma="en">English</a> · <a href="/pt/quando" hreflang="pt" lang="pt-BR" data-idioma="pt">Português</a> · <a href="/fr/quand" hreflang="fr" lang="fr" data-idioma="fr">Français</a> · <a href="/de/wann" hreflang="de" lang="de" data-idioma="de">Deutsch</a> · <a href="/zh/when" hreflang="zh-Hans" lang="zh-Hans" data-idioma="zh">简体中文</a></li></ul></div>
+    </nav>
+    <p class="pie-creditos">Ricardo López Reyeroによるプロジェクト。地球と火星のテクスチャ：NASA。書体：Jost（SIL Open Font License）。 · <a href="https://capitaltorreon.com">capitaltorreon.com</a></p>
+  </div>
+</footer>
+<!--/pie-->
+
+<script src="/sitio.js" defer></script>
+<div data-login-ct style="position:fixed;top:12px;right:12px;z-index:9999"></div>
+<script src="https://login.capitaltorreon.com/login.js" defer></script>
+</body>
+</html>
