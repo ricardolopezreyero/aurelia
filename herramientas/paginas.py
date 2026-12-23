@@ -231,6 +231,11 @@ for _l in I.NUEVOS:
 RUTAS_ES = {}
 
 
+# nombre con que se guarda cada video
+DESCARGAS = {"El viaje": dict(pt="A viagem", fr="Le voyage", de="Die Reise", ja="旅", zh="旅程"),
+             "Tráiler": dict(pt="Trailer", fr="Bande-annonce", de="Trailer", ja="予告編", zh="预告片")}
+
+
 def _localizar(html, lang):
     """Ligas internas, idioma del documento y archivos propios del idioma (tráiler, tarjeta)."""
     if not RUTAS_ES:
@@ -249,7 +254,9 @@ def _localizar(html, lang):
         if not os.path.exists(os.path.join(SITIO, nuevo.lstrip("/"))):
             nuevo = nuevo.replace(f"-{lang}.", "-en.")
         html = html.replace(viejo, nuevo)
-    return html
+    for es, otros in DESCARGAS.items():
+        html = html.replace(f'download="AURELIA-300 · {es} ·', f'download="AURELIA-300 · {otros[lang]} ·')
+    return html.replace("/video/viaje/aurelia-viaje-es-", f"/video/viaje/aurelia-viaje-{lang}-")
 
 
 def traducida(clave, lang, html_es):

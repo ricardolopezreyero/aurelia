@@ -844,6 +844,12 @@
    ],
    "es": "Capa de 0.12 mm (con 0.16 mm también sale; las juntas se leen mejor en 0.12)."
   },
+  "0caad48eea6c": {
+   "c1": "旅・2分",
+   "c2": "旅・2分",
+   "c3": "旅・2分",
+   "es": "El viaje · 2 minutos"
+  },
   "0cafcfed5fc6": {
    "c1": "スライドショーは一時停止中",
    "c2": "スライドショーは一時停止中",
@@ -3692,6 +3698,15 @@
    "c3": "巡航時、プラズマは5,400 km/sで排出されます。",
    "es": "El plasma sale a 5,400 km/s en crucero."
   },
+  "351601fce2aa": {
+   "c1": "外側の映像は、3Dモデルを1コマずつレンダリングしたもので、NASAとUSGSの実際の地図を使用しています。雲は2022年10月のある日のもので、月、火星、ジェゼロのデルタの地形は軌道から測定されたものです。内部の映像は、船内のイラストを人工知能で動かしたもので、音楽も人工知能で作成しました。",
+   "c2": "外の映像は、3Dモデルを1コマずつレンダリングしたもので、NASAとUSGSの実際の地図を使っています。雲は2022年10月のある日のもの、月、火星、ジェゼロの三角州の地形は軌道上から計測されたものです。船内の映像は、内部のイラストをAIで動かしたもので、音楽もAIで制作しました。",
+   "c3": "外の映像は、3Dモデルを1コマずつレンダリングしたもので、NASAとUSGSの実際の地図を使っています。雲は2022年10月のある日のもの、月、火星、ジェゼロの三角州の地形は軌道上から計測されたものです。船内の映像は、内部のイラストをAIで動かしたもので、音楽もAIで制作しました。",
+   "cambios": [
+    2
+   ],
+   "es": "Las tomas de afuera son renders cuadro por cuadro del modelo 3D, con mapas reales de la NASA y del USGS: las nubes son de un día de octubre de 2022 y el relieve de la Luna, de Marte y del delta de Jezero es el medido desde órbita. Las de adentro son ilustraciones del interior puestas en movimiento con inteligencia artificial, y la música también se hizo con ella."
+  },
   "3532924349bd": {
    "c1": "4.3 MJ",
    "c2": "4.3 MJ",
@@ -4139,6 +4154,12 @@
     3
    ],
    "es": "Una sola pieza de titanio maquinada de un bloque, sin soldaduras, con acabado champagne. Por dentro, invisible desde afuera, lleva grabadas la fecha y las coordenadas del primer despegue."
+  },
+  "3c3f9500057d": {
+   "c1": "滑走して離陸",
+   "c2": "滑走して離陸",
+   "c3": "滑走して離陸",
+   "es": "Corre y despega"
   },
   "3c4f87a838d1": {
    "c1": "完成度 1/9",
@@ -5506,6 +5527,16 @@
    "c3": "サービス施設",
    "es": "Servicios"
   },
+  "51e46fdfcc6b": {
+   "c1": "地球からジェゼロへ、外側も内部も",
+   "c2": "地球からジェゼロへ、外からも中からも",
+   "c3": "地球からジェゼロへ、宇宙船を外と中から見る",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "De la Tierra a Jezero, por fuera y por dentro"
+  },
   "5264f6f0525d": {
    "c1": "タングステン装甲。",
    "c2": "タングステン装甲。",
@@ -5955,6 +5986,12 @@
    "c2": "#2B2D31",
    "c3": "#2B2D31",
    "es": "#2B2D31"
+  },
+  "58ab0f0847ed": {
+   "c1": "動画をダウンロード（MP4、1440p）",
+   "c2": "動画をダウンロード（MP4、1440p）",
+   "c3": "動画をダウンロード（MP4、1440p）",
+   "es": "Descargar el video (MP4, 1440p)"
   },
   "58b05268df8a": {
    "c1": "cm³",
@@ -6425,6 +6462,15 @@
    "c2": "1 g",
    "c3": "1 g",
    "es": "1 g"
+  },
+  "620a48c223df": {
+   "c1": "月を通過",
+   "c2": "月を通過",
+   "c3": "月のそばを通過",
+   "cambios": [
+    3
+   ],
+   "es": "Pasa por la Luna"
   },
   "6226cdd20c7e": {
    "c1": "セルフケア",
@@ -7312,6 +7358,12 @@
    ],
    "es": "≤ 13 por millón como luz, y el láser"
   },
+  "6e8631605256": {
+   "c1": "ジェゼロに着陸",
+   "c2": "ジェゼロに着陸",
+   "c3": "ジェゼロに着陸",
+   "es": "Aterriza en Jezero"
+  },
   "6ec75effa1d2": {
    "c1": "残り7本で補います。さらに失われた場合は、エンジンがパルス周波数を下げます。",
    "c2": "残り7本で補います。さらに失われた場合は、エンジンがパルス周波数を下げます。",
@@ -7682,6 +7734,15 @@
     3
    ],
    "es": "Porque la misma pieza resuelve tres problemas. En la atmósfera es un ala que cabalga su onda de choque y alimenta a los motores de aire. En el espacio, su lomo de 2,400 m² es el radiador. Y por detrás termina en un filo que el motor de fusión ve de canto. La forma del documento ya era la correcta; le faltaba el motor que la explicara."
+  },
+  "76466adaa9c5": {
+   "c1": "AURELIA-300・2分間の旅",
+   "c2": "AURELIA-300・2分間の旅",
+   "c3": "AURELIA-300・2分でたどる旅",
+   "cambios": [
+    3
+   ],
+   "es": "AURELIA-300 · El viaje en dos minutos"
   },
   "764c8d0acc97": {
    "c1": "21.8百万 km",
@@ -10497,6 +10558,12 @@
    ],
    "es": "La aeronave interplanetaria Tierra–Marte · diseño conceptual, diciembre de 2026"
   },
+  "a248175b4c05": {
+   "c1": "核融合エンジンに点火",
+   "c2": "核融合エンジンに点火",
+   "c3": "核融合エンジンに点火",
+   "es": "Enciende la fusión"
+  },
   "a25848d3b859": {
    "c1": "中間点は、音楽とカウントダウンで告知されます。展望室で10分間浮遊するか、客室でプライベートに過ごせます。それが旅の象徴的な1枚になります。",
    "c2": "中間点で、音楽とカウントダウンとともに反転が告知されます。展望室で10分間浮遊するか、自分のキャビンでひとりで過ごせます。旅を象徴する1枚になる瞬間です。",
@@ -10872,6 +10939,15 @@
    "c2": "4.2 MN",
    "c3": "4.2 MN",
    "es": "4.2 MN"
+  },
+  "a69fa3a83835": {
+   "c1": "AURELIA-300の旅を2分で：夜明けに離陸し、大気圏を離脱し、カリブ海上空で核融合エンジンに点火し、月を通過し、中間点で反転し、火星に到着してジェゼロクレーターに着陸します。",
+   "c2": "AURELIA-300の旅を2分で：夜明けの離陸、大気圏離脱、カリブ海上空での核融合エンジン点火、月の通過、中間点での反転、火星到着、ジェゼロ・クレーターへの着陸",
+   "c3": "AURELIA-300の旅を2分で：夜明けの離陸、大気圏離脱、カリブ海上空での核融合エンジン点火、月の通過、中間点での反転、火星到着、ジェゼロ・クレーターへの着陸",
+   "cambios": [
+    2
+   ],
+   "es": "El viaje de AURELIA-300 en dos minutos: despega al amanecer, sale de la atmósfera, enciende la fusión sobre el Caribe, pasa por la Luna, se voltea a medio camino, llega a Marte y aterriza en el cráter Jezero"
   },
   "a6dba71827b3": {
    "c1": "翼",
@@ -11910,6 +11986,15 @@
    "c3": "どこに何があるか",
    "es": "DÓNDE VA CADA COSA"
   },
+  "b5f50209ed44": {
+   "c1": "突入して降下",
+   "c2": "突入して降下",
+   "c3": "大気圏に突入して降下",
+   "cambios": [
+    3
+   ],
+   "es": "Entra y baja"
+  },
   "b5fbf730d7ca": {
    "c1": "ヘリウムタービン。",
    "c2": "ヘリウムタービン。",
@@ -12118,6 +12203,15 @@
     3
    ],
    "es": "Acelera la mitad del camino, da El Volteo y frena la otra mitad. En la ventana favorable llega a 875 km/s. Quema 624 t de perlas."
+  },
+  "b958572e3ec7": {
+   "c1": "火星が見える",
+   "c2": "火星が見えてくる",
+   "c3": "火星が見えてくる",
+   "cambios": [
+    2
+   ],
+   "es": "Marte a la vista"
   },
   "b95ec0e3c6f4": {
    "c1": "空気がなくなると吸気口を閉じます。",
@@ -12813,6 +12907,12 @@
     2
    ],
    "es": "Mirador privado para dos"
+  },
+  "c54d3034e2d0": {
+   "c1": "大気圏を離脱",
+   "c2": "大気圏を離脱",
+   "c3": "大気圏を離脱",
+   "es": "Deja la atmósfera"
   },
   "c56600e769f0": {
    "c1": "arXiv・p-11B核融合の再検討",
@@ -14714,6 +14814,12 @@
    "c3": "ウィングレットの折りたたみ",
    "es": "El pliegue de los winglets"
   },
+  "e2efbd99aa8d": {
+   "c1": "軌道上のドック",
+   "c2": "軌道上のドック",
+   "c3": "軌道上のドック",
+   "es": "El muelle en órbita"
+  },
   "e30257fd4746": {
    "c1": "核融合を停止し、無重力で生活します。固定ベッドと固定座席を使い、毎日のジム、無重力用に包装された食事を用意します。",
    "c2": "核融合を停止し、無重力の中で生活します。体を固定できるベッドと座席を使い、毎日ジムで運動し、無重力用に包装された食事をとります。",
@@ -15510,6 +15616,12 @@
    ],
    "es": "El láser NIF ya saca 4 veces la energía que le mete al combustible (2025); el reactor SPARC busca encender en 2027"
   },
+  "edaf1e123aee": {
+   "c1": "中間点で反転",
+   "c2": "中間点で反転",
+   "c3": "中間点で反転",
+   "es": "Se voltea a medio camino"
+  },
   "edb99ca11fdc": {
    "c1": "上空で点火",
    "c2": "上空で点火",
@@ -15638,6 +15750,12 @@
     2
    ],
    "es": "Nada está ahí sin una razón"
+  },
+  "efa1925cfa43": {
+   "c1": "旅の場面へ移動",
+   "c2": "旅の場面へ移動",
+   "c3": "旅の場面へ移動",
+   "es": "Ir a un momento del viaje"
   },
   "efa2923b4438": {
    "c1": "翼の内部に横たわる22階建ての建物。そのデッキ、乗客の旅、84時間の使い方。",
@@ -16859,12 +16977,12 @@
    "c3": "画像の操作説明や不自然な直訳を修正し、見出しと用語を統一しました。仮想窓の仕組み、船主室、火星大気圏への突入も正確に表現しました。"
   },
   "inicio": {
-   "c2": "Mejoré el orden y la naturalidad de titulares y cambié «本機» por «宇宙船» según el glosario.",
-   "c3": "用語集との不一致、アニメーションや機体形状の説明の誤訳、技術的に曖昧な表現、不自然な語順や見出しを修正し、設計上の目標であることを明確にしました。"
+   "c2": "Terminología del glosario, sujeto explícito y frases más naturales.",
+   "c3": "Redacción más natural y términos consistentes."
   },
   "interfaz": {
-   "c2": "«Sólo sobrevive» mal traducido (成立→生き残る), 機体/模型/主客室 unificados con el glosario (宇宙船, 縮尺模型, メインキャビン), % sin espacio, 卓球 para el juego, cifras arábigas y orden natural en las etiquetas del diagrama.",
-   "c3": "用語集との不一致、技術用語の誤訳、設計目標と実現済みの性能の混同を修正し、検索用説明文、図中のラベル、画像・動画タイトルの表現と数値・単位の表記を整えました。"
+   "c2": "Sin cambios.",
+   "c3": "Título más natural."
   },
   "interior": {
    "c2": "見出しの体裁統一（仕事）、デッキ番号表記の統一、反転時の浮遊の意味の明確化、reúne a toda la naveの誤訳修正。",

@@ -892,6 +892,12 @@
    "c3": "层高0.12 mm（0.16 mm也可打印；0.12 mm时接缝更清晰）。",
    "es": "Capa de 0.12 mm (con 0.16 mm también sale; las juntas se leen mejor en 0.12)."
   },
+  "0caad48eea6c": {
+   "c1": "旅程 · 2分钟",
+   "c2": "旅程 · 2分钟",
+   "c3": "旅程 · 2分钟",
+   "es": "El viaje · 2 minutos"
+  },
   "0cafcfed5fc6": {
    "c1": "幻灯片放映已暂停",
    "c2": "幻灯片放映已暂停",
@@ -3745,6 +3751,16 @@
    ],
    "es": "El plasma sale a 5,400 km/s en crucero."
   },
+  "351601fce2aa": {
+   "c1": "外部镜头是三维模型逐帧渲染而成，使用了 NASA 和 USGS 的真实地图：云层来自 2022 年 10 月的一天，月球、火星和耶泽罗三角洲的地形为轨道实测数据。内部镜头由舱内插图借助人工智能制作成动态画面，音乐也由人工智能生成。",
+   "c2": "舱外镜头由三维模型逐帧渲染而成，使用了NASA和USGS的真实地图：云层来自2022年10月的某一天，月球、火星和耶泽罗三角洲的地形均为轨道实测数据。舱内镜头是借助人工智能制成动态画面的内部插图，音乐也由人工智能制作。",
+   "c3": "舱外镜头由三维模型逐帧渲染而成，使用了NASA和USGS的真实地图：云层来自2022年10月的某一天，月球、火星和耶泽罗三角洲的地形均依据轨道探测器的实测数据呈现。舱内镜头是用人工智能将舱内插图制作成的动画，音乐也借助人工智能制作而成。",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "Las tomas de afuera son renders cuadro por cuadro del modelo 3D, con mapas reales de la NASA y del USGS: las nubes son de un día de octubre de 2022 y el relieve de la Luna, de Marte y del delta de Jezero es el medido desde órbita. Las de adentro son ilustraciones del interior puestas en movimiento con inteligencia artificial, y la música también se hizo con ella."
+  },
   "3532924349bd": {
    "c1": "4.3 MJ",
    "c2": "4.3 MJ",
@@ -4218,6 +4234,12 @@
     3
    ],
    "es": "Una sola pieza de titanio maquinada de un bloque, sin soldaduras, con acabado champagne. Por dentro, invisible desde afuera, lleva grabadas la fecha y las coordenadas del primer despegue."
+  },
+  "3c3f9500057d": {
+   "c1": "滑跑并起飞",
+   "c2": "滑跑并起飞",
+   "c3": "滑跑并起飞",
+   "es": "Corre y despega"
   },
   "3c4f87a838d1": {
    "c1": "成熟度 1/9",
@@ -5600,6 +5622,16 @@
    "c3": "服务设施",
    "es": "Servicios"
   },
+  "51e46fdfcc6b": {
+   "c1": "从地球到耶泽罗，外观与内部",
+   "c2": "从地球到耶泽罗，舱外与舱内",
+   "c3": "从地球到耶泽罗，探索飞船内外",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "De la Tierra a Jezero, por fuera y por dentro"
+  },
   "5264f6f0525d": {
    "c1": "钨装甲。",
    "c2": "钨装甲。",
@@ -6044,6 +6076,12 @@
    "c2": "#2B2D31",
    "c3": "#2B2D31",
    "es": "#2B2D31"
+  },
+  "58ab0f0847ed": {
+   "c1": "下载视频（MP4，1440p）",
+   "c2": "下载视频（MP4，1440p）",
+   "c3": "下载视频（MP4，1440p）",
+   "es": "Descargar el video (MP4, 1440p)"
   },
   "58b05268df8a": {
    "c1": "cm³",
@@ -6512,6 +6550,15 @@
    "c2": "1 g",
    "c3": "1 g",
    "es": "1 g"
+  },
+  "620a48c223df": {
+   "c1": "经过月球",
+   "c2": "飞掠月球",
+   "c3": "飞掠月球",
+   "cambios": [
+    2
+   ],
+   "es": "Pasa por la Luna"
   },
   "6226cdd20c7e": {
    "c1": "自我照料",
@@ -7402,6 +7449,12 @@
    ],
    "es": "≤ 13 por millón como luz, y el láser"
   },
+  "6e8631605256": {
+   "c1": "降落在耶泽罗",
+   "c2": "降落在耶泽罗",
+   "c3": "降落在耶泽罗",
+   "es": "Aterriza en Jezero"
+  },
   "6ec75effa1d2": {
    "c1": "其余七束进行补偿；若更多束故障，发动机降低脉冲频率。",
    "c2": "其余七束进行补偿；若更多束故障，发动机降低脉冲频率。",
@@ -7767,6 +7820,15 @@
     2
    ],
    "es": "Porque la misma pieza resuelve tres problemas. En la atmósfera es un ala que cabalga su onda de choque y alimenta a los motores de aire. En el espacio, su lomo de 2,400 m² es el radiador. Y por detrás termina en un filo que el motor de fusión ve de canto. La forma del documento ya era la correcta; le faltaba el motor que la explicara."
+  },
+  "76466adaa9c5": {
+   "c1": "AURELIA-300 · 两分钟旅程",
+   "c2": "AURELIA-300 · 两分钟旅程",
+   "c3": "AURELIA-300 · 两分钟看完整段旅程",
+   "cambios": [
+    3
+   ],
+   "es": "AURELIA-300 · El viaje en dos minutos"
   },
   "764c8d0acc97": {
    "c1": "2180万 km",
@@ -10557,6 +10619,12 @@
    "c3": "地球–火星行星际飞行器 · 概念设计，2026年十二月",
    "es": "La aeronave interplanetaria Tierra–Marte · diseño conceptual, diciembre de 2026"
   },
+  "a248175b4c05": {
+   "c1": "点燃聚变发动机",
+   "c2": "点燃聚变发动机",
+   "c3": "点燃聚变发动机",
+   "es": "Enciende la fusión"
+  },
   "a25848d3b859": {
    "c1": "航程中途，用音乐和倒计时宣布。在观景台漂浮十分钟，或在自己的舱室私密进行。这是旅途中的标志性瞬间。",
    "c2": "飞到中途时，以音乐和倒计时宣布翻转。可在观景台漂浮十分钟，也可在自己的舱室中独享。这是整趟旅程最具代表性的照片。",
@@ -10926,6 +10994,16 @@
    "c2": "4.2 MN",
    "c3": "4.2 MN",
    "es": "4.2 MN"
+  },
+  "a69fa3a83835": {
+   "c1": "AURELIA-300 的两分钟旅程：黎明时起飞，离开大气层，在加勒比海上空启动聚变，经过月球，中途翻转，抵达火星并降落在耶泽罗撞击坑",
+   "c2": "AURELIA-300的两分钟旅程：黎明起飞，离开大气层，在加勒比海上空点燃聚变发动机，飞掠月球，中途翻转，抵达火星并降落在耶泽罗撞击坑",
+   "c3": "两分钟看完AURELIA-300的旅程：黎明起飞，离开大气层，在加勒比海上空点燃聚变发动机，飞掠月球，中途翻转，抵达火星并降落在耶泽罗撞击坑",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "El viaje de AURELIA-300 en dos minutos: despega al amanecer, sale de la atmósfera, enciende la fusión sobre el Caribe, pasa por la Luna, se voltea a medio camino, llega a Marte y aterriza en el cráter Jezero"
   },
   "a6dba71827b3": {
    "c1": "机翼",
@@ -11917,6 +11995,15 @@
    "c3": "各部件位置",
    "es": "DÓNDE VA CADA COSA"
   },
+  "b5f50209ed44": {
+   "c1": "进入并下降",
+   "c2": "进入大气层并下降",
+   "c3": "进入大气层并下降",
+   "cambios": [
+    2
+   ],
+   "es": "Entra y baja"
+  },
   "b5fbf730d7ca": {
    "c1": "氦涡轮机。",
    "c2": "氦涡轮机。",
@@ -12124,6 +12211,12 @@
     3
    ],
    "es": "Acelera la mitad del camino, da El Volteo y frena la otra mitad. En la ventana favorable llega a 875 km/s. Quema 624 t de perlas."
+  },
+  "b958572e3ec7": {
+   "c1": "火星在望",
+   "c2": "火星在望",
+   "c3": "火星在望",
+   "es": "Marte a la vista"
   },
   "b95ec0e3c6f4": {
    "c1": "当没有空气时关闭进气口。",
@@ -12809,6 +12902,12 @@
    "c2": "双人私人观景台",
    "c3": "双人私人观景台",
    "es": "Mirador privado para dos"
+  },
+  "c54d3034e2d0": {
+   "c1": "离开大气层",
+   "c2": "离开大气层",
+   "c3": "离开大气层",
+   "es": "Deja la atmósfera"
   },
   "c56600e769f0": {
    "c1": "arXiv · 重审 p-11B 聚变",
@@ -14679,6 +14778,12 @@
    "c3": "翼梢小翼的折叠",
    "es": "El pliegue de los winglets"
   },
+  "e2efbd99aa8d": {
+   "c1": "轨道码头",
+   "c2": "轨道码头",
+   "c3": "轨道码头",
+   "es": "El muelle en órbita"
+  },
   "e30257fd4746": {
    "c1": "聚变发动机关闭，人们处于失重状态，使用束缚床和束缚座椅，每天去健身房，并食用为零重力包装的食物。",
    "c2": "聚变发动机关闭，人们在失重状态下生活，使用带固定装置的床和座椅，每天健身，并食用专为零重力包装的食物。",
@@ -15445,6 +15550,12 @@
    ],
    "es": "El láser NIF ya saca 4 veces la energía que le mete al combustible (2025); el reactor SPARC busca encender en 2027"
   },
+  "edaf1e123aee": {
+   "c1": "中途翻转",
+   "c2": "中途翻转",
+   "c3": "中途翻转",
+   "es": "Se voltea a medio camino"
+  },
   "edb99ca11fdc": {
    "c1": "高空点火",
    "c2": "高空点火",
@@ -15582,6 +15693,12 @@
     3
    ],
    "es": "Nada está ahí sin una razón"
+  },
+  "efa1925cfa43": {
+   "c1": "跳转至旅程中的某一时刻",
+   "c2": "跳转至旅程中的某一时刻",
+   "c3": "跳转至旅程中的某一时刻",
+   "es": "Ir a un momento del viaje"
   },
   "efa2923b4438": {
    "c1": "一座22层的建筑侧卧在机翼内部：各层甲板、乘客的旅程以及84小时的使用方式。",
@@ -16780,12 +16897,12 @@
    "c3": "统一使用阿拉伯数字和“艺术构想图”，修正基础提示词的含义及进入火星大气层的表述，改善部分标题和图片说明的自然度与准确性。"
   },
   "inicio": {
-   "c2": "Sin cambios: la traducción es correcta y natural.",
-   "c3": "调整了航程和成本分摊的表述，使倍数关系更清晰，统一使用阿拉伯数字，并改善了末句的对比表达。"
+   "c2": "Terminología del glosario, sujeto explícito y frases más naturales.",
+   "c3": "Redacción más natural y términos consistentes."
   },
   "interfaz": {
-   "c2": "尺寸标注改为自然的中文语序，删除汉字与数字/拉丁字母之间多余的空格，PDF链接文字更简洁。",
-   "c3": "消除文档名称中的重复表述，调整网站简介和加载提示的措辞，统一数字格式，并明确图示所指的是一个脉冲周期。"
+   "c2": "Sin cambios.",
+   "c3": "Título más natural."
   },
   "interior": {
    "c2": "Smoother phrasing (seat preposition, takeoff-roll comparison, rumble wording, window sentence).",

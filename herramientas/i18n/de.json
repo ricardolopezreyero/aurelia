@@ -837,6 +837,12 @@
    ],
    "es": "Capa de 0.12 mm (con 0.16 mm también sale; las juntas se leen mejor en 0.12)."
   },
+  "0caad48eea6c": {
+   "c1": "Die Reise · 2 Minuten",
+   "c2": "Die Reise · 2 Minuten",
+   "c3": "Die Reise · 2 Minuten",
+   "es": "El viaje · 2 minutos"
+  },
   "0cafcfed5fc6": {
    "c1": "Diashow pausiert",
    "c2": "Diashow pausiert",
@@ -3587,6 +3593,16 @@
    "c3": "Das Plasma tritt im Reiseflug mit 5.400 km/s aus.",
    "es": "El plasma sale a 5,400 km/s en crucero."
   },
+  "351601fce2aa": {
+   "c1": "Die Außenaufnahmen sind Einzelbild-Renderings des 3D-Modells mit echten Karten der NASA und des USGS: Die Wolken stammen von einem Tag im Oktober 2022, und das Relief des Mondes, des Mars und des Jezero-Deltas ist das aus der Umlaufbahn gemessene. Die Innenaufnahmen sind Illustrationen des Innenraums, die mithilfe künstlicher Intelligenz in Bewegung versetzt wurden; auch die Musik wurde damit erstellt.",
+   "c2": "Die Außenaufnahmen sind Bild für Bild gerenderte Ansichten des 3D-Modells mit echten Karten der NASA und des USGS: Die Wolken stammen von einem Tag im Oktober 2022, und das Relief des Mondes, des Mars und des Jezero-Deltas ist so, wie es aus der Umlaufbahn gemessen wurde. Die Innenaufnahmen sind Illustrationen des Innenraums, die mit künstlicher Intelligenz animiert wurden; auch die Musik entstand damit.",
+   "c3": "Die Außenaufnahmen wurden Bild für Bild aus dem 3D-Modell mit Originalkarten der NASA und des USGS gerendert. Die Wolken stammen von einem Tag im Oktober 2022, und das Gelände auf dem Mond, auf dem Mars und im Jezero-Delta entspricht den Messungen aus der Umlaufbahn. Die Innenaufnahmen sind Illustrationen des Innenraums, die mit künstlicher Intelligenz animiert wurden. Auch die Musik entstand mithilfe von KI.",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "Las tomas de afuera son renders cuadro por cuadro del modelo 3D, con mapas reales de la NASA y del USGS: las nubes son de un día de octubre de 2022 y el relieve de la Luna, de Marte y del delta de Jezero es el medido desde órbita. Las de adentro son ilustraciones del interior puestas en movimiento con inteligencia artificial, y la música también se hizo con ella."
+  },
   "3532924349bd": {
    "c1": "4,3 MJ",
    "c2": "4,3 MJ",
@@ -4028,6 +4044,12 @@
     2
    ],
    "es": "Una sola pieza de titanio maquinada de un bloque, sin soldaduras, con acabado champagne. Por dentro, invisible desde afuera, lleva grabadas la fecha y las coordenadas del primer despegue."
+  },
+  "3c3f9500057d": {
+   "c1": "Rollt und hebt ab",
+   "c2": "Rollt und hebt ab",
+   "c3": "Rollt und hebt ab",
+   "es": "Corre y despega"
   },
   "3c4f87a838d1": {
    "c1": "Reifegrad 1 von 9",
@@ -5363,6 +5385,15 @@
    ],
    "es": "Servicios"
   },
+  "51e46fdfcc6b": {
+   "c1": "Von der Erde nach Jezero, außen und innen",
+   "c2": "Von der Erde nach Jezero, außen und innen",
+   "c3": "Von der Erde nach Jezero – das Raumschiff von außen und innen",
+   "cambios": [
+    3
+   ],
+   "es": "De la Tierra a Jezero, por fuera y por dentro"
+  },
   "5264f6f0525d": {
    "c1": "Wolframpanzerung.",
    "c2": "Wolframpanzerung.",
@@ -5819,6 +5850,12 @@
    "c2": "#2B2D31",
    "c3": "#2B2D31",
    "es": "#2B2D31"
+  },
+  "58ab0f0847ed": {
+   "c1": "Video herunterladen (MP4, 1440p)",
+   "c2": "Video herunterladen (MP4, 1440p)",
+   "c3": "Video herunterladen (MP4, 1440p)",
+   "es": "Descargar el video (MP4, 1440p)"
   },
   "58b05268df8a": {
    "c1": "cm³",
@@ -6293,6 +6330,12 @@
    "c2": "1 g",
    "c3": "1 g",
    "es": "1 g"
+  },
+  "620a48c223df": {
+   "c1": "Passiert den Mond",
+   "c2": "Passiert den Mond",
+   "c3": "Passiert den Mond",
+   "es": "Pasa por la Luna"
   },
   "6226cdd20c7e": {
    "c1": "Selbstfürsorge",
@@ -7161,6 +7204,12 @@
    ],
    "es": "≤ 13 por millón como luz, y el láser"
   },
+  "6e8631605256": {
+   "c1": "Landet im Jezero-Krater",
+   "c2": "Landet im Jezero-Krater",
+   "c3": "Landet im Jezero-Krater",
+   "es": "Aterriza en Jezero"
+  },
   "6ec75effa1d2": {
    "c1": "Die anderen sieben gleichen das aus; fehlen weitere, senkt das Triebwerk die Pulsfrequenz.",
    "c2": "Die anderen sieben gleichen das aus; fehlen weitere, senkt das Triebwerk die Pulsfrequenz.",
@@ -7522,6 +7571,12 @@
     3
    ],
    "es": "Porque la misma pieza resuelve tres problemas. En la atmósfera es un ala que cabalga su onda de choque y alimenta a los motores de aire. En el espacio, su lomo de 2,400 m² es el radiador. Y por detrás termina en un filo que el motor de fusión ve de canto. La forma del documento ya era la correcta; le faltaba el motor que la explicara."
+  },
+  "76466adaa9c5": {
+   "c1": "AURELIA-300 · Die Reise in zwei Minuten",
+   "c2": "AURELIA-300 · Die Reise in zwei Minuten",
+   "c3": "AURELIA-300 · Die Reise in zwei Minuten",
+   "es": "AURELIA-300 · El viaje en dos minutos"
   },
   "764c8d0acc97": {
    "c1": "21,8 Millionen km",
@@ -10245,6 +10300,12 @@
    "c3": "Das interplanetare Raumschiff Erde–Mars · Konzeptentwurf, Dezember 2026",
    "es": "La aeronave interplanetaria Tierra–Marte · diseño conceptual, diciembre de 2026"
   },
+  "a248175b4c05": {
+   "c1": "Zündet die Fusionstriebwerke",
+   "c2": "Zündet die Fusionstriebwerke",
+   "c3": "Zündet die Fusionstriebwerke",
+   "es": "Enciende la fusión"
+  },
   "a25848d3b859": {
    "c1": "Auf halber Strecke wird es mit Musik und Countdown angekündigt. Zehn Minuten Schweben im Aussichtsraum oder privat in der Kabine. Es ist das Foto der Reise.",
    "c2": "Auf halber Strecke wird es mit Musik und Countdown angekündigt. Zehn Minuten Schweben im Aussichtsraum oder privat in der Kabine. Es ist das Foto der Reise.",
@@ -10633,6 +10694,15 @@
    "c2": "4,2 MN",
    "c3": "4,2 MN",
    "es": "4.2 MN"
+  },
+  "a69fa3a83835": {
+   "c1": "Die Reise der AURELIA-300 in zwei Minuten: Sie startet bei Tagesanbruch, verlässt die Atmosphäre, zündet die Fusionstriebwerke über der Karibik, passiert den Mond, führt auf halber Strecke das Wendemanöver aus, erreicht den Mars und landet im Jezero-Krater.",
+   "c2": "Die Reise der AURELIA-300 in zwei Minuten: Das Raumschiff startet bei Tagesanbruch, verlässt die Atmosphäre, zündet die Fusionstriebwerke über der Karibik, passiert den Mond, führt auf halber Strecke das Wendemanöver aus, erreicht den Mars und landet im Jezero-Krater",
+   "c3": "Die Reise der AURELIA-300 in zwei Minuten: Das Raumschiff startet bei Tagesanbruch, verlässt die Atmosphäre, zündet die Fusionstriebwerke über der Karibik, passiert den Mond, führt auf halber Strecke das Wendemanöver aus, erreicht den Mars und landet im Jezero-Krater",
+   "cambios": [
+    2
+   ],
+   "es": "El viaje de AURELIA-300 en dos minutos: despega al amanecer, sale de la atmósfera, enciende la fusión sobre el Caribe, pasa por la Luna, se voltea a medio camino, llega a Marte y aterriza en el cráter Jezero"
   },
   "a6dba71827b3": {
    "c1": "Die Flügel",
@@ -11621,6 +11691,15 @@
    ],
    "es": "DÓNDE VA CADA COSA"
   },
+  "b5f50209ed44": {
+   "c1": "Tritt ein und sinkt",
+   "c2": "Tritt in die Atmosphäre ein und sinkt",
+   "c3": "Tritt in die Atmosphäre ein und sinkt",
+   "cambios": [
+    2
+   ],
+   "es": "Entra y baja"
+  },
   "b5fbf730d7ca": {
    "c1": "Heliumturbine.",
    "c2": "Heliumturbine.",
@@ -11815,6 +11894,12 @@
     2
    ],
    "es": "Acelera la mitad del camino, da El Volteo y frena la otra mitad. En la ventana favorable llega a 875 km/s. Quema 624 t de perlas."
+  },
+  "b958572e3ec7": {
+   "c1": "Mars in Sicht",
+   "c2": "Mars in Sicht",
+   "c3": "Mars in Sicht",
+   "es": "Marte a la vista"
   },
   "b95ec0e3c6f4": {
    "c1": "Sie schließt den Einlass, wenn keine Luft mehr vorhanden ist.",
@@ -12499,6 +12584,12 @@
    "c2": "Privater Aussichtsraum für zwei",
    "c3": "Privater Aussichtsraum für zwei",
    "es": "Mirador privado para dos"
+  },
+  "c54d3034e2d0": {
+   "c1": "Verlässt die Atmosphäre",
+   "c2": "Verlässt die Atmosphäre",
+   "c3": "Verlässt die Atmosphäre",
+   "es": "Deja la atmósfera"
   },
   "c56600e769f0": {
    "c1": "arXiv · Revisiting p-11B Fusion",
@@ -14367,6 +14458,12 @@
    ],
    "es": "El pliegue de los winglets"
   },
+  "e2efbd99aa8d": {
+   "c1": "Das Dock im Orbit",
+   "c2": "Das Dock im Orbit",
+   "c3": "Das Dock im Orbit",
+   "es": "El muelle en órbita"
+  },
   "e30257fd4746": {
    "c1": "Die Fusion wird abgeschaltet und man lebt in Schwerelosigkeit, mit Haltebetten und Rückhaltesitzen, täglichem Training und für Schwerelosigkeit verpackter Nahrung.",
    "c2": "Die Fusion wird abgeschaltet, und man lebt in Schwerelosigkeit, mit Betten und Sitzen mit Rückhaltesystem, täglichem Training und für Schwerelosigkeit verpackter Nahrung.",
@@ -15137,6 +15234,12 @@
    ],
    "es": "El láser NIF ya saca 4 veces la energía que le mete al combustible (2025); el reactor SPARC busca encender en 2027"
   },
+  "edaf1e123aee": {
+   "c1": "Wendemanöver auf halber Strecke",
+   "c2": "Wendemanöver auf halber Strecke",
+   "c3": "Wendemanöver auf halber Strecke",
+   "es": "Se voltea a medio camino"
+  },
   "edb99ca11fdc": {
    "c1": "Zündung in großer Höhe",
    "c2": "Zündung in großer Höhe",
@@ -15272,6 +15375,15 @@
     2
    ],
    "es": "Nada está ahí sin una razón"
+  },
+  "efa1925cfa43": {
+   "c1": "Zu einem Zeitpunkt der Reise springen",
+   "c2": "Zu einem Moment der Reise springen",
+   "c3": "Zu einem Moment der Reise springen",
+   "cambios": [
+    2
+   ],
+   "es": "Ir a un momento del viaje"
   },
   "efa2923b4438": {
    "c1": "Ein liegendes 22-stöckiges Gebäude im Flügel: seine Decks, die Reise des Passagiers und wie die 84 Stunden genutzt werden.",
@@ -16431,12 +16543,12 @@
    "c3": "Bedeutungsnuancen und Fachbegriffe präzisiert, unnatürliche Formulierungen und Zeichensetzung korrigiert sowie die Beschreibung des Basis-Prompts und der virtuellen Fenster klargestellt."
   },
   "inicio": {
-   "c2": "Corrected runway/landing-strip wording and articles, unclear subjects, a stray added period, awkward double constructions and the wording of the trailer description, and made the technical terms more precise (Radiator, Bauteil, Reservesysteme, Lebensmittel).",
-   "c3": "Unnatürliche Formulierungen und wörtliche Übersetzungen korrigiert, technische Begriffe präzisiert und die Reiseleistung als Entwurfsziel kenntlich gemacht. Zahlen, Einheiten und HTML beibehalten."
+   "c2": "Terminología del glosario, sujeto explícito y frases más naturales.",
+   "c3": "Redacción más natural y términos consistentes."
   },
   "interfaz": {
-   "c2": "Vereinheitlichung der Maßbeschriftungen (12 m dick analog zu 120 m lang).",
-   "c3": "Unnatürliche Formulierungen in der Dokumentbezeichnung und der Seitenbeschreibung geglättet sowie die Leerzeichen vor Auslassungspunkten korrigiert."
+   "c2": "Sin cambios.",
+   "c3": "Sin cambios."
   },
   "interior": {
    "c2": "Fixed several awkward or unidiomatic phrasings: seating places, meal sittings, the bow/stern description, the belly stairway and the family cabins. Also removed the added word „angeschnallt“, restored the omitted „lebende“, dropped the stray trailing space in „Deck“, made the time-use labels consistent (Zeitnutzung, Wendemanöver) and corrected comma usage.",

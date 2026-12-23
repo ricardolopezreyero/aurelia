@@ -788,6 +788,12 @@
    ],
    "es": "Capa de 0.12 mm (con 0.16 mm también sale; las juntas se leen mejor en 0.12)."
   },
+  "0caad48eea6c": {
+   "c1": "A viagem · 2 minutos",
+   "c2": "A viagem · 2 minutos",
+   "c3": "A viagem · 2 minutos",
+   "es": "El viaje · 2 minutos"
+  },
   "0cafcfed5fc6": {
    "c1": "Apresentação em pausa",
    "c2": "Apresentação em pausa",
@@ -3399,6 +3405,16 @@
    "c3": "O plasma sai a 5.400 km/s em cruzeiro.",
    "es": "El plasma sale a 5,400 km/s en crucero."
   },
+  "351601fce2aa": {
+   "c1": "As tomadas externas são renderizações quadro a quadro do modelo 3D, com mapas reais da NASA e do USGS: as nuvens são de um dia de outubro de 2022 e o relevo da Lua, de Marte e do delta de Jezero é o medido a partir da órbita. As internas são ilustrações do interior postas em movimento com inteligência artificial, e a música também foi feita com ela.",
+   "c2": "As tomadas externas são renderizações quadro a quadro do modelo 3D, com mapas reais da NASA e do USGS: as nuvens são de um dia de outubro de 2022, e o relevo da Lua, de Marte e do delta de Jezero é o medido a partir da órbita. As internas são ilustrações do interior animadas com inteligência artificial, que também criou a música.",
+   "c3": "As tomadas externas são renderizações quadro a quadro do modelo 3D, com mapas reais da NASA e do USGS: as nuvens são de um dia de outubro de 2022, e o relevo da Lua, de Marte e do delta de Jezero corresponde às medições feitas em órbita. As tomadas internas são ilustrações do interior da nave animadas com inteligência artificial, que também foi usada para criar a música.",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "Las tomas de afuera son renders cuadro por cuadro del modelo 3D, con mapas reales de la NASA y del USGS: las nubes son de un día de octubre de 2022 y el relieve de la Luna, de Marte y del delta de Jezero es el medido desde órbita. Las de adentro son ilustraciones del interior puestas en movimiento con inteligencia artificial, y la música también se hizo con ella."
+  },
   "3532924349bd": {
    "c1": "4,3 MJ",
    "c2": "4,3 MJ",
@@ -3807,6 +3823,15 @@
     3
    ],
    "es": "Una sola pieza de titanio maquinada de un bloque, sin soldaduras, con acabado champagne. Por dentro, invisible desde afuera, lleva grabadas la fecha y las coordenadas del primer despegue."
+  },
+  "3c3f9500057d": {
+   "c1": "Corre e decola",
+   "c2": "Corre pela pista e decola",
+   "c3": "Corre pela pista e decola",
+   "cambios": [
+    2
+   ],
+   "es": "Corre y despega"
   },
   "3c4f87a838d1": {
    "c1": "Maturidade 1 de 9",
@@ -5080,6 +5105,12 @@
    "c3": "Serviços",
    "es": "Servicios"
   },
+  "51e46fdfcc6b": {
+   "c1": "Da Terra a Jezero, por fora e por dentro",
+   "c2": "Da Terra a Jezero, por fora e por dentro",
+   "c3": "Da Terra a Jezero, por fora e por dentro",
+   "es": "De la Tierra a Jezero, por fuera y por dentro"
+  },
   "5264f6f0525d": {
    "c1": "Blindagem de tungstênio.",
    "c2": "Blindagem de tungstênio.",
@@ -5484,6 +5515,12 @@
    "c2": "#2B2D31",
    "c3": "#2B2D31",
    "es": "#2B2D31"
+  },
+  "58ab0f0847ed": {
+   "c1": "Baixar o vídeo (MP4, 1440p)",
+   "c2": "Baixar o vídeo (MP4, 1440p)",
+   "c3": "Baixar o vídeo (MP4, 1440p)",
+   "es": "Descargar el video (MP4, 1440p)"
   },
   "58b05268df8a": {
    "c1": "cm³",
@@ -5913,6 +5950,12 @@
    "c2": "1 g",
    "c3": "1 g",
    "es": "1 g"
+  },
+  "620a48c223df": {
+   "c1": "Passa pela Lua",
+   "c2": "Passa pela Lua",
+   "c3": "Passa pela Lua",
+   "es": "Pasa por la Luna"
   },
   "6226cdd20c7e": {
    "c1": "Cuidar de si",
@@ -6721,6 +6764,12 @@
    ],
    "es": "≤ 13 por millón como luz, y el láser"
   },
+  "6e8631605256": {
+   "c1": "Pousa em Jezero",
+   "c2": "Pousa em Jezero",
+   "c3": "Pousa em Jezero",
+   "es": "Aterriza en Jezero"
+  },
   "6ec75effa1d2": {
    "c1": "Os outros sete compensam; se faltarem mais, o motor reduz o ritmo.",
    "c2": "Os outros sete compensam; se faltarem mais, o motor reduz o ritmo.",
@@ -7071,6 +7120,12 @@
     3
    ],
    "es": "Porque la misma pieza resuelve tres problemas. En la atmósfera es un ala que cabalga su onda de choque y alimenta a los motores de aire. En el espacio, su lomo de 2,400 m² es el radiador. Y por detrás termina en un filo que el motor de fusión ve de canto. La forma del documento ya era la correcta; le faltaba el motor que la explicara."
+  },
+  "76466adaa9c5": {
+   "c1": "AURELIA-300 · A viagem em dois minutos",
+   "c2": "AURELIA-300 · A viagem em dois minutos",
+   "c3": "AURELIA-300 · A viagem em dois minutos",
+   "es": "AURELIA-300 · El viaje en dos minutos"
   },
   "764c8d0acc97": {
    "c1": "21,8 milhões de km",
@@ -9670,6 +9725,15 @@
    "c3": "A aeronave interplanetária Terra–Marte · projeto conceitual, dezembro de 2026",
    "es": "La aeronave interplanetaria Tierra–Marte · diseño conceptual, diciembre de 2026"
   },
+  "a248175b4c05": {
+   "c1": "Aciona a fusão",
+   "c2": "Aciona a fusão",
+   "c3": "Aciona os motores de fusão",
+   "cambios": [
+    3
+   ],
+   "es": "Enciende la fusión"
+  },
   "a25848d3b859": {
    "c1": "Na metade do caminho, é anunciado com música e contagem regressiva. Dez minutos flutuando no Mirante, ou em privado na cabine. É a foto da viagem.",
    "c2": "Na metade do caminho, é anunciada com música e contagem regressiva. Dez minutos flutuando no Mirante, ou em particular na cabine. É a foto da viagem.",
@@ -10006,6 +10070,16 @@
    "c2": "4,2 MN",
    "c3": "4,2 MN",
    "es": "4.2 MN"
+  },
+  "a69fa3a83835": {
+   "c1": "A viagem da AURELIA-300 em dois minutos: decola ao amanhecer, sai da atmosfera, aciona a fusão sobre o Caribe, passa pela Lua, vira no meio do caminho, chega a Marte e pousa na cratera Jezero",
+   "c2": "A viagem da AURELIA-300 em dois minutos: a nave decola ao amanhecer, sai da atmosfera, aciona a fusão sobre o Caribe, passa pela Lua, faz a virada no meio do caminho, chega a Marte e pousa na cratera Jezero",
+   "c3": "A viagem da AURELIA-300 em dois minutos: a nave decola ao amanhecer, sai da atmosfera, aciona os motores de fusão sobre o Caribe, passa pela Lua, faz a virada no meio do caminho, chega a Marte e pousa na cratera Jezero",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "El viaje de AURELIA-300 en dos minutos: despega al amanecer, sale de la atmósfera, enciende la fusión sobre el Caribe, pasa por la Luna, se voltea a medio camino, llega a Marte y aterriza en el cráter Jezero"
   },
   "a6dba71827b3": {
    "c1": "As asas",
@@ -10931,6 +11005,15 @@
    "c3": "ONDE VAI CADA COISA",
    "es": "DÓNDE VA CADA COSA"
   },
+  "b5f50209ed44": {
+   "c1": "Entra e desce",
+   "c2": "Entra e desce",
+   "c3": "Entra na atmosfera e desce",
+   "cambios": [
+    3
+   ],
+   "es": "Entra y baja"
+  },
   "b5fbf730d7ca": {
    "c1": "Turbina de hélio.",
    "c2": "Turbina de hélio.",
@@ -11125,6 +11208,12 @@
     3
    ],
    "es": "Acelera la mitad del camino, da El Volteo y frena la otra mitad. En la ventana favorable llega a 875 km/s. Quema 624 t de perlas."
+  },
+  "b958572e3ec7": {
+   "c1": "Marte à vista",
+   "c2": "Marte à vista",
+   "c3": "Marte à vista",
+   "es": "Marte a la vista"
   },
   "b95ec0e3c6f4": {
    "c1": "Fecha a entrada quando não há mais ar.",
@@ -11771,6 +11860,12 @@
    "c2": "Mirante privado para dois",
    "c3": "Mirante privado para dois",
    "es": "Mirador privado para dos"
+  },
+  "c54d3034e2d0": {
+   "c1": "Sai da atmosfera",
+   "c2": "Sai da atmosfera",
+   "c3": "Sai da atmosfera",
+   "es": "Deja la atmósfera"
   },
   "c56600e769f0": {
    "c1": "arXiv · Revisiting p-11B Fusion",
@@ -13566,6 +13661,12 @@
    "c3": "A dobra dos winglets",
    "es": "El pliegue de los winglets"
   },
+  "e2efbd99aa8d": {
+   "c1": "A doca em órbita",
+   "c2": "A doca em órbita",
+   "c3": "A doca em órbita",
+   "es": "El muelle en órbita"
+  },
   "e30257fd4746": {
    "c1": "a fusão é desligada e vive-se em gravidade zero, com camas e assentos de contenção, academia diária e comida embalada para gravidade zero.",
    "c2": "a fusão é desligada e todos vivem sem peso, com camas e assentos de contenção, academia diária e comida embalada para gravidade zero.",
@@ -14300,6 +14401,15 @@
    ],
    "es": "El láser NIF ya saca 4 veces la energía que le mete al combustible (2025); el reactor SPARC busca encender en 2027"
   },
+  "edaf1e123aee": {
+   "c1": "Vira no meio do caminho",
+   "c2": "Faz a virada no meio do caminho",
+   "c3": "Faz a virada no meio do caminho",
+   "cambios": [
+    2
+   ],
+   "es": "Se voltea a medio camino"
+  },
   "edb99ca11fdc": {
    "c1": "Ignição no alto",
    "c2": "Ignição no alto",
@@ -14433,6 +14543,12 @@
    "c2": "Nada está ali sem uma razão",
    "c3": "Nada está ali sem uma razão",
    "es": "Nada está ahí sin una razón"
+  },
+  "efa1925cfa43": {
+   "c1": "Ir a um momento da viagem",
+   "c2": "Ir a um momento da viagem",
+   "c3": "Ir a um momento da viagem",
+   "es": "Ir a un momento del viaje"
   },
   "efa2923b4438": {
    "c1": "Um edifício de 22 andares deitado dentro da asa: seus conveses, a viagem do passageiro e como as 84 horas são usadas.",
@@ -15559,12 +15675,12 @@
    "c3": "Corrigi a grafia de “prompt-base”, a descrição das janelas virtuais e a referência às vistas de dentro da nave. Ajustei os comandos de navegação e apresentação de slides."
   },
   "inicio": {
-   "c2": "Made the button and landing verbs consistent. Fixed unnatural wording (cruza → em cruzeiro, nariz, trem de pouso, impacto, distribution of cost). Restored the impersonal sense of the 3D model.",
-   "c3": "Corrigi imprecisões técnicas, construções pouco naturais, a concordância verbal e o uso do imperativo, além de uniformizar a terminologia de pouso."
+   "c2": "Terminología del glosario, sujeto explícito y frases más naturales.",
+   "c3": "Redacción más natural y términos consistentes."
   },
   "interfaz": {
-   "c2": "Sem alterações: rascunhos corretos e naturais.",
-   "c3": "Todos os textos estão corretos e naturais em português brasileiro, em conformidade com o glossário e as regras de formatação."
+   "c2": "Sin cambios.",
+   "c3": "Sin cambios."
   },
   "interior": {
    "c2": "Fixed the inconsistent name of the Dining Room (“Sala de Jantar”), the glossary term “por dentro”, the unnatural “abaixo”/“acima” and “chuveiro de chuva”, a sentence with a missing subject, the error “na A Virada”, the consistency of “monitores” and several awkward phrasings (sesta, em privado, Cuidar de si, se tornando preto).",

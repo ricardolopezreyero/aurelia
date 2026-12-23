@@ -1,0 +1,43 @@
+[{"proyecto": "AURELIA-300 · El viaje", "_RLR": "Ricardo López Reyero",
+    "id": "manos",
+    "imagen": "renders/interior/asientos-cuna.jpg",
+    "segundos": 4,
+    "prompt": "One continuous 40 mm shot. Creep a few inches toward the joined hands, both profiles still visible. She gently presses his thumb with hers once. Their shoulders stay against the seat backs. A thin blue horizon sinks very slowly behind the window. Cool rim on their hair, steady warm ceiling bounce.",
+    "negativo": "Unclasping, interlocking new fingers, talking, floating bodies, moving seats, spinning Earth, jump cut, time lapse, handheld shake, focus pumping, changing faces, extra fingers, new people, warped cabin, reversed image, text, watermarks"
+  },
+  {
+    "id": "azul",
+    "imagen": "renders/midjourney/mj-dentro-mirador.png",
+    "segundos": 5,
+    "prompt": "Slow straight dolly between the dark foreground seats toward the great window, 24 mm. One silhouette at the rail lifts a hand to shade their eyes and holds it there. Blue Earth drifts a fraction to the left. Keep the bright limb and its reflection aligned across the floor, amber practicals steady at the edges.",
+    "negativo": "Walking crowd, weightlessness, waving, rocket fire, sudden lens flare, rapid orbit, jump cut, time lapse, handheld shake, focus pumping, changing faces, extra fingers, new people, warped cabin, reversed image, text, watermarks"
+  },
+  {
+    "id": "noche",
+    "imagen": "renders/interior/domo-pareja.jpg",
+    "segundos": 4,
+    "prompt": "Glide sideways to the right at walking breath pace, 35 mm, keeping the couple together in silhouette. She rests her head lightly on his shoulder. The near brass rail slides across the bottom of frame. Keep the distant Milky Way absolutely fixed, warm side light on their hair and steady green light along the floor.",
+    "negativo": "Dance, walking, speech, floating, moving stars, streaks, zoom, jump cut, time lapse, handheld shake, focus pumping, changing faces, extra fingers, new people, warped cabin, reversed image, text, watermarks"
+  },
+  {
+    "id": "suspension",
+    "imagen": "renders/midjourney/mj-dentro-volteo.png",
+    "segundos": 5,
+    "prompt": "Float forward very slowly on a single straight path, 24 mm, level horizon. The closest free-floating passenger draws one knee in gently while coasting. Others keep their original small inertial drifts, loose cloth follows with slight delay. The window frame passes slowly against pin-sharp stars. Warm indirect light, no change of exposure.",
+    "negativo": "Swimming strokes, falling, wind, collisions, acrobatics, gravity, star trails, spinning camera, engine flare, jump cut, time lapse, handheld shake, focus pumping, changing faces, extra fingers, new people, warped cabin, reversed image, text, watermarks"
+  },
+  {
+    "id": "ocre",
+    "imagen": "renders/interior/mirador-marte.jpg",
+    "segundos": 4,
+    "prompt": "A single slow 50 mm push toward the round glass between the seated pair. One turns their eyes from the other to the rust-colored disk. Hold both profiles and the furniture steady. A small amber reflection stays on the brass rim. Mars keeps its size, lit from the upper left.",
+    "negativo": "Talking, eating, hand gestures, floating, accelerating planet, new moons, changing planet texture, jump cut, time lapse, handheld shake, focus pumping, changing faces, extra fingers, new people, warped cabin, reversed image, text, watermarks"
+  },
+  {
+    "id": "puente",
+    "imagen": "renders/midjourney/mj-dentro-puente.png",
+    "segundos": 5,
+    "prompt": "From behind the center seat, drift forward twenty centimeters on a 28 mm lens. The officer on the right inclines their head toward the central instrument panel once. All three stay seated. Mars slips slowly left behind the window ribs. Warm reflected light from the planet touches the chairs, instrument lighting constant.",
+    "negativo": "Turning to camera, gesturing, holograms, flashing screens, loose objects, fast planetary rotation, engine trails, jump cut, time lapse, handheld shake, focus pumping, changing faces, extra fingers, new people, warped cabin, reversed image, text, watermarks"
+  }
+]

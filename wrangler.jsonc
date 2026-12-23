@@ -5,6 +5,7 @@
   "main": "worker.js",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./sitio", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/video/*", "/en", "/en/*", "/pt", "/pt/*", "/fr", "/fr/*", "/de", "/de/*", "/ja", "/ja/*", "/zh", "/zh/*", "/", "/index.html", "/nave", "/nave.html", "/nave/", "/mision", "/mision.html", "/mision/", "/motores", "/motores.html", "/motores/", "/motor", "/motor.html", "/motor/", "/corazon", "/corazon.html", "/corazon/", "/cuando", "/cuando.html", "/cuando/", "/interior", "/interior.html", "/interior/", "/a-bordo", "/a-bordo.html", "/a-bordo/", "/galeria", "/galeria.html", "/galeria/", "/renders", "/renders.html", "/renders/", "/maqueta", "/maqueta.html", "/maqueta/", "/notas", "/notas.html", "/notas/", "/preguntas", "/preguntas.html", "/preguntas/"] },
+  "r2_buckets": [{ "binding": "VIDEOS", "bucket_name": "aurelia-video" }],
   "routes": [{ "pattern": "aurelia.capitaltorreon.com", "custom_domain": true }],
   "workers_dev": false,
   "preview_urls": false

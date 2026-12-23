@@ -2645,6 +2645,13 @@
      "nota": "short name or subtitle shown on the share card image"
     },
     {
+     "k": "76466adaa9c5",
+     "es": "AURELIA-300 · El viaje en dos minutos",
+     "en": "AURELIA-300 · The trip in two minutes",
+     "tipo": "interfaz",
+     "nota": "short name or subtitle shown on the share card image"
+    },
+    {
      "k": "59bf7470a10f",
      "es": "AURELIA-300 · maqueta 1:500",
      "en": "AURELIA-300 · 1:500 model",
@@ -2710,6 +2717,96 @@
      "k": "4fa00bb19bd9",
      "es": "Imprímela en 3D",
      "en": "Print it in 3D",
+     "tipo": "texto"
+    },
+    {
+     "k": "0caad48eea6c",
+     "es": "El viaje · 2 minutos",
+     "en": "The trip · 2 minutes",
+     "tipo": "html"
+    },
+    {
+     "k": "51e46fdfcc6b",
+     "es": "De la Tierra a Jezero, por fuera y por dentro",
+     "en": "From Earth to Jezero, outside and in",
+     "tipo": "html"
+    },
+    {
+     "k": "a69fa3a83835",
+     "es": "El viaje de AURELIA-300 en dos minutos: despega al amanecer, sale de la atmósfera, enciende la fusión sobre el Caribe, pasa por la Luna, se voltea a medio camino, llega a Marte y aterriza en el cráter Jezero",
+     "en": "AURELIA-300’s trip in two minutes: it takes off at dawn, leaves the atmosphere, lights its fusion engines over the Caribbean, passes the Moon, flips at the halfway point, reaches Mars and lands in Jezero Crater",
+     "tipo": "atributo"
+    },
+    {
+     "k": "efa1925cfa43",
+     "es": "Ir a un momento del viaje",
+     "en": "Jump to a moment in the trip",
+     "tipo": "atributo"
+    },
+    {
+     "k": "3c3f9500057d",
+     "es": "Corre y despega",
+     "en": "Rolls and takes off",
+     "tipo": "texto"
+    },
+    {
+     "k": "c54d3034e2d0",
+     "es": "Deja la atmósfera",
+     "en": "Leaves the atmosphere",
+     "tipo": "texto"
+    },
+    {
+     "k": "a248175b4c05",
+     "es": "Enciende la fusión",
+     "en": "Lights the fusion engines",
+     "tipo": "texto"
+    },
+    {
+     "k": "e2efbd99aa8d",
+     "es": "El muelle en órbita",
+     "en": "The dock in orbit",
+     "tipo": "texto"
+    },
+    {
+     "k": "620a48c223df",
+     "es": "Pasa por la Luna",
+     "en": "Passes the Moon",
+     "tipo": "texto"
+    },
+    {
+     "k": "edaf1e123aee",
+     "es": "Se voltea a medio camino",
+     "en": "Flips at the halfway point",
+     "tipo": "texto"
+    },
+    {
+     "k": "b958572e3ec7",
+     "es": "Marte a la vista",
+     "en": "Mars in sight",
+     "tipo": "texto"
+    },
+    {
+     "k": "b5f50209ed44",
+     "es": "Entra y baja",
+     "en": "Enters and descends",
+     "tipo": "texto"
+    },
+    {
+     "k": "6e8631605256",
+     "es": "Aterriza en Jezero",
+     "en": "Lands in Jezero",
+     "tipo": "texto"
+    },
+    {
+     "k": "351601fce2aa",
+     "es": "Las tomas de afuera son renders cuadro por cuadro del modelo 3D, con mapas reales de la NASA y del USGS: las nubes son de un día de octubre de 2022 y el relieve de la Luna, de Marte y del delta de Jezero es el medido desde órbita. Las de adentro son ilustraciones del interior puestas en movimiento con inteligencia artificial, y la música también se hizo con ella.",
+     "en": "The outside shots are frame-by-frame renders of the 3D model, with real NASA and USGS maps: the clouds are from one day in October 2022, and the terrain of the Moon, Mars and the Jezero delta is as measured from orbit. The inside shots are illustrations of the interior set in motion with artificial intelligence, which also made the music.",
+     "tipo": "texto"
+    },
+    {
+     "k": "58ab0f0847ed",
+     "es": "Descargar el video (MP4, 1440p)",
+     "en": "Download the video (MP4, 1440p)",
      "tipo": "texto"
     },
     {

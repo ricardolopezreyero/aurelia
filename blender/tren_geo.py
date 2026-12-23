@@ -431,7 +431,7 @@ def desplegar(tren=0.0, cohetes=0.0, escalera=0.0, casco=None, pozos=True, visib
     visibles = {"Tren": tren > 1e-3, "Cohete": cohetes > 1e-3, "Escalinata": escalera > 1e-3}
     col = bpy.data.collections.get("Tren")
     if col and visibilidad:
-        for ob in col.all_objects:
+        for ob in list(col.all_objects):   # copia: ocultar piezas invalida el recorrido
             if ob.name.endswith("_Corte"):
                 continue
             clave = "Tren" if ob.name.startswith("Tren") else ("Cohete" if ob.name.startswith(("Cohete", "Escape_Cohete")) else "Escalinata")
@@ -440,6 +440,9 @@ def desplegar(tren=0.0, cohetes=0.0, escalera=0.0, casco=None, pozos=True, visib
     casco = casco or bpy.data.objects.get("Casco")
     if casco is None:
         return
+    if casco.get("malla_entera"):      # partir siempre del casco sin cortar
+        casco.data = bpy.data.meshes[casco["malla_entera"]]
+        del casco["malla_entera"]
     for m in [m for m in casco.modifiers if m.name.startswith("Pozo_")]:
         casco.modifiers.remove(m)
     for nombre in sorted(abiertos):
@@ -451,6 +454,8 @@ def desplegar(tren=0.0, cohetes=0.0, escalera=0.0, casco=None, pozos=True, visib
         m.solver = "EXACT"
         m.use_hole_tolerant = True
         m.object = ct
+    if FIJAR:
+        fijar_pozos(casco)
 
 
 def piezas_moviles():
@@ -475,17 +480,49 @@ def animar(curva, cohetes=0.0, escalera=0.0):
             ob.keyframe_insert("location", frame=f)
 
 
+FIJAR = False      # el corto «El viaje» lo enciende: hornea los pozos en cuanto se cortan
+CACHE = None       # carpeta donde guardar los cascos ya cortados
+
+
 def fijar_pozos(casco=None):
     """Hornea los booleanos de los pozos en la malla del casco. Cuando la nave se mueve
     (tráiler), un booleano EXACTO sobre 740 mil vértices se recalcula en cada cuadro."""
     casco = casco or bpy.data.objects.get("Casco")
     if casco is None or not any(m.name.startswith("Pozo_") for m in casco.modifiers):
         return
-    dg = bpy.context.evaluated_depsgraph_get()
     viejo = casco.data
-    nuevo = bpy.data.meshes.new_from_object(casco.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg)
+    archivo = nuevo = None
+    if CACHE:
+        import hashlib, os
+        cortes = [(m.name, len(m.object.data.vertices), [round(v, 4) for fila in m.object.matrix_local for v in fila])
+                  for m in casco.modifiers if m.name.startswith("Pozo_")]
+        llave = hashlib.md5(repr((cortes, len(viejo.vertices), len(viejo.polygons))).encode()).hexdigest()[:12]
+        os.makedirs(CACHE, exist_ok=True)
+        archivo = os.path.join(CACHE, f"casco_{llave}.blend")
+        if os.path.exists(archivo):
+            with bpy.data.libraries.load(archivo, link=False) as (hay, trae):
+                trae.meshes = [n for n in hay.meshes if n.startswith("Corte_Casco")]
+            nuevo = trae.meshes[0]
+            for i, mat in enumerate(nuevo.materials):      # volver a los materiales de esta escena
+                propio = bpy.data.materials.get(mat["origen"]) if mat and "origen" in mat else None
+                if propio:
+                    nuevo.materials[i] = propio
+            print("[pozos] casco de la memoria", llave, flush=True)
+    if nuevo is None:
+        dg = bpy.context.evaluated_depsgraph_get()
+        nuevo = bpy.data.meshes.new_from_object(casco.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg)
+        if archivo:
+            nuevo.name = "Corte_Casco"
+            for mat in nuevo.materials:
+                if mat:
+                    mat["origen"] = mat.name
+            tmp = f"{archivo[:-6]}_{os.getpid()}.blend"
+            bpy.data.libraries.write(tmp, {nuevo}, fake_user=True)
+            os.replace(tmp, archivo)
     nuevo.name = viejo.name + "_Pozos"
     for m in list(casco.modifiers):
         if m.name.startswith("Pozo_"):
             casco.modifiers.remove(m)
+    casco["malla_entera"] = viejo.name
+    viejo.use_fake_user = True
     casco.data = nuevo

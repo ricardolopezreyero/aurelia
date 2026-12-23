@@ -1,0 +1,567 @@
+[{"proyecto": "AURELIA-300 · El viaje", "_RLR": "Ricardo López Reyero",
+    "id": "escala",
+    "tipo": "3d",
+    "fuente": "salida.escala",
+    "cuadros": 168,
+    "inicio": 0,
+    "entrada": {
+      "tipo": "corte",
+      "cuadros": 0
+    },
+    "textos": [
+      {
+        "texto": "AURELIA-300\nEL VIAJE",
+        "desde": 25,
+        "hasta": 144,
+        "posicion": "superior derecha"
+      }
+    ],
+    "sonido": [
+      {
+        "cuadro": 1,
+        "marca": "Agua en las juntas, rodar del carro"
+      },
+      {
+        "cuadro": 106,
+        "marca": "Dos notas de piano con fieltro"
+      }
+    ]
+  },
+  {
+    "id": "toberas",
+    "tipo": "3d",
+    "fuente": "salida.toberas",
+    "cuadros": 72,
+    "inicio": 168,
+    "entrada": {
+      "tipo": "corte",
+      "cuadros": 0
+    },
+    "textos": [],
+    "sonido": [
+      {
+        "cuadro": 1,
+        "marca": "Arranque de compresores"
+      },
+      {
+        "cuadro": 28,
+        "marca": "Grave de las cuatro cámaras"
+      }
+    ]
+  },
+  {
+    "id": "carrera",
+    "tipo": "3d",
+    "fuente": "salida.carrera",
+    "cuadros": 144,
+    "inicio": 240,
+    "entrada": {
+      "tipo": "corte",
+      "cuadros": 0
+    },
+    "textos": [],
+    "sonido": [
+      {
+        "cuadro": 1,
+        "marca": "Golpes de juntas a ritmo creciente"
+      },
+      {
+        "cuadro": 108,
+        "marca": "Se aligera el bajo"
+      }
+    ]
+  },
+  {
+    "id": "repliegue",
+    "tipo": "3d",
+    "fuente": "salida.repliegue",
+    "cuadros": 120,
+    "inicio": 384,
+    "entrada": {
+      "tipo": "corte",
+      "cuadros": 0
+    },
+    "textos": [],
+    "sonido": [
+      {
+        "cuadro": 1,
+        "marca": "El viento se abre en estéreo"
+      },
+      {
+        "cuadro": 113,
+        "marca": "Pestillo de compuerta, desde cabina"
+      }
+    ]
+  },
+  {
+    "id": "hipersonico",
+    "tipo": "3d",
+    "fuente": "salida.hipersonico",
+    "cuadros": 120,
+    "inicio": 504,
+    "entrada": {
+      "tipo": "corte",
+      "cuadros": 0
+    },
+    "textos": [],
+    "sonido": [
+      {
+        "cuadro": 1,
+        "marca": "Armónicos agudos sobre el grave"
+      },
+      {
+        "cuadro": 106,
+        "marca": "Se cierra el filtro"
+      }
+    ]
+  },
+  {
+    "id": "manos",
+    "tipo": "interior",
+    "fuente": "renders/interior/asientos-cuna.jpg",
+    "cuadros": 96,
+    "inicio": 624,
+    "entrada": {
+      "tipo": "corte",
+      "cuadros": 0
+    },
+    "textos": [],
+    "sonido": [
+      {
+        "cuadro": 1,
+        "marca": "Respiración cercana y arnés"
+      },
+      {
+        "cuadro": 81,
+        "marca": "Caída del ruido de aire"
+      }
+    ]
+  },
+  {
+    "id": "fusion",
+    "tipo": "3d",
+    "fuente": "orbita.fusion",
+    "cuadros": 144,
+    "inicio": 720,
+    "entrada": {
+      "tipo": "corte",
+      "cuadros": 0
+    },
+    "textos": [],
+    "sonido": [
+      {
+        "cuadro": 1,
+        "marca": "Casi silencio"
+      },
+      {
+        "cuadro": 22,
+        "marca": "Entra la cuerda grave por conducción del casco"
+      }
+    ]
+  },
+  {
+    "id": "azul",
+    "tipo": "interior",
+    "fuente": "renders/midjourney/mj-dentro-mirador.png",
+    "cuadros": 120,
+    "inicio": 864,
+    "entrada": {
+      "tipo": "corte",
+      "cuadros": 0
+    },
+    "textos": [],
+    "sonido": [
+      {
+        "cuadro": 1,
+        "marca": "Voces lejanas y resonancia de la sala"
+      },
+      {
+        "cuadro": 108,
+        "marca": "Preentrada de bomba"
+      }
+    ]
+  },
+  {
+    "id": "muelle",
+    "tipo": "3d",
+    "fuente": "orbita.muelle",
+    "cuadros": 120,
+    "inicio": 984,
+    "entrada": {
+      "tipo": "corte",
+      "cuadros": 0
+    },
+    "textos": [],
+    "sonido": [
+      {
+        "cuadro": 1,
+        "marca": "Bomba de trasiego amortiguada"
+      },
+      {
+        "cuadro": 105,
+        "marca": "Válvula doble"
+      }
+    ]
+  },
+  {
+    "id": "luna",
+    "tipo": "3d",
+    "fuente": "orbita.luna",
+    "cuadros": 180,
+    "inicio": 1104,
+    "entrada": {
+      "tipo": "corte",
+      "cuadros": 0
+    },
+    "textos": [
+      {
+        "texto": "78 MILLONES DE KM   /   2.1 DÍAS",
+        "desde": 27,
+        "hasta": 136,
+        "posicion": "superior izquierda"
+      }
+    ],
+    "sonido": [
+      {
+        "cuadro": 1,
+        "marca": "Cuerdas largas con un solo cambio de arco"
+      },
+      {
+        "cuadro": 149,
+        "marca": "Se apaga el pulso"
+      }
+    ]
+  },
+  {
+    "id": "noche",
+    "tipo": "interior",
+    "fuente": "renders/interior/domo-pareja.jpg",
+    "cuadros": 96,
+    "inicio": 1272,
+    "entrada": {
+      "tipo": "disolvencia",
+      "cuadros": 12
+    },
+    "textos": [],
+    "sonido": [
+      {
+        "cuadro": 1,
+        "marca": "Ruido de aire de cabina y tela"
+      }
+    ]
+  },
+  {
+    "id": "corte",
+    "tipo": "3d",
+    "fuente": "orbita.corte",
+    "cuadros": 48,
+    "inicio": 1368,
+    "entrada": {
+      "tipo": "corte",
+      "cuadros": 0
+    },
+    "textos": [],
+    "sonido": [
+      {
+        "cuadro": 1,
+        "marca": "Armónico de la bomba"
+      },
+      {
+        "cuadro": 26,
+        "marca": "Corte a silencio"
+      }
+    ]
+  },
+  {
+    "id": "giro",
+    "tipo": "3d",
+    "fuente": "orbita.giro",
+    "cuadros": 96,
+    "inicio": 1416,
+    "entrada": {
+      "tipo": "corte",
+      "cuadros": 0
+    },
+    "textos": [],
+    "sonido": [
+      {
+        "cuadro": 1,
+        "marca": "Una sola nota alta sostenida"
+      }
+    ]
+  },
+  {
+    "id": "suspension",
+    "tipo": "interior",
+    "fuente": "renders/midjourney/mj-dentro-volteo.png",
+    "cuadros": 120,
+    "inicio": 1512,
+    "entrada": {
+      "tipo": "corte",
+      "cuadros": 0
+    },
+    "textos": [
+      {
+        "texto": "10 MINUTOS SIN PESO",
+        "desde": 12,
+        "hasta": 108,
+        "posicion": "inferior izquierda"
+      }
+    ],
+    "sonido": [
+      {
+        "cuadro": 1,
+        "marca": "Una risa corta, sin reverberación añadida"
+      },
+      {
+        "cuadro": 77,
+        "marca": "Roce de manga"
+      }
+    ]
+  },
+  {
+    "id": "retorno",
+    "tipo": "3d",
+    "fuente": "orbita.retorno",
+    "cuadros": 96,
+    "inicio": 1632,
+    "entrada": {
+      "tipo": "corte",
+      "cuadros": 0
+    },
+    "textos": [],
+    "sonido": [
+      {
+        "cuadro": 1,
+        "marca": "La nota alta reaparece en octava baja"
+      }
+    ]
+  },
+  {
+    "id": "frenado",
+    "tipo": "3d",
+    "fuente": "orbita.frenado",
+    "cuadros": 108,
+    "inicio": 1728,
+    "entrada": {
+      "tipo": "corte",
+      "cuadros": 0
+    },
+    "textos": [],
+    "sonido": [
+      {
+        "cuadro": 12,
+        "marca": "Regresa el pulso, ahora a contratiempo"
+      }
+    ]
+  },
+  {
+    "id": "ocre",
+    "tipo": "interior",
+    "fuente": "renders/interior/mirador-marte.jpg",
+    "cuadros": 96,
+    "inicio": 1824,
+    "entrada": {
+      "tipo": "disolvencia",
+      "cuadros": 12
+    },
+    "textos": [],
+    "sonido": [
+      {
+        "cuadro": 1,
+        "marca": "Vajilla muy tenue"
+      },
+      {
+        "cuadro": 72,
+        "marca": "Inhalación"
+      }
+    ]
+  },
+  {
+    "id": "marte",
+    "tipo": "3d",
+    "fuente": "orbita.marte",
+    "cuadros": 120,
+    "inicio": 1920,
+    "entrada": {
+      "tipo": "corte",
+      "cuadros": 0
+    },
+    "textos": [],
+    "sonido": [
+      {
+        "cuadro": 1,
+        "marca": "Acorde de metales suaves y cuerda"
+      }
+    ]
+  },
+  {
+    "id": "puente",
+    "tipo": "interior",
+    "fuente": "renders/midjourney/mj-dentro-puente.png",
+    "cuadros": 120,
+    "inicio": 2040,
+    "entrada": {
+      "tipo": "corte",
+      "cuadros": 0
+    },
+    "textos": [],
+    "sonido": [
+      {
+        "cuadro": 1,
+        "marca": "Ventilación de puente"
+      },
+      {
+        "cuadro": 96,
+        "marca": "Dos tonos de confirmación"
+      }
+    ]
+  },
+  {
+    "id": "entrada",
+    "tipo": "3d",
+    "fuente": "jezero.entrada",
+    "cuadros": 144,
+    "inicio": 2160,
+    "entrada": {
+      "tipo": "corte",
+      "cuadros": 0
+    },
+    "textos": [],
+    "sonido": [
+      {
+        "cuadro": 1,
+        "marca": "Vibración grave del escudo"
+      },
+      {
+        "cuadro": 97,
+        "marca": "Crescendo de arco"
+      }
+    ]
+  },
+  {
+    "id": "planeo",
+    "tipo": "3d",
+    "fuente": "jezero.planeo",
+    "cuadros": 96,
+    "inicio": 2304,
+    "entrada": {
+      "tipo": "corte",
+      "cuadros": 0
+    },
+    "textos": [],
+    "sonido": [
+      {
+        "cuadro": 1,
+        "marca": "Aire fino sobre el borde"
+      },
+      {
+        "cuadro": 79,
+        "marca": "Ataque de seis motores a través del piso"
+      }
+    ]
+  },
+  {
+    "id": "despliegue",
+    "tipo": "3d",
+    "fuente": "jezero.despliegue",
+    "cuadros": 96,
+    "inicio": 2400,
+    "entrada": {
+      "tipo": "corte",
+      "cuadros": 0
+    },
+    "textos": [],
+    "sonido": [
+      {
+        "cuadro": 1,
+        "marca": "Hidráulicos"
+      },
+      {
+        "cuadro": 91,
+        "marca": "Traba del tren"
+      }
+    ]
+  },
+  {
+    "id": "sustentacion",
+    "tipo": "3d",
+    "fuente": "jezero.sustentacion",
+    "cuadros": 72,
+    "inicio": 2496,
+    "entrada": {
+      "tipo": "corte",
+      "cuadros": 0
+    },
+    "textos": [],
+    "sonido": [
+      {
+        "cuadro": 1,
+        "marca": "Grano contra el vientre"
+      },
+      {
+        "cuadro": 59,
+        "marca": "Se corta la música"
+      }
+    ]
+  },
+  {
+    "id": "contacto",
+    "tipo": "3d",
+    "fuente": "jezero.contacto",
+    "cuadros": 120,
+    "inicio": 2568,
+    "entrada": {
+      "tipo": "corte",
+      "cuadros": 0
+    },
+    "textos": [],
+    "sonido": [
+      {
+        "cuadro": 61,
+        "marca": "Golpe de los bogies"
+      },
+      {
+        "cuadro": 73,
+        "marca": "Se extinguen las cámaras"
+      },
+      {
+        "cuadro": 86,
+        "marca": "Rodar del caucho"
+      }
+    ]
+  },
+  {
+    "id": "rodaje",
+    "tipo": "3d",
+    "fuente": "jezero.rodaje",
+    "cuadros": 192,
+    "inicio": 2688,
+    "entrada": {
+      "tipo": "corte",
+      "cuadros": 0
+    },
+    "textos": [
+      {
+        "texto": "JEZERO   /   MARTE\nRicardo López Reyero",
+        "desde": 72,
+        "hasta": 186,
+        "posicion": "superior derecha"
+      }
+    ],
+    "sonido": [
+      {
+        "cuadro": 1,
+        "marca": "Regresan las dos notas iniciales"
+      },
+      {
+        "cuadro": 151,
+        "marca": "Cesa la rodadura"
+      },
+      {
+        "cuadro": 179,
+        "marca": "Respiración"
+      }
+    ]
+  }
+]

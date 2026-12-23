@@ -88,8 +88,8 @@ ARTICULO = {"nave": "TechArticle", "mision": "TechArticle", "motores": "TechArti
 GALERIA = {"galeria", "renders"}
 MIGA = {"es": "Inicio", "en": "Home"}
 # nombres para buscadores y la imagen que sale al compartir una liga
-EXTRA = {"es": dict(trailer="AURELIA-300 · Tráiler", modelo="AURELIA-300 · maqueta 1:500", tarjeta="La aeronave interplanetaria Tierra–Marte"),
-         "en": dict(trailer="AURELIA-300 · Trailer", modelo="AURELIA-300 · 1:500 model", tarjeta="The Earth–Mars interplanetary aircraft")}
+EXTRA = {"es": dict(trailer="AURELIA-300 · Tráiler", viaje="AURELIA-300 · El viaje en dos minutos", modelo="AURELIA-300 · maqueta 1:500", tarjeta="La aeronave interplanetaria Tierra–Marte"),
+         "en": dict(trailer="AURELIA-300 · Trailer", viaje="AURELIA-300 · The trip in two minutes", modelo="AURELIA-300 · 1:500 model", tarjeta="The Earth–Mars interplanetary aircraft")}
 LANG = {l: v[1] for l, v in I.IDIOMAS.items()}
 LOCALE = {l: v[2] for l, v in I.IDIOMAS.items()}
 SITIO_DESC = {"es": "AURELIA-300, la aeronave interplanetaria Tierra–Marte: un diseño conceptual de Ricardo López Reyero, publicado en siete idiomas.",
@@ -233,15 +233,23 @@ def grafo(s, clave, lang, creada, modificada):
         if fotos:
             pagina["associatedMedia"] = fotos
     if clave == "inicio":
-        v = re.search(r'<video[^>]*poster="([^"]+)"[^>]*aria-label="([^"]+)"', s)
-        mp4 = re.search(r'<source src="(/video/[^"?]+)', s)
+        w = re.search(r'<video data-viaje[^>]*poster="([^"]+)"[^>]*aria-label="([^"]+)"', s)
+        if w:
+            corto = {"@type": "VideoObject", "@id": url + "#viaje", "name": dicc(EXTRA, lang)["viaje"],
+                     "description": H.unescape(w.group(2)), "thumbnailUrl": dom() + w.group(1),
+                     "contentUrl": dom() + re.search(r'<source src="(/video/viaje/[^"?]+1080\.mp4)', s).group(1),
+                     "uploadDate": "2026-12-22", "duration": "PT2M", "inLanguage": LANG[lang],
+                     "creator": {"@id": persona["@id"]}, "isPartOf": {"@id": pagina["@id"]}}
+            nodos.append(corto)
+        v = re.search(r'<video data-trailer[^>]*poster="([^"]+)"[^>]*aria-label="([^"]+)"', s)
+        mp4 = re.search(r'<source src="(/video/aurelia-trailer[^"?]+)', s)
         if v and mp4:
             video = {"@type": "VideoObject", "@id": url + "#trailer",
                      "name": dicc(EXTRA, lang)["trailer"],
                      "description": H.unescape(v.group(2)), "thumbnailUrl": dom() + v.group(1), "contentUrl": dom() + mp4.group(1),
                      "uploadDate": "2026-12-13", "duration": "PT1M12S", "inLanguage": LANG[lang],
                      "creator": {"@id": persona["@id"]}, "isPartOf": {"@id": pagina["@id"]}}
-            pagina["video"] = {"@id": video["@id"]}
+            pagina["video"] = [{"@id": corto["@id"]}, {"@id": video["@id"]}] if w else {"@id": video["@id"]}
             nodos.append(video)
         pagina["about"] = {"@type": "Thing", "name": "AURELIA-300", "description": desc}
     if clave == "maqueta":

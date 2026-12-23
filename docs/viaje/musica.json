@@ -1,0 +1,32 @@
+{
+ "efectos_db": -4,
+ "musica": [
+  {
+   "archivo": "musica/todo2_3.m4a",
+   "desde": 98.4,
+   "hasta": 106.0,
+   "en": 0.2,
+   "ganancia": -11,
+   "entra": 2.5,
+   "sale": 1.5
+  },
+  {
+   "archivo": "musica/todo2_3.m4a",
+   "desde": 0.45,
+   "hasta": 98.6,
+   "en": 7.45,
+   "ganancia": 0,
+   "entra": 0.02,
+   "sale": 1.2
+  },
+  {
+   "archivo": "musica/todo2_3.m4a",
+   "desde": 106.1,
+   "hasta": 116.5,
+   "en": 109.9,
+   "ganancia": -3,
+   "entra": 0.3,
+   "sale": 3.0
+  }
+ ]
+}

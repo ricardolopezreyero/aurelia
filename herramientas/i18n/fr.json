@@ -838,6 +838,12 @@
    ],
    "es": "Capa de 0.12 mm (con 0.16 mm también sale; las juntas se leen mejor en 0.12)."
   },
+  "0caad48eea6c": {
+   "c1": "Le voyage · 2 minutes",
+   "c2": "Le voyage · 2 minutes",
+   "c3": "Le voyage · 2 minutes",
+   "es": "El viaje · 2 minutos"
+  },
   "0cafcfed5fc6": {
    "c1": "Diaporama en pause",
    "c2": "Diaporama en pause",
@@ -3617,6 +3623,15 @@
    "c3": "Le plasma sort à 5 400 km/s en croisière.",
    "es": "El plasma sale a 5,400 km/s en crucero."
   },
+  "351601fce2aa": {
+   "c1": "Les plans extérieurs sont des rendus image par image du modèle 3D, avec des cartes réelles de la NASA et de l’USGS : les nuages proviennent d’un jour d’octobre 2022, et le relief de la Lune, de Mars et du delta de Jezero est celui mesuré depuis l’orbite. Les plans intérieurs sont des illustrations de l’intérieur mises en mouvement avec de l’intelligence artificielle, qui a aussi produit la musique.",
+   "c2": "Les plans extérieurs sont des rendus image par image du modèle 3D, avec de vraies cartes de la NASA et de l’USGS : les nuages sont ceux d’un jour d’octobre 2022, et le relief de la Lune, de Mars et du delta de Jezero est celui mesuré depuis l’orbite. Les plans intérieurs sont des illustrations de l’intérieur animées par intelligence artificielle, qui a aussi servi à créer la musique.",
+   "c3": "Les plans extérieurs sont des rendus image par image du modèle 3D, avec de vraies cartes de la NASA et de l’USGS : les nuages sont ceux d’un jour d’octobre 2022, et le relief de la Lune, de Mars et du delta de Jezero est celui mesuré depuis l’orbite. Les plans intérieurs sont des illustrations de l’intérieur animées par intelligence artificielle, qui a aussi servi à créer la musique.",
+   "cambios": [
+    2
+   ],
+   "es": "Las tomas de afuera son renders cuadro por cuadro del modelo 3D, con mapas reales de la NASA y del USGS: las nubes son de un día de octubre de 2022 y el relieve de la Luna, de Marte y del delta de Jezero es el medido desde órbita. Las de adentro son ilustraciones del interior puestas en movimiento con inteligencia artificial, y la música también se hizo con ella."
+  },
   "3532924349bd": {
    "c1": "4,3 MJ",
    "c2": "4,3 MJ",
@@ -4084,6 +4099,12 @@
     3
    ],
    "es": "Una sola pieza de titanio maquinada de un bloque, sin soldaduras, con acabado champagne. Por dentro, invisible desde afuera, lleva grabadas la fecha y las coordenadas del primer despegue."
+  },
+  "3c3f9500057d": {
+   "c1": "Roule et décolle",
+   "c2": "Roule et décolle",
+   "c3": "Roule et décolle",
+   "es": "Corre y despega"
   },
   "3c4f87a838d1": {
    "c1": "Maturité 1 sur 9",
@@ -5447,6 +5468,16 @@
    "c3": "Services",
    "es": "Servicios"
   },
+  "51e46fdfcc6b": {
+   "c1": "De la Terre à Jezero, dehors et dedans",
+   "c2": "De la Terre à Jezero, vu du dehors et du dedans",
+   "c3": "De la Terre à Jezero, le vaisseau vu de l’extérieur et de l’intérieur",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "De la Tierra a Jezero, por fuera y por dentro"
+  },
   "5264f6f0525d": {
    "c1": "Blindage en tungstène.",
    "c2": "Blindage en tungstène.",
@@ -5902,6 +5933,12 @@
    "c2": "#2B2D31",
    "c3": "#2B2D31",
    "es": "#2B2D31"
+  },
+  "58ab0f0847ed": {
+   "c1": "Télécharger la vidéo (MP4, 1440p)",
+   "c2": "Télécharger la vidéo (MP4, 1440p)",
+   "c3": "Télécharger la vidéo (MP4, 1440p)",
+   "es": "Descargar el video (MP4, 1440p)"
   },
   "58b05268df8a": {
    "c1": "cm³",
@@ -6388,6 +6425,12 @@
    "c2": "1 g",
    "c3": "1 g",
    "es": "1 g"
+  },
+  "620a48c223df": {
+   "c1": "Passe près de la Lune",
+   "c2": "Passe près de la Lune",
+   "c3": "Passe près de la Lune",
+   "es": "Pasa por la Luna"
   },
   "6226cdd20c7e": {
    "c1": "Prendre soin de soi",
@@ -7253,6 +7296,15 @@
    ],
    "es": "≤ 13 por millón como luz, y el láser"
   },
+  "6e8631605256": {
+   "c1": "Atterrit dans Jezero",
+   "c2": "Atterrit dans Jezero",
+   "c3": "Atterrit dans le cratère Jezero",
+   "cambios": [
+    3
+   ],
+   "es": "Aterriza en Jezero"
+  },
   "6ec75effa1d2": {
    "c1": "Les sept autres compensent ; s’il en manque davantage, le moteur réduit sa cadence.",
    "c2": "Les sept autres compensent ; s’il en manque davantage, le moteur réduit sa cadence.",
@@ -7615,6 +7667,12 @@
     3
    ],
    "es": "Porque la misma pieza resuelve tres problemas. En la atmósfera es un ala que cabalga su onda de choque y alimenta a los motores de aire. En el espacio, su lomo de 2,400 m² es el radiador. Y por detrás termina en un filo que el motor de fusión ve de canto. La forma del documento ya era la correcta; le faltaba el motor que la explicara."
+  },
+  "76466adaa9c5": {
+   "c1": "AURELIA-300 · Le voyage en deux minutes",
+   "c2": "AURELIA-300 · Le voyage en deux minutes",
+   "c3": "AURELIA-300 · Le voyage en deux minutes",
+   "es": "AURELIA-300 · El viaje en dos minutos"
   },
   "764c8d0acc97": {
    "c1": "21,8 millions de km",
@@ -10332,6 +10390,15 @@
    ],
    "es": "La aeronave interplanetaria Tierra–Marte · diseño conceptual, diciembre de 2026"
   },
+  "a248175b4c05": {
+   "c1": "Allume la fusion",
+   "c2": "Allume la fusion",
+   "c3": "Allume ses moteurs à fusion",
+   "cambios": [
+    3
+   ],
+   "es": "Enciende la fusión"
+  },
   "a25848d3b859": {
    "c1": "À mi-chemin, il est annoncé avec musique et compte à rebours. Dix minutes à flotter dans le Belvédère, ou en privé dans votre cabine. C’est la photo du voyage.",
    "c2": "À mi-chemin, il est annoncé en musique, avec un compte à rebours. Dix minutes à flotter dans le Belvédère, ou en privé dans votre cabine. C’est la photo du voyage.",
@@ -10711,6 +10778,16 @@
    "c2": "4,2 MN",
    "c3": "4,2 MN",
    "es": "4.2 MN"
+  },
+  "a69fa3a83835": {
+   "c1": "Le voyage d’AURELIA-300 en deux minutes : il décolle à l’aube, sort de l’atmosphère, allume la fusion au-dessus des Caraïbes, passe près de la Lune, se retourne à mi-chemin, arrive sur Mars et atterrit dans le cratère Jezero.",
+   "c2": "Le voyage d’AURELIA-300 en deux minutes : le vaisseau décolle à l’aube, sort de l’atmosphère, allume la fusion au-dessus des Caraïbes, passe près de la Lune, se retourne à mi-chemin, atteint Mars et atterrit dans le cratère Jezero",
+   "c3": "Le voyage d’AURELIA-300 en deux minutes : le vaisseau décolle à l’aube, sort de l’atmosphère, allume ses moteurs à fusion au-dessus des Caraïbes, passe près de la Lune, se retourne à mi-chemin, atteint Mars et atterrit dans le cratère Jezero",
+   "cambios": [
+    2,
+    3
+   ],
+   "es": "El viaje de AURELIA-300 en dos minutos: despega al amanecer, sale de la atmósfera, enciende la fusión sobre el Caribe, pasa por la Luna, se voltea a medio camino, llega a Marte y aterriza en el cráter Jezero"
   },
   "a6dba71827b3": {
    "c1": "Les ailes",
@@ -11727,6 +11804,15 @@
    ],
    "es": "DÓNDE VA CADA COSA"
   },
+  "b5f50209ed44": {
+   "c1": "Entre et descend",
+   "c2": "Entre et descend",
+   "c3": "Entre dans l’atmosphère et descend",
+   "cambios": [
+    3
+   ],
+   "es": "Entra y baja"
+  },
   "b5fbf730d7ca": {
    "c1": "Turbine à hélium.",
    "c2": "Turbine à hélium.",
@@ -11931,6 +12017,12 @@
     2
    ],
    "es": "Acelera la mitad del camino, da El Volteo y frena la otra mitad. En la ventana favorable llega a 875 km/s. Quema 624 t de perlas."
+  },
+  "b958572e3ec7": {
+   "c1": "Mars en vue",
+   "c2": "Mars en vue",
+   "c3": "Mars en vue",
+   "es": "Marte a la vista"
   },
   "b95ec0e3c6f4": {
    "c1": "Elle ferme la prise d’air lorsqu’il n’y a plus d’air.",
@@ -12604,6 +12696,12 @@
    "c2": "Belvédère privé pour deux",
    "c3": "Belvédère privé pour deux",
    "es": "Mirador privado para dos"
+  },
+  "c54d3034e2d0": {
+   "c1": "Quitte l’atmosphère",
+   "c2": "Quitte l’atmosphère",
+   "c3": "Quitte l’atmosphère",
+   "es": "Deja la atmósfera"
   },
   "c56600e769f0": {
    "c1": "arXiv · Revisiting p-11B Fusion",
@@ -14491,6 +14589,12 @@
    "c3": "Le repli des winglets",
    "es": "El pliegue de los winglets"
   },
+  "e2efbd99aa8d": {
+   "c1": "Le quai en orbite",
+   "c2": "Le quai en orbite",
+   "c3": "Le quai en orbite",
+   "es": "El muelle en órbita"
+  },
   "e30257fd4746": {
    "c1": "la fusion s’éteint et l’on vit en apesanteur, avec des lits et des sièges de maintien, une séance quotidienne de gymnastique et de la nourriture conditionnée pour la gravité zéro.",
    "c2": "la fusion s’éteint et l’on vit en apesanteur, avec des lits et des sièges de maintien, une séance de sport quotidienne et de la nourriture conditionnée pour la gravité zéro.",
@@ -15271,6 +15375,12 @@
    ],
    "es": "El láser NIF ya saca 4 veces la energía que le mete al combustible (2025); el reactor SPARC busca encender en 2027"
   },
+  "edaf1e123aee": {
+   "c1": "Se retourne à mi-chemin",
+   "c2": "Se retourne à mi-chemin",
+   "c3": "Se retourne à mi-chemin",
+   "es": "Se voltea a medio camino"
+  },
   "edb99ca11fdc": {
    "c1": "Allumage en altitude",
    "c2": "Allumage en altitude",
@@ -15408,6 +15518,12 @@
    "c2": "Rien n’est là sans raison",
    "c3": "Rien n’est là sans raison",
    "es": "Nada está ahí sin una razón"
+  },
+  "efa1925cfa43": {
+   "c1": "Aller à un moment du voyage",
+   "c2": "Aller à un moment du voyage",
+   "c3": "Aller à un moment du voyage",
+   "es": "Ir a un momento del viaje"
   },
   "efa2923b4438": {
    "c1": "Un bâtiment de 22 étages couché dans l’aile : ses ponts, le voyage du passager et comment les 84 heures sont utilisées.",
@@ -16585,12 +16701,12 @@
    "c3": "Précision de la terminologie du rendu 3D et des fenêtres virtuelles, clarification des points de vue et de la navigation, correction des formulations maladroites et des espaces insécables."
   },
   "inicio": {
-   "c2": "Corrigé : un titre de section erroné (« Le moteur en détail »), le pronom ambigu « elle » dans l’alt de la bande-annonce, « croise » remplacé par une tournure de croisière, l’unité MB → Mo, « design » → « conception », plusieurs calques peu naturels, et les espaces insécables avant « : », « ; » et « % » ainsi qu’entre valeur et unité.",
-   "c3": "Correction des calques de l’espagnol, des formulations techniques et de la typographie française ; harmonisation de la terminologie, rétablissement de l’unité MB et clarification des objectifs de conception."
+   "c2": "Terminología del glosario, sujeto explícito y frases más naturales.",
+   "c3": "Redacción más natural y términos consistentes."
   },
   "interfaz": {
-   "c2": "Unité de taille de fichier adaptée au français (MB → Mo, espace insécable).",
-   "c3": "Aucune correction nécessaire : les textes sont fidèles, naturels et conformes au glossaire et à la typographie française."
+   "c2": "Sin cambios.",
+   "c3": "Sin cambios."
   },
   "interior": {
    "c2": "Fixes for unnatural phrasing (table headers, awkward constructions, comma splices) and imprecise terms (hammam, champignonnière, chefs cuisiniers); made terms consistent across pieces (conférences, musique en direct, Salle à manger and Salle des décisions as named spaces, « pendant un voyage »); corrected the meaning of «frena» and of the fragment «de pista».",

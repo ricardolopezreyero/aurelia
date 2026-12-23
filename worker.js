@@ -46,6 +46,35 @@ function ir(url, ruta) {
   });
 }
 
+// El corto «El viaje» pesa más que el tope de los archivos estáticos (25 MB): vive en R2.
+async function viaje(request, env, url) {
+  if (request.method !== "GET" && request.method !== "HEAD") return new Response(null, { status: 405 });
+  const llave = decodeURIComponent(url.pathname.slice("/video/viaje/".length));
+  const h = new Headers({ "Accept-Ranges": "bytes", "Cache-Control": "public, max-age=86400" });
+  const cab = await env.VIDEOS.head(llave);
+  if (!cab) return new Response("No encontrado", { status: 404 });
+  cab.writeHttpMetadata(h);
+  h.set("ETag", cab.httpEtag);
+  const total = cab.size;
+  const m = /^bytes=(\d*)-(\d*)$/.exec((request.headers.get("Range") || "").trim());
+  if (!m || (m[1] === "" && m[2] === "")) {
+    h.set("Content-Length", String(total));
+    if (request.method === "HEAD") return new Response(null, { headers: h });
+    return new Response((await env.VIDEOS.get(llave)).body, { headers: h });
+  }
+  const ini = m[1] !== "" ? +m[1] : Math.max(0, total - +m[2]);
+  const fin = m[1] !== "" && m[2] !== "" ? Math.min(+m[2], total - 1) : total - 1;
+  if (ini > fin || ini >= total) {
+    h.set("Content-Range", `bytes */${total}`);
+    return new Response(null, { status: 416, headers: h });
+  }
+  h.set("Content-Range", `bytes ${ini}-${fin}/${total}`);
+  h.set("Content-Length", String(fin - ini + 1));
+  if (request.method === "HEAD") return new Response(null, { status: 206, headers: h });
+  const obj = await env.VIDEOS.get(llave, { range: { offset: ini, length: fin - ini + 1 } });
+  return new Response(obj.body, { status: 206, headers: h });
+}
+
 async function video(request, env, url) {
   const base = await env.ASSETS.fetch(new Request(url.toString(), { method: "GET" }));
   if (!base.ok) return base;
@@ -79,6 +108,7 @@ async function video(request, env, url) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname.startsWith("/video/viaje/")) return viaje(request, env, url);
     if (url.pathname.startsWith("/video/")) return video(request, env, url);
 
     const p = normal(url.pathname);

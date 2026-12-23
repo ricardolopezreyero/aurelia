@@ -209,20 +209,20 @@
   }));
 
   // ------------------------------------------------ tráiler: saltar a cada momento
-  const vid = document.querySelector("[data-trailer]");
-  if (vid) {
-    const bots = [...document.querySelectorAll(".momentos [data-t]")];
+  document.querySelectorAll("[data-trailer], [data-viaje]").forEach((vid) => {
+    const bots = [...vid.closest("section").querySelectorAll(".momentos [data-t]")];
     bots.forEach((b) => b.addEventListener("click", () => {
       vid.preload = "auto";
       const ir = () => { vid.currentTime = +b.dataset.t; vid.play().catch(() => {}); };
       if (vid.readyState >= 1) ir(); else { vid.addEventListener("loadedmetadata", ir, { once: true }); vid.load(); }
     }));
+    vid.addEventListener("play", () => document.querySelectorAll("video").forEach((o) => { if (o !== vid) o.pause(); }));
     vid.addEventListener("timeupdate", () => {
       let actual = null;
       bots.forEach((b) => { if (vid.currentTime >= +b.dataset.t - 0.4) actual = b; });
       bots.forEach((b) => b.setAttribute("aria-current", b === actual ? "true" : "false"));
     });
-  }
+  });
 
   // ------------------------------------------------ verificación de la maqueta
   const verif = $$("[data-v]");
